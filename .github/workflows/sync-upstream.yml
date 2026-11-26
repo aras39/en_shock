@@ -1,6 +1,8 @@
 name: Sync fork with upstream
 
 # Runs every day at 11:00 Bangkok time (04:00 UTC) and can also be started by hand.
+# Updates every branch that already exists in this fork, and copies any new
+# branch that has been created in vantran1/en_shock since the last run.
 on:
   schedule:
     - cron: "0 4 * * *"
@@ -13,11 +15,23 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Sync all branches from vantran1/en_shock
+      - name: Check out the fork
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sync existing branches and copy new ones
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for b in main ginevra-agriculture dev_Van KaanKarahan-patch-1; do
-            echo "Syncing $b"
-            gh repo sync aras39/en_shock --branch "$b" || echo "Could not sync $b"
+          git remote add upstream https://github.com/vantran1/en_shock.git
+          git fetch upstream --prune
+          for b in $(git ls-remote --heads upstream | sed 's#.*refs/heads/##'); do
+            if git ls-remote --exit-code --heads origin "$b" > /dev/null; then
+              echo "Updating existing branch: $b"
+              gh repo sync aras39/en_shock --branch "$b" || echo "Could not update $b"
+            else
+              echo "Copying new branch: $b"
+              git push origin "refs/remotes/upstream/$b:refs/heads/$b" || echo "Could not copy $b"
+            fi
           done
