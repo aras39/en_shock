@@ -1,0 +1,23 @@
+name: Sync fork with upstream
+
+# Runs every day at 11:00 Bangkok time (04:00 UTC) and can also be started by hand.
+on:
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Sync all branches from vantran1/en_shock
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for b in main ginevra-agriculture dev_Van KaanKarahan-patch-1; do
+            echo "Syncing $b"
+            gh repo sync aras39/en_shock --branch "$b" || echo "Could not sync $b"
+          done
