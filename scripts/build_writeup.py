@@ -877,12 +877,14 @@ def main():
     para(doc, "Results of the agricultural channel: working draft for discussion", size=12, color=MUTED)
     para(doc, f"Ginevra Ferraioli · updated {date.today():%d %B %Y}", size=9.5, color=MUTED)
 
+    ts97 = pd.read_csv(DELIVERY / "comparison/two_stage_comparison_totals.csv")
+    ts97 = ts97[ts97.path == "1997-98"].set_index("category")
     doc.add_heading("Summary", level=1)
     status(doc, "draft, updated as each part is completed")
     para(doc, "This note reports the results of the direct approach for the agricultural shocks. "
               "Rice, corn, vegetables and root crops (VR) and perennial fruits (PF) are complete up to "
-              "the shocks, which are also given for the food categories of DEFINE-PH (section 6); "
-              "the two-stage approach is under way (section 7). All results are provisional.")
+              "the shocks, which are delivered for the five food types of DEFINE-PH (section 6); "
+              "the two-stage approach is done and used as a check (section 7). All results are provisional.")
     bullets(doc, [
         ("Methodology v5 as written does not reproduce the past El Niño episodes for rice. ",
          "Estimated without each strong episode in turn, it predicts a small loss in 1997–98, "
@@ -890,8 +892,8 @@ def main():
         ("Three changes, supported by the data, fix most of this: ",
          "separate effects for El Niño and La Niña, smooth regional trends, and an El Niño effect "
          "that is smaller from 2000 on. The specification with these changes is the one I "
-         "recommend; it differs from methodology v5 and the changes are proposed for "
-         "discussion (section 2.7). A stricter validation, which also chooses the year of the "
+         "recommend; it differs from methodology v5 as written, and Alper agreed to "
+         "the changes on 27 November 2026 (section 2.7). A stricter validation, which also chooses the year of the "
          "change inside each fold, confirms this for every episode separately (section 2.2)."),
         ("El Niño effect today: ", f"a sustained +1 °C RONI lowers dry-season rice harvests by about "
          f"{k['irr_now']:.0f}% (irrigated) and {k['rf_now']:.0f}% (rainfed); before 2000 the effects were "
@@ -918,7 +920,7 @@ def main():
          "weather (stage 1, Van's test); its estimated effect on production has a sign the weather "
          "does not support, and it offsets a large part of the corn shocks. The results in this note "
          "therefore use RONI alone, as stage 1 now does; the DMI is kept as a variant and for stress "
-         "scenarios. This changes the agreed scope and awaits Alper's agreement (section 4)."),
+         "scenarios. Alper agreed on 27 November 2026, for agriculture and stage 1 (section 4)."),
         ("Two-stage approach, stage 2 (weather → production): ", "estimated and tested out of sample "
          "on the monthly and daily weather (section 7.3). The response of production to the same weather "
          "has changed since 2000, as in the direct approach, and the models that allow for it predict "
@@ -929,10 +931,12 @@ def main():
          "per mechanism, for all three series, "
          "with the regression and the other break years as sensitivities. Soil water and heat carry most "
          "of the prediction. Chained with Van's simulations (section 7.4), the two-stage "
-         "losses over an episode are close to the direct ones (1997–98: rice 6% of a year's production "
-         "against 6% direct, corn 8% against 9%), with a different timing and without the gains after "
-         "the episode. Van's scenario simulations pass the checks needed for "
-         "the chain (section 7.2)."),
+         "losses over an episode are close to the direct ones (1997–98: rice "
+         f"{ts97.loc['rice', 'two_stage_total_pct']:.0f}% of a year's production against "
+         f"{ts97.loc['rice', 'direct_total_pct']:.0f}% direct, corn {ts97.loc['corn', 'two_stage_total_pct']:.0f}% "
+         f"against {ts97.loc['corn', 'direct_total_pct']:.0f}%), with a different timing and without the gains "
+         "after the episode; both lie inside the direct 90% range, so the direct shocks are delivered "
+         "(section 7.6). Van's scenario simulations pass the checks needed for the chain (section 7.2)."),
     ])
     doc.add_heading("How reliable are the results?", level=2)
     bullets(doc, [
@@ -945,9 +949,11 @@ def main():
         ("Weaker: ", "severe droughts are probably understated (the 1997–98 losses of rainfed rice and "
          "corn are not predicted when that episode is left out, and FAOSTAT shows larger 1998 losses "
          "of vegetables, root crops and bananas than the model gives); part of the smaller rice effect "
-         "after 2000 comes from typhoon rain over Luzon in late 2015, so today's rice effect is "
-         "probably understated (section 2.6); for stress scenarios the direct "
-         "shocks are best read as a lower bound until the two-stage approach is in place; the "
+         "after 2000 rests on the Luzon quarters of late 2015 (without them today's effect roughly "
+         "doubles), although neither a control for typhoon rainfall nor the two-stage approach supports "
+         "a large understatement, so the estimate without those quarters is delivered as an upper bound "
+         "(section 2.6); both approaches understate a drought like 1997–98 (sections 2.2 and 7.5), so for "
+         "stress scenarios the shocks are best read as a lower bound; the "
          "ranges are wide, and include no loss for irrigated rice and, in 1997–98 and 2015–16, for "
          "palay and total corn; there are only "
          "three strong episodes (two for VR and PF); and the specification was chosen on the same "
@@ -980,7 +986,7 @@ def main():
               "can be combined with the CAT damage ratios.")
 
     doc.add_heading("2. Rice (palay)", level=1)
-    status(doc, "draft; the recommended specification awaits agreement")
+    status(doc, "done; the recommended specification was agreed with Alper on 27 November 2026")
     doc.add_heading("2.1 Methodology v5 and the choices left open", level=2)
     para(doc, "The direct approach of methodology v5 (Eqs. 4–6) relates log production to RONI and "
               "DMI lagged 1–4 quarters, with a single-peaked (binomial) lag profile whose timing is "
@@ -1200,8 +1206,9 @@ def main():
                    "quarter's rain.",
               fmt={"Before 2000 (%)": "{:.1f}", "From 2000 (%)": "{:.1f}", "t of the change": "{:.1f}",
                    "Fit gain from the change": "{:.0f}"})
-    doc.add_heading("2.7 Proposed changes to methodology v5", level=2)
-    status(doc, "proposed, for discussion")
+    doc.add_heading("2.7 Changes to methodology v5", level=2)
+    status(doc, "agreed with Alper on 27 November 2026, except where marked; to be written into v5 as "
+                "tracked changes")
     bullets(doc, [
         ("Eq. 4: ", "separate total effects for El Niño (RONI+) and La Niña (RONI−), same timing."),
         ("Eq. 4: ", "smooth regional trends instead of one linear trend per region."),
@@ -1213,7 +1220,13 @@ def main():
          "neutral path, as in section 2.2), leave out the quarters after each episode as well, and "
          "make every specification choice inside each fold (Table 2a)."),
         ("Eqs. 4–6 and stage 1: ", "RONI alone as the main driver, with the DMI as a variant and a "
-         "stress-scenario option (section 4; used in the results, to be agreed with Alper)."),
+         "stress-scenario option (section 4). Agreed for agriculture and stage 1; in labour and "
+         "electricity the DMI stays until it is tested there."),
+        ("Section 3.2 and 3.5: ", "five food types, as in the DEFINE-PH equations of November 2026: rice, "
+         "corn, vegetables (VR), fruits (PF) and other food (no shock); VR and PF are no longer combined "
+         "(section 6)."),
+        ("Section 3.3.3 (stage 1): ", "one fixed lag set, the target month and the six months before, for "
+         "every variable and month (Van, 27 November 2026; section 7.2). Proposed, to be agreed with Alper."),
         ("Section 3.5: ", "state that, with lags from one quarter, the first quarter of a path has "
          "no shock."),
         ("Additions: ", "the rule for the Eight Cluster Areas, the rule for PSA measurement breaks, "
@@ -1221,7 +1234,7 @@ def main():
     ])
 
     doc.add_heading("3. Corn", level=1)
-    status(doc, "draft; the recommended specification awaits agreement")
+    status(doc, "done; the recommended specification was agreed with Alper on 27 November 2026")
     cs = corn_specs()
     cb = pd.read_csv(TAB / "direct_v5_corn_spec_comparison_breaks_no_dmi.csv").set_index(["model", "spec"])
     para(doc, "The same approach is applied to total, white and yellow corn (16 regions, 1987–2025), "
@@ -1297,8 +1310,8 @@ def main():
 
     doc.add_heading("4. The DMI", level=1)
     status(doc, "RONI alone used as the main driver from 16 November 2026, in the direct approach and "
-                "in stage 1; to be agreed with Alper. Tables 8 and 8a are from the specifications with "
-                "the DMI, the variant")
+                "in stage 1; agreed with Alper on 27 November 2026. Tables 8 and 8a are from the "
+                "specifications with the DMI, the variant")
     q3, q4 = roni_dmi_corr()
     para(doc, "Methodology v5 includes the Dipole Mode Index (DMI) of the Indian Ocean Dipole with its "
               "own lag profile. In the production equation it raises three concerns. Its timing cannot "
@@ -1379,7 +1392,7 @@ def main():
                   "and palay ranges and all PF ranges no longer include zero. Palay changes little (the "
                   "irrigated and rainfed DMI effects offset each other), and VR stays close to zero. "
                   "Narrower ranges partly reflect fewer parameters; they do not show that the shocks "
-                  "without the DMI are more accurate, which stage 2 will test.")
+                  "without the DMI are more accurate; the out-of-sample tests of section 4.1 decide.")
     doc.add_heading("4.2 Decision", level=2)
     para(doc, "RONI alone is used as the main driver, in the direct approach and in stage 1 (Van, 16 "
               "November 2026), by the same rule for both models: a driver is kept only if it improves "
@@ -1387,10 +1400,12 @@ def main():
               "Table 8c) and for stress scenarios with a strong El Niño and a strong positive IOD. These "
               "go through the two-stage approach with stage 1's RONI + DMI model, whose October–December "
               "drying matches the observed one, not through the DMI effect of the direct approach. This "
-              "changes the agreed scope (RONI and DMI as drivers) and needs Alper's agreement.")
+              "changes the agreed scope (RONI and DMI as drivers); Alper agreed on 27 November 2026, for "
+              "agriculture and stage 1 only: in the labour and electricity channels the DMI stays until "
+              "it is tested there, by the same rule.")
 
     doc.add_heading("5. Vegetables and root crops (VR) and perennial fruits (PF)", level=1)
-    status(doc, "draft; the recommended specification awaits agreement")
+    status(doc, "done; the recommended specification was agreed with Alper on 27 November 2026")
     para(doc, "VR and PF are the calorie-weighted production indices of methodology v5 (FNRI factors, "
               "fixed 2021–2023 calorie shares; banana varieties updated 11 November 2026), rebuilt on "
               "the 16 regions from 2010Q1 to 2025Q4. The estimated outcome is the calorie energy of "
@@ -1526,7 +1541,7 @@ def main():
 
     if (DELIVERY / "food_shocks_episode_totals.csv").exists():
         doc.add_heading("6. Shocks for DEFINE-PH by food category", level=1)
-        status(doc, "draft (tracker G6)")
+        status(doc, "done (tracker G6); five food types from 27 November 2026")
         para(doc, "DEFINE-PH takes one production shock per food category, not per crop (methodology v5 "
                   "Sections 3.2 and 3.5). The latest DEFINE-PH equations (SOAS, November 2026, Section "
                   "4.1) have five food types: rice, corn, vegetables (vegetables, root crops and pulses), "
@@ -1562,7 +1577,8 @@ def main():
         ])
 
     doc.add_heading("7. Two-stage approach", level=1)
-    status(doc, "stage 1 ready (Van); stage 2 model comparison done; chain to come")
+    status(doc, "done (a check on the direct approach): stage 1 (Van), stage 2, chain, validation and the "
+                "rule of v5 Section 3.5 (sections 7.1–7.8)")
     para(doc, "Stage 1 (Van) is ready: regional monthly ERA5 weather predicted from RONI alone (16 "
               "November 2026), with out-of-sample predictions for every year from nested "
               "cross-validation (5-year July–June blocks held out, lags and modes chosen without them), "
@@ -1570,8 +1586,9 @@ def main():
               "drought (October–April rainfall about −84 mm/month predicted against −94 observed) and "
               "2023–24 (−45 against −45), and over-predicts the drying of 2015–16 (−71 against −40), "
               "because of the typhoon rain over Luzon described in section 2.6 (national "
-              "cropland-weighted means, Van's figures). Stage 2 (weather → production) "
-              "is estimated and compared out of sample (section 7.3); the chain is next. The cropland weights and the ERA5 cells counted as land were agreed with Van "
+              "cropland-weighted means, Van's figures for the 16 November version). Stage 2 (weather → "
+              "production) is estimated and compared out of sample (section 7.3), chained with stage 1 "
+              "(section 7.4), validated (section 7.5) and compared with the direct approach (section 7.6). The cropland weights and the ERA5 cells counted as land were agreed with Van "
               "on 17 November 2026 (349 cells).")
 
     doc.add_heading("7.1 Crop calendars (growing windows for stage 2)", level=2)
@@ -1718,16 +1735,17 @@ def main():
               "climate with historical residuals, lies outside the observed range in about 8–10% of "
               "region-months for temperature and 15–24% for soil moisture, almost all above it. For temperature this is "
               "today's warmer climate. For soil moisture it comes mostly from residuals of the 1950s, when "
-              "ERA5-Land soil moisture varies more. El Niño adds about 6 points for temperature and little "
+              "ERA5 soil moisture varies more. El Niño adds about 6 points for temperature and little "
               "for rainfall and soil moisture. The flag in the chain will therefore be (i) applied to the "
               "window features, not to single months, (ii) one-sided (hotter or drier than observed, the "
               "side where losses are extrapolated), and (iii) reported for the scenario net of the neutral "
               "run. These are proposed clarifications of v5 Section 3.4.")
 
     doc.add_heading("7.3 Stage 2: weather to production", level=2)
-    status(doc, "model comparison done with monthly and daily weather (diagnostic); chain with stage 1 next")
+    status(doc, "done (diagnostic): model comparison with monthly and daily weather; the chosen model is "
+                "used in the chain (section 7.4)")
     para(doc, "Stage 2 relates production to the weather in the months the crop was in the field "
-              "(v5 Section 3.4). The weather is Van's observed ERA5-Land variables (the same variables, "
+              "(v5 Section 3.4). The weather is Van's observed ERA5 variables (the same variables, "
               "units, cells and cropland weights as stage 1), averaged over each crop's growing window "
               "(section 7.1), weighted by the share of the quarter's harvest in the field each month "
               "(scripts/build_stage2_features.py, data/processed/stage2_features.csv). There are 30 "
@@ -1923,7 +1941,7 @@ def main():
         "dry-soil thresholds still sit on the edge of the grid (Table 21): losses accelerate only in the "
         "driest or wettest 5% of seasons, or the hinge is close to linear.",
         "VR and PF: tested in section 7.8; weather does not improve their out-of-sample prediction.",
-        "ERA5-Land soil moisture ignores irrigation (v5 Section 3.4): for irrigated rice it measures the "
+        "ERA5 soil moisture ignores irrigation (v5 Section 3.4): for irrigated rice it measures the "
         "drought before irrigation, not the water in the field.",
     ])
     para(doc, "Next: chain stage 2 with Van's simulations draw by draw (shock of v5 Eq. 12, aggregated as "
