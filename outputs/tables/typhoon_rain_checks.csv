@@ -1,0 +1,32 @@
+region_code,value,check,period
+BARMM,2.59,share of 1987-2025 rain from cyclones (%),
+CAR,21.07,share of 1987-2025 rain from cyclones (%),
+MIMAROPA,13.31,share of 1987-2025 rain from cyclones (%),
+R01,26.13,share of 1987-2025 rain from cyclones (%),
+R02,20.82,share of 1987-2025 rain from cyclones (%),
+R03,22.35,share of 1987-2025 rain from cyclones (%),
+R04A,19.25,share of 1987-2025 rain from cyclones (%),
+R05,18.74,share of 1987-2025 rain from cyclones (%),
+R06,9.99,share of 1987-2025 rain from cyclones (%),
+R07,8.89,share of 1987-2025 rain from cyclones (%),
+R08,16.7,share of 1987-2025 rain from cyclones (%),
+R09,2.97,share of 1987-2025 rain from cyclones (%),
+R10,4.58,share of 1987-2025 rain from cyclones (%),
+R11,3.4,share of 1987-2025 rain from cyclones (%),
+R12,2.28,share of 1987-2025 rain from cyclones (%),
+R13,7.3,share of 1987-2025 rain from cyclones (%),
+R08,748.7,largest typhoon rain (mm),2017Q4
+R01,692.22,largest typhoon rain (mm),2025Q3
+R01,690.92,largest typhoon rain (mm),1991Q3
+R13,683.5,largest typhoon rain (mm),2014Q1
+R01,643.7,largest typhoon rain (mm),2023Q3
+R01,637.49,largest typhoon rain (mm),1995Q3
+R01,611.54,largest typhoon rain (mm),2009Q4
+CAR,609.96,largest typhoon rain (mm),2025Q3
+R02,606.69,largest typhoon rain (mm),2024Q4
+R03,606.59,largest typhoon rain (mm),2015Q4
+R01,602.68,largest typhoon rain (mm),2008Q3
+R01,592.91,largest typhoon rain (mm),2000Q3
+CAR,592.42,largest typhoon rain (mm),1993Q4
+CAR,589.62,largest typhoon rain (mm),1991Q3
+CAR,580.32,largest typhoon rain (mm),2023Q3

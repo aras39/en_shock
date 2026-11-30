@@ -8,11 +8,14 @@ the Luzon quarters of late 2015 (write-up section 2.6): the wind-exposure contro
 Definition (the usual one in the literature, e.g. Khouakhi et al. 2017, J. Climate): the rain of a
 cell on a day counts as typhoon rain if the centre of a tropical cyclone (IBTrACS, any intensity,
 interpolated to hours by hazards.typhoon.load_tracks) passes within RADIUS_KM of the cell centre
-on that day. Days are UTC days, as in ERA5 and IBTrACS.
+on that day. Days are Philippine days (UTC+8), as in Van's Stage 1 (stage1/hourly.py), for both the
+rain and the cyclone positions.
 
 Rainfall: ERA5 total precipitation on the 0.25 deg grid of Van's Stage 1 (the 349 kept cells),
-hourly or daily. Hourly ERA5 'tp' is the accumulation over the hour ENDING at the time stamp,
-so the hour stamped 00 UTC belongs to the previous day; daily totals are built accordingly.
+hourly (Van's Azure files reduced to tp, era5_tp_YYYY_MM.nc). Hourly ERA5 'tp' is the accumulation
+over the hour ENDING at the time stamp, so Philippine day D sums the stamps from D-1 17:00 to D 16:00
+UTC (stamp + 7 h, floored to the day); days without all 24 hours (the first and last) are missing.
+Daily input is accepted only if already in Philippine days (not checked).
 Regional values use Van's cropland weights (v5 Eq. 7, climate.era5.cropland_weights), as the
 weather of Stage 2.
 """
@@ -26,6 +29,7 @@ from climate.era5 import cropland_weights
 from hazards.typhoon import EARTH_R, load_tracks
 
 RADIUS_KM = 500.0
+UTC_OFFSET = pd.Timedelta("8h")  # Philippine time
 
 
 def _dist_km(lat1, lon1, lat2, lon2):
@@ -44,7 +48,7 @@ def cells() -> pd.DataFrame:
 
 def cyclone_days(tracks: pd.DataFrame, cell: pd.DataFrame, radius_km: float = RADIUS_KM) -> pd.DataFrame:
     """Cell-days with a cyclone centre within radius_km: columns latitude, longitude, date, n_storms."""
-    t = tracks.assign(date=tracks.time.dt.floor("D"))
+    t = tracks.assign(date=(tracks.time + UTC_OFFSET).dt.floor("D"))
     lat, lon = cell.latitude.values, cell.longitude.values
     rows = []
     for (sid, day), g in t.groupby(["SID", "date"]):
@@ -56,12 +60,15 @@ def cyclone_days(tracks: pd.DataFrame, cell: pd.DataFrame, radius_km: float = RA
     return out.groupby(["latitude", "longitude", "date"]).SID.nunique().rename("n_storms").reset_index()
 
 
-def daily_precip(files: list[Path], var: str = "tp") -> xr.DataArray:
-    """Daily total precipitation (mm) on the 0.25 deg grid, from hourly or daily ERA5 files (m)."""
+def daily_precip(files: list[Path], cell: pd.DataFrame, var: str = "tp") -> xr.DataArray:
+    """Daily total precipitation (mm, Philippine days) of the weighted cells (time x cell), from hourly
+    ERA5 files (m). Only the cells are kept as each file is read (the full grid would need ~4 GB)."""
+    at = dict(latitude=xr.DataArray(cell.latitude.values, dims="cell"),
+              longitude=xr.DataArray(cell.longitude.values, dims="cell"))
     parts = []
     for f in sorted(files):
         with xr.open_dataset(f) as ds:
-            da = ds[var].load()
+            da = ds[var].sel(**at).load()
         tname = "valid_time" if "valid_time" in da.dims else "time"
         da = da.drop_vars([c for c in ("number", "expver") if c in da.coords]).rename({tname: "time"})
         parts.append(da)
@@ -71,8 +78,8 @@ def daily_precip(files: list[Path], var: str = "tp") -> xr.DataArray:
         raise ValueError(f"duplicated time stamps, e.g. {t[t.duplicated()][:3].tolist()}")
     step = pd.Series(t).diff().median()
     if step == pd.Timedelta("1h"):
-        # hour ending at the stamp: shift back one hour so that 00 UTC goes to the previous day
-        da = da.assign_coords(time=t - pd.Timedelta("1h")).resample(time="1D").sum(min_count=24)
+        # hour ending at the stamp (-1 h), in Philippine time (+8 h)
+        da = da.assign_coords(time=t - pd.Timedelta("1h") + UTC_OFFSET).resample(time="1D").sum(min_count=24)
     elif step != pd.Timedelta("1D"):
         raise ValueError(f"unexpected time step {step}; expected hourly or daily")
     return (da * 1000.0).rename("tp_mm")
@@ -80,8 +87,7 @@ def daily_precip(files: list[Path], var: str = "tp") -> xr.DataArray:
 
 def cell_quarter(pr: xr.DataArray, cdays: pd.DataFrame, cell: pd.DataFrame) -> pd.DataFrame:
     """Total and typhoon rain (mm) by cell and quarter."""
-    vals = pr.sel(latitude=xr.DataArray(cell.latitude.values, dims="cell"),
-                  longitude=xr.DataArray(cell.longitude.values, dims="cell")).values  # day x cell
+    vals = pr.transpose("time", "cell").values  # day x cell, cells in the order of `cell`
     days = pd.DatetimeIndex(pr.time.values)
     df = pd.DataFrame(vals, index=days).stack().rename("tp_mm").reset_index()
     df.columns = ["date", "cell", "tp_mm"]
@@ -112,5 +118,5 @@ def build(files: list[Path], radius_km: float = RADIUS_KM) -> tuple[pd.DataFrame
     """Region x quarter typhoon rain, and the cell-day cyclone mask it is built from."""
     cell = cells()
     cdays = cyclone_days(load_tracks(), cell, radius_km)
-    pr = daily_precip(files)
+    pr = daily_precip(files, cell)
     return region_quarter(cell_quarter(pr, cdays, cell)), cdays

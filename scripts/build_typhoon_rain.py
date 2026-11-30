@@ -5,10 +5,11 @@ Requested by Alper (27 Nov 2026) as an alternative to dropping the Luzon quarter
 (IBTrACS), from ERA5 total precipitation on the 0.25 deg grid of Van's Stage 1, cropland-weighted
 over the 349 kept cells. PROVISIONAL.
 
-Input: a folder of ERA5 NetCDF files with hourly or daily 'tp' (m) covering 1986Q4-2025 (the
-previous quarter of 1987Q1 is needed for the lag), area at least 4-22N, 116-127.5E. Not in git.
+Input: the folder of hourly ERA5 'tp' files (m) from Van's Azure container, reduced to tp by
+era5_tp_from_azure.sh (era5_tp_YYYY_MM.nc, default ~/era5_hourly_tp), 1986-09 to 2025-12: the previous
+quarter of 1987Q1 is needed for the lag, and Philippine days start at 17:00 UTC the day before. Not in git.
 
-Run:  python scripts/build_typhoon_rain.py --precip-dir <folder> [--radius-km 500]
+Run:  python scripts/build_typhoon_rain.py --precip-dir ~/era5_hourly_tp [--radius-km 500]
 Writes data/processed/typhoon_rain_region_quarter.csv   region x quarter: tp_mm, tc_rain_mm, tc_days,
                                                          tc_rain_share, each with _lag1
        outputs/tables/typhoon_rain_checks.csv           sanity checks (share of annual rain from
@@ -39,11 +40,11 @@ def checks(r: pd.DataFrame) -> pd.DataFrame:
 
 
 def main(precip_dir: str, radius_km: float):
-    files = sorted(Path(precip_dir).expanduser().glob("*.nc"))
+    files = sorted(Path(precip_dir).expanduser().glob("era5_tp_[0-9][0-9][0-9][0-9]_[0-9][0-9].nc"))
     if not files:
-        raise FileNotFoundError(f"no .nc files in {precip_dir}")
+        raise FileNotFoundError(f"no era5_tp_YYYY_MM.nc files in {precip_dir}")
     r, _ = build(files, radius_km)
-    r = r[r.period >= "1987Q1"]
+    r = r[r.period.between("1987Q1", "2025Q4")]
     if r[["tc_rain_mm_lag1"]].isna().any().any():
         print("warning: missing previous quarter for", r[r.tc_rain_mm_lag1.isna()].period.unique()[:5],
               "(the files should start in 1986Q4)")

@@ -524,6 +524,23 @@ def luzon(series, sample, col):
     return t[(t.series == series) & (t["sample"] == sample)][col].iloc[0]
 
 
+def tyrain(series, variant, col):
+    t = pd.read_csv(TAB / "check_typhoon_rain.csv")
+    return t[(t.series == series) & (t.variant == variant)][col].iloc[0]
+
+
+def tyrain_table():
+    """Table 4b: the change in 2000 with a control for typhoon rainfall."""
+    t = pd.read_csv(TAB / "check_typhoon_rain.csv")
+    pct = lambda b: (np.exp(b) - 1) * 100  # noqa: E731
+    rows = []
+    for _, r in t.iterrows():
+        rows.append({"Series": r.series, "Variant": r.variant,
+                     "Before 2000 (%)": pct(r.effect_before_2000), "From 2000 (%)": pct(r.effect_from_2000),
+                     "t of the change": r.t_change, "Fit gain from the change": r.fit_gain_from_change})
+    return pd.DataFrame(rows)
+
+
 def faostat(series, col):
     t = pd.read_csv(TAB / "faostat_check_vrpf.csv")
     return t[t.series == series][col].iloc[0]
@@ -883,7 +900,9 @@ def main():
          f"{k['s97']:.1f}% and {k['s15']:.1f}% of a year's palay production and 2023–24 about "
          f"{k['s23']:.1f}%, with wide ranges, mainly because the effect on irrigated rice is uncertain. "
          "These are probably too low: without the typhoon rain over Luzon in late 2015 they are about "
-         "twice as large (Table 4a, an upper bound); stage 2 will settle it."),
+         "twice as large (Table 4a, an upper bound). A control for typhoon rainfall leaves the change "
+         "in 2000 intact and the two-stage approach gives similar totals, so the upper bound is kept as "
+         "such (section 2.6)."),
         ("Corn: ", f"separate El Niño and La Niña effects and smooth trends matter even more than for "
          f"rice, but the effect has not changed over time. A sustained +1 °C El Niño lowers "
          f"dry-season corn harvests by about {k['corn_dry']:.0f}%; replayed today, the 1997–98, "
@@ -1128,9 +1147,11 @@ def main():
          f"{luzon('irrigated', 'without Luzon 2015Q4-2016Q2', 't_change'):.1f} for irrigated palay), but "
          "a large part of it comes from these quarters, so today's effect and the rice shocks are "
          "probably understated. Table 4a gives the shocks of this sensitivity. Removing only "
-         "favourable weather is one-sided, so they are an upper bound rather than a better estimate; "
-         "stage 2, which uses the observed weather of every year including typhoon rain, should "
-         "settle where between the two the effect lies (outputs/tables/check_luzon_2015.csv)."),
+         "favourable weather is one-sided, so they are an upper bound rather than a better estimate "
+         "(outputs/tables/check_luzon_2015.csv). Two checks since then do not support a large "
+         "understatement: the two-stage approach, which uses the observed weather of every year "
+         "including typhoon rain, gives practically the same rice totals (section 7.6), and a control "
+         "for typhoon rainfall leaves the change in 2000 intact (below, Table 4b)."),
         ("The effect on irrigated palay is uncertain: ", "its range includes zero, which widens the "
          "palay range."),
         ("The estimators differ on one choice: ", "least squares on logs does not prefer separate El "
@@ -1144,6 +1165,41 @@ def main():
                    "estimation (sensitivity, an upper bound): total loss over the path and the four "
                    "quarters after it, % of one year's neutral production, central value (90% bootstrap "
                    "range).")
+    if (TAB / "check_typhoon_rain.csv").exists():
+        para(doc, "Typhoon-rainfall control (30 November 2026, as Alper asked, as an alternative to dropping "
+                  "the Luzon quarters). The typhoon controls of the direct approach measure wind exposure, "
+                  "not rain. A new control measures the rain that falls on days when a tropical cyclone "
+                  "centre (IBTrACS) is within 500 km, from Van's hourly ERA5 rainfall on the 349 Stage 1 "
+                  "cells, in Philippine days, cropland-weighted by region and quarter, with the previous "
+                  "quarter as well (scripts/build_typhoon_rain.py). It behaves as expected: cyclones bring "
+                  "about a fifth to a quarter of the rain in northern Luzon and 2–5% in Mindanao, and the "
+                  "largest quarters are known events (Central Luzon 2015Q4, Lando and Nona: 607 mm against "
+                  "about 180 mm in an average fourth quarter). In the rice model, rain in the same quarter "
+                  f"lowers irrigated production (about {tyrain('irrigated', 'typhoon rain', 'coef_rain') * -100:.0f}% "
+                  f"per 100 mm, t = {tyrain('irrigated', 'typhoon rain', 't_rain'):.1f}: floods and damage) and "
+                  "rain in the previous quarter slightly raises the next rainfed harvest (about "
+                  f"{tyrain('rainfed', 'typhoon rain', 'coef_rain_lag1') * 100:.0f}% per 100 mm, t = "
+                  f"{tyrain('rainfed', 'typhoon rain', 't_rain_lag1'):.1f}).")
+        para(doc, "The change in 2000 is unaffected (Table 4b): today's dry-season effect on irrigated palay "
+                  f"stays at {(np.exp(tyrain('irrigated', 'typhoon rain', 'effect_from_2000')) - 1) * 100:.1f}% per "
+                  f"+1 °C (rainfed {(np.exp(tyrain('rainfed', 'typhoon rain', 'effect_from_2000')) - 1) * 100:.1f}%), "
+                  f"the change is as clear (t = {tyrain('irrigated', 'typhoon rain', 't_change'):.1f}) and fits "
+                  "slightly better. Typhoon rain in general therefore does not explain the smaller effect after "
+                  "2000. Dropping the Luzon quarters still gives a different answer because the control has one "
+                  "effect for all typhoon rain, most of which is damaging, while in late 2015 heavy rain fell on "
+                  "a drought and helped; a separate term for typhoon rain during an El Niño would rest on that "
+                  "single episode. The central rice shocks stand, and the estimate without the Luzon quarters is "
+                  "kept as the upper bound. Caution: El Niño itself changes typhoons (fewer, tracks shifted), so "
+                  "holding typhoon rain fixed removes part of the true effect; the control tests the source of "
+                  "the change, it is not a better central estimate (outputs/tables/check_typhoon_rain.csv).")
+        table(doc, tyrain_table(), [2.0, 4.6, 2.0, 2.0, 2.0, 2.4],
+              note="Table 4b. El Niño effect on the dry-season palay harvest before and from 2000, % per "
+                   "sustained +1 °C (Poisson, RONI only), with the t of the change and the gain in fit from "
+                   "it (positive = the change fits better). 'Typhoon rain': rain within 500 km of a cyclone "
+                   "centre, in the quarter and the previous one (100 mm); 'share': the cyclone share of the "
+                   "quarter's rain.",
+              fmt={"Before 2000 (%)": "{:.1f}", "From 2000 (%)": "{:.1f}", "t of the change": "{:.1f}",
+                   "Fit gain from the change": "{:.0f}"})
     doc.add_heading("2.7 Proposed changes to methodology v5", level=2)
     status(doc, "proposed, for discussion")
     bullets(doc, [
