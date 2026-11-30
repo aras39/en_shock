@@ -68,7 +68,8 @@ All results are provisional.
   `data/TO_VERIFY.md`, with where each is set and what to re-run.
 - Rice shocks are probably too low: part of the smaller effect after 2000 is typhoon rain over Luzon in
   late 2015 (`scripts/check_luzon_2015.py`); the estimate without those quarters is delivered as the
-  rice upper bound. To do (Alper, 27 Nov): test a typhoon-rainfall control as an alternative.
+  rice upper bound. Typhoon-rainfall control (30 Nov, Alper's request): leaves the change in 2000 intact, so
+  the central shocks stand and the upper bound is kept (`scripts/check_typhoon_rain.py`, write-up Table 4b).
 - Severe droughts are understated (1997–98 validation and FAOSTAT): direct shocks are lower bounds for
   stress scenarios.
 - Corn calorie factor provisional (FNRI A001, 357 kcal/100 g): no longer used in the delivery; still used
