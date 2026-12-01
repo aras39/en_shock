@@ -1,0 +1,9 @@
+year,item,value,unit
+2021,employment_agriculture,10656.4,thousand persons
+2021,employment_construction,4319.16,thousand persons
+2021,employment_electricity,75.8442,thousand persons
+2021,employment_industry,3697.46,thousand persons
+2021,employment_services,25240.7,thousand persons
+2021,omega_construction,0.129871,share of the other sector
+2021,omega_industry,0.111177,share of the other sector
+2021,omega_services,0.758951,share of the other sector

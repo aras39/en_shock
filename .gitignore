@@ -75,6 +75,13 @@ outputs/**
 !outputs/shared/scenarios/**
 !outputs/shared/variants/roni_dmi/agriculture/hist_fitted_16regions.csv
 !outputs/shared/variants/roni_dmi/skill/skill_summary.csv
+!outputs/shared/variants/roni_dmi/electricity/simulated_daily_3grids.csv.gz
+!outputs/shared/variants/roni_dmi/electricity/shift_by_block_3grids.csv
+!outputs/shared/variants/roni_dmi/electricity/simulated_daily_3grids_boot.csv.gz
+!outputs/shared/variants/roni_dmi/electricity/shift_by_block_3grids_boot.csv
+!outputs/shared/variants/roni_dmi/electricity/effect_quarterly_3grids.csv
+!outputs/shared/variants/roni_dmi/labour/shocks_quarterly.csv
+!outputs/shared/variants/roni_dmi/labour/shocks_quarterly_boot.csv
 # model caches (models, fields, weights, hourly stores), rebuilt by steps 01-03 and the hourly steps
 outputs/shared/work/
 
