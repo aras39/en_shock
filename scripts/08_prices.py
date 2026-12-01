@@ -36,12 +36,16 @@ def main(argv=None):
     ap.add_argument("--reps", type=int, default=1000, help="bootstrap replications (default 1000)")
     ap.add_argument("--block-years", type=int, default=5, help="length of the bootstrap blocks in years (default 5)")
     ap.add_argument("--skip-estimate", action="store_true", help="only the shocks")
+    ap.add_argument("--ban-form", choices=("any", "share", "both"), default="any",
+                    help="ban variable: any (1 in a quarter with a ban, main; outputs/prices/world_rice), share (share "
+                         "of the quarter's days; outputs/prices/world_rice_ban_share), or both runs")
     a = ap.parse_args(argv)
-    if not a.skip_estimate:
-        print("=== world rice price: estimation (Eq. 1)")
-        helper("prices_estimate_rice.py")()
-    print("\n=== world rice price: shocks (Eq. 2)")
-    helper("prices_shocks_rice.py")(["--reps", str(a.reps), "--block-years", str(a.block_years)])
+    for form in (("any", "share") if a.ban_form == "both" else (a.ban_form,)):
+        if not a.skip_estimate:
+            print(f"=== world rice price: estimation (Eq. 1), ban variable: {form}")
+            helper("prices_estimate_rice.py")(["--ban-form", form])
+        print(f"\n=== world rice price: shocks (Eq. 2), ban variable: {form}")
+        helper("prices_shocks_rice.py")(["--reps", str(a.reps), "--block-years", str(a.block_years), "--ban-form", form])
     return 0
 
 

@@ -3,15 +3,17 @@
 
 Main specification: quarterly log real export price of Thai 5% broken white rice (World Bank Pink
 Sheet, deflated by the MUV index), 1960Q1-2025Q4, on the RONI of the previous 1..6 quarters with the
-binomial lag profile, the log real prices of urea and crude oil, the share of the quarter under rice
-export restrictions by the major exporters, quarter-of-year effects and a linear trend; timing by
+binomial lag profile, the log real prices of urea and crude oil, the export ban indicator (1 in any
+quarter with a ban by India, Thailand or Viet Nam on its main traded rice), quarter-of-year effects and
+a linear trend; timing by
 profile estimation; Newey-West standard errors.
 
 Checks named in the note (Section 2.2): year-on-year changes; the lagged price (long-run effect);
 Viet Nam 5% (from 2004, the first full quarter of the series); from 1990, with a test of whether the
 RONI effect differs after 1990. Further checks: DAP added (from 1967, when the series starts) next to
-the main model on the same years; 4 lags; the US CPI as deflator; no export restriction control;
-restrictions of all listed exporters; the DMI added.
+the main model on the same years; 4 lags; the US CPI as deflator; no export ban control;
+India's restriction from Sep 2022 (robustness asked by Alper); bans of all countries and rice types; the
+DMI added.
 
 Validation (note Section 4): each episode (1997-98, 2015-16, 2023-24) is left out in turn, from the
 first quarter of its path to K quarters after it; the equation is re-estimated without it, and the
@@ -85,11 +87,14 @@ def checks(d_main, f_main):
     rows.append(row("4 lags", d4, W.estimate(d4, replace(MAIN, K=4))))
     dc = W.build("rice_thai5", "cpi", START, END)
     rows.append(row("US CPI deflator", dc, W.estimate(dc, MAIN), "added check, not in the note"))
-    rows.append(row("no export restriction control", d_main,
+    rows.append(row("no export ban control", d_main,
                     W.estimate(d_main, replace(MAIN, controls=("lnurea", "lnoil")))))
-    da = W.build("rice_thai5", "muv", START, END, restrictions_main_only=False)
-    rows.append(row("restrictions of all exporters", da, W.estimate(da, MAIN),
-                    "adds Egypt and Cambodia 2008; both fall inside India's 2007-11 ban, so identical to main"))
+    di = W.build("rice_thai5", "muv", START, END, ban_variant="india_sep2022")
+    rows.append(row("India's restriction from Sep 2022", di, W.estimate(di, MAIN),
+                    "robustness (Alper): India's restriction starts with the broken-rice ban of 8 Sep 2022"))
+    da = W.build("rice_thai5", "muv", START, END, ban_variant="all")
+    rows.append(row("bans of all countries and rice types", da, W.estimate(da, MAIN),
+                    "every row of data/prices/rice_export_bans.csv"))
     rows.append(row("DMI added (variant)", d_main, W.estimate(d_main, replace(MAIN, dmi=True)),
                     "not used: RONI only, as agreed"))
     return pd.DataFrame(rows)
@@ -185,7 +190,7 @@ def figure(d, f):
     a.set_yscale("log")
     a.set_ylabel("real Thai 5% price, 2010 = 100 (log scale)", fontsize=8, color=INK2)
     a.legend(frameon=False, fontsize=8, loc="upper right")
-    a.set_title("a  World rice price (Thai 5%, deflated by MUV); grey: export restrictions by major exporters",
+    a.set_title("a  World rice price (Thai 5%, deflated by MUV); grey: quarters with a ban by India, Thailand or Viet Nam",
                 loc="left", fontsize=9.5, color=INK, fontweight="bold")
     b.axhline(0, color=INK2, lw=0.8)
     b.fill_between(idx, 0, pct(clim), where=clim >= 0, color=RED, lw=0, alpha=0.85, label="price higher")
@@ -198,8 +203,23 @@ def figure(d, f):
     plt.close(fig)
 
 
-def main():
+def out_dir(form: str) -> Path:
+    """outputs/prices/world_rice for the main form (any), world_rice_ban_<form> otherwise."""
+    base = ROOT / "outputs" / "prices"
+    return base / "world_rice" if form == "any" else base / f"world_rice_ban_{form}"
+
+
+def main(argv=None):
+    global OUT
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ban-form", choices=W.BAN_FORMS, default="any",
+                    help="any: 1 in a quarter with a ban on any day (main); share: share of the quarter's days")
+    a = ap.parse_args(argv)
+    W.BAN_FORM = a.ban_form
+    OUT = out_dir(a.ban_form)
     OUT.mkdir(parents=True, exist_ok=True)
+    print(f"ban variable: {a.ban_form}; outputs in {OUT.relative_to(ROOT)}")
     d = W.build("rice_thai5", "muv", START, END)
     f = W.estimate(d, MAIN)
     tab = pd.DataFrame({"coef": f.params, "se": f.se})

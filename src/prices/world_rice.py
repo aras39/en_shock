@@ -14,8 +14,8 @@ The direct approach of the agricultural note (Eqs. A4-A6), for one quarterly ser
 p is the export price of Thai 5% broken white rice (World Bank Pink Sheet) in US dollars, deflated by a
 world price index: the World Bank's MUV index (manufactures unit value), the deflator of its real
 commodity prices. Z holds the real prices of fertiliser (urea) and crude oil, deflated the same way, and
-the share of the quarter under rice export restrictions by the major exporters
-(data/prices/rice_export_restrictions.csv). s are quarter-of-year effects and t a linear trend.
+a ban indicator, 1 in any quarter in which India, Thailand or Viet Nam had a ban on its main traded
+rice in force (data/prices/rice_export_bans.csv). s are quarter-of-year effects and t a linear trend.
 
 Fertiliser: the Pink Sheet's DAP price starts only in January 1967, so the main specification uses urea
 alone (from 1960) and adds DAP as a check from 1967 (see CONTROLS and CONTROLS_WITH_DAP). Requiring DAP
@@ -190,23 +190,79 @@ def _index_quarterly(name: str) -> pd.Series:
     return quarterly_mean(s).rename(name)
 
 
-def restrictions() -> pd.DataFrame:
-    """The export restriction episodes, data/prices/rice_export_restrictions.csv (one row each)."""
-    return pd.read_csv(PRICES / "rice_export_restrictions.csv")
+BAN_FILE = PRICES / "rice_export_bans.csv"
+MAJOR_EXPORTERS = ("india", "thailand", "vietnam")   # large enough to move the world price (Alper, Nov 2026)
+MINOR_TYPES = ("broken rice",)                       # not the exporter's main traded rice (India: non-basmati white)
+BAN_VARIANTS = ("main", "india_sep2022", "all")
 
 
-def restriction_share(quarters: pd.PeriodIndex, main_only: bool = True) -> pd.Series:
-    """Share of the days of each quarter with a rice export restriction in force (union over the
-    countries in the main indicator, or over all listed countries)."""
-    r = restrictions()
-    if main_only:
-        r = r[r["in_main_indicator"] == 1]
+def bans() -> pd.DataFrame:
+    """Rice export bans, data/prices/rice_export_bans.csv, one row per ban: IFPRI's Food and Fertilizer
+    Export Restrictions Tracker from 2007 and bans compiled from the literature before 2007 (column
+    dataset). Merged from vans_rice_export_restrictions.csv and vans_rice_export_bans_pre2007.csv."""
+    b = pd.read_csv(BAN_FILE)
+    b["country"] = b["country"].str.strip().str.lower()
+    b["products"] = b["products"].str.strip().str.lower()
+    for c in ("start_date", "end_date"):
+        b[c] = pd.to_datetime(b[c], format="%Y-%m-%d")
+    return b
+
+
+def ban_intervals(variant: str = "main") -> pd.DataFrame:
+    """The bans that enter the indicator.
+
+    main           bans by India, Thailand and Viet Nam on their main traded rice; India's broken-rice ban
+                   of Sep 2022 is left out (with a 20% duty, its international impact was limited)
+    india_sep2022  robustness: main, with India's restriction starting at the broken-rice ban (8 Sep 2022)
+                   instead of the non-basmati white rice ban (20 Jul 2023)
+    all            check: every ban in the file, any country and rice type"""
+    b = bans()
+    if variant == "all":
+        return b
+    major = b[b["country"].isin(MAJOR_EXPORTERS)]
+    main = major[~major["products"].isin(MINOR_TYPES)]
+    if variant == "main":
+        return main
+    if variant == "india_sep2022":
+        br = major[(major["country"] == "india") & major["products"].isin(MINOR_TYPES)]
+        later = main[(main["country"] == "india") & (main["start_date"] > br["start_date"].min())]
+        if br.empty or later.empty:
+            raise ValueError("india_sep2022: no Indian broken-rice ban followed by a main-type ban in the file")
+        bridge = br.assign(end_date=later["start_date"].min() - pd.Timedelta(days=1))
+        return pd.concat([main, bridge], ignore_index=True)
+    raise ValueError(f"ban variant {variant!r}; one of {BAN_VARIANTS}")
+
+
+BAN_FORMS = ("any", "share")
+BAN_FORM = "any"     # default form of the ban variable in build(); the scripts set it with --ban-form
+
+
+def ban_indicator(quarters: pd.PeriodIndex, variant: str = "main", form: str | None = None) -> pd.Series:
+    """The ban variable of quarter q, from the bans of the variant. A ban without an end date counts on its
+    start date only.
+
+    any    B_q = 1 if a ban was in force on any day of the quarter, else 0 (main; Alper, Nov 2026)
+    share  B_q = share of the quarter's days with at least one ban in force (union of the bans, so
+           overlapping bans are not counted twice)"""
+    form = form or BAN_FORM
+    if form not in BAN_FORMS:
+        raise ValueError(f"ban form {form!r}; one of {BAN_FORMS}")
+    iv = ban_intervals(variant)
+    if form == "any":
+        on = pd.Series(0.0, index=quarters)
+        for _, x in iv.iterrows():
+            s = x["start_date"]
+            e = x["end_date"] if pd.notna(x["end_date"]) else s
+            on[(quarters.start_time <= e) & (quarters.end_time >= s)] = 1.0
+        return on.rename("ban")
     days = pd.date_range(quarters.min().start_time, quarters.max().end_time.normalize(), freq="D")
     on = np.zeros(len(days), bool)
-    for _, x in r.iterrows():
-        on |= (days >= pd.Timestamp(x["start"])) & (days <= pd.Timestamp(x["end"]))
-    s = pd.Series(on.astype(float), index=days).groupby(days.to_period("Q")).mean()
-    return s.reindex(quarters).fillna(0.0).rename("ban")
+    for _, x in iv.iterrows():
+        s = x["start_date"]
+        e = x["end_date"] if pd.notna(x["end_date"]) else s
+        on |= (days >= s) & (days <= e)
+    share = pd.Series(on.astype(float), index=days).groupby(days.to_period("Q")).mean()
+    return share.reindex(quarters).fillna(0.0).rename("ban")
 
 
 def lag_matrix(x: pd.Series, quarters: pd.PeriodIndex, K: int, first_lag: int = 1) -> np.ndarray:
@@ -238,9 +294,9 @@ class Data:
 
 
 def build(price: str = "rice_thai5", defl: str = "muv", start: str = "1960Q1", end: str = "2025Q4",
-          K: int = 6, first_lag: int = 1, restrictions_main_only: bool = True) -> Data:
-    """Quarterly estimation data: ln real price; ln real urea, DAP and oil; the export restriction
-    share; quarter of the year; a linear trend (decades from 2000); the lags of RONI and DMI.
+          K: int = 6, first_lag: int = 1, ban_variant: str = "main", ban_form: str | None = None) -> Data:
+    """Quarterly estimation data: ln real price; ln real urea, DAP and oil; the export ban indicator
+    (ban_indicator); quarter of the year; a linear trend (decades from 2000); the lags of RONI and DMI.
     Rows need the price, urea, oil and the RONI lags; DAP and DMI may be missing (those rows drop out
     only of the specifications that use them)."""
     q = quarterly_mean(pink_sheet_monthly())
@@ -253,7 +309,7 @@ def build(price: str = "rice_thai5", defl: str = "muv", start: str = "1960Q1", e
     f["lnurea"] = np.log(q["urea"] / d)
     f["lndap"] = np.log(q["dap"] / d)
     f["lnoil"] = np.log(q["oil"] / d)
-    f["ban"] = restriction_share(quarters, restrictions_main_only)
+    f["ban"] = ban_indicator(quarters, ban_variant, ban_form)
     f["q"] = quarters.quarter
     f["year"] = quarters.year
     f["t"] = (quarters.year + (quarters.quarter - 1) / 4 - 2000) / 10
@@ -420,13 +476,52 @@ def paths() -> dict[str, pd.DataFrame]:
     return out
 
 
+FORECAST_PATH = ROOT / "outputs" / "shared" / "path.csv"
+EL_NINO_THRESHOLD = 0.5      # quarters of a forecast path that get the ban in the upper estimate
+
+
+def forecast_path(path_csv: Path = FORECAST_PATH, K: int = 6, first_lag: int = 1) -> tuple[str, pd.DataFrame]:
+    """The C3S forecast path of Stage 1 (outputs/shared/path.csv, step 04) as a quarterly RONI path.
+
+    Months: the observed monthly RONI of data/indices/roni/roni_nino34_monthly_ersst.csv wherever it
+    exists (the scale Eq. 1 is fitted on), then the path's own months: the median of the C3S members
+    (centred 3-month means) and the tail that decays to zero and stays there. Quarters are the means of
+    their three months. The path starts in the first quarter of path.csv; the first_lag + K quarters before
+    it are the observed RONI (lead_in), so the lags see the observed indices, as Stage 1 does. The upper
+    estimate's ban goes in the path quarters with RONI >= EL_NINO_THRESHOLD (column ban)."""
+    p = pd.read_csv(path_csv, parse_dates=["date"])
+    p = p[~p["lead_in"].astype(bool)] if "lead_in" in p else p
+    pm = pd.Series(p["roni"].to_numpy(float), index=p["date"].dt.to_period("M"))
+    obs = pd.read_csv(DATA / "indices" / "roni" / "roni_nino34_monthly_ersst.csv")
+    om = pd.Series(pd.to_numeric(obs["rel_ssta"], errors="coerce").to_numpy(float),
+                   index=_monthly_index(obs["month"])).mask(lambda s: s <= -9998).dropna()
+    months = pd.period_range(pm.index.min(), pm.index.max(), freq="M")
+    m = om.reindex(months).fillna(pm.reindex(months))
+    q = m.groupby(m.index.asfreq("Q")).agg(["mean", "count"])
+    q = q[q["count"] == 3]["mean"]
+    lead_q = pd.period_range(q.index.min() - (first_lag + K), q.index.min() - 1, freq="Q")
+    lead = index_quarterly("roni").reindex(lead_q)
+    out = pd.DataFrame({"roni": pd.concat([lead, q]), "dmi": 0.0})
+    out["lead_in"] = out.index < q.index.min()
+    out["ban"] = ~out["lead_in"] & (out["roni"] >= EL_NINO_THRESHOLD)
+    n_obs = int(om.reindex(months).notna().sum())
+    name = f"C3S forecast ({p['date'].min():%b %Y}-{p['date'].max():%b %Y})"
+    print(f"forecast path: {path_csv.name}, {len(q)} quarters {q.index.min()}-{q.index.max()}; "
+          f"{n_obs} months observed RONI, {len(months) - n_obs} from the path")
+    return name, out
+
+
 def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.DataFrame:
     """Eq. (2) for the quarters of the path and the K quarters after it (indices zero outside the
     path, controls neutral). upper_ban adds the export restriction effect (indicator = 1) in the
-    quarters of the path. For the lagged-price form the deviation is carried forward through rho."""
+    quarters of the path, or in those of its `ban` column when it has one. Rows with `lead_in` True
+    are observed quarters before the path: they enter the lags but are not reported.
+    For the lagged-price form the deviation is carried forward through rho."""
     spec = fit.spec
     K, fl = spec.K, spec.first_lag
-    qs = pd.period_range(path.index.min(), path.index.max() + K, freq="Q")
+    lead = path["lead_in"].astype(bool) if "lead_in" in path else pd.Series(False, index=path.index)
+    body = path[~lead]
+    qs = pd.period_range(body.index.min(), body.index.max() + K, freq="Q")
     roni = path["roni"].reindex(pd.period_range(qs.min() - (fl + K), qs.max(), freq="Q")).fillna(0.0)
     dmi = path["dmi"].reindex(roni.index).fillna(0.0)
     LR = np.column_stack([roni.reindex(qs - j).to_numpy(float) for j in range(fl, fl + K)])
@@ -435,9 +530,11 @@ def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.Data
     x = b["BR"] * blended(LR, fit.theta_R)
     if spec.dmi:
         x = x + b["BD"] * blended(LD, fit.theta_D)
-    in_path = np.asarray(qs <= path.index.max())
+    in_path = np.asarray(qs <= body.index.max())
+    ban_q = (body["ban"].astype(float).reindex(qs).fillna(0.0).to_numpy(float) if "ban" in body
+             else in_path.astype(float))
     if upper_ban and "ban" in b:
-        x = x + b["ban"] * in_path
+        x = x + b["ban"] * ban_q
     if spec.form == "ldv":
         dev = np.zeros(len(qs))
         for i in range(len(qs)):
@@ -445,7 +542,7 @@ def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.Data
         x = dev
     return pd.DataFrame({"scenario_q": [str(q) for q in qs], "step": np.arange(len(qs)),
                          "in_path": in_path, "roni_path": path["roni"].reindex(qs).fillna(0.0).to_numpy(),
-                         "S": np.exp(x) - 1})
+                         "ban_quarter": ban_q > 0, "S": np.exp(x) - 1})
 
 
 def all_shocks(fit: Fit, path_set: dict | None = None) -> pd.DataFrame:
