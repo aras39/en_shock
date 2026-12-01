@@ -1,0 +1,421 @@
+sector,quarter,case,shock_mean,capacity_neutral,capacity_scenario,shock_q05,shock_q50,shock_q90,shock_q95,n_draws,use
+agriculture,2001Q1,central,0,0.787966,0.787966,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,central,0,0.620997,0.620997,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,central,-0.0246151,0.693547,0.710574,-0.0339405,-0.0249536,-0.0171708,-0.0149328,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,central,0.00797399,0.740264,0.73438,-0.00100194,0.00881204,0.0137446,0.0148089,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,central,0.011606,0.787605,0.778541,0.00385141,0.0106018,0.021173,0.0217398,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,central,0.0179707,0.620899,0.609771,0.00676237,0.0173829,0.0252118,0.0288176,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,central,0.0131683,0.694492,0.68538,0.00602714,0.0140543,0.0189466,0.0206861,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,central,0.005916,0.741315,0.736899,-0.00403343,0.00519347,0.0145614,0.0184662,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,central,0,0.78888,0.78888,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,central,0,0.62143,0.62143,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,central,0,0.987101,0.987101,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,central,0,0.963652,0.963652,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,central,-0.00178167,0.973851,0.975585,-0.00336156,-0.00173396,-0.000837011,-0.000609257,73,input to DEFINE-PH
+electricity,2001Q4,central,-0.000551766,0.979824,0.980365,-0.0017773,-0.000487407,0.00014328,0.000299259,73,input to DEFINE-PH
+electricity,2002Q1,central,0.00037469,0.987007,0.986638,-0.000336139,0.000258796,0.00107174,0.00127378,73,input to DEFINE-PH
+electricity,2002Q2,central,0.00176429,0.96369,0.96199,0.000149667,0.00177231,0.00304676,0.00326111,73,input to DEFINE-PH
+electricity,2002Q3,central,0.00155845,0.974065,0.972548,0.000741065,0.00155955,0.0022232,0.00253093,73,input to DEFINE-PH
+electricity,2002Q4,central,0.00142654,0.980037,0.978638,-0.000204091,0.00127764,0.00295645,0.00423292,73,input to DEFINE-PH
+electricity,2003Q1,central,0,0.987183,0.987183,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,central,0,0.963789,0.963789,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,central,0,0.952178,0.952178,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,central,0,0.886424,0.886424,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,central,-0.006762,0.915764,0.92195,-0.00982595,-0.0067043,-0.0044627,-0.00387981,73,input to DEFINE-PH
+other,2001Q4,central,0.000697042,0.936032,0.935381,-0.00159174,0.000852038,0.0020369,0.00241972,73,input to DEFINE-PH
+other,2002Q1,central,0.00235695,0.952026,0.949787,0.000325393,0.00221318,0.00435384,0.00502899,73,input to DEFINE-PH
+other,2002Q2,central,0.00425679,0.886398,0.882628,0.000898502,0.00429073,0.00665282,0.00743172,73,input to DEFINE-PH
+other,2002Q3,central,0.00436677,0.916056,0.91206,0.00195974,0.00446904,0.00622737,0.00668778,73,input to DEFINE-PH
+other,2002Q4,central,0.00226967,0.936393,0.934264,-0.000649607,0.00177452,0.00540307,0.00605328,73,input to DEFINE-PH
+other,2003Q1,central,0,0.952443,0.952443,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,central,0,0.886697,0.886697,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,central,0,0.807517,0.807517,0,0,0,0,73,part of other
+construction,2001Q2,central,0,0.598884,0.598884,0,0,0,0,73,part of other
+construction,2001Q3,central,-0.0289018,0.687319,0.7071,-0.0393966,-0.0287088,-0.0197713,-0.0171217,73,part of other
+construction,2001Q4,central,0.0060235,0.755341,0.750821,-0.00256722,0.00636573,0.011742,0.0120977,73,part of other
+construction,2002Q1,central,0.0122701,0.807151,0.797341,0.00366352,0.0117278,0.0208377,0.0232133,73,part of other
+construction,2002Q2,central,0.0174719,0.598622,0.588202,0.0055837,0.0163626,0.0268126,0.0295348,73,part of other
+construction,2002Q3,central,0.0169549,0.688221,0.676605,0.00794147,0.0174005,0.0238022,0.0268821,73,part of other
+construction,2002Q4,central,0.0070778,0.756283,0.750899,-0.00270148,0.00540808,0.015762,0.0200851,73,part of other
+construction,2003Q1,central,0,0.808579,0.808579,0,0,0,0,73,part of other
+construction,2003Q2,central,0,0.599387,0.599387,0,0,0,0,73,part of other
+industry,2001Q1,central,0,0.987515,0.987515,0,0,0,0,73,part of other
+industry,2001Q2,central,0,0.96244,0.96244,0,0,0,0,73,part of other
+industry,2001Q3,central,-0.00187358,0.973621,0.975444,-0.00351809,-0.00183433,-0.000957998,-0.000634447,73,part of other
+industry,2001Q4,central,-0.000580311,0.980289,0.980858,-0.00178028,-0.000559405,0.000127253,0.000257115,73,part of other
+industry,2002Q1,central,0.000436069,0.987416,0.986986,-0.000243207,0.000328639,0.00116848,0.00137891,73,part of other
+industry,2002Q2,central,0.00191295,0.96247,0.960629,0.000215199,0.00192878,0.00330398,0.00349642,73,part of other
+industry,2002Q3,central,0.00169852,0.973823,0.97217,0.000804927,0.00169396,0.00240291,0.00281014,73,part of other
+industry,2002Q4,central,0.00141864,0.980502,0.97911,-0.000253774,0.00125818,0.0029258,0.00417739,73,part of other
+industry,2003Q1,central,0,0.987583,0.987583,0,0,0,0,73,part of other
+industry,2003Q2,central,0,0.96257,0.96257,0,0,0,0,73,part of other
+services,2001Q1,central,0,0.971755,0.971755,0,0,0,0,73,part of other
+services,2001Q2,central,0,0.924492,0.924492,0,0,0,0,73,part of other
+services,2001Q3,central,-0.00475759,0.94638,0.950878,-0.00712679,-0.00465779,-0.00311359,-0.00255959,73,part of other
+services,2001Q4,central,0.000174968,0.960469,0.960301,-0.00148722,0.000269334,0.00107864,0.00143899,73,part of other
+services,2002Q1,central,0.00124515,0.971632,0.970425,-5.66517e-05,0.00106522,0.0025477,0.00297563,73,part of other
+services,2002Q2,central,0.00315546,0.924498,0.921583,0.000533535,0.00316046,0.0052455,0.00568619,73,part of other
+services,2002Q3,central,0.00320919,0.946581,0.943546,0.00138419,0.00324567,0.00471991,0.00502808,73,part of other
+services,2002Q4,central,0.00174617,0.960751,0.959072,-0.000311633,0.00139597,0.00424515,0.0047863,73,part of other
+services,2003Q1,central,0,0.971913,0.971913,0,0,0,0,73,part of other
+services,2003Q2,central,0,0.924747,0.924747,0,0,0,0,73,part of other
+agriculture,2001Q1,outdoor_low,0,0.787966,0.787966,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,outdoor_low,0,0.620997,0.620997,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,outdoor_low,-0.0246151,0.693547,0.710574,-0.0339405,-0.0249536,-0.0171708,-0.0149328,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,outdoor_low,0.00797399,0.740264,0.73438,-0.00100194,0.00881204,0.0137446,0.0148089,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,outdoor_low,0.011606,0.787605,0.778541,0.00385141,0.0106018,0.021173,0.0217398,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,outdoor_low,0.0179707,0.620899,0.609771,0.00676237,0.0173829,0.0252118,0.0288176,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,outdoor_low,0.0131683,0.694492,0.68538,0.00602714,0.0140543,0.0189466,0.0206861,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,outdoor_low,0.005916,0.741315,0.736899,-0.00403343,0.00519347,0.0145614,0.0184662,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,outdoor_low,0,0.78888,0.78888,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,outdoor_low,0,0.62143,0.62143,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,outdoor_low,0,0.987101,0.987101,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,outdoor_low,0,0.963652,0.963652,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,outdoor_low,-0.00178167,0.973851,0.975585,-0.00336156,-0.00173396,-0.000837011,-0.000609257,73,input to DEFINE-PH
+electricity,2001Q4,outdoor_low,-0.000551766,0.979824,0.980365,-0.0017773,-0.000487407,0.00014328,0.000299259,73,input to DEFINE-PH
+electricity,2002Q1,outdoor_low,0.00037469,0.987007,0.986638,-0.000336139,0.000258796,0.00107174,0.00127378,73,input to DEFINE-PH
+electricity,2002Q2,outdoor_low,0.00176429,0.96369,0.96199,0.000149667,0.00177231,0.00304676,0.00326111,73,input to DEFINE-PH
+electricity,2002Q3,outdoor_low,0.00155845,0.974065,0.972548,0.000741065,0.00155955,0.0022232,0.00253093,73,input to DEFINE-PH
+electricity,2002Q4,outdoor_low,0.00142654,0.980037,0.978638,-0.000204091,0.00127764,0.00295645,0.00423292,73,input to DEFINE-PH
+electricity,2003Q1,outdoor_low,0,0.987183,0.987183,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,outdoor_low,0,0.963789,0.963789,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,outdoor_low,0,0.957597,0.957597,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,outdoor_low,0,0.899812,0.899812,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,outdoor_low,-0.00574063,0.925406,0.930713,-0.00846581,-0.00570379,-0.00377822,-0.00324061,73,input to DEFINE-PH
+other,2001Q4,outdoor_low,0.000494092,0.943069,0.942604,-0.00149887,0.000661769,0.00170335,0.00206972,73,input to DEFINE-PH
+other,2002Q1,outdoor_low,0.00207065,0.957458,0.95548,0.000277415,0.00195082,0.00383575,0.00443686,73,input to DEFINE-PH
+other,2002Q2,outdoor_low,0.00372143,0.899793,0.896446,0.00070315,0.00380006,0.00589967,0.00655289,73,input to DEFINE-PH
+other,2002Q3,outdoor_low,0.00378112,0.925686,0.922189,0.00172385,0.00386398,0.00540211,0.00575738,73,input to DEFINE-PH
+other,2002Q4,outdoor_low,0.00208356,0.943398,0.94143,-0.000480179,0.00161651,0.0050122,0.00546375,73,input to DEFINE-PH
+other,2003Q1,outdoor_low,0,0.957833,0.957833,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,outdoor_low,0,0.900045,0.900045,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,outdoor_low,0,0.807517,0.807517,0,0,0,0,73,part of other
+construction,2001Q2,outdoor_low,0,0.598884,0.598884,0,0,0,0,73,part of other
+construction,2001Q3,outdoor_low,-0.0289018,0.687319,0.7071,-0.0393966,-0.0287088,-0.0197713,-0.0171217,73,part of other
+construction,2001Q4,outdoor_low,0.0060235,0.755341,0.750821,-0.00256722,0.00636573,0.011742,0.0120977,73,part of other
+construction,2002Q1,outdoor_low,0.0122701,0.807151,0.797341,0.00366352,0.0117278,0.0208377,0.0232133,73,part of other
+construction,2002Q2,outdoor_low,0.0174719,0.598622,0.588202,0.0055837,0.0163626,0.0268126,0.0295348,73,part of other
+construction,2002Q3,outdoor_low,0.0169549,0.688221,0.676605,0.00794147,0.0174005,0.0238022,0.0268821,73,part of other
+construction,2002Q4,outdoor_low,0.0070778,0.756283,0.750899,-0.00270148,0.00540808,0.015762,0.0200851,73,part of other
+construction,2003Q1,outdoor_low,0,0.808579,0.808579,0,0,0,0,73,part of other
+construction,2003Q2,outdoor_low,0,0.599387,0.599387,0,0,0,0,73,part of other
+industry,2001Q1,outdoor_low,0,0.987515,0.987515,0,0,0,0,73,part of other
+industry,2001Q2,outdoor_low,0,0.96244,0.96244,0,0,0,0,73,part of other
+industry,2001Q3,outdoor_low,-0.00187358,0.973621,0.975444,-0.00351809,-0.00183433,-0.000957998,-0.000634447,73,part of other
+industry,2001Q4,outdoor_low,-0.000580311,0.980289,0.980858,-0.00178028,-0.000559405,0.000127253,0.000257115,73,part of other
+industry,2002Q1,outdoor_low,0.000436069,0.987416,0.986986,-0.000243207,0.000328639,0.00116848,0.00137891,73,part of other
+industry,2002Q2,outdoor_low,0.00191295,0.96247,0.960629,0.000215199,0.00192878,0.00330398,0.00349642,73,part of other
+industry,2002Q3,outdoor_low,0.00169852,0.973823,0.97217,0.000804927,0.00169396,0.00240291,0.00281014,73,part of other
+industry,2002Q4,outdoor_low,0.00141864,0.980502,0.97911,-0.000253774,0.00125818,0.0029258,0.00417739,73,part of other
+industry,2003Q1,outdoor_low,0,0.987583,0.987583,0,0,0,0,73,part of other
+industry,2003Q2,outdoor_low,0,0.96257,0.96257,0,0,0,0,73,part of other
+services,2001Q1,outdoor_low,0,0.978896,0.978896,0,0,0,0,73,part of other
+services,2001Q2,outdoor_low,0,0.942133,0.942133,0,0,0,0,73,part of other
+services,2001Q3,outdoor_low,-0.00348639,0.959084,0.962424,-0.00538584,-0.00347063,-0.00223649,-0.00176087,73,part of other
+services,2001Q4,outdoor_low,-7.9844e-05,0.969741,0.969819,-0.00148417,-3.58321e-05,0.000691668,0.000982185,73,part of other
+services,2002Q1,outdoor_low,0.000884975,0.97879,0.977925,-8.69602e-05,0.000764677,0.00191496,0.00223136,73,part of other
+services,2002Q2,outdoor_low,0.00250271,0.942148,0.939791,0.000339069,0.00254779,0.00423503,0.0045293,73,part of other
+services,2002Q3,outdoor_low,0.00248031,0.959269,0.956891,0.00109676,0.00250888,0.0036943,0.00378652,73,part of other
+services,2002Q4,outdoor_low,0.0015124,0.969982,0.968513,-0.000216074,0.0012039,0.00351345,0.00433843,73,part of other
+services,2003Q1,outdoor_low,0,0.979015,0.979015,0,0,0,0,73,part of other
+services,2003Q2,outdoor_low,0,0.942335,0.942335,0,0,0,0,73,part of other
+agriculture,2001Q1,outdoor_high,0,0.787966,0.787966,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,outdoor_high,0,0.620997,0.620997,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,outdoor_high,-0.0246151,0.693547,0.710574,-0.0339405,-0.0249536,-0.0171708,-0.0149328,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,outdoor_high,0.00797399,0.740264,0.73438,-0.00100194,0.00881204,0.0137446,0.0148089,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,outdoor_high,0.011606,0.787605,0.778541,0.00385141,0.0106018,0.021173,0.0217398,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,outdoor_high,0.0179707,0.620899,0.609771,0.00676237,0.0173829,0.0252118,0.0288176,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,outdoor_high,0.0131683,0.694492,0.68538,0.00602714,0.0140543,0.0189466,0.0206861,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,outdoor_high,0.005916,0.741315,0.736899,-0.00403343,0.00519347,0.0145614,0.0184662,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,outdoor_high,0,0.78888,0.78888,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,outdoor_high,0,0.62143,0.62143,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,outdoor_high,0,0.987101,0.987101,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,outdoor_high,0,0.963652,0.963652,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,outdoor_high,-0.00178167,0.973851,0.975585,-0.00336156,-0.00173396,-0.000837011,-0.000609257,73,input to DEFINE-PH
+electricity,2001Q4,outdoor_high,-0.000551766,0.979824,0.980365,-0.0017773,-0.000487407,0.00014328,0.000299259,73,input to DEFINE-PH
+electricity,2002Q1,outdoor_high,0.00037469,0.987007,0.986638,-0.000336139,0.000258796,0.00107174,0.00127378,73,input to DEFINE-PH
+electricity,2002Q2,outdoor_high,0.00176429,0.96369,0.96199,0.000149667,0.00177231,0.00304676,0.00326111,73,input to DEFINE-PH
+electricity,2002Q3,outdoor_high,0.00155845,0.974065,0.972548,0.000741065,0.00155955,0.0022232,0.00253093,73,input to DEFINE-PH
+electricity,2002Q4,outdoor_high,0.00142654,0.980037,0.978638,-0.000204091,0.00127764,0.00295645,0.00423292,73,input to DEFINE-PH
+electricity,2003Q1,outdoor_high,0,0.987183,0.987183,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,outdoor_high,0,0.963789,0.963789,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,outdoor_high,0,0.948144,0.948144,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,outdoor_high,0,0.876455,0.876455,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,outdoor_high,-0.00753516,0.908574,0.915411,-0.0108452,-0.00743528,-0.00500019,-0.00436244,73,input to DEFINE-PH
+other,2001Q4,outdoor_high,0.000850039,0.930788,0.929999,-0.00166189,0.001003,0.0022939,0.00268335,73,input to DEFINE-PH
+other,2002Q1,outdoor_high,0.00257099,0.947982,0.945551,0.000360658,0.0024088,0.00474204,0.00547343,73,input to DEFINE-PH
+other,2002Q2,outdoor_high,0.00466557,0.876425,0.872339,0.00104734,0.00471859,0.00724942,0.00810306,73,input to DEFINE-PH
+other,2002Q3,outdoor_high,0.00481012,0.908874,0.904507,0.00213809,0.00492826,0.00692436,0.00737658,73,input to DEFINE-PH
+other,2002Q4,outdoor_high,0.00240999,0.931172,0.928924,-0.000777057,0.0019781,0.00569891,0.00652447,73,input to DEFINE-PH
+other,2003Q1,outdoor_high,0,0.948431,0.948431,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,outdoor_high,0,0.876759,0.876759,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,outdoor_high,0,0.807517,0.807517,0,0,0,0,73,part of other
+construction,2001Q2,outdoor_high,0,0.598884,0.598884,0,0,0,0,73,part of other
+construction,2001Q3,outdoor_high,-0.0289018,0.687319,0.7071,-0.0393966,-0.0287088,-0.0197713,-0.0171217,73,part of other
+construction,2001Q4,outdoor_high,0.0060235,0.755341,0.750821,-0.00256722,0.00636573,0.011742,0.0120977,73,part of other
+construction,2002Q1,outdoor_high,0.0122701,0.807151,0.797341,0.00366352,0.0117278,0.0208377,0.0232133,73,part of other
+construction,2002Q2,outdoor_high,0.0174719,0.598622,0.588202,0.0055837,0.0163626,0.0268126,0.0295348,73,part of other
+construction,2002Q3,outdoor_high,0.0169549,0.688221,0.676605,0.00794147,0.0174005,0.0238022,0.0268821,73,part of other
+construction,2002Q4,outdoor_high,0.0070778,0.756283,0.750899,-0.00270148,0.00540808,0.015762,0.0200851,73,part of other
+construction,2003Q1,outdoor_high,0,0.808579,0.808579,0,0,0,0,73,part of other
+construction,2003Q2,outdoor_high,0,0.599387,0.599387,0,0,0,0,73,part of other
+industry,2001Q1,outdoor_high,0,0.987515,0.987515,0,0,0,0,73,part of other
+industry,2001Q2,outdoor_high,0,0.96244,0.96244,0,0,0,0,73,part of other
+industry,2001Q3,outdoor_high,-0.00187358,0.973621,0.975444,-0.00351809,-0.00183433,-0.000957998,-0.000634447,73,part of other
+industry,2001Q4,outdoor_high,-0.000580311,0.980289,0.980858,-0.00178028,-0.000559405,0.000127253,0.000257115,73,part of other
+industry,2002Q1,outdoor_high,0.000436069,0.987416,0.986986,-0.000243207,0.000328639,0.00116848,0.00137891,73,part of other
+industry,2002Q2,outdoor_high,0.00191295,0.96247,0.960629,0.000215199,0.00192878,0.00330398,0.00349642,73,part of other
+industry,2002Q3,outdoor_high,0.00169852,0.973823,0.97217,0.000804927,0.00169396,0.00240291,0.00281014,73,part of other
+industry,2002Q4,outdoor_high,0.00141864,0.980502,0.97911,-0.000253774,0.00125818,0.0029258,0.00417739,73,part of other
+industry,2003Q1,outdoor_high,0,0.987583,0.987583,0,0,0,0,73,part of other
+industry,2003Q2,outdoor_high,0,0.96257,0.96257,0,0,0,0,73,part of other
+services,2001Q1,outdoor_high,0,0.96644,0.96644,0,0,0,0,73,part of other
+services,2001Q2,outdoor_high,0,0.911357,0.911357,0,0,0,0,73,part of other
+services,2001Q3,outdoor_high,-0.00572471,0.936906,0.942263,-0.00836365,-0.00550033,-0.00380497,-0.00317458,73,part of other
+services,2001Q4,outdoor_high,0.000367784,0.953559,0.95321,-0.00152064,0.000472615,0.00142501,0.00177128,73,part of other
+services,2002Q1,outdoor_high,0.00151519,0.966304,0.964843,-3.2575e-05,0.00131373,0.003031,0.00353498,73,part of other
+services,2002Q2,outdoor_high,0.00365734,0.911358,0.908027,0.000716811,0.00361273,0.00597982,0.00651137,73,part of other
+services,2002Q3,outdoor_high,0.00376374,0.937117,0.933594,0.00161599,0.00379288,0.00557361,0.00592922,73,part of other
+services,2002Q4,outdoor_high,0.00192305,0.953873,0.952036,-0.000374898,0.00150619,0.00467759,0.00519732,73,part of other
+services,2003Q1,outdoor_high,0,0.966627,0.966627,0,0,0,0,73,part of other
+services,2003Q2,outdoor_high,0,0.911652,0.911652,0,0,0,0,73,part of other
+agriculture,2001Q1,aircon_all_indoor,0,0.787966,0.787966,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,aircon_all_indoor,0,0.620997,0.620997,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,aircon_all_indoor,-0.0246151,0.693547,0.710574,-0.0339405,-0.0249536,-0.0171708,-0.0149328,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,aircon_all_indoor,0.00797399,0.740264,0.73438,-0.00100194,0.00881204,0.0137446,0.0148089,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,aircon_all_indoor,0.011606,0.787605,0.778541,0.00385141,0.0106018,0.021173,0.0217398,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,aircon_all_indoor,0.0179707,0.620899,0.609771,0.00676237,0.0173829,0.0252118,0.0288176,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,aircon_all_indoor,0.0131683,0.694492,0.68538,0.00602714,0.0140543,0.0189466,0.0206861,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,aircon_all_indoor,0.005916,0.741315,0.736899,-0.00403343,0.00519347,0.0145614,0.0184662,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,aircon_all_indoor,0,0.78888,0.78888,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,aircon_all_indoor,0,0.62143,0.62143,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,aircon_all_indoor,0,0.987101,0.987101,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,aircon_all_indoor,0,0.963652,0.963652,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,aircon_all_indoor,-0.00178167,0.973851,0.975585,-0.00336156,-0.00173396,-0.000837011,-0.000609257,73,input to DEFINE-PH
+electricity,2001Q4,aircon_all_indoor,-0.000551766,0.979824,0.980365,-0.0017773,-0.000487407,0.00014328,0.000299259,73,input to DEFINE-PH
+electricity,2002Q1,aircon_all_indoor,0.00037469,0.987007,0.986638,-0.000336139,0.000258796,0.00107174,0.00127378,73,input to DEFINE-PH
+electricity,2002Q2,aircon_all_indoor,0.00176429,0.96369,0.96199,0.000149667,0.00177231,0.00304676,0.00326111,73,input to DEFINE-PH
+electricity,2002Q3,aircon_all_indoor,0.00155845,0.974065,0.972548,0.000741065,0.00155955,0.0022232,0.00253093,73,input to DEFINE-PH
+electricity,2002Q4,aircon_all_indoor,0.00142654,0.980037,0.978638,-0.000204091,0.00127764,0.00295645,0.00423292,73,input to DEFINE-PH
+electricity,2003Q1,aircon_all_indoor,0,0.987183,0.987183,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,aircon_all_indoor,0,0.963789,0.963789,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,aircon_all_indoor,0,0.95757,0.95757,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,aircon_all_indoor,0,0.902281,0.902281,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,aircon_all_indoor,-0.00584538,0.926895,0.932308,-0.00802855,-0.00577211,-0.00404804,-0.00356193,73,input to DEFINE-PH
+other,2001Q4,aircon_all_indoor,0.000941634,0.944486,0.943598,-0.000944919,0.00100976,0.0020826,0.00221979,73,input to DEFINE-PH
+other,2002Q1,aircon_all_indoor,0.00215483,0.957459,0.9554,0.000460715,0.00207639,0.00382619,0.00437973,73,input to DEFINE-PH
+other,2002Q2,aircon_all_indoor,0.00331785,0.902242,0.89925,0.000913033,0.00332637,0.00516655,0.00579644,73,input to DEFINE-PH
+other,2002Q3,aircon_all_indoor,0.00357197,0.927098,0.923789,0.00164277,0.00358613,0.00511788,0.00552167,73,input to DEFINE-PH
+other,2002Q4,aircon_all_indoor,0.00162167,0.944754,0.94322,-0.000833048,0.00125831,0.00367019,0.00460385,73,input to DEFINE-PH
+other,2003Q1,aircon_all_indoor,0,0.957804,0.957804,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,aircon_all_indoor,0,0.902498,0.902498,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,aircon_all_indoor,0,0.807517,0.807517,0,0,0,0,73,part of other
+construction,2001Q2,aircon_all_indoor,0,0.598884,0.598884,0,0,0,0,73,part of other
+construction,2001Q3,aircon_all_indoor,-0.0289018,0.687319,0.7071,-0.0393966,-0.0287088,-0.0197713,-0.0171217,73,part of other
+construction,2001Q4,aircon_all_indoor,0.0060235,0.755341,0.750821,-0.00256722,0.00636573,0.011742,0.0120977,73,part of other
+construction,2002Q1,aircon_all_indoor,0.0122701,0.807151,0.797341,0.00366352,0.0117278,0.0208377,0.0232133,73,part of other
+construction,2002Q2,aircon_all_indoor,0.0174719,0.598622,0.588202,0.0055837,0.0163626,0.0268126,0.0295348,73,part of other
+construction,2002Q3,aircon_all_indoor,0.0169549,0.688221,0.676605,0.00794147,0.0174005,0.0238022,0.0268821,73,part of other
+construction,2002Q4,aircon_all_indoor,0.0070778,0.756283,0.750899,-0.00270148,0.00540808,0.015762,0.0200851,73,part of other
+construction,2003Q1,aircon_all_indoor,0,0.808579,0.808579,0,0,0,0,73,part of other
+construction,2003Q2,aircon_all_indoor,0,0.599387,0.599387,0,0,0,0,73,part of other
+industry,2001Q1,aircon_all_indoor,0,0.987515,0.987515,0,0,0,0,73,part of other
+industry,2001Q2,aircon_all_indoor,0,0.96244,0.96244,0,0,0,0,73,part of other
+industry,2001Q3,aircon_all_indoor,-0.00187358,0.973621,0.975444,-0.00351809,-0.00183433,-0.000957998,-0.000634447,73,part of other
+industry,2001Q4,aircon_all_indoor,-0.000580311,0.980289,0.980858,-0.00178028,-0.000559405,0.000127253,0.000257115,73,part of other
+industry,2002Q1,aircon_all_indoor,0.000436069,0.987416,0.986986,-0.000243207,0.000328639,0.00116848,0.00137891,73,part of other
+industry,2002Q2,aircon_all_indoor,0.00191295,0.96247,0.960629,0.000215199,0.00192878,0.00330398,0.00349642,73,part of other
+industry,2002Q3,aircon_all_indoor,0.00169852,0.973823,0.97217,0.000804927,0.00169396,0.00240291,0.00281014,73,part of other
+industry,2002Q4,aircon_all_indoor,0.00141864,0.980502,0.97911,-0.000253774,0.00125818,0.0029258,0.00417739,73,part of other
+industry,2003Q1,aircon_all_indoor,0,0.987583,0.987583,0,0,0,0,73,part of other
+industry,2003Q2,aircon_all_indoor,0,0.96257,0.96257,0,0,0,0,73,part of other
+services,2001Q1,aircon_all_indoor,0,0.97886,0.97886,0,0,0,0,73,part of other
+services,2001Q2,aircon_all_indoor,0,0.945386,0.945386,0,0,0,0,73,part of other
+services,2001Q3,aircon_all_indoor,-0.00362431,0.961046,0.964527,-0.0050416,-0.00350202,-0.00249957,-0.0021826,73,part of other
+services,2001Q4,aircon_all_indoor,0.000494392,0.971607,0.971127,-0.000633686,0.000530938,0.00113272,0.00125545,73,part of other
+services,2002Q1,aircon_all_indoor,0.000993625,0.978791,0.977819,3.60085e-05,0.00091111,0.00187845,0.00218076,73,part of other
+services,2002Q2,aircon_all_indoor,0.00199957,0.945375,0.943485,0.000559993,0.00193691,0.00317877,0.00367021,73,part of other
+services,2002Q3,aircon_all_indoor,0.00221725,0.96113,0.959,0.000959263,0.0022589,0.00331583,0.00348667,73,part of other
+services,2002Q4,aircon_all_indoor,0.000921391,0.971768,0.970872,-0.000412632,0.000678929,0.00216804,0.00261628,73,part of other
+services,2003Q1,aircon_all_indoor,0,0.978977,0.978977,0,0,0,0,73,part of other
+services,2003Q2,aircon_all_indoor,0,0.945566,0.945566,0,0,0,0,73,part of other
+agriculture,2001Q1,aircon_none,0,0.787966,0.787966,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,aircon_none,0,0.620997,0.620997,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,aircon_none,-0.0246151,0.693547,0.710574,-0.0339405,-0.0249536,-0.0171708,-0.0149328,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,aircon_none,0.00797399,0.740264,0.73438,-0.00100194,0.00881204,0.0137446,0.0148089,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,aircon_none,0.011606,0.787605,0.778541,0.00385141,0.0106018,0.021173,0.0217398,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,aircon_none,0.0179707,0.620899,0.609771,0.00676237,0.0173829,0.0252118,0.0288176,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,aircon_none,0.0131683,0.694492,0.68538,0.00602714,0.0140543,0.0189466,0.0206861,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,aircon_none,0.005916,0.741315,0.736899,-0.00403343,0.00519347,0.0145614,0.0184662,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,aircon_none,0,0.78888,0.78888,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,aircon_none,0,0.62143,0.62143,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,aircon_none,0,0.987101,0.987101,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,aircon_none,0,0.963652,0.963652,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,aircon_none,-0.00178167,0.973851,0.975585,-0.00336156,-0.00173396,-0.000837011,-0.000609257,73,input to DEFINE-PH
+electricity,2001Q4,aircon_none,-0.000551766,0.979824,0.980365,-0.0017773,-0.000487407,0.00014328,0.000299259,73,input to DEFINE-PH
+electricity,2002Q1,aircon_none,0.00037469,0.987007,0.986638,-0.000336139,0.000258796,0.00107174,0.00127378,73,input to DEFINE-PH
+electricity,2002Q2,aircon_none,0.00176429,0.96369,0.96199,0.000149667,0.00177231,0.00304676,0.00326111,73,input to DEFINE-PH
+electricity,2002Q3,aircon_none,0.00155845,0.974065,0.972548,0.000741065,0.00155955,0.0022232,0.00253093,73,input to DEFINE-PH
+electricity,2002Q4,aircon_none,0.00142654,0.980037,0.978638,-0.000204091,0.00127764,0.00295645,0.00423292,73,input to DEFINE-PH
+electricity,2003Q1,aircon_none,0,0.987183,0.987183,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,aircon_none,0,0.963789,0.963789,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,aircon_none,0,0.952132,0.952132,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,aircon_none,0,0.886232,0.886232,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,aircon_none,-0.00677496,0.915647,0.921844,-0.00985324,-0.00671798,-0.00447106,-0.0038833,73,input to DEFINE-PH
+other,2001Q4,aircon_none,0.000693653,0.935952,0.935305,-0.0015993,0.000850067,0.00203622,0.00242177,73,input to DEFINE-PH
+other,2002Q1,aircon_none,0.00235847,0.951979,0.949739,0.000322929,0.00221365,0.00435889,0.00503488,73,input to DEFINE-PH
+other,2002Q2,aircon_none,0.00427232,0.886207,0.882423,0.000898553,0.00430417,0.00668195,0.00746179,73,input to DEFINE-PH
+other,2002Q3,aircon_none,0.00437861,0.91594,0.911934,0.00196456,0.00448009,0.00624635,0.00670654,73,input to DEFINE-PH
+other,2002Q4,aircon_none,0.00227761,0.936314,0.934178,-0.000647365,0.00177742,0.00542724,0.00607209,73,input to DEFINE-PH
+other,2003Q1,aircon_none,0,0.952397,0.952397,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,aircon_none,0,0.886507,0.886507,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,aircon_none,0,0.807517,0.807517,0,0,0,0,73,part of other
+construction,2001Q2,aircon_none,0,0.598884,0.598884,0,0,0,0,73,part of other
+construction,2001Q3,aircon_none,-0.0289018,0.687319,0.7071,-0.0393966,-0.0287088,-0.0197713,-0.0171217,73,part of other
+construction,2001Q4,aircon_none,0.0060235,0.755341,0.750821,-0.00256722,0.00636573,0.011742,0.0120977,73,part of other
+construction,2002Q1,aircon_none,0.0122701,0.807151,0.797341,0.00366352,0.0117278,0.0208377,0.0232133,73,part of other
+construction,2002Q2,aircon_none,0.0174719,0.598622,0.588202,0.0055837,0.0163626,0.0268126,0.0295348,73,part of other
+construction,2002Q3,aircon_none,0.0169549,0.688221,0.676605,0.00794147,0.0174005,0.0238022,0.0268821,73,part of other
+construction,2002Q4,aircon_none,0.0070778,0.756283,0.750899,-0.00270148,0.00540808,0.015762,0.0200851,73,part of other
+construction,2003Q1,aircon_none,0,0.808579,0.808579,0,0,0,0,73,part of other
+construction,2003Q2,aircon_none,0,0.599387,0.599387,0,0,0,0,73,part of other
+industry,2001Q1,aircon_none,0,0.987515,0.987515,0,0,0,0,73,part of other
+industry,2001Q2,aircon_none,0,0.96244,0.96244,0,0,0,0,73,part of other
+industry,2001Q3,aircon_none,-0.00187358,0.973621,0.975444,-0.00351809,-0.00183433,-0.000957998,-0.000634447,73,part of other
+industry,2001Q4,aircon_none,-0.000580311,0.980289,0.980858,-0.00178028,-0.000559405,0.000127253,0.000257115,73,part of other
+industry,2002Q1,aircon_none,0.000436069,0.987416,0.986986,-0.000243207,0.000328639,0.00116848,0.00137891,73,part of other
+industry,2002Q2,aircon_none,0.00191295,0.96247,0.960629,0.000215199,0.00192878,0.00330398,0.00349642,73,part of other
+industry,2002Q3,aircon_none,0.00169852,0.973823,0.97217,0.000804927,0.00169396,0.00240291,0.00281014,73,part of other
+industry,2002Q4,aircon_none,0.00141864,0.980502,0.97911,-0.000253774,0.00125818,0.0029258,0.00417739,73,part of other
+industry,2003Q1,aircon_none,0,0.987583,0.987583,0,0,0,0,73,part of other
+industry,2003Q2,aircon_none,0,0.96257,0.96257,0,0,0,0,73,part of other
+services,2001Q1,aircon_none,0,0.971695,0.971695,0,0,0,0,73,part of other
+services,2001Q2,aircon_none,0,0.924239,0.924239,0,0,0,0,73,part of other
+services,2001Q3,aircon_none,-0.00477376,0.946226,0.950738,-0.00716099,-0.00467494,-0.00312252,-0.00256414,73,part of other
+services,2001Q4,aircon_none,0.000170556,0.960363,0.9602,-0.00149978,0.00026655,0.00107929,0.00144151,73,part of other
+services,2002Q1,aircon_none,0.00124703,0.971571,0.970361,-5.80087e-05,0.0010662,0.00255473,0.00298322,73,part of other
+services,2002Q2,aircon_none,0.00317478,0.924246,0.921314,0.000533495,0.00316957,0.00528185,0.00572236,73,part of other
+services,2002Q3,aircon_none,0.00322409,0.946428,0.943379,0.00138955,0.0032591,0.00474175,0.00505047,73,part of other
+services,2002Q4,aircon_none,0.0017563,0.960648,0.958958,-0.000314989,0.00140446,0.00427107,0.00481837,73,part of other
+services,2003Q1,aircon_none,0,0.971853,0.971853,0,0,0,0,73,part of other
+services,2003Q2,aircon_none,0,0.924496,0.924496,0,0,0,0,73,part of other
+agriculture,2001Q1,area_weights_in_regions,0,0.804155,0.804155,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,area_weights_in_regions,0,0.64251,0.64251,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,area_weights_in_regions,-0.0231069,0.710707,0.727089,-0.0319422,-0.0233911,-0.016142,-0.0137951,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,area_weights_in_regions,0.0071496,0.758471,0.753064,-0.00101488,0.00796036,0.0124194,0.0138052,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,area_weights_in_regions,0.0102118,0.803827,0.795684,0.00310881,0.00893617,0.0186668,0.0196119,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,area_weights_in_regions,0.0169624,0.642429,0.63156,0.00626623,0.0166727,0.0239123,0.0273564,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,area_weights_in_regions,0.012366,0.711601,0.702832,0.00557732,0.0131742,0.0179199,0.0193184,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,area_weights_in_regions,0.00550514,0.759494,0.755286,-0.00354855,0.00506323,0.0133594,0.0169008,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,area_weights_in_regions,0,0.805019,0.805019,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,area_weights_in_regions,0,0.642963,0.642963,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,area_weights_in_regions,0,0.98869,0.98869,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,area_weights_in_regions,0,0.967963,0.967963,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,area_weights_in_regions,-0.00156271,0.976453,0.977978,-0.00295726,-0.00151789,-0.000720046,-0.000529653,73,input to DEFINE-PH
+electricity,2001Q4,area_weights_in_regions,-0.000493145,0.98214,0.982624,-0.00157731,-0.000428596,0.000126864,0.000260359,73,input to DEFINE-PH
+electricity,2002Q1,area_weights_in_regions,0.000323529,0.988608,0.988289,-0.000299787,0.000225435,0.000925258,0.00111336,73,input to DEFINE-PH
+electricity,2002Q2,area_weights_in_regions,0.00154603,0.968002,0.966506,0.00013356,0.0015468,0.00264698,0.00287241,73,input to DEFINE-PH
+electricity,2002Q3,area_weights_in_regions,0.00136466,0.976653,0.975321,0.000634525,0.00137115,0.00198938,0.00217826,73,input to DEFINE-PH
+electricity,2002Q4,area_weights_in_regions,0.00126337,0.982329,0.981087,-0.000184076,0.00114179,0.00261748,0.00375832,73,input to DEFINE-PH
+electricity,2003Q1,area_weights_in_regions,0,0.988764,0.988764,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,area_weights_in_regions,0,0.968084,0.968084,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,area_weights_in_regions,0,0.956448,0.956448,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,area_weights_in_regions,0,0.894225,0.894225,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,area_weights_in_regions,-0.00622464,0.920684,0.926409,-0.00905475,-0.00617918,-0.00418622,-0.00352692,73,input to DEFINE-PH
+other,2001Q4,area_weights_in_regions,0.000618009,0.941356,0.940776,-0.00150765,0.000742267,0.00186619,0.00219103,73,input to DEFINE-PH
+other,2002Q1,area_weights_in_regions,0.00214992,0.956307,0.954256,0.000297345,0.00195002,0.00394956,0.00462002,73,input to DEFINE-PH
+other,2002Q2,area_weights_in_regions,0.00401316,0.894213,0.890627,0.000883336,0.00406324,0.00628081,0.00698169,73,input to DEFINE-PH
+other,2002Q3,area_weights_in_regions,0.00404357,0.920959,0.917239,0.00186154,0.00416899,0.00577296,0.00616579,73,input to DEFINE-PH
+other,2002Q4,area_weights_in_regions,0.00208355,0.941695,0.93973,-0.000561657,0.00164126,0.00498957,0.00560657,73,input to DEFINE-PH
+other,2003Q1,area_weights_in_regions,0,0.956692,0.956692,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,area_weights_in_regions,0,0.894489,0.894489,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,area_weights_in_regions,0,0.823177,0.823177,0,0,0,0,73,part of other
+construction,2001Q2,area_weights_in_regions,0,0.620535,0.620535,0,0,0,0,73,part of other
+construction,2001Q3,area_weights_in_regions,-0.0265356,0.701964,0.72052,-0.0364322,-0.0264294,-0.0181231,-0.0160141,73,part of other
+construction,2001Q4,area_weights_in_regions,0.00533687,0.773677,0.769573,-0.00268728,0.00553535,0.0106905,0.0108577,73,part of other
+construction,2002Q1,area_weights_in_regions,0.0111189,0.822819,0.81375,0.00319243,0.0104835,0.018842,0.0214075,73,part of other
+construction,2002Q2,area_weights_in_regions,0.01665,0.620316,0.610023,0.00531774,0.0157293,0.0253572,0.0278443,73,part of other
+construction,2002Q3,area_weights_in_regions,0.015761,0.702806,0.691776,0.00749124,0.0160667,0.0221576,0.0247105,73,part of other
+construction,2002Q4,area_weights_in_regions,0.00653222,0.774593,0.769504,-0.00316122,0.00507884,0.0148661,0.0186589,73,part of other
+construction,2003Q1,area_weights_in_regions,0,0.824154,0.824154,0,0,0,0,73,part of other
+construction,2003Q2,area_weights_in_regions,0,0.621053,0.621053,0,0,0,0,73,part of other
+industry,2001Q1,area_weights_in_regions,0,0.989079,0.989079,0,0,0,0,73,part of other
+industry,2001Q2,area_weights_in_regions,0,0.966744,0.966744,0,0,0,0,73,part of other
+industry,2001Q3,area_weights_in_regions,-0.0016451,0.976002,0.977607,-0.00312696,-0.00160729,-0.000783512,-0.000546318,73,part of other
+industry,2001Q4,area_weights_in_regions,-0.000523216,0.98251,0.983024,-0.00158226,-0.000506448,0.000112417,0.000221679,73,part of other
+industry,2002Q1,area_weights_in_regions,0.000374699,0.988992,0.988622,-0.000220908,0.000262521,0.00100551,0.00120087,73,part of other
+industry,2002Q2,area_weights_in_regions,0.00167402,0.96678,0.965163,0.00018527,0.00168072,0.00287846,0.00306969,73,part of other
+industry,2002Q3,area_weights_in_regions,0.00150199,0.976195,0.97473,0.000728722,0.00152352,0.00213943,0.00246168,73,part of other
+industry,2002Q4,area_weights_in_regions,0.00126334,0.9827,0.981458,-0.000232043,0.00112959,0.0025938,0.00372591,73,part of other
+industry,2003Q1,area_weights_in_regions,0,0.989141,0.989141,0,0,0,0,73,part of other
+industry,2003Q2,area_weights_in_regions,0,0.966863,0.966863,0,0,0,0,73,part of other
+services,2001Q1,area_weights_in_regions,0,0.974473,0.974473,0,0,0,0,73,part of other
+services,2001Q2,area_weights_in_regions,0,0.930436,0.930436,0,0,0,0,73,part of other
+services,2001Q3,area_weights_in_regions,-0.00435436,0.950008,0.95414,-0.0065589,-0.00429517,-0.00287051,-0.00231935,73,part of other
+services,2001Q4,area_weights_in_regions,0.00014345,0.964021,0.963883,-0.00139415,0.000220971,0.000977505,0.00128497,73,part of other
+services,2002Q1,area_weights_in_regions,0.00112757,0.974362,0.973265,-6.52704e-05,0.000969559,0.00229323,0.00273062,73,part of other
+services,2002Q2,area_weights_in_regions,0.0029324,0.930452,0.927725,0.000522104,0.00292478,0.00483549,0.00524033,73,part of other
+services,2002Q3,area_weights_in_regions,0.0029487,0.950198,0.947399,0.00126916,0.00299913,0.00433265,0.00462006,73,part of other
+services,2002Q4,area_weights_in_regions,0.00159159,0.964283,0.962746,-0.000292975,0.00131726,0.00388389,0.00442106,73,part of other
+services,2003Q1,area_weights_in_regions,0,0.974619,0.974619,0,0,0,0,73,part of other
+services,2003Q2,area_weights_in_regions,0,0.930678,0.930678,0,0,0,0,73,part of other
+agriculture,2001Q1,national_area_average,0,0.819168,0.819168,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q2,national_area_average,0,0.646165,0.646165,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q3,national_area_average,-0.0217683,0.709967,0.725383,-0.0301993,-0.0220241,-0.0149371,-0.012907,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2001Q4,national_area_average,0.00616706,0.772996,0.768245,-0.00128603,0.00675251,0.0110755,0.011968,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q1,national_area_average,0.00902887,0.818803,0.81147,0.00252505,0.00812974,0.016444,0.0180285,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q2,national_area_average,0.0155574,0.646044,0.636019,0.00526198,0.014977,0.0227665,0.0253156,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q3,national_area_average,0.0124255,0.710785,0.701983,0.0058244,0.0129578,0.0178453,0.0191325,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2002Q4,national_area_average,0.00538906,0.773938,0.769741,-0.00337296,0.00455715,0.01294,0.0155842,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q1,national_area_average,0,0.819989,0.819989,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2003Q2,national_area_average,0,0.646627,0.646627,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+electricity,2001Q1,national_area_average,0,0.989546,0.989546,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q2,national_area_average,0,0.972875,0.972875,0,0,0,0,73,input to DEFINE-PH
+electricity,2001Q3,national_area_average,-0.00129613,0.979097,0.980365,-0.0024003,-0.001239,-0.000613086,-0.000392476,73,input to DEFINE-PH
+electricity,2001Q4,national_area_average,-0.000401315,0.983995,0.98439,-0.00137015,-0.000351838,0.000135561,0.000270717,73,input to DEFINE-PH
+electricity,2002Q1,national_area_average,0.000254424,0.989489,0.989238,-0.000331354,0.000192397,0.000765998,0.000898015,73,input to DEFINE-PH
+electricity,2002Q2,national_area_average,0.00123602,0.972909,0.971707,8.65866e-05,0.00124518,0.00203443,0.00235265,73,input to DEFINE-PH
+electricity,2002Q3,national_area_average,0.00103969,0.979284,0.978266,0.000404343,0.00103388,0.00155455,0.00168537,73,input to DEFINE-PH
+electricity,2002Q4,national_area_average,0.00106006,0.984164,0.98312,-9.69923e-05,0.000876695,0.00226217,0.00311189,73,input to DEFINE-PH
+electricity,2003Q1,national_area_average,0,0.989619,0.989619,0,0,0,0,73,input to DEFINE-PH
+electricity,2003Q2,national_area_average,0,0.972986,0.972986,0,0,0,0,73,input to DEFINE-PH
+other,2001Q1,national_area_average,0,0.956294,0.956294,0,0,0,0,73,input to DEFINE-PH
+other,2001Q2,national_area_average,0,0.904468,0.904468,0,0,0,0,73,input to DEFINE-PH
+other,2001Q3,national_area_average,-0.00504985,0.924109,0.928773,-0.0073053,-0.00503589,-0.00335826,-0.00277912,73,input to DEFINE-PH
+other,2001Q4,national_area_average,0.000813,0.942321,0.941556,-0.00119889,0.000936983,0.00195855,0.00231512,73,input to DEFINE-PH
+other,2002Q1,national_area_average,0.00165226,0.95617,0.954594,0.000110572,0.00144418,0.00329631,0.00386877,73,input to DEFINE-PH
+other,2002Q2,national_area_average,0.00354105,0.904474,0.901272,0.000923352,0.0035292,0.00551913,0.00594628,73,input to DEFINE-PH
+other,2002Q3,national_area_average,0.00308919,0.924393,0.92154,0.00141017,0.00313898,0.00451169,0.00476518,73,input to DEFINE-PH
+other,2002Q4,national_area_average,0.00173556,0.942647,0.941009,-0.000606679,0.00153316,0.00422285,0.00477521,73,input to DEFINE-PH
+other,2003Q1,national_area_average,0,0.956519,0.956519,0,0,0,0,73,input to DEFINE-PH
+other,2003Q2,national_area_average,0,0.9047,0.9047,0,0,0,0,73,input to DEFINE-PH
+construction,2001Q1,national_area_average,0,0.819168,0.819168,0,0,0,0,73,part of other
+construction,2001Q2,national_area_average,0,0.646165,0.646165,0,0,0,0,73,part of other
+construction,2001Q3,national_area_average,-0.0217683,0.709967,0.725383,-0.0301993,-0.0220241,-0.0149371,-0.012907,73,part of other
+construction,2001Q4,national_area_average,0.00616706,0.772996,0.768245,-0.00128603,0.00675251,0.0110755,0.011968,73,part of other
+construction,2002Q1,national_area_average,0.00902887,0.818803,0.81147,0.00252505,0.00812974,0.016444,0.0180285,73,part of other
+construction,2002Q2,national_area_average,0.0155574,0.646044,0.636019,0.00526198,0.014977,0.0227665,0.0253156,73,part of other
+construction,2002Q3,national_area_average,0.0124255,0.710785,0.701983,0.0058244,0.0129578,0.0178453,0.0191325,73,part of other
+construction,2002Q4,national_area_average,0.00538906,0.773938,0.769741,-0.00337296,0.00455715,0.01294,0.0155842,73,part of other
+construction,2003Q1,national_area_average,0,0.819989,0.819989,0,0,0,0,73,part of other
+construction,2003Q2,national_area_average,0,0.646627,0.646627,0,0,0,0,73,part of other
+industry,2001Q1,national_area_average,0,0.989546,0.989546,0,0,0,0,73,part of other
+industry,2001Q2,national_area_average,0,0.972875,0.972875,0,0,0,0,73,part of other
+industry,2001Q3,national_area_average,-0.00129613,0.979097,0.980365,-0.0024003,-0.001239,-0.000613086,-0.000392476,73,part of other
+industry,2001Q4,national_area_average,-0.000401315,0.983995,0.98439,-0.00137015,-0.000351838,0.000135561,0.000270717,73,part of other
+industry,2002Q1,national_area_average,0.000254424,0.989489,0.989238,-0.000331354,0.000192397,0.000765998,0.000898015,73,part of other
+industry,2002Q2,national_area_average,0.00123602,0.972909,0.971707,8.65866e-05,0.00124518,0.00203443,0.00235265,73,part of other
+industry,2002Q3,national_area_average,0.00103969,0.979284,0.978266,0.000404343,0.00103388,0.00155455,0.00168537,73,part of other
+industry,2002Q4,national_area_average,0.00106006,0.984164,0.98312,-9.69923e-05,0.000876695,0.00226217,0.00311189,73,part of other
+industry,2003Q1,national_area_average,0,0.989619,0.989619,0,0,0,0,73,part of other
+industry,2003Q2,national_area_average,0,0.972986,0.972986,0,0,0,0,73,part of other
+services,2001Q1,national_area_average,0,0.974888,0.974888,0,0,0,0,73,part of other
+services,2001Q2,national_area_average,0,0.938648,0.938648,0,0,0,0,73,part of other
+services,2001Q3,national_area_average,-0.00348775,0.952698,0.956019,-0.00523839,-0.00345411,-0.00225737,-0.00173951,73,part of other
+services,2001Q4,national_area_average,0.000262768,0.965191,0.964938,-0.00116554,0.000355716,0.00105482,0.00131416,73,part of other
+services,2002Q1,national_area_average,0.000807167,0.974796,0.97401,-0.000210979,0.000658795,0.00184536,0.00218045,73,part of other
+services,2002Q2,national_area_average,0.00247942,0.938671,0.936344,0.000503232,0.00250948,0.00396209,0.00422534,73,part of other
+services,2002Q3,national_area_average,0.00220971,0.952905,0.950801,0.000954509,0.00225448,0.00326034,0.00349066,73,part of other
+services,2002Q4,national_area_average,0.00133245,0.965435,0.964147,-0.000415487,0.0011389,0.00322259,0.00375085,73,part of other
+services,2003Q1,national_area_average,0,0.975033,0.975033,0,0,0,0,73,part of other
+services,2003Q2,national_area_average,0,0.938858,0.938858,0,0,0,0,73,part of other

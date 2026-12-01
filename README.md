@@ -72,6 +72,8 @@ python scripts/run_all.py --from 2 --to 2 --azure --delete-raw                  
 python scripts/06_labour.py --delete-raw                                         # labour straight from Azure
 python scripts/08_prices.py                                                      # the rice price shock alone
 python scripts/helpers/electricity_daily.py                                      # daily CDD by grid: observed, forecast, scenarios
+python scripts/helpers/electricity_daily.py --only simulate --bootstrap         # also the paired weather + parameter draws (about 1 minute a path)
+python scripts/06_labour.py --from shocks --bootstrap --scenarios                # labour shocks with the paired draws, forecast and scenarios
 ```
 
 **Helpers** (`scripts/helpers/`): the parts of steps 04, 06 and 07 (`make_path.py`, `simulate_path.py`, `run_scenarios.py`, `hourly_wbgt_edd.py`, `labour_wbgt_hourly.py`, `labour_fit_wbgt.py`, `labour_shocks.py`, `electricity_daily.py`) and of step 08 (`prices_estimate_rice.py`, `prices_shocks_rice.py`); the hourly ERA5 tools (`download_era5_hourly.py` from the CDS, `era5_azure_upload.sh` and `sync_era5_hourly.py` for Azure); one-off tools (`make_regions.py` for the region boundaries, `draft_services_table.py` for Table 2a); and `analysis/`, the stand-alone checks behind the model choices (DMI, lags, SST predictors, non-linearity) with the EOF–CCA explainer notebook. They do not change the main run.
@@ -93,6 +95,8 @@ Stage 1 is one EOF–CCA per variable and target month (Section 3.3 of the agric
 | Labour | 17 (as the LFS tables) | population (area as sensitivity) | temperature response by region and quarter, and its coefficients, for the §11.1 check |
 
 Every section draws on the same fit and the same historical blocks $Y_b$, so a draw carries one weather path through all three channels.
+
+**Parameter bootstrap, shared by the channels.** `outputs/shared/bootstrap_replicates.csv` holds one resample of the training years (drawn with replacement, `model.seed`) for each historical block year. A channel that bootstraps the model refits it on those years, with the configuration (lag set, $M_y$, $M_c$) held fixed, and pairs each draw with the replicate of its block year. Draw $d$ thus carries the same weather **and** the same replicate in every channel (electricity note §3.2, labour note §11.1). The central values stay those of the model fitted on all years; the paired draws give the range. Holding the configuration fixed makes that range slightly narrow. Implemented for electricity (`electricity_daily.py --bootstrap`, regional T shifts) and labour (`labour_shocks.py --bootstrap`, the four WBGT models cell by cell), both in `src/stage1/bootstrap.py`; agriculture should read the same file.
 
 **Step numbers in the text below** are those of Stage 1 before the restructure: 1 prepare, 2 hourly metrics, 3 fit (`scripts/03_fit_climate_model.py`), 4 path and 5 simulation (both now `scripts/04_simulate.py`, through `helpers/make_path.py` and `helpers/simulate_path.py`), and 6–8 labour (now `scripts/06_labour.py`: 6 the hourly WBGT, 7 its fit, 8 the shocks).
 
@@ -153,6 +157,8 @@ Accumulated fields are the monthly means × days in the month.
 | `observed_hourly_3grids.csv.gz` | the population-weighted hourly temperature of each grid (`datetime_pht`, `Luzon`, `Visayas`, `Mindanao`), for Version 2 |
 | `simulated_daily_3grids.csv.gz` | **simulated, Eq. 3**, by `draw`, day of the path (`date`), historical day (`hist_date`) and grid: the same values for the scenario (`<var>_scenario`) and neutral (`<var>_neutral`) runs of the forecast path; the scenarios' are in `outputs/shared/scenarios/<name>/roni/` |
 | `shift_by_block_3grids.csv` | Eq. 3's shift by grid (population-weighted mean of the regions' shifts): a simulated hourly grid temperature is the observed one of the historical hour plus this shift |
+| `simulated_daily_3grids_boot.csv.gz`, `shift_by_block_3grids_boot.csv` | **the paired draws** (`electricity_daily.py --bootstrap`): the same tables with draw *d* = the historical weather of its block year **and** the replicate of the T model that belongs to that block year (`src/stage1/bootstrap.py`). The `replicate` column names the replicate. With `shift: mean` only T needs replicates: TMAX and TMIN follow from the shifted hours |
+| `effect_quarterly_3grids.csv` | scenario minus neutral by quarter, grid and variable (CDD22 … CDD26, TMEAN, TMAX, TMIN): `central` (the model fitted on all years, mean over the weather draws), `weather_p05`/`weather_p95` (90 % range over the weather draws alone) and `paired_p05`/`paired_p95` (90 % range over the paired weather + parameter draws). Deliver `central` with the paired range |
 | `check_section32_*.csv` | the check of Section 3.2: Stage 1's TMAX and TMIN responses against T's, and its hot-day responses against those a single shift implies |
 
 For Eq. 3, $r(i)$ is the region holding most of the cell's population. It is given as `region17_majority_population` in `shared/cells.csv`.
@@ -453,9 +459,12 @@ The hourly values are kept in `outputs/shared/work/wbgt_hourly/` (about 0.3 GB f
 | `wbgt_hist_fitted_17regions.csv` | step 7: fitted next to observed for every month and region |
 | `shocks_quarterly.csv` | **step 8, the deliverable**: shock by sector, quarter and case. `shock_mean` is the central estimate and `shock_q90` the stress value named in the note. Positive = loss, as DEFINE-PH expects (one minus the shock). The `use` column says which rows go to the model |
 | `shocks_monthly.csv`, `shocks_by_draw_quarterly.csv` | the central case by month, and for every draw |
+| `shocks_quarterly_boot.csv` (and `shocks_monthly_boot.csv`, `shocks_by_draw_quarterly_boot.csv`) | **the paired draws** (`labour_shocks.py --bootstrap`): the same tables with each draw's own replicate of the four WBGT models (sun and shade, P50 and P90), the replicate of its block year in `outputs/shared/bootstrap_replicates.csv`, as for electricity. Deliver `shock_mean` of `shocks_quarterly.csv` with the quantiles of `shocks_quarterly_boot.csv` |
 | `capacity_regional_monthly.csv` | regional capacity by environment and intensity, neutral and scenario |
 | `wbgt_shift_monthly.csv` | the shifts of the median and of the 90th percentile, scenario minus neutral, by region |
 | `employment_shares.csv` | the employment figures and the shares ω used |
+
+**Scenarios.** `labour_shocks.py --variant scen_<name>` (or `06_labour.py --from shocks --scenarios`) computes the shocks of a scenario of the direct approach and writes them to `outputs/shared/scenarios/<name>/<model>/labour/`, next to its agriculture and electricity outputs.
 
 **Cases** in `shocks_quarterly.csv`: `central`; `outdoor_low` and `outdoor_high` (outdoor share of trade and transport at half and at one and a half times the central value); `aircon_all_indoor` and `aircon_none` (all, or none, of the indoor services work air-conditioned); `area_weights_in_regions`; and `national_area_average` (the area-weighted national mean of the cells in place of regions and regional employment, the note's sensitivity check).
 

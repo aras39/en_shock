@@ -22,6 +22,9 @@ taken as usual (ERA5_SAS_URL, the saved token of `scripts/helpers/sync_era5_hour
   python scripts/06_labour.py --allow-incomplete    # tables and fit with the months there are (30 years at least)
   python scripts/06_labour.py --from fit            # start at a later stage (hourly, tables, fit, shocks)
   python scripts/06_labour.py --no-dmi --no-nested  # RONI alone; plain cross-validation only (faster)
+  python scripts/06_labour.py --from shocks --bootstrap --scenarios
+                                                    # shocks with the paired weather + parameter draws, and the
+                                                    # four scenarios of the direct approach (scen_* in config.yaml)
 
 --delete-raw keeps a raw file until both WBGT and the Stage 1 hourly variables of its month (and of the next month)
 are done, so that step 2 does not have to download it again; it also removes files of the local folder
@@ -66,6 +69,10 @@ def main(argv=None):
     ap.add_argument("--no-dmi", action="store_true", help="only the RONI-alone model (skip the roni_dmi variant)")
     ap.add_argument("--no-nested", action="store_true", help="step 7 with plain cross-validation only")
     ap.add_argument("--no-refresh", action="store_true", help="use the cached RONI and DMI in step 7")
+    ap.add_argument("--bootstrap", action="store_true",
+                    help="shocks: also the paired weather + parameter draws (outputs with the suffix _boot)")
+    ap.add_argument("--scenarios", action="store_true",
+                    help="shocks: also the scenarios of the direct approach -> outputs/shared/scenarios/<name>/<model>/labour/")
     a = ap.parse_args(argv)
     common = ["--config", a.config] if a.config else []
     run = STAGES[STAGES.index(a.first): STAGES.index(a.last) + 1]
@@ -94,9 +101,16 @@ def main(argv=None):
         cfg = C.load(a.config)
         if not C.out(cfg, "shared", "path.csv").exists():
             raise SystemExit("outputs/shared/path.csv is missing: run python scripts/04_simulate.py first")
+        extra = ["--bootstrap"] if a.bootstrap else []
         for v in models:
             banner(f"4/4  labour-productivity shocks with {'RONI + DMI' if v else 'RONI'}")
-            script("labour_shocks.py")(common + (["--variant", v] if v else []))
+            script("labour_shocks.py")(common + (["--variant", v] if v else []) + extra)
+        if a.scenarios:
+            scen = [v for v in (cfg.get("variants") or {}) if v.startswith("scen_")
+                    and (not a.no_dmi or not v.endswith("_dmi"))]
+            for v in scen:
+                banner(f"4/4  labour-productivity shocks, scenario {v}")
+                script("labour_shocks.py")(common + ["--variant", v] + extra)
     print(f"\nDone in {(time.time() - t0) / 60:.0f} min. Outputs: outputs/labour/ (RONI) and "
           f"outputs/shared/variants/roni_dmi/labour/ (RONI + DMI).")
     return 0

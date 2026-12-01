@@ -32,12 +32,16 @@ outputs/**
 !outputs/electricity/simulated_daily_3grids.csv.gz
 !outputs/electricity/shift_by_block_3grids.csv
 !outputs/electricity/check_section32_*.csv
+!outputs/electricity/simulated_daily_3grids_boot.csv.gz
+!outputs/electricity/shift_by_block_3grids_boot.csv
+!outputs/electricity/effect_quarterly_3grids.csv
 # labour
 !outputs/labour/hist_fitted_17regions.csv
 !outputs/labour/T_coefficients_monthly_17regions.csv
 !outputs/labour/T_coefficients_quarterly_17regions.csv
 !outputs/labour/cell_weights_17regions.csv
 !outputs/labour/shocks_quarterly.csv
+!outputs/labour/shocks_quarterly_boot.csv
 # prices
 !outputs/prices/world_rice/shocks.csv
 !outputs/prices/world_rice/summary_estimation.txt
@@ -57,6 +61,7 @@ outputs/**
 !outputs/shared/path_members.csv
 !outputs/shared/path_systems.csv
 !outputs/shared/blocks.csv
+!outputs/shared/bootstrap_replicates.csv
 !outputs/shared/skill/skill_summary.csv
 !outputs/shared/analysis/dmi/summary.txt
 !outputs/shared/analysis/dmi/dmi_summary.png

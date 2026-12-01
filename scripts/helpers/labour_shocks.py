@@ -26,6 +26,19 @@ Writes in outputs/labour/:
   employment_shares.csv           the employment figures and shares used
 
   python scripts/helpers/labour_shocks.py
+  python scripts/helpers/labour_shocks.py --bootstrap                 # also the paired weather + parameter draws
+  python scripts/helpers/labour_shocks.py --variant scen_1997_98      # a scenario of the direct approach
+
+Bootstrap (--bootstrap): each draw also gets its own replicate of the four WBGT models (sun and shade, P50 and P90),
+refitted on the resampled years of outputs/shared/bootstrap_replicates.csv that belong to the draw's block year
+(src/stage1/bootstrap.py), the same replicate that electricity uses for that draw. D50 and D90 of draw d are then
+that replicate's W_hat_q(x; t*) - W_hat_q(x_obs(Y_d); Y_d), cell by cell, and the same hours are shifted. The paired
+draws are computed in the same pass over the hourly WBGT and written with the suffix _boot (shocks_quarterly_boot.csv,
+shocks_monthly_boot.csv, shocks_by_draw_quarterly_boot.csv); the central tables are unchanged. Deliver shock_mean of
+shocks_quarterly.csv with the quantiles of shocks_quarterly_boot.csv.
+
+Scenarios: with a scenario variant (scen_<name>, scen_<name>_dmi) the tables go to
+outputs/shared/scenarios/<scenario>/<model>/labour/, next to the scenario's agriculture and electricity outputs.
 """
 from __future__ import annotations
 
@@ -56,12 +69,29 @@ def percentile_rank(V: np.ndarray) -> np.ndarray:
     return (np.argsort(np.argsort(V, axis=0, kind="stable"), axis=0) + 0.5) / n * 100.0
 
 
+def scenario_dest(cfg: dict) -> pathlib.Path | None:
+    """outputs/shared/scenarios/<scenario>/<model>/labour/ for a scenario variant (scen_*, a csv path), else None."""
+    if not str(cfg.get("_variant") or "").startswith("scen_") or cfg["path"].get("source") != "csv":
+        return None
+    scenario = pathlib.Path(cfg["path"]["csv"]).stem.removeprefix("path_")
+    return C.path(cfg, "outputs_dir") / "shared" / "scenarios" / scenario / "_".join(C.predictors(cfg)) / "labour"
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config")
-    ap.add_argument("--variant", help="a variant of config.yaml (e.g. roni_dmi): its own models and outputs")
+    ap.add_argument("--variant", help="a variant of config.yaml (e.g. roni_dmi, scen_1997_98): its own models and outputs")
+    ap.add_argument("--bootstrap", action="store_true",
+                    help="also the paired weather + parameter draws (each draw with its own replicate of the WBGT models)")
     a = ap.parse_args(argv)
     cfg = C.load(a.config, a.variant)
+    scen = scenario_dest(cfg)
+
+    def out(name: str) -> pathlib.Path:
+        if scen is None:
+            return C.out(cfg, "labour", name)
+        scen.mkdir(parents=True, exist_ok=True)
+        return scen / name
     S = WB.settings(cfg)
     q50, q90 = (float(p) for p in S["percentiles"])
     models = C.load_pickle(C.work(cfg, "models_wbgt.pkl"), "scripts/helpers/labour_fit_wbgt.py")
@@ -120,6 +150,12 @@ def main(argv=None):
     Creg = np.empty((len(wnames), 2, nb, nL, nE, nI, nR))            # weights, path (scenario, neutral), draw, month
     shift = np.zeros((2, nL, nE, nR))                                 # D50, D90 of scenario minus neutral, regional
     Wm = Wsets[wnames[0]]
+    CR, Creg_b = None, None
+    if a.bootstrap:
+        from stage1 import bootstrap as BS
+        CR = BS.CellReplicates(D, models, BS.replicates(cfg))
+        Creg_b = np.empty_like(Creg)
+        print("bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)")
 
     with C.Timer("simulating the hourly WBGT and the work capacity"):
         for j, d in enumerate(dates):
@@ -137,15 +173,21 @@ def main(argv=None):
                 for ke, e in enumerate(WB.ENVS):
                     V = W[ke].reshape(-1, len(cells)).astype(float)
                     r = (percentile_rank(V) - q50) / (q90 - q50)
-                    h50 = hist[(f"WBGT{e}_P{int(q50)}", d.month)][hy]
-                    h90 = hist[(f"WBGT{e}_P{int(q90)}", d.month)][hy]
+                    v50, v90 = f"WBGT{e}_P{int(q50)}", f"WBGT{e}_P{int(q90)}"
+                    h50, h90 = hist[(v50, d.month)][hy], hist[(v90, d.month)][hy]
+                    by = int(blocks["block_year"].iloc[b])
                     for p in range(2):
-                        d50, d90 = resp[(ke, q50)][p] - h50, resp[(ke, q90)][p] - h90
-                        Vs = V + d50 + (d90 - d50) * r
-                        for ki, it in enumerate(WB.INTENSITIES):
-                            c = WB.hothaps(Vs, it).mean(axis=0)                     # Eq. 8, equal weights
-                            for kw, name in enumerate(wnames):
-                                Creg[kw, p, b, j, ke, ki] = c @ Wsets[name].T
+                        runs = [(Creg, resp[(ke, q50)][p] - h50, resp[(ke, q90)][p] - h90)]
+                        if CR is not None:                                         # the draw's own replicate
+                            runs.append((Creg_b,
+                                         CR.response(by, v50, d, path, t_star, p == 1) - CR.fitted(by, v50, d.month, hy),
+                                         CR.response(by, v90, d, path, t_star, p == 1) - CR.fitted(by, v90, d.month, hy)))
+                        for Carr, d50, d90 in runs:
+                            Vs = V + d50 + (d90 - d50) * r
+                            for ki, it in enumerate(WB.INTENSITIES):
+                                c = WB.hothaps(Vs, it).mean(axis=0)                 # Eq. 8, equal weights
+                                for kw, name in enumerate(wnames):
+                                    Carr[kw, p, b, j, ke, ki] = c @ Wsets[name].T
             if (j + 1) % 4 == 0 or j + 1 == nL:
                 print(f"  {d:%Y-%m}", flush=True)
 
@@ -161,30 +203,38 @@ def main(argv=None):
     def quarterly(X):                                                  # [..., month] -> [..., quarter], day weights
         return np.stack([(X[..., ix] * days[ix]).sum(-1) / days[ix].sum() for ix in qpos], axis=-1)
 
-    rows_q, rows_m, rows_d = [], [], []
-    for kw, wn in enumerate(wnames):
-        for case in (L.CASES if kw == 0 else ["central"]):
-            cap = L.sector_capacity(Creg[kw], emp, svc, case)          # sector -> [path, draw, month]
-            label = case if kw == 0 else ("area_weights_in_regions" if "area weights within" in wn else "national_area_average")
-            for sct in SECTORS:
-                Cq = quarterly(cap[sct])
-                sq = 1 - Cq[0] / Cq[1]                                 # [draw, quarter]
-                for k, ql in enumerate(qlab):
-                    rows_q.append(dict(sector=sct, quarter=ql, case=label, **summarise(sq[:, k], Cq[0][:, k], Cq[1][:, k]),
-                                       n_draws=nb, use=NOTE[sct]))
-                if label == "central":
-                    sm = 1 - cap[sct][0] / cap[sct][1]
-                    for jm, dm in enumerate(dates):
-                        rows_m.append(dict(sector=sct, date=dm, **summarise(sm[:, jm], cap[sct][0][:, jm], cap[sct][1][:, jm])))
-                    for b in range(nb):
-                        for k, ql in enumerate(qlab):
-                            rows_d.append(dict(sector=sct, quarter=ql, draw=int(blocks["draw"].iloc[b]),
-                                               block_year=int(blocks["block_year"].iloc[b]), shock=sq[b, k],
-                                               capacity_scenario=Cq[0][b, k], capacity_neutral=Cq[1][b, k]))
-    SQ = pd.DataFrame(rows_q)
-    write_csv(SQ, C.out(cfg, "labour", "shocks_quarterly.csv"))
-    write_csv(pd.DataFrame(rows_m), C.out(cfg, "labour", "shocks_monthly.csv"))
-    write_csv(pd.DataFrame(rows_d), C.out(cfg, "labour", "shocks_by_draw_quarterly.csv"))
+    def shock_tables(Creg, sfx=""):
+        rows_q, rows_m, rows_d = [], [], []
+        for kw, wn in enumerate(wnames):
+            for case in (L.CASES if kw == 0 else ["central"]):
+                cap = L.sector_capacity(Creg[kw], emp, svc, case)          # sector -> [path, draw, month]
+                label = case if kw == 0 else ("area_weights_in_regions" if "area weights within" in wn else "national_area_average")
+                for sct in SECTORS:
+                    Cq = quarterly(cap[sct])
+                    sq = 1 - Cq[0] / Cq[1]                                 # [draw, quarter]
+                    for k, ql in enumerate(qlab):
+                        rows_q.append(dict(sector=sct, quarter=ql, case=label, **summarise(sq[:, k], Cq[0][:, k], Cq[1][:, k]),
+                                           n_draws=nb, use=NOTE[sct]))
+                    if label == "central":
+                        sm = 1 - cap[sct][0] / cap[sct][1]
+                        for jm, dm in enumerate(dates):
+                            rows_m.append(dict(sector=sct, date=dm, **summarise(sm[:, jm], cap[sct][0][:, jm], cap[sct][1][:, jm])))
+                        for b in range(nb):
+                            for k, ql in enumerate(qlab):
+                                rows_d.append(dict(sector=sct, quarter=ql, draw=int(blocks["draw"].iloc[b]),
+                                                   block_year=int(blocks["block_year"].iloc[b]), shock=sq[b, k],
+                                                   capacity_scenario=Cq[0][b, k], capacity_neutral=Cq[1][b, k]))
+        SQ = pd.DataFrame(rows_q)
+        write_csv(SQ, out(f"shocks_quarterly{sfx}.csv"))
+        write_csv(pd.DataFrame(rows_m), out(f"shocks_monthly{sfx}.csv"))
+        RD = pd.DataFrame(rows_d)
+        if sfx:
+            RD.insert(4, "replicate", RD["block_year"].map(CR.replicate))
+        write_csv(RD, out(f"shocks_by_draw_quarterly{sfx}.csv"))
+        return SQ
+
+    SQ = shock_tables(Creg)
+    SQB = shock_tables(Creg_b, "_boot") if CR is not None else None
 
     mean_c = Creg[0].mean(axis=1)                                      # [path, month, env, intensity, region]
     rows = []
@@ -195,14 +245,14 @@ def main(argv=None):
                     rows.append(dict(date=dm, code=cd, region=regions[kr], environment=WB.ENV_NAME[e], intensity=it,
                                      capacity_neutral=mean_c[1, jm, ke, ki, kr], capacity_scenario=mean_c[0, jm, ke, ki, kr],
                                      shock=1 - mean_c[0, jm, ke, ki, kr] / mean_c[1, jm, ke, ki, kr]))
-    write_csv(pd.DataFrame(rows), C.out(cfg, "labour", "capacity_regional_monthly.csv"))
+    write_csv(pd.DataFrame(rows), out("capacity_regional_monthly.csv"))
     rows = [dict(date=dm, code=cd, region=regions[kr], environment=WB.ENV_NAME[e],
                  shift_median=shift[0, jm, ke, kr], shift_p90=shift[1, jm, ke, kr])
             for jm, dm in enumerate(dates) for ke, e in enumerate(WB.ENVS) for kr, cd in enumerate(codes)]
-    write_csv(pd.DataFrame(rows), C.out(cfg, "labour", "wbgt_shift_monthly.csv"))
+    write_csv(pd.DataFrame(rows), out("wbgt_shift_monthly.csv"))
     es = L.employment_shares(emp)
     es.insert(0, "year", emp_year)
-    write_csv(es, C.out(cfg, "labour", "employment_shares.csv"))
+    write_csv(es, out("employment_shares.csv"))
 
     pd.set_option("display.width", 200)
     cen = SQ[SQ["case"] == "central"]
@@ -210,6 +260,12 @@ def main(argv=None):
     print((100 * cen.pivot(index="sector", columns="quarter", values="shock_mean").reindex(SECTORS)).round(3).to_string())
     print("\nOther sector, by case (per cent):")
     print((100 * SQ[SQ["sector"] == "other"].pivot(index="case", columns="quarter", values="shock_mean")).round(3).to_string())
+    if SQB is not None:
+        print("\nOther sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws")
+        w = SQ[(SQ["sector"] == "other") & (SQ["case"] == "central")].set_index("quarter")
+        pb = SQB[(SQB["sector"] == "other") & (SQB["case"] == "central")].set_index("quarter")
+        print((100 * pd.DataFrame({"mean": w["shock_mean"], "weather_q05": w["shock_q05"], "weather_q95": w["shock_q95"],
+                                   "paired_q05": pb["shock_q05"], "paired_q95": pb["shock_q95"]})).round(3).to_string())
     update_metadata(cfg, "08_labour_shocks", dict(path=f"{dates[0]:%Y-%m} to {dates[-1]:%Y-%m}", quarters=qlab, n_draws=nb,
                                                   blocks=src, t_star=t_star, employment_year=emp_year, weights=wnames,
                                                   wbgt=S))

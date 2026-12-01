@@ -26,6 +26,17 @@ Stages (each can be run on its own with --only; every stage reads what the earli
   python scripts/helpers/electricity_daily.py --only store --max-minutes 2.5   # part of the store; run it again to go on
   python scripts/helpers/electricity_daily.py --only simulate --paths forecast 1997-98
   python scripts/helpers/electricity_daily.py --only simulate --with-dmi       # also the RONI + DMI models
+  python scripts/helpers/electricity_daily.py --only simulate --bootstrap      # also the paired weather + parameter draws
+
+Bootstrap (--bootstrap): each draw d also gets its own replicate of the T model (src/stage1/bootstrap.py): the
+EOF-CCA refitted on the resampled years of outputs/shared/bootstrap_replicates.csv that belong to the draw's block
+year, the same replicate every channel uses for that draw. Eq. 3's shift of draw d is then that replicate's
+response to the path minus its fitted value of the historical month, and the same observed hours are shifted. The
+central tables stay those of the model fitted on all years; the paired draws are written next to them with the
+suffix _boot (shift_by_block_3grids_boot.csv, simulated_daily_3grids_boot.csv.gz), and effect_quarterly_3grids.csv
+gives, by quarter and grid, scenario minus neutral: the central mean, its 90% range over the weather draws alone, and
+the 90% range over the paired draws. With shift: mean only T needs replicates (TMAX and TMIN follow from the
+shifted hours); shift: maxmin would need replicates of TMAX and TMIN and is refused with --bootstrap.
 
 Paths: forecast (outputs/electricity/), forecast_dmi (outputs/shared/variants/roni_dmi/electricity/), and the
 scenarios 1997-98, 2015-16, 2023-24, unit (outputs/shared/scenarios/<name>/roni/, and roni_dmi/ with --with-dmi).
@@ -326,7 +337,8 @@ def grid_shifts(sh: pd.DataFrame, p: pd.DataFrame) -> pd.DataFrame:
     x = sh.merge(wr, on="code")
     cols = [c for c in sh.columns if "_shift_" in c]
     x[cols] = x[cols].mul(x["w_population_in_grid"], axis=0)
-    g = x.groupby(["draw", "block_year", "date", "hist_date", "grid"], as_index=False)[cols].sum()
+    keys = ["draw", "block_year"] + (["replicate"] if "replicate" in x else []) + ["date", "hist_date", "grid"]
+    g = x.groupby(keys, as_index=False)[cols].sum()
     g["grid"] = pd.Categorical(g["grid"], GRIDS, ordered=True)
     g = g.sort_values(["draw", "date", "grid"]).reset_index(drop=True)
     g["grid"] = g["grid"].astype(str)
@@ -344,15 +356,40 @@ def shifted(T: np.ndarray, sT: np.ndarray, sX: np.ndarray, sN: np.ndarray, mode:
     return T[None] + sN[:, :, None, None] + (sX - sN)[:, :, None, None] * frac[None]
 
 
-def simulate_one(cfg_main: dict, spec: dict, S: dict, p: pd.DataFrame, G: np.ndarray) -> pd.DataFrame:
+def boot_shift_table(cfg_v: dict, S: dict) -> pd.DataFrame:
+    """Eq. 3's shift with each draw's own replicate of the T model (src/stage1/bootstrap.py). With shift: mean,
+    only T's shift moves the hours, so TMAX and TMIN carry T's shift (they are not used)."""
+    from stage1 import bootstrap as BS
+    from stage1 import fit as F
+    if S["shift"] != "mean":
+        raise SystemExit("--bootstrap needs sections.electricity.daily.shift: mean. With maxmin, TMAX and TMIN would "
+                         "need replicates of their own, which are not implemented.")
+    models = C.load_pickle(C.work(cfg_v, "models.pkl"), "scripts/03_fit_climate_model.py")
+    D, _, _ = F.load_data(cfg_v, refresh_indices=False)
+    path = pd.read_csv(C.out_in(cfg_v, "shared", "path.csv"), parse_dates=["date"]).set_index("date")
+    blocks = pd.read_csv(C.out_in(cfg_v, "shared", "blocks.csv"))
+    ws = F.weight_sets(cfg_v)["electricity"][0]
+    sh = BS.shift_table(D, models, path, blocks, BS.replicates(cfg_v), ws, float(cfg_v["period"]["t_star"]))
+    for v in ("TMAX", "TMIN"):
+        for run in ("scenario", "neutral"):
+            sh[f"{v}_shift_{run}"] = sh[f"T_shift_{run}"]
+    return sh
+
+
+def simulate_one(cfg_main: dict, spec: dict, S: dict, p: pd.DataFrame, G: np.ndarray, boot: bool = False) -> pd.DataFrame:
     cfg_v = spec_cfg(cfg_main, spec)
-    sh = shift_table(cfg_v)
-    write_csv(grid_shifts(sh, p).round(5), out_path(cfg_v, spec, "shift_by_block_3grids.csv"))
+    sh = boot_shift_table(cfg_v, S) if boot else shift_table(cfg_v)
+    sfx = "_boot" if boot else ""
+    gs = grid_shifts(sh, p)
+    if boot:
+        gs = gs.drop(columns=[c for c in gs.columns if c.startswith(("TMAX_", "TMIN_"))])
+    write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
     codes = p["code"].to_numpy()
     cell_ids = p["cell"].to_numpy()
     names = value_names(S["bases"])
     nd = sh["draw"].nunique()
-    print(f"  {spec['name']}: {nd} draws, {sh['date'].min():%Y-%m} to {sh['date'].max():%Y-%m}, "
+    print(f"  {spec['name']}{' (paired weather + parameter draws)' if boot else ''}: {nd} draws, "
+          f"{sh['date'].min():%Y-%m} to {sh['date'].max():%Y-%m}, "
           f"{sh['hist_date'].nunique()} historical months", flush=True)
     # one row per (draw, path month); pair shifts looked up by region code
     piv = {}
@@ -389,18 +426,52 @@ def simulate_one(cfg_main: dict, spec: dict, S: dict, p: pd.DataFrame, G: np.nda
     d["grid"] = pd.Categorical(d["grid"], GRIDS, ordered=True)
     d = d.sort_values(["draw", "date", "grid"]).reset_index(drop=True)
     d["grid"] = d["grid"].astype(str)
-    f = out_path(cfg_v, spec, "simulated_daily_3grids.csv.gz")
+    if boot:
+        d.insert(1, "replicate", d["draw"].map(sh.groupby("draw")["replicate"].first()))
+    f = out_path(cfg_v, spec, f"simulated_daily_3grids{sfx}.csv.gz")
     write_csv(d.round(4), f)
     return d
 
 
-def stage_simulate(cfg: dict, S: dict, which, with_dmi: bool) -> None:
+def effect_by_draw(d: pd.DataFrame) -> pd.DataFrame:
+    """Scenario minus neutral by draw, quarter and grid: the mean over the quarter's days."""
+    names = [c.removesuffix("_scenario") for c in d.columns if c.endswith("_scenario")]
+    x = pd.DataFrame({n: d[f"{n}_scenario"] - d[f"{n}_neutral"] for n in names})
+    x["draw"], x["grid"], x["quarter"] = d["draw"], d["grid"], d["date"].dt.to_period("Q").astype(str)
+    return x.groupby(["quarter", "grid", "draw"], as_index=False)[names].mean()
+
+
+def effect_quarterly(central: pd.DataFrame, boot: pd.DataFrame | None) -> pd.DataFrame:
+    """By quarter, grid and variable: the central mean over the weather draws (model fitted on all years), the
+    90% range over those draws, and, with the bootstrap, the mean and 90% range over the paired draws."""
+    out = []
+    for label, d in (("weather", central), ("paired", boot)):
+        if d is None:
+            continue
+        e = effect_by_draw(d).melt(id_vars=["quarter", "grid", "draw"], var_name="variable")
+        g = e.groupby(["quarter", "grid", "variable"])["value"]
+        s = pd.DataFrame({f"{label}_mean": g.mean(), f"{label}_p05": g.quantile(0.05), f"{label}_p95": g.quantile(0.95)})
+        out.append(s)
+    r = pd.concat(out, axis=1).reset_index().rename(columns={"weather_mean": "central"})
+    r = r.drop(columns=[c for c in ("paired_mean",) if c in r])
+    r["grid"] = pd.Categorical(r["grid"], GRIDS, ordered=True)
+    return r.sort_values(["variable", "quarter", "grid"]).reset_index(drop=True).assign(grid=lambda x: x["grid"].astype(str))
+
+
+def stage_simulate(cfg: dict, S: dict, which, with_dmi: bool, boot: bool = False) -> None:
     p = pairs(cfg)
     G = grid_matrix(p)
-    print(f"simulate: shift = {S['shift']}, CDD bases {', '.join(f'{b:g}' for b in S['bases'])} °C")
+    print(f"simulate: shift = {S['shift']}, CDD bases {', '.join(f'{b:g}' for b in S['bases'])} °C"
+          + ("; with the paired weather + parameter draws" if boot else ""))
     for spec in path_specs(with_dmi, which):
         with C.Timer(spec["name"]):
             d = simulate_one(cfg, spec, S, p, G)
+        db = None
+        if boot:
+            with C.Timer(spec["name"] + " (bootstrap)"):
+                db = simulate_one(cfg, spec, S, p, G, boot=True)
+        cfg_v = spec_cfg(cfg, spec)
+        write_csv(effect_quarterly(d, db).round(4), out_path(cfg_v, spec, "effect_quarterly_3grids.csv"))
         eff = d.groupby([d["date"].dt.to_period("Q"), "grid"])[[c for c in d.columns if c.endswith("_scenario")]].mean()
         neu = d.groupby([d["date"].dt.to_period("Q"), "grid"])[[c for c in d.columns if c.endswith("_neutral")]].mean()
         diff = pd.DataFrame(eff.to_numpy() - neu.to_numpy(), index=eff.index,
@@ -495,6 +566,8 @@ def main(argv=None):
     ap.add_argument("--only", nargs="+", choices=STAGES, help="stages to run (default: all)")
     ap.add_argument("--paths", nargs="+", help="forecast, forecast_dmi, 1997-98, 2015-16, 2023-24, unit, <scenario>_dmi")
     ap.add_argument("--with-dmi", action="store_true", help="also the RONI + DMI models")
+    ap.add_argument("--bootstrap", action="store_true",
+                    help="simulate: also the paired weather + parameter draws (each draw with its own T replicate)")
     ap.add_argument("--max-minutes", type=float, help="store: stop after this many minutes (run again to go on)")
     ap.add_argument("--overwrite", action="store_true", help="store: redo the months already stored")
     a = ap.parse_args(argv)
@@ -508,7 +581,7 @@ def main(argv=None):
         with C.Timer("observed"):
             stage_observed(cfg, S)
     if "simulate" in stages:
-        stage_simulate(cfg, S, a.paths, a.with_dmi)
+        stage_simulate(cfg, S, a.paths, a.with_dmi, a.bootstrap)
     if "check" in stages:
         with C.Timer("check"):
             stage_check(cfg, a.paths, a.with_dmi)
