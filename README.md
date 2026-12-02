@@ -447,7 +447,7 @@ The hourly values are kept in `outputs/shared/work/wbgt_hourly/` (about 0.3 GB f
 
 ### The services assumptions (Table 2a)
 
-`data/labour/services_assumptions.csv` holds, for each services group, the share of workers outdoors, the share of indoor workers with air conditioning, and the work intensity. **These are draft assumptions for review, not data.** They were drafted by `scripts/helpers/analysis/draft_services_table.py` from the occupation mix of each group in PSA Table 11.8 (2021) and an assumed outdoor share per occupation, written at the top of that script (for example, drivers in transport 100 %, service and sales workers in trade 25 %). Only information and communication, and finance and insurance, are air-conditioned, as in the note's central case. Edit the CSV directly, or change the assumptions in the script and re-run it. Step 8 reads only the CSV.
+`data/labour/services_assumptions.csv` holds, for each services group, the share of workers outdoors, the share of indoor workers with air conditioning, and the work intensity. **These are draft assumptions for review, not data.** They were drafted by `scripts/helpers/draft_services_table.py` from the occupation mix of each group in PSA Table 11.8 (2021) and an assumed outdoor share per occupation, written at the top of that script (for example, drivers in transport 100 %, service and sales workers in trade 25 %). Information and communication, and finance and insurance, are air-conditioned, as in the note's central case. In administrative and support services, the air-conditioned share of indoor workers comes from industry employment in 2021: 0.77 with the contact centre and BPM workforce (CCAP, 1.1 million), 0.56 with contact centres alone (0.8 million) and 1 with the whole IT-BPM industry (IBPAP, 1.44 million). In trade it is 0, with 0.5 as the high value (shops in malls). The sources are given under Table 2a of the labour note. Edit the CSV directly, or change the assumptions in the script and re-run it. Step 8 reads only the CSV.
 
 ### Outputs in `outputs/labour/`
 
@@ -466,7 +466,7 @@ The hourly values are kept in `outputs/shared/work/wbgt_hourly/` (about 0.3 GB f
 
 **Scenarios.** `labour_shocks.py --variant scen_<name>` (or `06_labour.py --from shocks --scenarios`) computes the shocks of a scenario of the direct approach and writes them to `outputs/shared/scenarios/<name>/<model>/labour/`, next to its agriculture and electricity outputs.
 
-**Cases** in `shocks_quarterly.csv`: `central`; `outdoor_low` and `outdoor_high` (outdoor share of trade and transport at half and at one and a half times the central value); `aircon_all_indoor` and `aircon_none` (all, or none, of the indoor services work air-conditioned); `area_weights_in_regions`; and `national_area_average` (the area-weighted national mean of the cells in place of regions and regional employment, the note's sensitivity check).
+**Cases** in `shocks_quarterly.csv`: `central`; `outdoor_low` and `outdoor_high` (outdoor share of trade and transport at half and at one and a half times the central value); `aircon_low` and `aircon_high` (the low and high air-conditioned shares of Table 2a, for administrative and support services and for trade); `aircon_all_indoor` and `aircon_none` (all, or none, of the indoor services work air-conditioned); `area_weights_in_regions`; and `national_area_average` (the area-weighted national mean of the cells in place of regions and regional employment, the note's sensitivity check).
 
 ### Where the labour steps differ from the note
 

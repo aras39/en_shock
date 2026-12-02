@@ -54,7 +54,7 @@ REGION_PATTERNS = [
 ]
 OCCUPATIONS = ["managers", "professionals", "technicians", "clerical", "service_sales", "skilled_agricultural", "craft",
                "operators", "elementary", "armed_forces"]
-CASES = ["central", "outdoor_low", "outdoor_high", "aircon_all_indoor", "aircon_none"]
+CASES = ["central", "outdoor_low", "outdoor_high", "aircon_low", "aircon_high", "aircon_all_indoor", "aircon_none"]
 
 
 def _num(x) -> float:
@@ -168,9 +168,16 @@ def read_services_table(path: pathlib.Path) -> pd.DataFrame:
     missing = [k for k in SERVICE_KEYS if k not in t.index]
     if missing:
         raise SystemExit(f"{path.name}: no row for {missing}")
-    for c in ("outdoor_share", "outdoor_share_low", "outdoor_share_high", "aircon_share"):
+    for c in ("aircon_share_low", "aircon_share_high"):                     # older tables have no air-conditioning range
+        if c not in t.columns:
+            t[c] = t["aircon_share"]
+    for c in ("outdoor_share", "outdoor_share_low", "outdoor_share_high", "aircon_share", "aircon_share_low",
+              "aircon_share_high"):
         if not t[c].between(0, 1).all():
             raise SystemExit(f"{path.name}: {c} must lie between 0 and 1")
+    for v in ("outdoor_share", "aircon_share"):
+        if not ((t[f"{v}_low"] <= t[v]) & (t[v] <= t[f"{v}_high"])).all():
+            raise SystemExit(f"{path.name}: {v} must lie between {v}_low and {v}_high")
     bad = set(t["intensity"]) - set(INTENSITIES)
     if bad:
         raise SystemExit(f"{path.name}: intensity must be one of {INTENSITIES}, found {bad}")
@@ -185,6 +192,10 @@ def case_parameters(svc: pd.DataFrame, case: str) -> tuple[np.ndarray, np.ndarra
         o = svc["outdoor_share_low"].to_numpy(float)
     elif case == "outdoor_high":
         o = svc["outdoor_share_high"].to_numpy(float)
+    elif case == "aircon_low":
+        a = svc["aircon_share_low"].to_numpy(float)
+    elif case == "aircon_high":
+        a = svc["aircon_share_high"].to_numpy(float)
     elif case == "aircon_all_indoor":
         a = np.ones_like(a)
     elif case == "aircon_none":
