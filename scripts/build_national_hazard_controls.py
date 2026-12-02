@@ -13,12 +13,13 @@ weighted sum over provinces, with fixed weights:
 - palay (rice equation): each province's share of national palay production, 2016-2025. This is
   the regional control for total palay averaged with the regions' 2016-2025 palay shares (checked).
 - food (food equation, main): each province's share of national food calories, 2016-2025, from
-  palay, corn, VR and PF. VR and PF in kcal as in the direct approach (FNRI factors). Corn: 3,570
-  kcal/kg, PROVISIONAL (FNRI A001, as in scripts/deliver_food_shocks.py). Palay: PROVISIONAL
-  3,600 kcal/kg of milled rice x 0.63 kg of milled rice per kg of palay (PSA milling recovery
-  rate from January 2025, per a USDA FAS report; 0.654 before) = 2,268 kcal/kg. The 3,600 is a
-  placeholder for raw milled rice with no document behind it; the FNRI value for well-milled rice
-  (A019) is to be confirmed (data/TO_VERIFY.md). The sensitivity to the palay factor is reported.
+  palay, corn, VR and PF, with the FNRI factors of data/agriculture/FNRI_calorie_factors_DEFINE-PH.xlsx
+  (A. Aras, corrected version of 2 Dec 2026). VR and PF in kcal as in the direct approach. Corn: white
+  corn 3,570 kcal/kg (FNRI A001) and yellow corn 3,500 kcal/kg (A002), applied to each province's
+  white and yellow production (nationally 74% yellow, i.e. 3,518 kcal/kg, as in the Excel). Palay:
+  3,560 kcal/kg of well-milled rice (FNRI A019) x 0.63 kg of milled rice per kg of palay (PSA milling
+  recovery rate, press release 2025-88, 19 Mar 2025; 0.654 before) = 2,243 kcal/kg. The sensitivity
+  to the palay factor is reported.
 - population (food equation, check): each province's share of the 2020 population (WorldPop,
   data/population/), INCLUDING Metro Manila, which the agricultural controls leave out (no
   production): its boundary units are added as one unit for the typhoon exposure, and EM-DAT
@@ -64,9 +65,10 @@ POP = ROOT / "data/population/phl_ppp_2020_1km_Aggregated_UNadj.tif"
 NCR = "Metro Manila"
 YEARS = (2016, 2025)
 START, END = pd.Period("1986Q4", "Q"), pd.Period("2025Q4", "Q")
-CORN_KCAL_PER_KG = 3570.0                 # provisional (scripts/deliver_food_shocks.py)
-RICE_KCAL_PER_KG = 3600.0                 # provisional, milled rice; FNRI A019 to confirm
-MILLING_RECOVERY = 0.63                   # PSA, from January 2025 (0.654 before)
+WHITE_CORN_KCAL_PER_KG = 3570.0           # FNRI A001, corn grits, white (FNRI Excel, note 2)
+YELLOW_CORN_KCAL_PER_KG = 3500.0          # FNRI A002, corn grits, yellow
+RICE_KCAL_PER_KG = 3560.0                 # FNRI A019, rice, well-milled
+MILLING_RECOVERY = 0.63                   # PSA press release 2025-88, from January 2025 (0.654 before)
 PALAY_KCAL_PER_KG = RICE_KCAL_PER_KG * MILLING_RECOVERY
 TY = [f"ty_share_{c}" for c in CATEGORIES]
 MEASURES = TY + ["flood_share"]
@@ -94,18 +96,22 @@ def population(prov) -> pd.Series:
 def production_kcal() -> pd.DataFrame:
     """Province (polygon) palay and food calories, 2016-2025 totals."""
     df = read_palay_corn()
-    df = df[(df.level == "province") & df.crop.isin(["Palay", "Corn"]) & df.period.dt.year.between(*YEARS)]
+    df = df[(df.level == "province") & df.crop.isin(["Palay", "White Corn", "Yellow Corn"])
+            & df.period.dt.year.between(*YEARS)]
     pc = df.groupby(["crop", "geo"]).production_t.sum().unstack("crop").fillna(0)
     vp = vr_pf_production(YEARS)
     vp = vp[vp.ecosystem.isin(["vr", "pf"])].groupby("geo").production_t.sum()  # billion kcal
-    out = pd.DataFrame({"palay_t": pc["Palay"], "corn_t": pc["Corn"]}).join(vp.rename("vrpf_bkcal"), how="outer").fillna(0)
+    out = pd.DataFrame({"palay_t": pc["Palay"], "corn_t": pc["White Corn"] + pc["Yellow Corn"],
+                        "corn_bkcal": (pc["White Corn"] * WHITE_CORN_KCAL_PER_KG
+                                       + pc["Yellow Corn"] * YELLOW_CORN_KCAL_PER_KG) * 1e-6})
+    out = out.join(vp.rename("vrpf_bkcal"), how="outer").fillna(0)
     out["region_code"] = assign_region(pd.Series(out.index, index=out.index))
     out["polygon"] = pd.Series(out.index, index=out.index).replace(PSA_TO_POLYGON)
     return out
 
 
 def food_weight(prod: pd.DataFrame, palay_kcal: float) -> pd.Series:
-    kcal = (prod.palay_t * palay_kcal + prod.corn_t * CORN_KCAL_PER_KG) * 1e-6 + prod.vrpf_bkcal
+    kcal = prod.palay_t * palay_kcal * 1e-6 + prod.corn_bkcal + prod.vrpf_bkcal
     w = kcal.groupby(prod.polygon).sum()
     return w / w.sum()
 
@@ -182,8 +188,11 @@ def main():
     checks.append({"check": "EM-DAT events placed in Metro Manila", "value": float(ev.units.apply(lambda u: NCR in u).sum()),
                    "detail": "dropped in the agricultural controls (no production)"})
     # (3) food weights: calorie shares of the crops, and sensitivity to the palay factor
-    kc = {"palay": prod.palay_t.sum() * PALAY_KCAL_PER_KG * 1e-6, "corn": prod.corn_t.sum() * CORN_KCAL_PER_KG * 1e-6,
+    kc = {"palay": prod.palay_t.sum() * PALAY_KCAL_PER_KG * 1e-6, "corn": prod.corn_bkcal.sum(),
           "vr+pf": prod.vrpf_bkcal.sum()}
+    checks.append({"check": "corn: national kcal per kg (white and yellow by province)",
+                   "value": float(prod.corn_bkcal.sum() / prod.corn_t.sum() * 1e6),
+                   "detail": "FNRI Excel (2 Dec 2026): 3,518 with 2021-2023 production"})
     tot = sum(kc.values())
     checks.append({"check": "food weights: calorie shares 2016-2025", "value": np.nan,
                    "detail": ", ".join(f"{k} {100 * v / tot:.0f}%" for k, v in kc.items())})

@@ -5,7 +5,7 @@ Sources (data/agriculture/, PSA OpenSTAT, read by agriculture.psa_openstat):
   province x quarter, 1987Q1-2026Q2;
 - VR and PF: production (t) of the 13 crops of methodology v5 (bananas by variety),
   province x quarter, 2010Q1-2026Q2;
-- calorie factors: fnri_calorie_factors.csv (banana varieties updated 11 Nov 2026);
+- calorie factors: fnri_calorie_factors.csv (banana varieties updated 11 Nov and 2 Dec 2026);
   Alper's workbook FNRI_calorie_factors_VR_PF_v35.xlsx (local, gitignored) for the
   comparison only, made with the v35 factors so that it checks the replication.
 The provincial PSA tables (Vegetables and Root Crops, and Fruit Crops, by region and

@@ -33,7 +33,7 @@ git clone https://github.com/<your-username>/<repo-name>.git
 cd <repo-name>
 ```
 
-## Status (agriculture and electricity, Ginevra) — updated 30 Nov 2026
+## Status (agriculture and electricity, Ginevra) — updated 2 Dec 2026
 
 Delivery: rolling — agriculture ~8 Dec, electricity by **18 Dec 2026** (BSP electricity data promised by 15 Dec). IDs follow the milestone tracker (G = Ginevra, V = Van).
 All results are provisional.
@@ -42,10 +42,10 @@ All results are provisional.
 |---|---|---|---|---|
 | G1, G2 | Inputs; crop panels on the 16 regions; typhoon, flood and geophysical controls | Done (crop calendars: rice from RiceAtlas, corn from GGCMI, for G7) | `data/processed/` | `scripts/build_*.py` |
 | G4 | Direct model, rice (irrigated, rainfed) and corn | Done | `outputs/tables/direct_{rice,corn}_*`, `shocks_{rice,corn}*` | `scripts/estimate_direct.py`, `shocks_direct.py` |
-| G5 | Direct model, vegetables and root crops (VR), perennial fruits (PF) | Done | `outputs/tables/direct_{vr,pf}_*`, `shocks_{vr,pf}*` | same |
+| G5 | Direct model, vegetables and root crops (VR), perennial fruits (PF) | Done; PF re-run 2 Dec with the final FNRI banana edible portions (fruit shock 1997-98 1.57 → 1.62% of a year's production; VR unchanged) | `outputs/tables/direct_{vr,pf}_*`, `shocks_{vr,pf}*` | same |
 | G6 | Validation (episodes; 1997–98 vs FAOSTAT) and food categories for DEFINE-PH | Done | `outputs/delivery/` (see its README), `validation_strict_*`, `faostat_*` | `scripts/validate_strict.py`, `check_faostat_vrpf.py`, `deliver_food_shocks.py` |
 | G7, G8 | Stage 2 (weather → production) and two-stage shocks | Done (provisional): stage 2 on monthly and daily weather, nested model choice (compact boosting, response changing from 2000, water constraint); chain with Van's Stage 1 (40db708, fixed 6-month lag, 27 Nov; 73 draws) for the four paths and the C3S forecast; validation on past episodes; v5 §3.5 rule applied (direct delivered, two-stage in `outputs/delivery/comparison/`); VR/PF tested, not applicable (write-up 7.1–7.8) | `data/processed/stage2_features.csv`, `outputs/stage2_*.md`, `outputs/two_stage_shocks.md`, `outputs/validation_two_stage.md`, `outputs/tables/stage2_*`, `two_stage_*` | `scripts/build_stage2_features.py`, `estimate_stage2.py`, `select_stage2.py`, `chain_two_stage.py`, `validate_two_stage.py`, `check_stage1_scenarios.py`, `src/estimation/stage2.py` |
-| G12 | Total food price response (price note Eqs. 3–4; SOAS asked for it instead of a residual shock) | Van. National typhoon and flood controls for Eq. 3 built for him (24 Nov: palay, food-calorie and population weights) | `data/processed/hazard_national_quarter.csv`, `hazard_national_weights.csv`, `outputs/tables/hazard_national_checks.csv` | `scripts/build_national_hazard_controls.py` |
+| G12 | Total food price response (price note Eqs. 3–4; SOAS asked for it instead of a residual shock) | Van. National typhoon and flood controls for Eq. 3 built for him (24 Nov: palay, food-calorie and population weights; food weights updated 2 Dec with the final FNRI factors, correlation with the old series 0.99999) | `data/processed/hazard_national_quarter.csv`, `hazard_national_weights.csv`, `outputs/tables/hazard_national_checks.csv` | `scripts/build_national_hazard_controls.py` |
 | G3, G9 | Electricity: inputs; demand and price equations | G3 done (public inputs; ERA5 t2m Aug–Nov 2026); Van delivered daily CDD by grid (observed 1950–2025, forecast and four scenarios, 73 draws; dev_Van 40db708, copied to `data/reference/van/40db708/electricity/`). E1 done (30 Nov): Van's files pass all 38 checks; our daily CDD by grid for 1 Aug–14 Nov 2026 (same method, reproduces his Nov–Dec 2025 to the last digit). E2 next (IEMOP, t2m to end Nov, daily grid panel); IEMOP history (BSP) promised by 15 Dec | `data/electricity/` (see its README); IEMOP in `~/data_tmp/electricity/raw/iemop/`; `outputs/electricity_inputs_check.md`, `data/processed/electricity_observed_daily_3grids_2026.csv` | `scripts/download_iemop.py`, `build_ph_holidays.py`, `check_electricity_inputs.py`, `src/electricity/cdd.py` |
 | G10 | Report sections | Agriculture drafted (sections 1–7.8; typhoon-rainfall control in 2.6); electricity to add | `outputs/writeup/agriculture_results.docx` | `scripts/build_writeup.py` |
 
@@ -72,8 +72,10 @@ All results are provisional.
   the central shocks stand and the upper bound is kept (`scripts/check_typhoon_rain.py`, write-up Table 4b).
 - Severe droughts are understated (1997–98 validation and FAOSTAT): direct shocks are lower bounds for
   stress scenarios.
-- Corn calorie factor provisional (FNRI A001, 357 kcal/100 g): no longer used in the delivery; still used
-  in the food-calorie weights of `hazard_national_quarter.csv`. Asked Alper for the FNRI record of dried corn.
+- FNRI calorie factors settled (2 Dec 2026, Alper's corrected Excel `data/agriculture/FNRI_calorie_factors_DEFINE-PH.xlsx`):
+  Lakatan and Latundan edible portions 0.78 and 0.73 (FNRI Food Exchange List) in the PF index; rice 3,560 kcal/kg
+  of milled rice (A019) and corn white 3,570 / yellow 3,500 (A001/A002, by province production; 3,518 nationally) in
+  the food weights of `hazard_national_quarter.csv`. Corn grits stand in for dried corn (Excel note 2, still "to confirm").
 - Food categories: the five food types of the DEFINE-PH equations (Nov 2026): rice, corn, vegetables (VR),
   fruits (PF), each with its own shock, and other food with **no** El Niño shock. The VR + PF combination
   and the two-food-type fallback were dropped (27 Nov).
@@ -110,7 +112,8 @@ Rules: `src/agriculture/regions.py`, `src/agriculture/rebuild.py`.
 |---|---|---|---|
 | `data/agriculture/palay_and_corn_volume.csv`, `palay_and_corn_area.csv` | PSA OpenSTAT tables 2E4EVCP0 (production, t) and 2E4EAHC0 (area harvested, ha), palay by ecosystem and corn by type, province × quarter | release of 29 Jul 2026, 1987Q1–2026Q2 | `build_rice_panel.py`, `build_crop_panel.py`, `hazards/weights.py` |
 | `data/agriculture/psa_veg_root_crops_2010-2026.csv`, `psa_fruit_crops_2010-2026.csv` | PSA OpenSTAT, Vegetables and Root Crops / Fruit Crops: volume of production by region, province and quarter. The source of the VR and PF indices: the province rows are needed to put the NIR provinces back into VI and VII | downloaded 9 Nov 2026, 2010Q1–2026Q2 | `build_crop_panel.py` |
-| `data/agriculture/fnri_calorie_factors.csv` | FNRI PhilFCT, compiled by A. Aras (UNDRR ROAP), 9 Nov 2026 | one row per PSA commodity; banana Lakatan (E011), Latundan (E012), Bungulan (E006) updated 11 Nov 2026, edible portion 0.64 assumed from Cavendish until checked | `build_crop_panel.py` (`agriculture/calories.py`) |
+| `data/agriculture/fnri_calorie_factors.csv` | FNRI PhilFCT, compiled by A. Aras (UNDRR ROAP), 9 Nov 2026 | one row per PSA commodity; banana Lakatan (E011), Latundan (E012), Bungulan (E006) updated 11 Nov 2026; edible portions Lakatan 0.78, Latundan 0.73 (FNRI Food Exchange List), Bungulan 0.64 (Cavendish type), 2 Dec 2026 | `build_crop_panel.py` (`agriculture/calories.py`) |
+| `data/agriculture/FNRI_calorie_factors_DEFINE-PH.xlsx` | Alper Aras, UNDRR ROAP: FNRI calorie factors for the five DEFINE-PH food types (also sent to SOAS) | corrected version, 2 Dec 2026 | source of the csv above; rice and corn factors in `build_national_hazard_controls.py` |
 | `data/agriculture/FNRI_calorie_factors_VR_PF_v35.xlsx` (local, gitignored) | Alper Aras, UNDRR ROAP: calorie factors, shares and quarterly VR/PF indices | v35 | comparison in `build_crop_panel.py` |
 | `data/roni/`, `data/oni/`, `data/dmi/` | NOAA CPC (RONI, ONI; ERSST and OISST) and NOAA PSL (DMI, HadISST) | in the repo since 12 Oct 2026 | `src/climate/indices.py` |
 | ERA5 monthly single levels (local: folder `era5_monthly_dir` in `config/paths.toml`) | Copernicus CDS, `reanalysis-era5-single-levels-monthly-means`, monthly averaged reanalysis, 0.25°, N22 W116 S4 E127.5, 11 variables, 1950–2025 (one `.json` download record per file) | downloaded 28–31 Oct 2026 by `scripts/01_download_era5.py` | `src/climate/era5.py`, `build_weather_monthly.py`, `check_era5.py` |
@@ -199,7 +202,7 @@ python scripts/report_panel.py
 
 - ERA5 (CC-BY 4.0): Contains modified Copernicus Climate Change Service information [2026].
   Neither the European Commission nor ECMWF is responsible for any use of this information.
-- Calorie factors: FNRI PhilFCT, compiled by A. Aras (UNDRR ROAP), 9 Nov 2026.
+- Calorie factors: FNRI PhilFCT, compiled by A. Aras (UNDRR ROAP), 9 Nov 2026; corrected Excel of 2 Dec 2026 (FNRI Food Exchange List for banana edible portions). Palay milling recovery rate: PSA press release 2025-88 (19 Mar 2025).
 - Volcanoes: Global Volcanism Program, 2026. [Database] Volcanoes of the World (v. 5.4.0;
   7 Aug 2026). Distributed by Smithsonian Institution, compiled by Venzke, E.
   https://doi.org/10.5479/si.GVP.VOTW5-2026.5.4 (the eruption list was generated on

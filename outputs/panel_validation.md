@@ -199,11 +199,11 @@ VI and VII around the NIR change (annual):
 | palay | PHILIPPINES | 19,960,170.2 | 19,756,513.4 | 20,059,562.0 | 19,087,135.4 | 19,674,390.0 | -4.8 |
 | palay | R06 | 2,356,902.4 | 2,321,593.7 | 2,263,158.3 | 1,891,368.1 | 1,910,916.4 | -16.4 |
 | palay | R07 | 289,502.0 | 242,394.6 | 293,073.4 | 316,573.6 | 347,068.1 | 8.0 |
-| pf | Negros Occidental | 65.7 | 65.4 | 70.0 | 69.5 | 68.1 | -0.7 |
-| pf | Negros Or. + Siquijor | 79.3 | 64.3 | 103.9 | 77.2 | 75.9 | -25.7 |
-| pf | PHILIPPINES | 7,373.3 | 7,325.7 | 7,368.7 | 7,128.3 | 7,034.4 | -3.3 |
-| pf | R06 | 236.5 | 233.9 | 239.9 | 239.4 | 244.5 | -0.2 |
-| pf | R07 | 180.8 | 141.2 | 189.1 | 165.1 | 166.8 | -12.7 |
+| pf | Negros Occidental | 67.3 | 67.0 | 71.7 | 71.2 | 69.7 | -0.7 |
+| pf | Negros Or. + Siquijor | 82.4 | 66.4 | 107.1 | 79.5 | 78.1 | -25.8 |
+| pf | PHILIPPINES | 7,600.1 | 7,552.0 | 7,591.8 | 7,340.0 | 7,250.0 | -3.3 |
+| pf | R06 | 245.0 | 242.2 | 248.2 | 247.4 | 252.6 | -0.3 |
+| pf | R07 | 188.0 | 146.6 | 195.9 | 171.2 | 173.1 | -12.6 |
 | vr | Negros Occidental | 53.7 | 53.3 | 53.2 | 53.2 | 52.8 | 0.1 |
 | vr | Negros Or. + Siquijor | 39.9 | 38.3 | 40.2 | 33.2 | 30.6 | -17.4 |
 | vr | PHILIPPINES | 3,850.2 | 3,882.8 | 3,834.6 | 3,600.4 | 3,508.2 | -6.1 |
@@ -244,31 +244,61 @@ Replication check against sheet 'Quarterly indices' of FNRI_calorie_factors_VR_P
 | R12 | vr | 0.000 | 10.487 | 10.248 |
 | R12 | vr_noroot | 0.000 | 0.190 | 14.074 |
 
-**Banana factors updated (11 Nov 2026).** The indices in the panel use FNRI E011 (Lakatan, 126 kcal/100 g), E012 (Latundan, 105) and E006 (Bungulan, 106), with the Cavendish edible portion (0.64) assumed until checked; Banana Others keeps the Cavendish values. Effect on PF against the v35 factors (mean % change in energy, largest index change in points):
+**Banana factors updated (11 Nov and 2 Dec 2026).** The indices in the panel use FNRI E011 (Lakatan, 126 kcal/100 g, edible portion 0.78), E012 (Latundan, 105, 0.73), edible portions from the FNRI Food Exchange List, and E006 (Bungulan, 106, with the Cavendish edible portion 0.64, as a Cavendish type); Banana Others keeps the Cavendish values. Effect on PF against the v35 factors (mean % change in energy, largest index change in points):
 
 | unit | series | mean_energy_change_pct | max_abs_index_diff_pts |
 |---|---|---|---|
-| BARMM | pf | 5.08 | 1.34 |
+| BARMM | pf | 11.87 | 2.90 |
 | BARMM | pf_nobanana | 0.00 | 0.00 |
-| BARMM | pf_nocavendish | 7.46 | 2.98 |
-| CAR | pf | 3.30 | 3.79 |
+| BARMM | pf_nocavendish | 17.41 | 6.01 |
+| CAR | pf | 9.39 | 9.94 |
 | CAR | pf_nobanana | 0.00 | 0.00 |
-| CAR | pf_nocavendish | 3.31 | 3.79 |
-| PH | pf | 1.92 | 0.36 |
+| CAR | pf_nocavendish | 9.39 | 9.94 |
+| MIMAROPA | pf | 8.72 | 9.37 |
+| MIMAROPA | pf_nobanana | 0.00 | 0.00 |
+| MIMAROPA | pf_nocavendish | 8.73 | 9.37 |
+| PH | pf | 5.02 | 0.88 |
 | PH | pf_nobanana | 0.00 | 0.00 |
-| PH | pf_nocavendish | 3.40 | 0.86 |
-| R03 | pf | 3.20 | 2.06 |
+| PH | pf_nocavendish | 8.88 | 2.12 |
+| R01 | pf | 3.33 | 4.43 |
+| R01 | pf_nobanana | 0.00 | 0.00 |
+| R01 | pf_nocavendish | 3.33 | 4.43 |
+| R02 | pf | 6.96 | 1.62 |
+| R02 | pf_nobanana | 0.00 | 0.00 |
+| R02 | pf_nocavendish | 6.98 | 1.64 |
+| R03 | pf | 8.69 | 4.98 |
 | R03 | pf_nobanana | 0.00 | 0.00 |
-| R03 | pf_nocavendish | 3.20 | 2.06 |
-| R09 | pf | 4.38 | 2.64 |
+| R03 | pf_nocavendish | 8.69 | 4.98 |
+| R04A | pf | 4.59 | 4.74 |
+| R04A | pf_nobanana | 0.00 | 0.00 |
+| R04A | pf_nocavendish | 4.62 | 4.78 |
+| R06 | pf | 5.11 | 2.10 |
+| R06 | pf_nobanana | 0.00 | 0.00 |
+| R06 | pf_nocavendish | 5.16 | 2.13 |
+| R06+R07 | pf | 5.30 | 2.72 |
+| R06+R07 | pf_nobanana | 0.00 | 0.00 |
+| R06+R07 | pf_nocavendish | 5.34 | 2.73 |
+| R07 | pf | 5.63 | 4.36 |
+| R07 | pf_nobanana | 0.00 | 0.00 |
+| R07 | pf_nocavendish | 5.65 | 4.38 |
+| R08 | pf | 4.22 | 2.09 |
+| R08 | pf_nobanana | 0.00 | 0.00 |
+| R08 | pf_nocavendish | 4.22 | 2.09 |
+| R09 | pf | 11.29 | 6.59 |
 | R09 | pf_nobanana | 0.00 | 0.00 |
-| R09 | pf_nocavendish | 4.38 | 2.64 |
-| R11 | pf | 1.36 | 0.55 |
+| R09 | pf_nocavendish | 11.30 | 6.59 |
+| R10 | pf | 3.91 | 0.99 |
+| R10 | pf_nobanana | 0.00 | 0.00 |
+| R10 | pf_nocavendish | 7.46 | 2.04 |
+| R11 | pf | 3.35 | 1.44 |
 | R11 | pf_nobanana | 0.00 | 0.00 |
-| R11 | pf_nocavendish | 5.48 | 0.61 |
-| R12 | pf | 2.78 | 0.99 |
+| R11 | pf_nocavendish | 13.48 | 1.78 |
+| R12 | pf | 6.72 | 2.23 |
 | R12 | pf_nobanana | 0.00 | 0.00 |
-| R12 | pf_nocavendish | 4.22 | 1.16 |
+| R12 | pf_nocavendish | 10.20 | 2.48 |
+| R13 | pf | 6.57 | 3.17 |
+| R13 | pf_nobanana | 0.00 | 0.00 |
+| R13 | pf_nocavendish | 9.08 | 2.44 |
 
 ## 8. Weather (ERA5 monthly)
 

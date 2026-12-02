@@ -152,10 +152,10 @@ def main():
       "Largest absolute index difference (points), by window:\n")
     diff = piv[~piv.unit.isin(same)]
     w(md(diff, "{:.3f}"))
-    w("\n**Banana factors updated (11 Nov 2026).** The indices in the panel use FNRI E011 "
-      "(Lakatan, 126 kcal/100 g), E012 (Latundan, 105) and E006 (Bungulan, 106), with the "
-      "Cavendish edible portion (0.64) assumed until checked; Banana Others keeps the "
-      "Cavendish values. Effect on PF against the v35 factors (mean % change in energy, "
+    w("\n**Banana factors updated (11 Nov and 2 Dec 2026).** The indices in the panel use FNRI E011 "
+      "(Lakatan, 126 kcal/100 g, edible portion 0.78), E012 (Latundan, 105, 0.73), edible portions "
+      "from the FNRI Food Exchange List, and E006 (Bungulan, 106, with the Cavendish edible portion "
+      "0.64, as a Cavendish type); Banana Others keeps the Cavendish values. Effect on PF against the v35 factors (mean % change in energy, "
       "largest index change in points):\n")
     up = t["banana_factor_update"]
     w(md(up[up.unit.isin(["PH"] + list(up.unit[up.mean_energy_change_pct.abs() > 3]))], "{:.2f}"))

@@ -6,10 +6,10 @@ Built by `scripts/compare_direct_v5_rice.py --crop pf --set dmi`. With and witho
 
 | ecosystem | model | spec | k | ic_minus_base | theta_R | theta_D | El Nino effect | t |
 |---|---|---|---|---|---|---|---|---|
-| pf | ols | recommended_vrpf | 124 | 0.000 | 0.050 | 0.050 | -0.012 | -1.371 |
-| pf | ols | recommended_vrpf_no_dmi | 123 | -6.378 | 0.050 |  | -0.010 | -1.255 |
-| pf | ppml | recommended_vrpf | 124 | 0.000 | 0.600 | 0.950 | -0.012 | -3.271 |
-| pf | ppml | recommended_vrpf_no_dmi | 123 | -4.533 | 0.250 |  | -0.009 | -2.603 |
+| pf | ols | recommended_vrpf | 124 | 0.000 | 0.050 | 0.050 | -0.012 | -1.349 |
+| pf | ols | recommended_vrpf_no_dmi | 123 | -6.454 | 0.050 |  | -0.010 | -1.255 |
+| pf | ppml | recommended_vrpf | 124 | 0.000 | 0.600 | 0.950 | -0.013 | -3.302 |
+| pf | ppml | recommended_vrpf_no_dmi | 123 | -4.629 | 0.250 |  | -0.010 | -2.655 |
 
 ## Leave-one-episode-out validation (Poisson)
 

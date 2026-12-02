@@ -1,7 +1,7 @@
 ecosystem,model,index,harvest_season,period,est,se,t,pct_effect_of_+1,spec,spec_note,status
-pf,ppml,RONI,all,all,-0.0094,0.0036,-2.6031,-0.9327,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
-pf,ols,RONI,all,all,-0.0096,0.0077,-1.2551,-0.9577,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
+pf,ppml,RONI,all,all,-0.0097,0.0036,-2.6551,-0.9616,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
+pf,ols,RONI,all,all,-0.0097,0.0077,-1.2546,-0.9662,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
 pf_nobanana,ppml,RONI,all,all,0.008,0.0044,1.8471,0.8078,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
 pf_nobanana,ols,RONI,all,all,0.0117,0.0105,1.1126,1.172,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
-pf_nocavendish,ppml,RONI,all,all,-0.0119,0.0045,-2.6585,-1.1835,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
-pf_nocavendish,ols,RONI,all,all,-0.0113,0.008,-1.4159,-1.1277,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
+pf_nocavendish,ppml,RONI,all,all,-0.0121,0.0046,-2.647,-1.2004,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional
+pf_nocavendish,ols,RONI,all,all,-0.0114,0.0081,-1.4075,-1.1319,recommended_vrpf,"recommended; differs from methodology v5 (spline trends, change log B2; one national effect); RONI only",provisional

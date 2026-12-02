@@ -9,8 +9,9 @@ share of the region's energy in 2021-2023.
 
 Factors: data/agriculture/fnri_calorie_factors.csv (FNRI PhilFCT, compiled by A. Aras,
 UNDRR ROAP, 9 Nov 2026; banana Lakatan E011, Latundan E012 and Bungulan E006 updated
-11 Nov 2026, edible portion 0.64 assumed from Cavendish until checked), one row per PSA
-commodity. version="v35" reproduces the factors of Alper's workbook v35, in which those
+11 Nov 2026; edible portions of Lakatan 0.78 and Latundan 0.73 from the FNRI Food Exchange
+List, Bungulan 0.64 as a Cavendish type, per data/agriculture/FNRI_calorie_factors_DEFINE-PH.xlsx
+of 2 Dec 2026), one row per PSA commodity. version="v35" reproduces the factors of Alper's workbook v35, in which those
 three varieties had the Cavendish values (used only to check that we reproduce it).
 kcal per kg as produced is recomputed here as kcal_per_100g_edible x 10 x edible_portion
 and checked against the file's own column.

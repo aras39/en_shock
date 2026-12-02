@@ -1407,7 +1407,8 @@ def main():
     doc.add_heading("5. Vegetables and root crops (VR) and perennial fruits (PF)", level=1)
     status(doc, "done; the recommended specification was agreed with Alper on 27 November 2026")
     para(doc, "VR and PF are the calorie-weighted production indices of methodology v5 (FNRI factors, "
-              "fixed 2021–2023 calorie shares; banana varieties updated 11 November 2026), rebuilt on "
+              "fixed 2021–2023 calorie shares; banana varieties updated 11 November 2026, edible portions of "
+              "Lakatan and Latundan from the FNRI Food Exchange List on 2 December 2026), rebuilt on "
               "the 16 regions from 2010Q1 to 2025Q4. The estimated outcome is the calorie energy of "
               "the index's crops, so the effects are proportional changes of the index. Both indices are "
               "concentrated: root crops (cassava and sweet potato) dominate VR in kcal, with BARMM and "
