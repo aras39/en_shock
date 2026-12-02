@@ -570,7 +570,8 @@ def vrpf_total(crop, series, path, col="total_loss_pct_of_annual"):
 DELIVERY = ROOT / "outputs/delivery"
 CATEGORY = {"rice": "Rice", "corn": "Corn", "vegetables": "Vegetables (VR)", "fruits": "Fruits (PF)",
             "other_food": "Other food (no El Niño shock, v5)",
-            "rice_sensitivity_no_luzon2015": "Rice, without the Luzon typhoon quarters (upper bound)"}
+            "rice_sensitivity_no_luzon2015": "Rice, without the Luzon typhoon quarters (upper bound)",
+            "corn_gross_timing_adjusted": "Corn, gross effect (timing-adjusted; runs with the supply response on)"}
 
 
 def delivery_totals():
@@ -584,6 +585,16 @@ def delivery_totals():
             r[pth] = f"{x.loc[pth, 'total_loss_pct_of_annual']:.1f} ({x.loc[pth, 'p05']:.1f} to {x.loc[pth, 'p95']:.1f})"
         rows.append(r)
     return pd.DataFrame(rows)
+
+
+def gross_total(cat, pth="1997-98"):
+    t = pd.read_csv(DELIVERY / "food_shocks_episode_totals.csv")
+    return f"{t[(t.category == cat) & (t.path == pth)].total_loss_pct_of_annual.iloc[0]:.1f}"
+
+
+def lossonly_corn(pth="1997-98"):
+    d = pd.read_csv(DELIVERY / "food_shocks_define_ph.csv")
+    return d[(d.category == "corn") & (d.path == pth)].S_D.clip(lower=0).sum() / 4 * 100
 
 
 def quarterly_vrpf(crop):
@@ -1207,7 +1218,7 @@ def main():
               fmt={"Before 2000 (%)": "{:.1f}", "From 2000 (%)": "{:.1f}", "t of the change": "{:.1f}",
                    "Fit gain from the change": "{:.0f}"})
     doc.add_heading("2.7 Changes to methodology v5", level=2)
-    status(doc, "agreed with Alper on 27 November 2026, except where marked; to be written into v5 as "
+    status(doc, "agreed with Alper on 27 November and 2 December 2026 (first list); to be written into v5 as "
                 "tracked changes")
     bullets(doc, [
         ("Eq. 4: ", "separate total effects for El Niño (RONI+) and La Niña (RONI−), same timing."),
@@ -1226,11 +1237,26 @@ def main():
          "corn, vegetables (VR), fruits (PF) and other food (no shock); VR and PF are no longer combined "
          "(section 6)."),
         ("Section 3.3.3 (stage 1): ", "one fixed lag set, the target month and the six months before, for "
-         "every variable and month (Van, 27 November 2026; section 7.2). Proposed, to be agreed with Alper."),
-        ("Section 3.5: ", "state that, with lags from one quarter, the first quarter of a path has "
-         "no shock."),
-        ("Additions: ", "the rule for the Eight Cluster Areas, the rule for PSA measurement breaks, "
-         "and the exact definitions of the controls."),
+         "every variable and month (Van, 27 November 2026; section 7.2). Agreed with Alper on 2 December 2026, "
+         "with the month-by-month choice kept as a sensitivity."),
+        ("Forecast path (section 7.7): ", "starts at the El Niño onset (2026Q2), the La Niña before it left "
+         "out (agreed with Alper, 2 December 2026)."),
+        ("Net and gross effects (section 6): ", "net effects are the main shocks; for corn a timing-adjusted "
+         "gross series for runs with the supply response on (agreed with Alper, 2 December 2026)."),
+    ])
+    para(doc, "Done and documented here, awaiting Alper's confirmation (not in v5 until confirmed):")
+    bullets(doc, [
+        ("Stage 2 as implemented (v5 Sections 3.4–3.5): ", "the features, the models compared, compact "
+         "boosting with the response changing from 2000 and the water constraint, and the chain "
+         "(sections 7.3–7.6); the two-stage approach does not apply to VR and PF (section 7.8)."),
+        ("Reliability flag (Section 3.4): ", "applied to the stage 2 window features, with the share of "
+         "production where simulated weather goes beyond the observed range (sections 7.2 and 7.4)."),
+        ("Section 3.5, how the shocks are computed: ", "the paths, the scaling for DEFINE-PH, and that, with "
+         "lags from one quarter, the first quarter of a path has no shock (sections 2.4 and 6)."),
+        ("Data rules: ", "the Eight Cluster Areas (output added back to Region XII), PSA measurement breaks "
+         "handled in the estimation and never by editing the data (Negros corn, section 3), the provincial "
+         "PSA tables as the source of the VR and PF indices, and the exact definitions of the typhoon, flood, "
+         "earthquake and eruption controls (section 1)."),
     ])
 
     doc.add_heading("3. Corn", level=1)
@@ -1559,6 +1585,18 @@ def main():
             ("Rice carries an upper bound. ", "The file also contains the rice shock estimated without "
              "the Luzon typhoon quarters of late 2015 (section 2.6), labelled as such; Alper asked to keep "
              "it, since the smaller rice effect from 2000 rests largely on those quarters."),
+            ("Net and gross effects (agreed with Alper, 2 December 2026). ", "The main shocks are net effects "
+             "(they include the gains seen after past El Niños) and are meant for runs with DEFINE-PH's supply "
+             "response switched off during the path. For rice, vegetables and fruits the gross effect is the "
+             "same, so they have one series each. For corn, the gross effect for runs with the supply response "
+             "on is a timing-adjusted series: every loss is counted; the gain in the quarter right after a loss "
+             "quarter is kept, up to the size of that loss, because it is the harvest that moved to the next "
+             "quarter (1998Q3), not a recovery; the recovery gains after the episode and the gains before it "
+             "are dropped (same rule on each bootstrap draw). Over 1997–98 it gives "
+             f"{gross_total('corn_gross_timing_adjusted')}% of a year's corn production, between the net shock "
+             f"({gross_total('corn')}%) and the loss-only path ({lossonly_corn():.1f}%), which counts the delayed "
+             "harvest as a loss; the two-stage total (section 7.6), which under-predicts past episodes, is a "
+             "lower check. Both ends of the earlier range are kept as checks."),
             ("Earlier versions ", "combined VR and PF into one vegetables-and-fruits shock with calorie "
              "weights and prepared a fallback for a model with only two food types (corn, VR and PF for "
              "all food except rice). With five food types neither is needed, and both were dropped."),
@@ -1721,10 +1759,20 @@ def main():
               "after, because the lag was chosen for each target month separately and the June and July "
               "models used only recent RONI, which is zero once the episode has ended. In the 27 November "
               "version (40db708) Van uses one lag set for every variable and month, the target month and "
-              "the six months before (proposed change B6 to v5 Section 3.3.3). The gap is gone (1 of 24 "
+              "the six months before (change B6 to v5 Section 3.3.3, agreed with Alper on 2 December 2026, with the "
+              "month-by-month choice as a sensitivity). The gap is gone (1 of 24 "
               "post-episode months at zero, against 8), the effect fades smoothly (0.62, 0.43, 0.18 and "
               "0.17 °C from May to August 1998), and the overall skill is unchanged (nested correlation "
               "0.349 before, 0.348 after); the cost is a little dry-season soil-moisture skill (about 0.04).")
+    para(doc, "Two checks Alper asked for (2 December 2026). Dry-season soil moisture: in 1997–98 the two "
+              "versions give the same two-stage dry-season rice loss; in 2015–16 and 2023–24 the fixed lags make "
+              "the April drying about a fifth weaker, and the two-stage loss in the dry-season harvest quarters "
+              "is lower by under one point of the quarter's production (2016Q2: 8.4% against 9.1%); out of "
+              "sample both versions under-predict March–April soil-moisture anomalies by about 15% "
+              "(scripts/check_b6_soil_moisture.py). This touches the two-stage check only. One-sided test (Van): "
+              "it is applied to the correlation between hindcast and observed weather, not to the direction of "
+              "the El Niño effect, so region-months where El Niño brings more rain (16, mostly July) are kept "
+              "and reproduced; the region-months it drops show no ENSO signal in the observations.")
     figure(doc, FIG / "stage1_scenarios_effects.png", 16.0,
            "Figure 5. Van's stage 1 on the scenario paths: national effect on the weather by month "
            "(scenario − neutral, palay-weighted); band: 10th–90th percentiles of the draws (RONI model).")
@@ -2023,8 +2071,8 @@ def main():
          "harvests (30% and 38% in 1998Q1–Q2) and then negative (production above the neutral path in "
          "1998Q3–Q4, the recovery seen in the data); the two-stage shock is smaller at the peak (9% and 21%) "
          "and never turns into a gain, since it only measures what the weather in the growing window does. "
-         "The two-stage shock is therefore closer to the gross loss before recovery that SOAS asked for "
-         "(their comments of November 2026). For rice the two-stage approach puts more of the loss into the "
+         "For the gross loss before recovery that SOAS asked for (their comments of November 2026), Alper "
+         "chose a timing-adjusted direct corn series instead (section 6). For rice the two-stage approach puts more of the loss into the "
          "wet-season harvest after the episode (1998Q3: 8% against 2%)."),
         ("Sensitivities: ", "with the change from 2005 or 2010 the totals move by about a point or less; with "
          "no change (the 1990s response kept) rice rises by about a point, a natural stress case. The full "
@@ -2126,9 +2174,9 @@ def main():
     para(doc, "The rule is applied to the totals, not quarter by quarter. For rice the two approaches agree in "
               "almost every quarter; for corn they distribute the loss differently (the direct shock is a large "
               "dry-season loss followed by recovery gains, the two-stage one a smaller peak with no gains), so "
-              "a quarter-by-quarter rule would splice two different paths. The two-stage path is closer to the "
-              "gross loss before recovery that SOAS asked for, and could be used for that run if agreed with "
-              "Alper. Agreement on the totals also bears on the rice caveat of section 2.6: the two-stage "
+              "a quarter-by-quarter rule would splice two different paths. For the gross loss before recovery "
+              "that SOAS asked for, Alper chose a timing-adjusted direct corn series (section 6, 2 December "
+              "2026); the two-stage path is kept as a check. Agreement on the totals also bears on the rice caveat of section 2.6: the two-stage "
               "approach treats the typhoon rain of late 2015 as weather rather than through RONI and gives "
               "practically the same rice totals, so it does not support a large understatement of the direct "
               "rice shocks.")
@@ -2139,9 +2187,11 @@ def main():
               "September 2026, then the median of the C3S members, a linear decay to zero by July 2027 and zero "
               "to June 2028; data/processed/c3s_path_2026-11.csv). In quarterly means RONI peaks at 2.8 in 2026Q4, "
               "above the highest value in the data since 1950 (2.25 in 1997Q4); the C3S members range from about "
-              "2.7 to 3.7 at the monthly peak (10th–90th percentiles). The direct path starts in 2025Q3, so that "
-              "the observed 2025–26 La Niña enters the lags; its first quarters therefore show small gains from "
-              "that La Niña, not the El Niño. The two-stage run uses Van's forecast simulation (73 draws), which "
+              "2.7 to 3.7 at the monthly peak (10th–90th percentiles). The direct path starts at the El Niño onset, "
+              "2026Q2 (the first positive quarter; agreed with Alper on 2 December 2026): the 2025–26 La Niña "
+              "before it belongs to the baseline, so it is left out of the path and of the lags (until then the "
+              "path started in 2025Q3, and its first quarters showed small gains from that La Niña, which "
+              "offset part of the El Niño losses). The two-stage run uses Van's forecast simulation (73 draws), which "
               "starts in January 2026, so its first harvest quarters are 2026Q3 for rice and 2026Q2 for corn.")
     dl = pd.read_csv(ROOT / "outputs/delivery/food_shocks_episode_totals.csv")
     fc = dl[dl.path == "C3S forecast (Nov 2026)"].set_index("category")

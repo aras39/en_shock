@@ -95,18 +95,20 @@ WORKERS = 8
 
 FORECAST = "C3S forecast (Nov 2026)"
 FORECAST_FILE = ROOT / "data/processed/c3s_path_2026-11.csv"
+FORECAST_START = "2026Q2"  # El Nino onset; 2025Q3 until 2 Dec 2026
 
 
 def forecast_path():
     """The C3S path of Van's Stage 1 (dev_Van f6ddf65, outputs/shared/path.csv, copied to
     data/processed/c3s_path_2026-11.csv): monthly RONI observed to Sep 2026 (with the lead-in from
     Jul 2025), then the median of the C3S members, a linear decay to zero by Jul 2027 and zero to Jun
-    2028; quarterly means. From 2025Q3, so that the observed 2025-26 La Nina enters the lags; to
-    2027Q2, the last non-zero quarter (the shocks continue for the K quarters after it). RONI only
+    2028; quarterly means. From 2026Q2, the El Nino onset (first positive quarter; Alper, 2 Dec 2026:
+    the 2025-26 La Nina before it belongs to the baseline, so its quarters are left out of the path
+    and of the lags, which are zero outside the path); to 2027Q2, the last non-zero quarter (the shocks continue for the K quarters after it). RONI only
     (the DMI of the path is not used: RONI-only specification)."""
     f = pd.read_csv(FORECAST_FILE)
     q = f.assign(q=pd.PeriodIndex(pd.to_datetime(f.date), freq="Q")).groupby("q").roni.mean()
-    q = q.loc[:pd.Period("2027Q2", "Q")]
+    q = q.loc[pd.Period(FORECAST_START, "Q"):pd.Period("2027Q2", "Q")]
     return pd.DataFrame({"roni": q, "dmi": 0.0})
 
 

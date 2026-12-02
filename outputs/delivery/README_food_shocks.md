@@ -26,9 +26,10 @@ every path, for rice and corn (e.g. 1997–98: rice two-stage 6.2% against direc
 so only the direct estimate is delivered; the two-stage shocks are in `comparison/`. The two
 approaches distribute the loss differently over the quarters: the direct corn shock is a large dry-season
 loss followed by gains (the recovery seen after past El Niños), while the two-stage shock has a smaller
-peak and no gains, since it only measures the effect of the weather in the growing window. The two-stage
-path is therefore closer to the gross loss before recovery that SOAS asked for (their November 2026
-comments); it could be used for that run if agreed with Alper. The rule is not applied quarter by quarter, which would splice
+peak and no gains, since it only measures the effect of the weather in the growing window. For the gross
+loss before recovery that SOAS asked for (their November 2026 comments), Alper chose a timing-adjusted
+corn series (2 Dec 2026; see "Net and gross effects" below); the two-stage path, which under-predicts
+past episodes, is kept as a check. The rule is not applied quarter by quarter, which would splice
 the two paths.
 
 ## Paths
@@ -38,9 +39,10 @@ current episode (`C3S forecast (Nov 2026)`).
 
 The forecast path is the one of Van's Stage 1 (dev_Van f6ddf65): RONI observed to September 2026, then
 the median of the C3S members, a linear decay to zero by July 2027, and zero to June 2028
-(`data/processed/c3s_path_2026-11.csv`, quarterly means). It starts in 2025Q3, so that the observed
-2025–26 La Niña enters the lags: the first quarters show the end of that La Niña (small negative or
-positive values), not the El Niño. Two cautions:
+(`data/processed/c3s_path_2026-11.csv`, quarterly means). It starts at the El Niño onset,
+2026Q2 (the first positive quarter): the 2025–26 La Niña before it belongs to the baseline, so it is left
+out of the path and of the lags (agreed with Alper, 2 Dec 2026; until then the path started in 2025Q3 and
+its first quarters showed small La Niña gains). Two cautions:
 - The forecast peak (quarterly RONI 2.8 in 2026Q4) is above anything in the data (2.25 in 1997Q4).
   The direct model is linear in RONI, so it extrapolates the response of past episodes; the true loss
   of an episode this strong could be larger (losses accelerate in severe droughts) or smaller.
@@ -60,6 +62,18 @@ The five food types of the DEFINE-PH equations (November 2026, Section 4.1), one
 
 Upper bound for rice: `rice_sensitivity_no_luzon2015`, rice estimated without the Luzon typhoon
 quarters of late 2015 (write-up section 2.6).
+
+## Net and gross effects (agreed with Alper, 2 Dec 2026)
+The main shocks are **net** effects: they include the gains seen after past El Niños, and are meant for
+runs with DEFINE-PH's supply response switched off during the path. For rice, vegetables and fruits the
+gross effect (before recovery) is the same as the net one, so there is one series each. For corn, the
+gross effect for runs with the supply response on is `corn_gross_timing_adjusted`: every loss is
+counted; the gain in the quarter right after a loss quarter is kept, up to the size of that loss,
+because it is the harvest that moved to the next quarter (e.g. 1998Q3), not a recovery; the recovery
+gains after the episode and the gains before it are dropped. Same rule on each bootstrap draw for the
+range. Over 1997–98 it gives 11.8% of a year's corn production (6.5 to 18.3), between the net corn shock
+(9.1%) and the loss-only path (all gains dropped, 16.6%), which counts the delayed harvest as a
+loss; the two-stage corn total (two-stage 9.2% against direct 9.1% (-5.6 to 16.6)) is a lower check.
 
 ## For the DEFINE-PH runs (v5 Section 3.5)
 - **Today's climate.** The shocks are the El Niño effect under today's climate: the trends in the

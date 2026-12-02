@@ -1,0 +1,58 @@
+== A. El Nino effect on root-zone soil moisture (scenario - neutral, mean over draws), rice-weighted (palay), m3/m3
+version        40db708  f6ddf65  ratio new/old
+episode month                                 
+1997-98 02     -0.0409  -0.0366           1.12
+        03     -0.0465  -0.0438           1.06
+        04     -0.0448  -0.0505           0.89
+        05     -0.0476  -0.0476           1.00
+2015-16 02     -0.0387  -0.0373           1.04
+        03     -0.0439  -0.0430           1.02
+        04     -0.0409  -0.0507           0.81
+        05     -0.0461  -0.0461           1.00
+2023-24 02     -0.0175  -0.0240           0.73
+        03     -0.0207  -0.0275           0.75
+        04     -0.0262  -0.0268           0.98
+        05     -0.0300  -0.0300           1.00
+rainfed-weighted:
+version        40db708  f6ddf65
+episode month                  
+1997-98 02     -0.0473  -0.0445
+        03     -0.0554  -0.0545
+        04     -0.0543  -0.0592
+        05     -0.0539  -0.0539
+2015-16 02     -0.0448  -0.0451
+        03     -0.0522  -0.0538
+        04     -0.0496  -0.0595
+        05     -0.0523  -0.0523
+2023-24 02     -0.0203  -0.0273
+        03     -0.0246  -0.0334
+        04     -0.0318  -0.0314
+        05     -0.0340  -0.0340
+
+== B. Out-of-sample (nested) prediction vs observed, SM_RZ anomaly vs monthly 1991-2020 mean, rice-weighted, Mar-Apr
+f6ddf65 Mar-Apr national: corr 0.757, slope obs on pred 0.89, sd pred/sd obs 0.85
+40db708 Mar-Apr national: corr 0.713, slope obs on pred 0.84, sd pred/sd obs 0.85
+        observed         predicted        
+version  40db708 f6ddf65   40db708 f6ddf65
+year                                      
+1983     -0.0407 -0.0407   -0.0601 -0.0601
+1992     -0.0448 -0.0448   -0.0472 -0.0461
+1998     -0.0564 -0.0564   -0.0477 -0.0455
+2010     -0.0326 -0.0326   -0.0145 -0.0290
+2016     -0.0349 -0.0349   -0.0309 -0.0338
+2024     -0.0461 -0.0461   -0.0130 -0.0168
+
+== C. Two-stage rice losses (main variant), share of quarter lost x100, dry-season harvest quarters
+crops: ['corn', 'palay']
+palay 1997-98
+scenario_q            1997Q2  1998Q1  1998Q2  1999Q1
+old (month-by-month)    -0.1     6.7     9.5     0.0
+new (fixed lags)         0.1     6.8     9.4     0.1
+palay 2015-16
+scenario_q            2015Q2  2016Q1  2016Q2  2017Q1
+old (month-by-month)    -0.2     6.3     9.1     0.0
+new (fixed lags)         0.2     6.3     8.4     0.1
+palay 2023-24
+scenario_q            2024Q1  2024Q2  2025Q1
+old (month-by-month)     3.6     5.1     0.0
+new (fixed lags)         2.8     4.4     0.0
