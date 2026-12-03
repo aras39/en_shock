@@ -1,0 +1,31 @@
+path,crop,version,two_stage_total_pct,direct_total_pct,direct_p05,direct_p95,quarters,above_direct_p95
+1997-98,rice,as delivered,6.168,5.719,-0.338,13.674,1997Q2-1999Q1,False
+1997-98,corn,as delivered,9.183,9.062,-5.598,16.559,1997Q2-1999Q1,False
+1997-98,rice,rain neutralised,6.163,5.719,-0.338,13.674,1997Q2-1999Q1,False
+1997-98,corn,rain neutralised,9.172,9.062,-5.598,16.559,1997Q2-1999Q1,False
+1997-98,rice,all water neutralised,6.088,5.719,-0.338,13.674,1997Q2-1999Q1,False
+1997-98,corn,all water neutralised,9.13,9.062,-5.598,16.559,1997Q2-1999Q1,False
+2015-16,rice,as delivered,5.746,5.41,-0.289,12.858,2015Q2-2017Q1,False
+2015-16,corn,as delivered,8.833,8.395,-5.576,15.87,2015Q2-2017Q1,False
+2015-16,rice,rain neutralised,5.745,5.41,-0.289,12.858,2015Q2-2017Q1,False
+2015-16,corn,rain neutralised,8.846,8.395,-5.576,15.87,2015Q2-2017Q1,False
+2015-16,rice,all water neutralised,5.679,5.41,-0.289,12.858,2015Q2-2017Q1,False
+2015-16,corn,all water neutralised,8.809,8.395,-5.576,15.87,2015Q2-2017Q1,False
+2023-24,rice,as delivered,2.752,2.918,0.599,5.697,2023Q3-2025Q1,False
+2023-24,corn,as delivered,4.58,5.192,1.324,8.262,2023Q3-2025Q1,False
+2023-24,rice,rain neutralised,2.755,2.918,0.599,5.697,2023Q3-2025Q1,False
+2023-24,corn,rain neutralised,4.591,5.192,1.324,8.262,2023Q3-2025Q1,False
+2023-24,rice,all water neutralised,2.73,2.918,0.599,5.697,2023Q3-2025Q1,False
+2023-24,corn,all water neutralised,4.576,5.192,1.324,8.262,2023Q3-2025Q1,False
+unit RONI +1 (4 quarters from Q3),rice,as delivered,3.052,3.389,-0.328,9.526,2001Q3-2003Q2,False
+unit RONI +1 (4 quarters from Q3),corn,as delivered,4.65,6.886,-5.937,12.873,2001Q3-2003Q2,False
+unit RONI +1 (4 quarters from Q3),rice,rain neutralised,3.037,3.389,-0.328,9.526,2001Q3-2003Q2,False
+unit RONI +1 (4 quarters from Q3),corn,rain neutralised,4.617,6.886,-5.937,12.873,2001Q3-2003Q2,False
+unit RONI +1 (4 quarters from Q3),rice,all water neutralised,2.991,3.389,-0.328,9.526,2001Q3-2003Q2,False
+unit RONI +1 (4 quarters from Q3),corn,all water neutralised,4.598,6.886,-5.937,12.873,2001Q3-2003Q2,False
+C3S forecast (Nov 2026),rice,as delivered,7.689,6.79,-1.036,16.684,2026Q3-2028Q2,False
+C3S forecast (Nov 2026),corn,as delivered,10.062,9.647,-11.102,20.075,2026Q2-2028Q2,False
+C3S forecast (Nov 2026),rice,rain neutralised,7.672,6.79,-1.036,16.684,2026Q3-2028Q2,False
+C3S forecast (Nov 2026),corn,rain neutralised,10.052,9.647,-11.102,20.075,2026Q2-2028Q2,False
+C3S forecast (Nov 2026),rice,all water neutralised,7.597,6.79,-1.036,16.684,2026Q3-2028Q2,False
+C3S forecast (Nov 2026),corn,all water neutralised,10.001,9.647,-11.102,20.075,2026Q2-2028Q2,False
