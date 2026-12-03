@@ -1220,8 +1220,8 @@ def main():
               fmt={"Before 2000 (%)": "{:.1f}", "From 2000 (%)": "{:.1f}", "t of the change": "{:.1f}",
                    "Fit gain from the change": "{:.0f}"})
     doc.add_heading("2.7 Changes to methodology v5", level=2)
-    status(doc, "agreed with Alper on 27 November and 2 December 2026 (first list); to be written into v5 as "
-                "tracked changes")
+    status(doc, "all agreed with Alper (27 November, 2 and 3 December 2026); written into v5 as tracked changes "
+                "(3 December 2026)")
     bullets(doc, [
         ("Eq. 4: ", "separate total effects for El Niño (RONI+) and La Niña (RONI−), same timing."),
         ("Eq. 4: ", "smooth regional trends instead of one linear trend per region."),
@@ -1245,20 +1245,20 @@ def main():
          "out (agreed with Alper, 2 December 2026)."),
         ("Net and gross effects (section 6): ", "net effects are the main shocks; for corn a timing-adjusted "
          "gross series for runs with the supply response on (agreed with Alper, 2 December 2026)."),
-    ])
-    para(doc, "Done and documented here, awaiting Alper's confirmation (not in v5 until confirmed):")
-    bullets(doc, [
         ("Stage 2 as implemented (v5 Sections 3.4–3.5): ", "the features, the models compared, compact "
-         "boosting with the response changing from 2000 and the water constraint, and the chain "
-         "(sections 7.3–7.6); the two-stage approach does not apply to VR and PF (section 7.8)."),
-        ("Reliability flag (Section 3.4): ", "applied to the stage 2 window features, with the share of "
-         "production where simulated weather goes beyond the observed range (sections 7.2 and 7.4)."),
+         "boosting for all three series with the response changing from 2000 and the water constraint, the corn "
+         "calendar (GGCMI), and the chain (sections 7.1, 7.3–7.6); the two-stage approach does not apply to VR "
+         "and PF (section 7.8). Agreed with Alper on 3 December 2026."),
+        ("Reliability flag (Section 3.4): ", "applied to the stage 2 window features, one-sided (hotter or "
+         "drier than observed) and net of the neutral run, with the share of production flagged (sections 7.2 "
+         "and 7.4). Agreed with Alper on 3 December 2026."),
         ("Section 3.5, how the shocks are computed: ", "the paths, the scaling for DEFINE-PH, and that, with "
-         "lags from one quarter, the first quarter of a path has no shock (sections 2.4 and 6)."),
+         "lags from one quarter, the first quarter of a path has no shock (sections 2.4 and 6). Agreed with "
+         "Alper on 3 December 2026."),
         ("Data rules: ", "the Eight Cluster Areas (output added back to Region XII), PSA measurement breaks "
          "handled in the estimation and never by editing the data (Negros corn, section 3), the provincial "
          "PSA tables as the source of the VR and PF indices, and the exact definitions of the typhoon, flood, "
-         "earthquake and eruption controls (section 1)."),
+         "earthquake and eruption controls (section 1). Agreed with Alper on 3 December 2026."),
     ])
 
     doc.add_heading("3. Corn", level=1)
@@ -1698,8 +1698,8 @@ def main():
               "planting from April (to August in some areas) and secondary-season planting finished by "
               "December. Press releases from DA Region 1 (three cropping seasons) and Region 10 (mid-May "
               "wet-season and October–November dry-season plantings) agree, but they are not calendars. "
-              "Using GGCMI is therefore a change from v5 to note (for rice, RiceAtlas is built from PSA "
-              "and DA calendars).")
+              "Using GGCMI is therefore a change from v5, agreed with Alper on 3 December 2026 (for rice, "
+              "RiceAtlas is built from PSA and DA calendars).")
     para(doc, "Sources for the corn calendar check (accessed 23 Nov 2026).", italic=True)
     bullets(doc, [
         "DA Region 2, Corn Techno Guide (planting windows p. 3, maturity p. 30): "
@@ -1791,7 +1791,7 @@ def main():
               "2015–16 (about 3 in 2023–24 and the unit path) and little for rainfall and soil moisture. The flag in the chain will therefore be (i) applied to the "
               "window features, not to single months, (ii) one-sided (hotter or drier than observed, the "
               "side where losses are extrapolated), and (iii) reported for the scenario net of the neutral "
-              "run. These are proposed clarifications of v5 Section 3.4.")
+              "run. These clarifications of v5 Section 3.4 were agreed with Alper on 3 December 2026.")
 
     doc.add_heading("7.3 Stage 2: weather to production", level=2)
     status(doc, "done (diagnostic): model comparison with monthly and daily weather; the chosen model is "
@@ -1979,7 +1979,7 @@ def main():
               "compact model is kept anyway: the two give practically the same shocks (section 7.4), and the "
               "compact one has one measure per mechanism and no solar radiation, so it cannot bring flood "
               "effects back in through cloudiness. This departs from a literal reading of v5's rule for one "
-              "series and is proposed to Alper with the skill difference stated. The chain reports as "
+              "series; Alper agreed on 3 December 2026, with the skill difference stated. The chain reports as "
               "sensitivities the change from 2005 and from 2010, no change, the full 30 features for all "
               "three series, and the regression on temperature and soil moisture. Boosting cannot extrapolate: "
               "beyond the hottest or driest window in the data its response stays flat, so the reliability "
