@@ -1,5 +1,5 @@
 """Agricultural production shocks for DEFINE-PH by food category (methodology v5 Section 3.5,
-"Aggregation"; tracker G6). PROVISIONAL.
+"Aggregation").
 
 Inputs: the shocks of the direct approach, RONI only (scripts/shocks_direct.py:
 outputs/tables/shocks_{rice,corn,vr,pf}.csv and the bootstrap draws *_bootstrap.csv), and the
@@ -142,7 +142,7 @@ def main():
     order = {k: i for i, k in enumerate(["rice", "corn", "vegetables", "fruits", "other_food",
                                          "rice_sensitivity_no_luzon2015", GROSS])}
     out = out.sort_values(["category", "path", "scenario_q"], key=lambda s: s.map(order) if s.name == "category" else s)
-    note = "provisional; direct approach, RONI only (recommended specification, differs from v5)"
+    note = "direct approach, RONI only (methodology v5, updated December 2026)"
     out.assign(status=note).round(6).to_csv(OUT / "food_shocks_define_ph.csv", index=False)
     tot = pd.DataFrame(totals)
     tot.assign(status=note).round(3).to_csv(OUT / "food_shocks_episode_totals.csv", index=False)
@@ -155,8 +155,8 @@ def main():
                                                    "S_D"]].rename(columns={
         "S": "direct_S", "S_p05": "direct_S_p05", "S_p95": "direct_S_p95", "S_D": "direct_S_D"})
     cq = cq.merge(ts, on=["category", "path", "scenario_q"], how="left")
-    cmp_note = ("provisional; comparison only, not for DEFINE-PH; two-stage approach (Stage 1 Van 40db708, "
-                "Stage 2 compact boosting from 2000)")
+    cmp_note = ("comparison only, not for DEFINE-PH; two-stage approach (stage 1 RONI only, 73 weather draws; "
+                "stage 2 compact boosting, response from 2000)")
     cq.assign(status=cmp_note).round(6).to_csv(cmp_dir / "two_stage_comparison.csv", index=False)
     # totals over the quarters both approaches cover (the two-stage forecast run starts without lead-in
     # months, so its first harvest quarters are missing), direct range from its bootstrap draws
@@ -190,10 +190,10 @@ def main():
     def lossonly_tot(pth):
         c = central["corn"]
         return f"{c[c.path == pth].S_D.clip(lower=0).sum() / 4 * 100:.1f}%"
-    readme = f"""# El Niño production shocks for DEFINE-PH, by food category (PROVISIONAL)
+    readme = f"""# El Niño production shocks for DEFINE-PH, by food category
 
 Built by `scripts/deliver_food_shocks.py` (methodology v5 Section 3.5). Direct approach, RONI only
-(the recommended specification, which differs from v5; see the write-up). All shocks are national,
+(methodology v5 as updated in December 2026; see the write-up). All shocks are national,
 quarterly, against the neutral path (RONI = 0), on today's conditions.
 
 ## Files
@@ -207,7 +207,7 @@ quarterly, against the neutral path (RONI = 0), on today's conditions.
 - `food_shocks_episode_totals.csv`: total loss over each path and the quarters after it, % of one year's
   production, with the 90% range.
 - `comparison/` (**not for DEFINE-PH**): the two-stage approach for rice and corn next to the direct one,
-  `two_stage_comparison.csv` by quarter (mean over Van's 73 weather draws; `_p90` the 90th percentile;
+  `two_stage_comparison.csv` by quarter (mean over the 73 weather draws of stage 1; `_p90` the 90th percentile;
   `flag_share` the share of production where the El Niño weather goes beyond the range observed in
   1987–2025) and `two_stage_comparison_totals.csv` by path, with the outcome of the rule of v5 Section 3.5.
 
@@ -219,8 +219,8 @@ so only the direct estimate is delivered; the two-stage shocks are in `compariso
 approaches distribute the loss differently over the quarters: the direct corn shock is a large dry-season
 loss followed by gains (the recovery seen after past El Niños), while the two-stage shock has a smaller
 peak and no gains, since it only measures the effect of the weather in the growing window. For the gross
-loss before recovery that SOAS asked for (their November 2026 comments), Alper chose a timing-adjusted
-corn series (2 Dec 2026; see "Net and gross effects" below); the two-stage path, which under-predicts
+loss before recovery that SOAS asked for (their November 2026 comments), a timing-adjusted corn
+series is provided (see "Net and gross effects" below); the two-stage path, which under-predicts
 past episodes, is kept as a check. The rule is not applied quarter by quarter, which would splice
 the two paths.
 
@@ -229,12 +229,11 @@ The El Niño quarters (RONI ≥ 0.5) of 1997–98, 2015–16 and 2023–24, repl
 a unit path (RONI +1 for four quarters from Q3), and the **C3S forecast of November 2026** for the
 current episode (`C3S forecast (Nov 2026)`).
 
-The forecast path is the one of Van's Stage 1 (dev_Van f6ddf65): RONI observed to September 2026, then
+The forecast path is the one of stage 1: RONI observed to September 2026, then
 the median of the C3S members, a linear decay to zero by July 2027, and zero to June 2028
 (`data/processed/c3s_path_2026-11.csv`, quarterly means). It starts at the El Niño onset,
 2026Q2 (the first positive quarter): the 2025–26 La Niña before it belongs to the baseline, so it is left
-out of the path and of the lags (agreed with Alper, 2 Dec 2026; until then the path started in 2025Q3 and
-its first quarters showed small La Niña gains). Two cautions:
+out of the path and of the lags. Two cautions:
 - The forecast peak (quarterly RONI 2.8 in 2026Q4) is above anything in the data (2.25 in 1997Q4).
   The direct model is linear in RONI, so it extrapolates the response of past episodes; the true loss
   of an episode this strong could be larger (losses accelerate in severe droughts) or smaller.
@@ -255,7 +254,7 @@ The five food types of the DEFINE-PH equations (November 2026, Section 4.1), one
 Upper bound for rice: `rice_sensitivity_no_luzon2015`, rice estimated without the Luzon typhoon
 quarters of late 2015 (write-up section 2.6).
 
-## Net and gross effects (agreed with Alper, 2 Dec 2026)
+## Net and gross effects
 The main shocks are **net** effects: they include the gains seen after past El Niños, and are meant for
 runs with DEFINE-PH's supply response switched off during the path. For rice, vegetables and fruits the
 gross effect (before recovery) is the same as the net one, so there is one series each. For corn, the
@@ -270,12 +269,13 @@ loss; the two-stage corn total ({tot2('corn', '1997-98')}) is a lower check.
 ## For the DEFINE-PH runs (v5 Section 3.5)
 - **Today's climate.** The shocks are the El Niño effect under today's climate: the trends in the
   estimation keep the slow warming since the 1950s out of the El Niño effect, and the shocks do not
-  include any future warming. Climate change is added to DEFINE-PH separately, by SOAS, so it can be
-  combined with these shocks without double counting.
+  include any future warming. Climate change is added to DEFINE-PH separately, so it can be combined
+  with these shocks without double counting.
 - **Check after the first run.** DEFINE-PH raises planned production after a shortfall (Eq. D76),
   while the shocks, estimated from data, already include the recovery seen after past El Niños. Realised
   production in the model may therefore fall by less than the shock in later quarters. After the first
-  model run, compare the path of realised production with the shock and report any gap to SOAS.
+  model run, the path of realised production should be compared with the shock, so that any gap can be
+  discussed.
 - The shocks enter as the El Niño food shock in Eqs. D77 and D105 (`S_D`), for every quarter of the path
   and the four quarters after it.
 

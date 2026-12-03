@@ -36,7 +36,7 @@ cd <repo-name>
 ## Status (agriculture and electricity, Ginevra) — updated 3 Dec 2026
 
 Delivery: rolling — agriculture ~8 Dec, electricity by **18 Dec 2026** (BSP electricity data promised by 15 Dec). IDs follow the milestone tracker (G = Ginevra, V = Van).
-All results are provisional.
+Agriculture is final (Alper, 3 Dec 2026): the write-up (`scripts/build_writeup.py`) and the delivery files are worded for SOAS (no draft or provisional labels, no internal process notes; numbers unchanged). Electricity results are provisional.
 
 | ID | Task | Status | Outputs | Code |
 |---|---|---|---|---|
