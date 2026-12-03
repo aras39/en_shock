@@ -926,8 +926,8 @@ def main():
          "bananas; for VR no loss can be detected. The data (from 2010) support a simpler model than "
          "for rice and corn: v5's single RONI effect with smooth trends and one national effect "
          "(section 5)."),
-        ("RONI alone as the main driver: ", "adding the Indian Ocean Dipole index improves the "
-         "out-of-sample predictions neither of production (direct approach, all crops) nor of the "
+        ("RONI alone as the main driver: ", "adding the Indian Ocean Dipole index does not significantly "
+         "improve the out-of-sample predictions of production (direct approach, all crops) or of the "
          "weather (stage 1, Van's test); its estimated effect on production has a sign the weather "
          "does not support, and it offsets a large part of the corn shocks. The results in this note "
          "therefore use RONI alone, as stage 1 now does; the DMI is kept as a variant and for stress "
@@ -984,8 +984,9 @@ def main():
         "added to Region XII, so that both regions keep their pre-2023 boundaries.",
     ])
     para(doc, "The 16 regions add up to the PSA national totals in every quarter, and the VR and PF "
-              "calorie indices reproduce Alper Aras's workbook (v35) exactly for every region whose "
-              "boundaries are unchanged. Negros Occidental corn falls sharply from 2023Q3, mostly in "
+              "calorie indices, computed with the same factors, reproduce Alper Aras's workbook (v35) exactly for "
+              "every region whose boundaries are unchanged (the indices used in the estimation have the updated "
+              "banana factors of section 5). Negros Occidental corn falls sharply from 2023Q3, mostly in "
               "area harvested, in a way not seen elsewhere; the published data are kept and the "
               "issue is treated in the estimation (section 3).")
     para(doc, "Controls (by region and quarter): typhoon exposure by PAGASA category (IBTrACS), flood "
@@ -1189,7 +1190,8 @@ def main():
                   "centre (IBTrACS) is within 500 km, from Van's hourly ERA5 rainfall on the 349 Stage 1 "
                   "cells, in Philippine days, cropland-weighted by region and quarter, with the previous "
                   "quarter as well (scripts/build_typhoon_rain.py). It behaves as expected: cyclones bring "
-                  "about a fifth to a quarter of the rain in northern Luzon and 2–5% in Mindanao, and the "
+                  "about a fifth to a quarter of the rain in northern Luzon and 2–5% in most of Mindanao (7% in "
+                  "Caraga), and the "
                   "largest quarters are known events (Central Luzon 2015Q4, Lando and Nona: 607 mm against "
                   "about 180 mm in an average fourth quarter). In the rice model, rain in the same quarter "
                   f"lowers irrigated production (about {tyrain('irrigated', 'typhoon rain', 'coef_rain') * -100:.0f}% "
@@ -1320,10 +1322,11 @@ def main():
               "in 2018–2022, 27,000 ha in 2025), not seen in the rest of Region VI or the country. The "
               "published data are kept and a level dummy for Region VI corn from 2023Q3 is included. "
               "With the smooth trends of the recommended specification the dummy is small, because the "
-              "Region VI trend follows the fall, and its start date cannot be identified; the national "
-              "El Niño effect is the same whatever the start, and the same when Region VI corn is "
-              "dropped from 2023Q3, or when the 2024–26 Kanlaon eruption is added to the eruption "
-              f"marker (largest difference {corn_checks():.3f} log points).")
+              "Region VI trend follows the fall, and its start date cannot be identified (in the test of the "
+              "start, run with the DMI, the national El Niño effect is the same whatever the start). The "
+              "national El Niño effect changes little when Region VI corn is dropped from 2023Q3 or when the "
+              "2024–26 Kanlaon eruption is added to the eruption marker (largest difference "
+              f"{corn_checks():.3f} log points, against an effect of about 0.30).")
     if (TAB / "shocks_corn_episode_totals.csv").exists():
         table(doc, episode_totals("corn", "corn", ("corn_white", "corn_yellow")), [5.4, 1.6, 2.5, 1.8, 1.7, 2.6],
               note="Table 7. Corn: total loss over the path and the four quarters after it, % of one "
@@ -1752,7 +1755,7 @@ def main():
                "palay-weighted), mean over draws with the 10th–90th percentiles. Temperature and soil "
                "moisture have the same effect in every draw because their transforms are linear.")
     para(doc, "The sizes are plausible: in 1997–98 rainfall falls by about 130 mm in October 1997 and "
-              "root-zone soil moisture is lowest in April 1998, at the dry-season harvest. Two features "
+              "the drying of root-zone soil moisture peaks in May 1998, during the second dry-season harvest quarter. Two features "
               "were raised with Van. Rainfall rises in July of the onset year (about 50 mm, palay-weighted): "
               "Van confirmed this is real, a north–south split in the early El Niño months (Lyon and "
               "Camargo, 2009). The temperature effect dropped to zero in June and July 1998 and reappeared "
@@ -1782,10 +1785,10 @@ def main():
                "the range).")
     para(doc, "This is a first look at v5's reliability flag. Even the neutral run, which is today's "
               "climate with historical residuals, lies outside the observed range in about 8–10% of "
-              "region-months for temperature and 15–24% for soil moisture, almost all above it. For temperature this is "
+              "region-months for temperature and 13–21% for soil moisture, almost all above it. For temperature this is "
               "today's warmer climate. For soil moisture it comes mostly from residuals of the 1950s, when "
-              "ERA5 soil moisture varies more. El Niño adds about 6 points for temperature and little "
-              "for rainfall and soil moisture. The flag in the chain will therefore be (i) applied to the "
+              "ERA5 soil moisture varies more. El Niño adds about 6 points for temperature in 1997–98 and "
+              "2015–16 (about 3 in 2023–24 and the unit path) and little for rainfall and soil moisture. The flag in the chain will therefore be (i) applied to the "
               "window features, not to single months, (ii) one-sided (hotter or drier than observed, the "
               "side where losses are extrapolated), and (iii) reported for the scenario net of the neutral "
               "run. These are proposed clarifications of v5 Section 3.4.")
@@ -1963,10 +1966,11 @@ def main():
     para(doc, "Heat and soil water carry most of the prediction for rice, and dry spells and heat for corn "
               "(Table 23, compact model). In the full model, solar radiation also matters a lot (31% for "
               "rainfed rice): more sunshine helps rice, but low radiation also marks cloudy typhoon months, so "
-              "part of it is the flood effect that the water constraint keeps out (section 7.4). The variables "
-              "the compact model relies on are mostly among those stage 1 predicts best from RONI "
-              "(out-of-sample correlation about 0.43 for root-zone soil moisture and runoff, against 0.21–0.28 "
-              "for temperature; Van's skill summary).")
+              "part of it is the flood effect that the water constraint keeps out (section 7.4). Heat, the "
+              "largest group for both crops, is among the variables stage 1 predicts less well from RONI "
+              "(out-of-sample correlation about 0.23–0.30 for mean, maximum and minimum temperature, against "
+              "about 0.44 for deep soil moisture; Van's README, version 40db708), so the chain relies partly on "
+              "the weather stage 1 captures least.")
     para(doc, "Choice for the chain (26 November): the compact boosting (9 features) for all three series, "
               "with the response changing from 2000. The nested choice picks it for irrigated rice (9 of 11 "
               "folds) and corn (better than the full model, although the folds split between the two), and "
@@ -2022,7 +2026,7 @@ def main():
               "constrained so that more rainfall, runoff or heavy-rain days never lowers production; the "
               "drought side is unchanged. This costs little in prediction (Table 24) and brings the corn "
               "shock in line with the direct approach. Without it, the corn loss over 1997–98 was 2% of a "
-              "year's production; with it, 8%. Rice changed little.")
+              "year's production; with it, 8% (9% with stage 1 version 40db708, section 7.6). Rice changed little.")
     wc = water_check()
     wct = pd.DataFrame({
         "Series (model)": ["irrigated (30 features)", "rainfed (30 features)", "corn (9 features)"],
@@ -2136,23 +2140,22 @@ def main():
          f"{v.loc[('palay', '2023-24'), 'observed_loss_pct']:.0f}% in 2023–24)."),
         ("The chain under-predicts: ", f"knowing only RONI, it predicts "
          f"{v.loc[('palay', '1997-98'), 'chain_pct']:.0f}% for palay in 1997–98 and about 1% or less in 2015–16 "
-         f"and 2023–24; every error is negative (rice and corn, all episodes). The quarterly profile is good where "
+         f"and 2023–24; every error is negative or about zero (rice and corn, all episodes). The quarterly profile is good where "
          f"losses are large (1998Q2: corn −57% predicted against −64% observed, rainfed rice −62% against −69%); "
          f"the totals fall short in the other quarters, where the chain predicts small gains that did not happen "
          f"or misses drops not linked to RONI (for example 2015Q3)."),
         ("Why: ", "stage 1 predicts the weather expected from RONI, and the weather of a real episode is more "
          "extreme than its expected value (stage 1's out-of-sample correlation is about 0.4 for soil moisture "
-         "and rainfall). Plugging in the expected weather also understates a non-linear response: on Van's "
-         "scenario runs, the deterministic weather gives about a fifth less loss for rice than the mean over the "
-         "73 draws (corn about the same), which the chain's shocks avoid by averaging over draws. And part of "
+         "and rainfall). Plugging in the expected weather also understates a non-linear response, which the "
+         "chain's shocks avoid by averaging over Van's 73 draws. And part of "
          "the observed loss comes from weather unrelated to ENSO, which neither approach attributes to El Niño."),
         ("Against the direct approach: ", f"the mean absolute error over the three episodes is similar "
          f"(irrigated {mae.loc['irrigated', 'chain_error_pts']:.1f} points for the chain against "
          f"{mae.loc['irrigated', 'direct_error_pts']:.1f} for the direct approach; rainfed "
          f"{mae.loc['rainfed', 'chain_error_pts']:.1f} against {mae.loc['rainfed', 'direct_error_pts']:.1f}; "
          f"corn {mae.loc['corn', 'chain_error_pts']:.1f} against {mae.loc['corn', 'direct_error_pts']:.1f}). "
-         "The direct approach comes slightly closer for all three series, by up to about a point; both miss most of "
-         "the 1997–98 rainfed loss. The gap is small against the size of the errors, so the validation supports "
+         "The direct approach comes slightly closer for all three series, by up to about a point; both miss about "
+         "half or more of the 1997–98 rainfed loss. The gap is small against the size of the errors, so the validation supports "
          "keeping the direct approach as the central estimate (v5 Section 3.5) rather than ranking the two "
          "approaches firmly."),
     ])
@@ -2183,7 +2186,8 @@ def main():
     para(doc, "Check for Alper (3 December 2026): in 10 region-months (June–July, Visayas and Mindanao) stage 1 "
               "gives El Niño drying where the observed rainfall is wetter (Van's rainfall sign check). With their "
               "El Niño effect removed, first in rainfall only and then in all water variables, the two-stage totals "
-              "move by at most 0.08 points (1997–98: rice 6.17% to 6.09%, corn 9.18% to 9.13%) and stay inside the "
+              "move by at most 0.08 points in the past episodes (1997–98: rice 6.17% to 6.09%, corn 9.18% to 9.13%) "
+              "and 0.09 for the C3S forecast (rice), and stay inside the "
               "direct 90% range on every path, so the outcome of the rule does not change "
               "(scripts/check_rain_sign_two_stage.py, outputs/check_rain_sign_two_stage.md).")
 
