@@ -1,0 +1,126 @@
+name: El Nino forecast update
+
+# Each month, when the Copernicus Climate Change Service (C3S) publishes its seasonal forecasts (the 10th at
+# 12:00 UTC), rebuild the RONI path from the new forecast (Van's Stage 1 code, branch dev_Van) and recompute
+# the agricultural El Nino shocks and the delivery workbook (branch forecast-auto, scripts/forecast/).
+# The result is opened as a pull request into forecast-auto; nothing is sent to anyone automatically.
+#
+# Needs the repository secret CDSAPI_KEY: the personal access token of a Copernicus Climate Data Store
+# account that has accepted the licence of "Seasonal forecast monthly statistics on single levels"
+# (seasonal-postprocessed-single-levels). See scripts/forecast/README.md on forecast-auto.
+
+on:
+  schedule:
+    - cron: "0 14 10 * *"   # the 10th, 21:00 Bangkok: all ten systems should be out
+    - cron: "0 2 11 * *"    # the 11th, 09:00 Bangkok: retry, accepting at least 8 of the 10 systems
+  workflow_dispatch:
+    inputs:
+      forecast_start:
+        description: "Forecast issue month YYYY-MM (blank: the latest)"
+        required: false
+        default: ""
+      allow_partial:
+        description: "Accept fewer than 10 forecasting systems (at least 8)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: elnino-forecast
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Forecast month
+        id: month
+        run: |
+          m="${{ github.event.inputs.forecast_start }}"
+          if [ -z "$m" ]; then
+            d=$(date -u +%d); if [ "$d" -ge 10 ]; then m=$(date -u +%Y-%m); else m=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m); fi
+          fi
+          echo "issue=$m" >> "$GITHUB_OUTPUT"
+          echo "Forecast issue month: $m"
+          if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}" "forecast/$m" >/dev/null 2>&1; then
+            echo "done=true" >> "$GITHUB_OUTPUT"; echo "Branch forecast/$m already exists: nothing to do."
+          else
+            echo "done=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the agriculture code (forecast-auto)
+        if: steps.month.outputs.done == 'false'
+        uses: actions/checkout@v4
+        with:
+          ref: forecast-auto
+          path: agri
+          fetch-depth: 1
+
+      - name: Check out Van's Stage 1 code (dev_Van)
+        if: steps.month.outputs.done == 'false'
+        uses: actions/checkout@v4
+        with:
+          ref: dev_Van
+          path: van
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        if: steps.month.outputs.done == 'false'
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        if: steps.month.outputs.done == 'false'
+        run: pip install -r agri/scripts/forecast/requirements.txt
+
+      - name: Copernicus key
+        if: steps.month.outputs.done == 'false'
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then echo "::error::The repository secret CDSAPI_KEY is not set"; exit 1; fi
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+
+      - name: Download the C3S forecast and build the RONI path
+        if: steps.month.outputs.done == 'false'
+        working-directory: van
+        run: |
+          m="${{ steps.month.outputs.issue }}"
+          python scripts/00_download_inputs.py --c3s --c3s-start "$m"
+          n_need=$(python -c "import yaml;print(len(yaml.safe_load(open('config.yaml'))['path']['systems']))")
+          n_have=$(ls data/shared/c3s/*_${m/-/}.nc 2>/dev/null | wc -l)
+          echo "Systems downloaded: $n_have of $n_need"
+          partial="${{ github.event.inputs.allow_partial }}"
+          if [ "${{ github.event.schedule }}" = "0 2 11 * *" ]; then partial=true; fi
+          if [ "$n_have" -lt "$n_need" ]; then
+            if [ "$partial" = "true" ] && [ "$n_have" -ge 8 ]; then echo "::warning::Only $n_have of $n_need systems"; 
+            else echo "::error::Only $n_have of $n_need systems are available; try again later"; exit 1; fi
+          fi
+          python scripts/helpers/make_path.py --forecast-start "$m"
+
+      - name: Recompute the shocks and the workbook
+        if: steps.month.outputs.done == 'false'
+        working-directory: agri
+        run: |
+          python scripts/forecast/update_forecast.py --path ../van/outputs/shared/path.csv \
+            --systems ../van/outputs/shared/path_systems.csv --expect "${{ steps.month.outputs.issue }}"
+
+      - name: Open a pull request
+        if: steps.month.outputs.done == 'false'
+        working-directory: agri
+        run: |
+          m="${{ steps.month.outputs.issue }}"
+          git config user.name "elnino-forecast-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git switch -c "forecast/$m"
+          git add data/processed/forecast/c3s_path_$m.csv data/processed/forecast/history.csv "outputs/forecast/$m"
+          git commit -m "C3S forecast of $m: El Nino agricultural shocks and workbook"
+          git push origin "forecast/$m"
+          gh pr create --base forecast-auto --head "forecast/$m" \
+            --title "El Nino shocks for the C3S forecast of $m" --body-file "outputs/forecast/$m/summary.md"
