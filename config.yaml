@@ -205,6 +205,11 @@ path:
   tail: {decay_months: 3, zero_months: 12}
   forecast_start: auto   # YYYY-MM, or auto: this month from the 11th, otherwise last month
   start: auto            # first month of the path; auto = January of the forecast-start year
+  # C3S paths: RONI and DMI are 0 before this month (YYYY-MM), the lead-in months included, as in the scenario paths: the ENSO
+  # state before the El Nino onset belongs to the baseline. 2026-04 (onset 2026Q2, decided 3 Dec 2026) leaves the
+  # 2025-26 La Nina out of the path and its lags; the effects of January-March 2026 are then exactly zero.
+  # null keeps the observed indices before the forecast.
+  zero_before: 2026-04
   per_system: 10         # members taken from each C3S system, so that every system has the same weight
   central: median        # central path across members
   systems:

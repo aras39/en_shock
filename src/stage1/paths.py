@@ -18,10 +18,17 @@ def build_path(cfg: dict, idx: pd.DataFrame, raw_dmi: pd.Series, forecast_start=
     an idealised scenario does not carry the ENSO state of the months before its table into its first months.
 
     With path.tail (C3S paths only; a csv path is used as it is) the forecast is extended by a linear decay of
-    RONI and DMI to zero and then zero months: see add_tail."""
+    RONI and DMI to zero and then zero months: see add_tail.
+
+    With path.zero_before: YYYY-MM (C3S paths only; the onset of the El Nino), RONI and DMI are 0 in every month before it, the
+    lead-in months included, as in the scenario paths: the ENSO state before the onset (e.g. the 2025-26 La Nina)
+    belongs to the baseline, so it enters neither the path nor its lags, and the effects before the onset are
+    exactly zero. From the onset on, the path is unchanged (observed indices, then the forecast, then the tail)."""
     pc = cfg["path"]
     members, used, meta, tail_source, tail_meta = None, [], {}, {}, None
     zero_lead = str(pc.get("lead_in", "observed")) == "zero"
+    zb = pc.get("zero_before") if pc.get("source", "c3s") != "csv" else None     # C3S paths only (a csv path has its own zeros)
+    zero_before = pd.Timestamp(f"{zb}-01") if zb not in (None, "", "none") else None
     if zero_lead and pc.get("source", "c3s") != "csv":
         raise SystemExit("path.lead_in: zero is for csv paths (scenarios); a forecast path starts from the observations")
     if pc.get("source", "c3s") == "csv":
@@ -62,6 +69,8 @@ def build_path(cfg: dict, idx: pd.DataFrame, raw_dmi: pd.Series, forecast_start=
             obs = idx[v].get(t, np.nan)
             if zero_lead and t < start:
                 r[v], r[f"{v}_source"] = 0.0, "zero lead-in"
+            elif zero_before is not None and t < zero_before:
+                r[v], r[f"{v}_source"] = 0.0, "zero before the onset (path.zero_before)"
             elif t < fc_start and np.isfinite(obs):
                 r[v], r[f"{v}_source"] = float(obs), "observed"
             elif t in central.index and np.isfinite(central.loc[t, v]):
@@ -76,6 +85,8 @@ def build_path(cfg: dict, idx: pd.DataFrame, raw_dmi: pd.Series, forecast_start=
                 r[v], r[f"{v}_source"] = np.nan, "interpolated"
             if members is not None and t in central.index:
                 r[f"{v}_q10"], r[f"{v}_q90"] = central.loc[t, f"{v}_q10"], central.loc[t, f"{v}_q90"]
+                if zero_before is not None and t < zero_before:
+                    r[f"{v}_q10"], r[f"{v}_q90"] = 0.0, 0.0
         rows.append(r)
     path = pd.DataFrame(rows).set_index("date")
     for v in ("roni", "dmi"):
@@ -90,7 +101,8 @@ def build_path(cfg: dict, idx: pd.DataFrame, raw_dmi: pd.Series, forecast_start=
         path["n_members"] = central["n_members"].reindex(path.index)
     path["lead_in"] = path.index < start
     meta.update(start=f"{start:%Y-%m}", end=f"{end:%Y-%m}", months=int((~path["lead_in"]).sum()), lead_in_months=n_lead,
-                lead_in_values="zero" if zero_lead else "observed", tail=tail_meta)
+                lead_in_values="zero" if zero_lead else ("zero before the onset" if zero_before is not None else "observed"),
+                zero_before=f"{zero_before:%Y-%m}" if zero_before is not None else None, tail=tail_meta)
     return path, members, meta
 
 

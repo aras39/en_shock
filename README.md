@@ -191,7 +191,7 @@ The WBGT and shock files of steps 6–8 are listed under *Labour* below.
 
 | File | Content |
 |---|---|
-| `path.csv` | monthly RONI and DMI of the path, with the source of every value (observed / forecast / interpolated / the tail's decay and zeros), the members' 10–90 % range and the lead-in months (`lead_in`: the 6 observed months before the path's start, needed for the lagged predictors) |
+| `path.csv` | monthly RONI and DMI of the path, with the source of every value (zero before the onset / observed / forecast / interpolated / the tail's decay and zeros), the members' 10–90 % range and the lead-in months (`lead_in`: the 6 observed months before the path's start, needed for the lagged predictors) |
 | `path_members.csv`, `path_systems.csv` | |
 | `blocks.csv` | the historical blocks $Y_b$, the same for all three sections |
 | `observed_monthly_17regions_population.csv`, `..._area.csv` | observed Table 2 variables for the 17 regions |
@@ -234,7 +234,8 @@ The cell values are then averaged with the section's weights.
 **Neutral path.** The neutral path $x = 0$ uses the same residuals. For temperature, the scenario-minus-neutral difference is therefore the same in every draw.
 
 **The path.** It runs from January of the forecast year to the end of the tail:
-- before the forecast, the observed RONI and DMI;
+- before the El Niño onset (`path.zero_before: 2026-04`, onset 2026Q2, decided 3 December 2026), RONI and DMI are zero, the six lead-in months before January included, as in the scenario paths. The 2025–26 La Niña belongs to the baseline: kept in the path, its lags offset part of the El Niño effect until September 2026. The effects of January–March 2026 are therefore exactly zero; from 2026Q4 on nothing changes, since the six-month lag no longer reaches back before the onset. Source in `path.csv`: `zero before the onset (path.zero_before)`. Set it to `null` to keep the observed indices;
+- from the onset to the forecast, the observed RONI and DMI;
 - then the median of the C3S members, 10 from each system. Each member's SST anomalies are turned into RONI and DMI on the model's scale, and smoothed to centred 3-month means with the observed lead-in;
 - then the tail (`path.tail` in `config.yaml`): RONI and DMI fall linearly from the last forecast month to zero, reached in the third month, and stay at zero for 12 months in all. For the November 2026 forecast, which ends in April 2027 at RONI 1.61: May 1.07, June 0.54, and zero from July 2027 to June 2028, the same 12 trailing zero months as the scenario paths. Their source in `path.csv` is `decay to zero (path.tail)` and `zero (path.tail)`, and they have no member range. Every new forecast gets the same tail; a csv path (a scenario) is used as it is.
 
