@@ -59,11 +59,21 @@ def bh_fdr(p, q=0.10) -> np.ndarray:
 
 def add_fdr(tbl: pd.DataFrame, q: float, by=("var", "cv")) -> pd.DataFrame:
     """significant = the one-sided p-value of verify() passes Benjamini-Hochberg at FDR q, within each group of `by`
-    (for Stage 1: each variable, CV type and weighting, across its region-months)."""
+    (for Stage 1: each variable, CV type and weighting, across its region-months).
+
+    significant_negative = the hindcast is significantly ANTI-correlated with the observations: Spearman < 0 and the
+    two-sided p-value, 2 min(p, 1 - p), passes Benjamini-Hochberg at FDR q within the same group. These region-months
+    are never counted as skill; the column only shows how many there are (they are mostly where the true
+    relationship is close to zero, where cross-validated correlations are biased low: Barnston and van den Dool,
+    1993, J. Climate 6, 963-977)."""
     tbl = tbl.copy()
     tbl["significant"] = False
+    tbl["significant_negative"] = False
+    p1 = tbl["p_value"].astype(float)
+    p2 = (2 * np.minimum(p1, 1 - p1)).clip(upper=1.0)
     for _, idx in tbl.groupby(list(by)).groups.items():
-        tbl.loc[idx, "significant"] = bh_fdr(tbl.loc[idx, "p_value"].values, q)
+        tbl.loc[idx, "significant"] = bh_fdr(p1.loc[idx].values, q)
+        tbl.loc[idx, "significant_negative"] = bh_fdr(p2.loc[idx].values, q) & (tbl.loc[idx, "spearman"].values < 0)
     return tbl
 
 

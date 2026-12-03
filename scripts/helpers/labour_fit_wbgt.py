@@ -116,6 +116,7 @@ def main(argv=None):
             sp, sn = s[s["cv"] == "plain"], s[s["cv"] == best]
             r = dict(var=v, long_name=C.PREDICTANDS[v][0], weights=ws, rho_cv=sp["spearman"].mean(),
                      rho_nested=sn["spearman"].mean() if nested else np.nan, pct_significant=100 * sn["significant"].mean(),
+                     n_region_months=len(sn), n_significant_negative=int(sn["significant_negative"].sum()),
                      rho_cells_cv=CR[CR["var"] == v]["rho_cv"].mean(), rho_cells_nested=CR[CR["var"] == v]["rho_nested"].mean())
             if len(PR) and ws == main_ws:
                 p = PR[PR["var"] == v]

@@ -202,7 +202,7 @@ The WBGT and shock files of steps 6–8 are listed under *Labour* below.
 
 | File | Content |
 |---|---|
-| `skill_summary.csv` | per variable and weight set: CV and nested-CV Spearman ρ, share of significant region–months (one-sided test of ρ > 0, Benjamini–Hochberg FDR 10 % per variable), RPSS, 2AFC, CRPSS, coverage |
+| `skill_summary.csv` | per variable and weight set: CV and nested-CV Spearman ρ, share of significant region–months (one-sided test of ρ > 0, Benjamini–Hochberg FDR 10 % per variable), `n_region_months` and `n_significant_negative` (region-months whose hindcast is significantly anti-correlated with the observations in a two-sided test at the same FDR: never counted as skill, shown so that the one-sided test hides nothing; the per region-month tables `skill_<weights>.csv` flag them in `significant_negative`), RPSS, 2AFC, CRPSS, coverage |
 | `skill_<weights>.csv` | per variable, month and region (`cv` = plain or nested) |
 | `skill_cells.csv` | per cell |
 | `hindcasts.csv` | observed and cross-validated standardised anomalies, for checking past episodes |
@@ -454,7 +454,7 @@ The hourly values are kept in `outputs/shared/work/wbgt_hourly/` (about 0.3 GB f
 | File | Content |
 |---|---|
 | `observed_wbgt_monthly_17regions.csv` | step 6: the six WBGT statistics and the observed capacity (`CAP_<env>_<intensity>`) by region and month |
-| `wbgt_skill_summary.csv`, `wbgt_skill_17regions.csv`, `wbgt_skill_cells.csv` | step 7: hindcast skill of the WBGT statistics (plain and nested cross-validation) |
+| `wbgt_skill_summary.csv`, `wbgt_skill_17regions.csv`, `wbgt_skill_cells.csv` | step 7: hindcast skill of the WBGT statistics (plain and nested cross-validation), with the same significance columns as Stage 1's `skill_summary.csv` |
 | `wbgt_model_configs.csv` | step 7: lag set and numbers of modes of each model |
 | `wbgt_hist_fitted_17regions.csv` | step 7: fitted next to observed for every month and region |
 | `shocks_quarterly.csv` | **step 8, the deliverable**: shock by sector, quarter and case. `shock_mean` is the central estimate and `shock_q90` the stress value named in the note. Positive = loss, as DEFINE-PH expects (one minus the shock). The `use` column says which rows go to the model |
