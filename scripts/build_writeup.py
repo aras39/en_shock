@@ -2180,6 +2180,12 @@ def main():
               "approach treats the typhoon rain of late 2015 as weather rather than through RONI and gives "
               "practically the same rice totals, so it does not support a large understatement of the direct "
               "rice shocks.")
+    para(doc, "Check for Alper (3 December 2026): in 10 region-months (June–July, Visayas and Mindanao) stage 1 "
+              "gives El Niño drying where the observed rainfall is wetter (Van's rainfall sign check). With their "
+              "El Niño effect removed, first in rainfall only and then in all water variables, the two-stage totals "
+              "move by at most 0.08 points (1997–98: rice 6.17% to 6.09%, corn 9.18% to 9.13%) and stay inside the "
+              "direct 90% range on every path, so the outcome of the rule does not change "
+              "(scripts/check_rain_sign_two_stage.py, outputs/check_rain_sign_two_stage.md).")
 
     doc.add_heading("7.7 The C3S forecast path (2026–27)", level=2)
     status(doc, "done (26 November); in the delivery")
@@ -2206,11 +2212,12 @@ def main():
           note="Table 27. Delivered shocks (direct approach) for the C3S forecast path: total loss over the path, "
                "% of a year's production, with the 90% bootstrap range, next to the 1997–98 path.",
           fmt={"C3S forecast (%)": "{:.1f}", "1997–98 (%)": "{:.1f}"})
-    para(doc, f"The forecast losses are close to those of the 1997–98 path (rice {fc.loc['rice', 'total_loss_pct_of_annual']:.1f}% "
-              f"of a year's production, corn {fc.loc['corn', 'total_loss_pct_of_annual']:.1f}%), although the forecast "
-              f"El Niño is about a quarter larger (cumulative quarterly RONI 8.5 against 6.7). The difference is "
-              f"offset by the gains from the 2025–26 La Niña in the first quarters: without them the forecast "
-              f"would cost about 6.5% of a year's rice and 10.0% of corn. The peak falls in 2026Q4, so the "
+    para(doc, f"The forecast losses are larger than those of the 1997–98 path (rice {fc.loc['rice', 'total_loss_pct_of_annual']:.1f}% "
+              f"of a year's production against {h97.loc['rice', 'total_loss_pct_of_annual']:.1f}%, corn "
+              f"{fc.loc['corn', 'total_loss_pct_of_annual']:.1f}% against {h97.loc['corn', 'total_loss_pct_of_annual']:.1f}%), "
+              f"in line with a forecast El Niño about a quarter larger (cumulative quarterly RONI 8.5 against 6.7). "
+              f"Until 2 December the path started in 2025Q3, and the gains from the 2025–26 La Niña in its first "
+              f"quarters offset part of the loss (rice 5.2%, corn 9.3%). The peak falls in 2026Q4, so the "
               f"largest losses come in the 2027 dry-season harvests "
               f"(rice about 11–13% of the quarter's production in 2027Q1–Q2, corn 29–41%). Over the quarters both "
               f"approaches cover, the two-stage totals are {cmp_.loc['rice', 'two_stage_total_pct']:.1f}% for rice "
