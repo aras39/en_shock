@@ -43,7 +43,9 @@ hour on four cores), then commit `data/processed/forecast/fit_cache/`.
 3. Copy the personal access token from your CDS profile page.
 4. In GitHub: repository Settings > Secrets and variables > Actions > New repository secret, name
    `CDSAPI_KEY`, value: the token.
-5. Test: Actions > El Nino forecast update > Run workflow, with forecast month `2026-11`. The pull
+5. In GitHub: Settings > Actions > General > Workflow permissions: tick "Allow GitHub Actions to create
+   and approve pull requests" and save (the workflow opens a pull request each month).
+6. Test: Actions > El Nino forecast update > Run workflow, with forecast month `2026-11`. The pull
    request should show the November numbers of the delivered workbook (rice 6.8%, corn 9.6%).
 
 ## Schedule and checks
