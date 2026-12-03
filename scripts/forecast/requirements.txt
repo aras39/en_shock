@@ -1,0 +1,16 @@
+# monthly forecast update (scripts/forecast/) and the parts of Van's Stage 1 code it runs
+# (scripts/00_download_inputs.py --c3s, scripts/helpers/make_path.py on branch dev_Van)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+statsmodels>=0.14
+matplotlib>=3.7
+openpyxl>=3.1
+pyyaml>=6.0
+xarray>=2023.1
+netCDF4>=1.6
+h5netcdf>=1.1
+cdsapi>=0.7
+geopandas>=0.14
+shapely>=2.0
+pyogrio>=0.7
