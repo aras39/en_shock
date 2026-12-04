@@ -255,3 +255,20 @@ def quarters_of(dates: pd.DatetimeIndex) -> tuple[list[str], list[np.ndarray], n
             labels.append(str(p))
             pos.append(idx)
     return labels, pos, dates.days_in_month.to_numpy(float)
+
+
+def stress_path(by_draw: pd.DataFrame, quarters: list[str], lo: float = 92.5, hi: float = 97.5):
+    """The stress path of one sector (Alper, 4 Dec 2026): the mean quarterly path of the draws whose total shock over
+    `quarters` lies between the lo-th and hi-th percentiles of the totals across draws.
+
+    by_draw: one sector, columns quarter, draw and shock (positive = loss); quarters missing from it count as zero.
+    The total is the signed sum over `quarters`, so gains offset losses. Taking the upper end of the range of each
+    quarter separately would overstate the stress: all quarters are unlikely to be at their upper ends in the same draw.
+    Returns the path (Series by quarter), the draws kept and the totals of all draws (Series by draw)."""
+    S = by_draw.pivot_table(index="draw", columns="quarter", values="shock").reindex(columns=quarters).fillna(0.0)
+    total = S.sum(axis=1)
+    a, b = np.percentile(total.to_numpy(float), [lo, hi])
+    keep = total.index[(total >= a) & (total <= b)]
+    if len(keep) == 0:                                   # too few draws for the band: the draw nearest its middle
+        keep = (total - np.percentile(total.to_numpy(float), (lo + hi) / 2)).abs().nsmallest(1).index
+    return S.loc[keep].mean(axis=0), list(keep), total

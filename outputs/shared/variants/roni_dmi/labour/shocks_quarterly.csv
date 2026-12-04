@@ -1,14 +1,14 @@
 sector,quarter,case,shock_mean,capacity_neutral,capacity_scenario,shock_q05,shock_q50,shock_q90,shock_q95,n_draws,use
-agriculture,2026Q1,central,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,central,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,central,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,central,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,central,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,central,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,central,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,central,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,central,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,central,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,central,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,central,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,central,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,central,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,central,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,central,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,central,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,central,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,central,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,central,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,central,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,central,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,central,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -59,16 +59,16 @@ services,2027Q3,central,0.0076426,0.948081,0.94084,0.006273,0.00765279,0.0088420
 services,2027Q4,central,0.00126603,0.961346,0.96013,0.000978878,0.00128085,0.00145072,0.00151834,73,part of other
 services,2028Q1,central,0,0.972739,0.972739,0,0,0,0,73,part of other
 services,2028Q2,central,0,0.926225,0.926225,0,0,0,0,73,part of other
-agriculture,2026Q1,outdoor_low,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,outdoor_low,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,outdoor_low,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,outdoor_low,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,outdoor_low,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,outdoor_low,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,outdoor_low,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,outdoor_low,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,outdoor_low,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,outdoor_low,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,outdoor_low,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,outdoor_low,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,outdoor_low,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,outdoor_low,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,outdoor_low,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,outdoor_low,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,outdoor_low,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,outdoor_low,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,outdoor_low,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,outdoor_low,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,outdoor_low,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,outdoor_low,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,outdoor_low,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -119,16 +119,16 @@ services,2027Q3,outdoor_low,0.0060785,0.960673,0.954837,0.00495385,0.00605926,0.
 services,2027Q4,outdoor_low,0.00109186,0.970641,0.969582,0.000807656,0.00109816,0.00127411,0.00133085,73,part of other
 services,2028Q1,outdoor_low,0,0.979801,0.979801,0,0,0,0,73,part of other
 services,2028Q2,outdoor_low,0,0.94394,0.94394,0,0,0,0,73,part of other
-agriculture,2026Q1,outdoor_high,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,outdoor_high,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,outdoor_high,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,outdoor_high,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,outdoor_high,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,outdoor_high,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,outdoor_high,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,outdoor_high,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,outdoor_high,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,outdoor_high,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,outdoor_high,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,outdoor_high,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,outdoor_high,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,outdoor_high,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,outdoor_high,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,outdoor_high,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,outdoor_high,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,outdoor_high,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,outdoor_high,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,outdoor_high,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,outdoor_high,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,outdoor_high,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,outdoor_high,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -179,16 +179,16 @@ services,2027Q3,outdoor_high,0.00883202,0.938688,0.930404,0.00734747,0.00880113,
 services,2027Q4,outdoor_high,0.00139807,0.95442,0.953087,0.00110817,0.00140808,0.00158469,0.0016625,73,part of other
 services,2028Q1,outdoor_high,0,0.967482,0.967482,0,0,0,0,73,part of other
 services,2028Q2,outdoor_high,0,0.913035,0.913035,0,0,0,0,73,part of other
-agriculture,2026Q1,aircon_low,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,aircon_low,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,aircon_low,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,aircon_low,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,aircon_low,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,aircon_low,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,aircon_low,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,aircon_low,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,aircon_low,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,aircon_low,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,aircon_low,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_low,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_low,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_low,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_low,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_low,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_low,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_low,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_low,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_low,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,aircon_low,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,aircon_low,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,aircon_low,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -239,16 +239,16 @@ services,2027Q3,aircon_low,0.00771186,0.947754,0.94045,0.00632692,0.00771834,0.0
 services,2027Q4,aircon_low,0.0012805,0.961097,0.959868,0.000988396,0.00129583,0.00146849,0.00153697,73,part of other
 services,2028Q1,aircon_low,0,0.972584,0.972584,0,0,0,0,73,part of other
 services,2028Q2,aircon_low,0,0.925745,0.925745,0,0,0,0,73,part of other
-agriculture,2026Q1,aircon_high,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,aircon_high,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,aircon_high,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,aircon_high,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,aircon_high,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,aircon_high,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,aircon_high,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,aircon_high,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,aircon_high,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,aircon_high,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,aircon_high,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_high,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_high,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_high,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_high,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_high,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_high,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_high,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_high,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_high,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,aircon_high,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,aircon_high,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,aircon_high,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -299,16 +299,16 @@ services,2027Q3,aircon_high,0.00686434,0.952114,0.945582,0.00571204,0.00684876,0
 services,2027Q4,aircon_high,0.00109107,0.964459,0.963407,0.000863719,0.00109912,0.00123787,0.00129811,73,part of other
 services,2028Q1,aircon_high,0,0.974698,0.974698,0,0,0,0,73,part of other
 services,2028Q2,aircon_high,0,0.931947,0.931947,0,0,0,0,73,part of other
-agriculture,2026Q1,aircon_all_indoor,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,aircon_all_indoor,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,aircon_all_indoor,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,aircon_all_indoor,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,aircon_all_indoor,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,aircon_all_indoor,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,aircon_all_indoor,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,aircon_all_indoor,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,aircon_all_indoor,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,aircon_all_indoor,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,aircon_all_indoor,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_all_indoor,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_all_indoor,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_all_indoor,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_all_indoor,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_all_indoor,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_all_indoor,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_all_indoor,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_all_indoor,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_all_indoor,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,aircon_all_indoor,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,aircon_all_indoor,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,aircon_all_indoor,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -359,16 +359,16 @@ services,2027Q3,aircon_all_indoor,0.00504483,0.961405,0.956557,0.00435243,0.0049
 services,2027Q4,aircon_all_indoor,0.000686652,0.971559,0.970893,0.000574474,0.000683577,0.000758098,0.000794754,73,part of other
 services,2028Q1,aircon_all_indoor,0,0.979129,0.979129,0,0,0,0,73,part of other
 services,2028Q2,aircon_all_indoor,0,0.945249,0.945249,0,0,0,0,73,part of other
-agriculture,2026Q1,aircon_none,0,0.788042,0.788042,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,aircon_none,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,aircon_none,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,aircon_none,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,aircon_none,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,aircon_none,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,aircon_none,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,aircon_none,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,aircon_none,0,0.789054,0.789054,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,aircon_none,0,0.619551,0.619551,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,aircon_none,0,0.788042,0.788042,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_none,0.00205151,0.618683,0.617419,0.00152125,0.00208635,0.0023507,0.00246591,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_none,-0.0402476,0.694123,0.722006,-0.0439071,-0.0404063,-0.0368755,-0.035513,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_none,0.0346901,0.7389,0.71334,0.0289183,0.0347262,0.0392759,0.0400218,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_none,0.0230663,0.788604,0.770537,0.0152489,0.0228369,0.0294016,0.0304114,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_none,0.0573588,0.618995,0.583581,0.0494551,0.0579902,0.0609544,0.0621727,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_none,0.0295328,0.694794,0.674309,0.0266296,0.0294372,0.0317287,0.0321796,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_none,0.00535751,0.739185,0.735232,0.00478973,0.00539535,0.00576737,0.00585371,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_none,0,0.789054,0.789054,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_none,0,0.619551,0.619551,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,aircon_none,0,0.987217,0.987217,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,aircon_none,4.47729e-05,0.963653,0.96361,3.48392e-06,4.55493e-05,8.24889e-05,8.97088e-05,73,input to DEFINE-PH
 electricity,2026Q3,aircon_none,-0.00281709,0.973956,0.976698,-0.00343329,-0.00281813,-0.00248947,-0.002315,73,input to DEFINE-PH
@@ -419,16 +419,16 @@ services,2027Q3,aircon_none,0.00793984,0.946732,0.93922,0.00650086,0.00793315,0.
 services,2027Q4,aircon_none,0.00132689,0.960329,0.959055,0.0010181,0.001343,0.00152621,0.00159747,73,part of other
 services,2028Q1,aircon_none,0,0.972113,0.972113,0,0,0,0,73,part of other
 services,2028Q2,aircon_none,0,0.924216,0.924216,0,0,0,0,73,part of other
-agriculture,2026Q1,area_weights_in_regions,0,0.80425,0.80425,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,area_weights_in_regions,0.00190242,0.64028,0.639067,0.00135445,0.00194872,0.00221087,0.00231431,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,area_weights_in_regions,-0.0377177,0.711288,0.738066,-0.0412221,-0.0379038,-0.0346057,-0.0330917,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,area_weights_in_regions,0.0314859,0.757206,0.733428,0.0261186,0.0314875,0.035757,0.0364362,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,area_weights_in_regions,0.0201335,0.804783,0.788685,0.0130762,0.0200459,0.0258803,0.0269205,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,area_weights_in_regions,0.0536243,0.640584,0.60632,0.0461919,0.0540766,0.0573392,0.0582137,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,area_weights_in_regions,0.0276361,0.711922,0.69228,0.0247434,0.0274806,0.0297372,0.0301646,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,area_weights_in_regions,0.00500286,0.757491,0.753708,0.00446043,0.00506089,0.00540012,0.00548697,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,area_weights_in_regions,0,0.80521,0.80521,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,area_weights_in_regions,0,0.641135,0.641135,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,area_weights_in_regions,0,0.80425,0.80425,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,area_weights_in_regions,0.00190242,0.64028,0.639067,0.00135445,0.00194872,0.00221087,0.00231431,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,area_weights_in_regions,-0.0377177,0.711288,0.738066,-0.0412221,-0.0379038,-0.0346057,-0.0330917,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,area_weights_in_regions,0.0314859,0.757206,0.733428,0.0261186,0.0314875,0.035757,0.0364362,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,area_weights_in_regions,0.0201335,0.804783,0.788685,0.0130762,0.0200459,0.0258803,0.0269205,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,area_weights_in_regions,0.0536243,0.640584,0.60632,0.0461919,0.0540766,0.0573392,0.0582137,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,area_weights_in_regions,0.0276361,0.711922,0.69228,0.0247434,0.0274806,0.0297372,0.0301646,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,area_weights_in_regions,0.00500286,0.757491,0.753708,0.00446043,0.00506089,0.00540012,0.00548697,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,area_weights_in_regions,0,0.80521,0.80521,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,area_weights_in_regions,0,0.641135,0.641135,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,area_weights_in_regions,0,0.98879,0.98879,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,area_weights_in_regions,4.34387e-05,0.967957,0.967915,9.86333e-06,4.47144e-05,7.72344e-05,8.20999e-05,73,input to DEFINE-PH
 electricity,2026Q3,area_weights_in_regions,-0.00245268,0.976546,0.97894,-0.00296567,-0.00244833,-0.00216795,-0.00203102,73,input to DEFINE-PH
@@ -479,16 +479,16 @@ services,2027Q3,area_weights_in_regions,0.00697191,0.951572,0.944942,0.00573394,
 services,2027Q4,area_weights_in_regions,0.00115878,0.96482,0.963703,0.000894892,0.00117253,0.00132546,0.00139107,73,part of other
 services,2028Q1,area_weights_in_regions,0,0.975363,0.975363,0,0,0,0,73,part of other
 services,2028Q2,area_weights_in_regions,0,0.932006,0.932006,0,0,0,0,73,part of other
-agriculture,2026Q1,national_area_average,0,0.819347,0.819347,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q2,national_area_average,0.00255329,0.644032,0.642395,0.00194075,0.00259974,0.00291826,0.00302657,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q3,national_area_average,-0.0349799,0.710444,0.735248,-0.0383923,-0.0349983,-0.0318617,-0.0305786,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2026Q4,national_area_average,0.0276333,0.771818,0.750547,0.0226922,0.0279092,0.0317108,0.0322562,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q1,national_area_average,0.0178799,0.819869,0.805305,0.0113516,0.017494,0.0236401,0.0242287,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q2,national_area_average,0.0514251,0.644345,0.611294,0.0437872,0.0518438,0.054926,0.0560567,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q3,national_area_average,0.0280301,0.711061,0.691163,0.0251996,0.0279532,0.030299,0.0306045,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2027Q4,national_area_average,0.00472254,0.772145,0.768504,0.00420075,0.00478379,0.00512826,0.0051647,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q1,national_area_average,0,0.820303,0.820303,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
-agriculture,2028Q2,national_area_average,0,0.644893,0.644893,0,0,0,0,73,reference only: the note sets the agricultural input to zero (Section 9)
+agriculture,2026Q1,national_area_average,0,0.819347,0.819347,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,national_area_average,0.00255329,0.644032,0.642395,0.00194075,0.00259974,0.00291826,0.00302657,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,national_area_average,-0.0349799,0.710444,0.735248,-0.0383923,-0.0349983,-0.0318617,-0.0305786,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,national_area_average,0.0276333,0.771818,0.750547,0.0226922,0.0279092,0.0317108,0.0322562,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,national_area_average,0.0178799,0.819869,0.805305,0.0113516,0.017494,0.0236401,0.0242287,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,national_area_average,0.0514251,0.644345,0.611294,0.0437872,0.0518438,0.054926,0.0560567,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,national_area_average,0.0280301,0.711061,0.691163,0.0251996,0.0279532,0.030299,0.0306045,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,national_area_average,0.00472254,0.772145,0.768504,0.00420075,0.00478379,0.00512826,0.0051647,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,national_area_average,0,0.820303,0.820303,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,national_area_average,0,0.644893,0.644893,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
 electricity,2026Q1,national_area_average,0,0.989603,0.989603,0,0,0,0,73,input to DEFINE-PH
 electricity,2026Q2,national_area_average,-2.38367e-06,0.972851,0.972853,-2.63519e-05,-2.1688e-06,1.68282e-05,2.57508e-05,73,input to DEFINE-PH
 electricity,2026Q3,national_area_average,-0.00201979,0.979176,0.981153,-0.00237205,-0.00201379,-0.00179164,-0.00169219,73,input to DEFINE-PH

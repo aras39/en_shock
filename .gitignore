@@ -45,6 +45,10 @@ outputs/**
 !outputs/labour/cell_weights_17regions.csv
 !outputs/labour/shocks_quarterly.csv
 !outputs/labour/shocks_quarterly_boot.csv
+# delivery to SOAS (scripts/deliver_labour_shocks.py)
+!outputs/delivery/labour_shocks_define_ph.csv
+!outputs/delivery/labour_shocks_episode_totals.csv
+!outputs/delivery/README_labour_shocks.md
 # prices
 !outputs/prices/world_rice/shocks.csv
 !outputs/prices/world_rice/summary_estimation.txt

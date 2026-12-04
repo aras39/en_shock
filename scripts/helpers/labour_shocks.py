@@ -58,7 +58,7 @@ from stage1 import wbgt as WB  # noqa: E402
 from stage1.outputs import update_metadata, write_csv  # noqa: E402
 
 SECTORS = ["agriculture", "electricity", "other", "construction", "industry", "services"]
-NOTE = {"agriculture": "reference only: the note sets the agricultural input to zero (Section 9)",
+NOTE = {"agriculture": "input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)",
         "electricity": "input to DEFINE-PH", "other": "input to DEFINE-PH",
         "construction": "part of other", "industry": "part of other", "services": "part of other"}
 
