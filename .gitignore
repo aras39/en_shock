@@ -8,6 +8,7 @@ data/shared/c3s/
 data/shared/archive/
 # PSA CPI full tables (the backcast is over GitHub's 100 MB limit; see data/prices/psa_cpi/README.md)
 data/prices/psa_cpi/*.csv
+!data/prices/psa_cpi/psa_cpi_national_monthly.csv
 
 # ---------------------------------------------------------------- outputs: only the hand-off files are tracked
 # Everything else in outputs/ is rebuilt by the scripts. To hand off another file, add a !outputs/... line.
@@ -36,6 +37,8 @@ outputs/**
 !outputs/electricity/shift_by_block_3grids_boot.csv
 !outputs/electricity/effect_quarterly_3grids.csv
 # labour
+!outputs/labour/shocks_by_draw_quarterly.csv
+!outputs/labour/shocks_by_draw_quarterly_boot.csv
 !outputs/labour/hist_fitted_17regions.csv
 !outputs/labour/T_coefficients_monthly_17regions.csv
 !outputs/labour/T_coefficients_quarterly_17regions.csv
