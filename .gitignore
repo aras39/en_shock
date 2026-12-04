@@ -24,3 +24,5 @@ outputs/logs/
 data/faostat/*.zip
 # RiceAtlas shapefile archives (Harvard Dataverse, Laborte et al. 2017; re-download: data/agriculture/riceatlas/README.md)
 data/agriculture/riceatlas/*.zip
+# instructions for the coding assistant (local only)
+CLAUDE.md
