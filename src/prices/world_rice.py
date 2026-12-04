@@ -1,5 +1,5 @@
 """World rice price shock: price note of the DEFINE-PH methodology (v5, "El Nino and food prices"),
-Section 2, Eqs. (1)-(2a).
+Section 2, Eqs. (1)-(2).
 
 The direct approach of the agricultural note (Eqs. A4-A6), for one quarterly series:
 
@@ -9,13 +9,13 @@ The direct approach of the agricultural note (Eqs. A4-A6), for one quarterly ser
 
   S_q = exp( B^R sum_j w_j(theta^R) RONI^S_{q-j} ) - 1                                                 (2)
 
-  S^imp_q = S_q * v^RICE IMP^RICE_q / IMP^AGR_q                                                        (2a)
-
 p is the export price of Thai 5% broken white rice (World Bank Pink Sheet) in US dollars, deflated by a
 world price index: the World Bank's MUV index (manufactures unit value), the deflator of its real
 commodity prices. Z holds the real prices of fertiliser (urea) and crude oil, deflated the same way, and
 a ban indicator, 1 in any quarter in which India, Thailand or Viet Nam had a ban on its main traded
 rice in force (data/prices/rice_export_bans.csv). s are quarter-of-year effects and t a linear trend.
+The Viet Nam 5% price and the FAO All Rice Price Index are used as checks (note Section 2.2); FAO shows its
+index monthly only from 2022 and as annual averages from 1990, so the FAO check is annual.
 
 Fertiliser: the Pink Sheet's DAP price starts only in January 1967, so the main specification uses urea
 alone (from 1960) and adds DAP as a check from 1967 (see CONTROLS and CONTROLS_WITH_DAP). Requiring DAP
@@ -26,10 +26,14 @@ B w_j(theta); standard errors are Newey-West with the bandwidth rule of src/esti
 ginevra-agriculture branch (Driscoll-Kraay with a single unit). RONI only, as agreed for all channels;
 the DMI enters only as a variant.
 
-The shock holds the controls at their neutral values, so it excludes export bans; the upper estimate
-adds the effect of a ban (the coefficient of the restriction indicator) in the quarters of the path.
-Eq. (2a) needs the share of rice in real agricultural imports in DEFINE-PH, which comes from the model
-(SOAS); the shock delivered here is S.
+The shock holds the controls at their neutral values, so it excludes export bans. The RONI effect is not
+significant (B^R = -0.031, p = 0.25) and its sign depends on the timing, so the central shock sets B^R = 0:
+S = 0 (CENTRAL_ZERO; Alper, Dec 2026). Eq. (2) with the estimated B^R is kept as a sensitivity
+(S_roni_est). The export ban scenario, (1 + S) exp(lambda_b b^S_q) - 1 = exp(lambda_b b^S_q) - 1 since
+S = 0, depends only on the ban coefficient. Bans are no more frequent in El Nino quarters
+(scripts/helpers/prices_ban_risk.py), so it is a separate stress scenario that can be combined with the
+El Nino scenario, not an effect of El Nino; the ban is assumed to last for the path quarters with
+RONI >= 0.5. SOAS applies the shocks to rice imports only (Alper, Nov 2026), with no Eq. (2a) scaling.
 
 The lag profile, the theta grid and the error formula mirror src/estimation/direct.py and
 src/estimation/panel.py on ginevra-agriculture, so that the price and the crop shocks are estimated
@@ -98,6 +102,39 @@ def _pink_sheet_monthly(path: str) -> pd.DataFrame:
         out[short] = pd.to_numeric(raw.loc[rows, cols[0]], errors="coerce").to_numpy(float)
     idx = _monthly_index([f"{d[:4]}-{d[5:]}" for d in dates[rows]])
     return pd.DataFrame(out, index=idx)
+
+
+FAO_FILE = PRICES / "fao_all_rice_price_index.csv"
+FAO_PRICE = "fao_all_rice"   # price option of build() for the FAO check
+
+
+def fao_all_rice_monthly(path: Path = FAO_FILE) -> pd.Series:
+    """The FAO All Rice Price Index (FARPI): a Laspeyres index of 21 export quotations covering all rice
+    types (2014-2016 = 100, nominal, US dollars), monthly from January 1990 (FAO Rice Price Update).
+    FAO's public dashboard shows it monthly only from January 2022, so the series from 1990 has to be
+    requested from FAO (Rice-Network@fao.org) and saved as data/prices/fao_all_rice_price_index.csv,
+    with columns month (YYYY-MM) and farpi. Until then the FAO check is annual (fao_all_rice_annual)."""
+    if not path.exists():
+        raise FileNotFoundError(f"{path} not found: the monthly FAO All Rice Price Index from 1990, "
+                                "requested from FAO, with columns month (YYYY-MM) and farpi")
+    df = pd.read_csv(path)
+    s = pd.Series(pd.to_numeric(df["farpi"], errors="coerce").to_numpy(float),
+                  index=pd.DatetimeIndex(pd.to_datetime(df["month"].astype(str))).to_period("M"),
+                  name=FAO_PRICE)
+    return s.dropna().sort_index()
+
+
+FAO_ANNUAL_FILE = PRICES / "fao_all_rice_price_index_annual.csv"
+
+
+def fao_all_rice_annual(path: Path = FAO_ANNUAL_FILE) -> pd.Series:
+    """Annual averages of the FAO All Rice Price Index (2014-2016 = 100, nominal), 1990-2025, as shown in
+    the 'FAO ALL RICE PRICE INDEX' chart of the FAO Rice Price Update dashboard (November 2026 issue, read
+    on 2 Dec 2026; 2021-2025 agree with the issue's table). FAO shows the index monthly only from January
+    2022, so the check that uses this series is annual (fao_annual in scripts/helpers/prices_estimate_rice.py)."""
+    df = pd.read_csv(path)
+    return pd.Series(df["farpi"].to_numpy(float), index=pd.Index(df["year"].astype(int), name="year"),
+                     name="farpi")
 
 
 def muv_annual(path: Path = PRICES / "CMO-Historical-Data-Annual.xlsx") -> pd.Series:
@@ -195,6 +232,14 @@ MAJOR_EXPORTERS = ("india", "thailand", "vietnam")   # large enough to move the 
 MINOR_TYPES = ("broken rice",)                       # not the exporter's main traded rice (India: non-basmati white)
 BAN_VARIANTS = ("main", "india_sep2022", "all")
 
+# Measures in the ban file that were reviewed and are not bans, so they enter no variant (Alper, Dec 2026).
+# (country, start_date, reason)
+REVIEWED_EXCLUDED = (
+    ("vietnam", "2001-12-01",
+     "a non-binding call to limit exports, not a ban; no visible market effect (world prices near a 15-year low, "
+     "Viet Nam's exports rising from about 3.5 Mt in 2001 to a planned 3.8 Mt in 2002); not an El Nino period"),
+)
+
 
 def bans() -> pd.DataFrame:
     """Rice export bans, data/prices/rice_export_bans.csv, one row per ban: IFPRI's Food and Fertilizer
@@ -205,7 +250,10 @@ def bans() -> pd.DataFrame:
     b["products"] = b["products"].str.strip().str.lower()
     for c in ("start_date", "end_date"):
         b[c] = pd.to_datetime(b[c], format="%Y-%m-%d")
-    return b
+    drop = np.zeros(len(b), bool)
+    for country, start, _ in REVIEWED_EXCLUDED:
+        drop |= ((b["country"] == country) & (b["start_date"] == pd.Timestamp(start))).to_numpy()
+    return b[~drop].reset_index(drop=True)
 
 
 def ban_intervals(variant: str = "main") -> pd.DataFrame:
@@ -215,7 +263,8 @@ def ban_intervals(variant: str = "main") -> pd.DataFrame:
                    of Sep 2022 is left out (with a 20% duty, its international impact was limited)
     india_sep2022  robustness: main, with India's restriction starting at the broken-rice ban (8 Sep 2022)
                    instead of the non-basmati white rice ban (20 Jul 2023)
-    all            check: every ban in the file, any country and rice type"""
+    all            check: every ban in the file, any country and rice type
+    The measures in REVIEWED_EXCLUDED are in no variant."""
     b = bans()
     if variant == "all":
         return b
@@ -265,6 +314,29 @@ def ban_indicator(quarters: pd.PeriodIndex, variant: str = "main", form: str | N
     return share.reindex(quarters).fillna(0.0).rename("ban")
 
 
+BAN_SPLIT = ("ban_india_alone", "ban_other_alone", "ban_multi")
+
+
+def ban_by_exporter(quarters: pd.PeriodIndex, variant: str = "main") -> pd.DataFrame:
+    """The ban quarters of the variant (form 'any'), split by which of MAJOR_EXPORTERS had a ban in force:
+    India alone, Thailand or Viet Nam alone, or two or three of them at once. For the check of which bans
+    drive the ban coefficient (Alper, Dec 2026)."""
+    iv = ban_intervals(variant)
+    on = {}
+    for c in MAJOR_EXPORTERS:
+        s = pd.Series(0.0, index=quarters)
+        for _, x in iv[iv["country"] == c].iterrows():
+            st = x["start_date"]
+            e = x["end_date"] if pd.notna(x["end_date"]) else st
+            s[(quarters.start_time <= e) & (quarters.end_time >= st)] = 1.0
+        on[c] = s
+    on = pd.DataFrame(on)
+    n = on.sum(axis=1)
+    return pd.DataFrame({"ban_india_alone": ((on["india"] == 1) & (n == 1)).astype(float),
+                         "ban_other_alone": ((on["india"] == 0) & (n == 1)).astype(float),
+                         "ban_multi": (n >= 2).astype(float)}, index=quarters)
+
+
 def lag_matrix(x: pd.Series, quarters: pd.PeriodIndex, K: int, first_lag: int = 1) -> np.ndarray:
     """n x K matrix of x at quarters q - first_lag, ..., q - first_lag - K + 1."""
     return np.column_stack([x.reindex(quarters - j).to_numpy(float) for j in range(first_lag, first_lag + K)])
@@ -297,9 +369,14 @@ def build(price: str = "rice_thai5", defl: str = "muv", start: str = "1960Q1", e
           K: int = 6, first_lag: int = 1, ban_variant: str = "main", ban_form: str | None = None) -> Data:
     """Quarterly estimation data: ln real price; ln real urea, DAP and oil; the export ban indicator
     (ban_indicator); quarter of the year; a linear trend (decades from 2000); the lags of RONI and DMI.
+    price: a short name of PINK (US dollars a tonne) or FAO_PRICE (the FAO index, 2014-2016 = 100;
+    price_usd then holds the index), deflated by defl.
     Rows need the price, urea, oil and the RONI lags; DAP and DMI may be missing (those rows drop out
     only of the specifications that use them)."""
-    q = quarterly_mean(pink_sheet_monthly())
+    m = pink_sheet_monthly()
+    if price == FAO_PRICE:
+        m = m.join(fao_all_rice_monthly(), how="outer")
+    q = quarterly_mean(m)
     quarters = pd.period_range(start, end, freq="Q")
     q = q.reindex(quarters)
     d = deflator(defl, quarters)
@@ -310,6 +387,8 @@ def build(price: str = "rice_thai5", defl: str = "muv", start: str = "1960Q1", e
     f["lndap"] = np.log(q["dap"] / d)
     f["lnoil"] = np.log(q["oil"] / d)
     f["ban"] = ban_indicator(quarters, ban_variant, ban_form)
+    for c, v in ban_by_exporter(quarters, ban_variant).items():
+        f[c] = v.to_numpy()
     f["q"] = quarters.quarter
     f["year"] = quarters.year
     f["t"] = (quarters.year + (quarters.quarter - 1) / 4 - 2000) / 10
@@ -477,7 +556,8 @@ def paths() -> dict[str, pd.DataFrame]:
 
 
 FORECAST_PATH = ROOT / "outputs" / "shared" / "path.csv"
-EL_NINO_THRESHOLD = 0.5      # quarters of a forecast path that get the ban in the upper estimate
+EL_NINO_THRESHOLD = 0.5      # quarters of a forecast path that get the ban in the ban scenario
+CENTRAL_ZERO = True          # central shock S = 0: B^R not significant, sign set by the timing (Alper, Dec 2026)
 
 
 def forecast_path(path_csv: Path = FORECAST_PATH, K: int = 6, first_lag: int = 1) -> tuple[str, pd.DataFrame]:
@@ -511,10 +591,10 @@ def forecast_path(path_csv: Path = FORECAST_PATH, K: int = 6, first_lag: int = 1
     return name, out
 
 
-def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.DataFrame:
+def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False, with_roni: bool = True) -> pd.DataFrame:
     """Eq. (2) for the quarters of the path and the K quarters after it (indices zero outside the
-    path, controls neutral). upper_ban adds the export restriction effect (indicator = 1) in the
-    quarters of the path, or in those of its `ban` column when it has one. Rows with `lead_in` True
+    path, controls neutral). upper_ban adds the export ban effect (indicator = 1) in the quarters of
+    the path, or in those of its `ban` column when it has one. with_roni=False sets B^R (and B^D) to zero. Rows with `lead_in` True
     are observed quarters before the path: they enter the lags but are not reported.
     For the lagged-price form the deviation is carried forward through rho."""
     spec = fit.spec
@@ -527,8 +607,8 @@ def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.Data
     LR = np.column_stack([roni.reindex(qs - j).to_numpy(float) for j in range(fl, fl + K)])
     LD = np.column_stack([dmi.reindex(qs - j).to_numpy(float) for j in range(fl, fl + K)])
     b = fit.params
-    x = b["BR"] * blended(LR, fit.theta_R)
-    if spec.dmi:
+    x = b["BR"] * blended(LR, fit.theta_R) if with_roni else np.zeros(len(qs))
+    if spec.dmi and with_roni:
         x = x + b["BD"] * blended(LD, fit.theta_D)
     in_path = np.asarray(qs <= body.index.max())
     ban_q = (body["ban"].astype(float).reindex(qs).fillna(0.0).to_numpy(float) if "ban" in body
@@ -545,11 +625,24 @@ def shock_path(fit: Fit, path: pd.DataFrame, upper_ban: bool = False) -> pd.Data
                          "ban_quarter": ban_q > 0, "S": np.exp(x) - 1})
 
 
-def all_shocks(fit: Fit, path_set: dict | None = None) -> pd.DataFrame:
+def all_shocks(fit: Fit, path_set: dict | None = None, central_zero: bool | None = None) -> pd.DataFrame:
+    """For each path and quarter:
+      S               central shock: 0 when central_zero (B^R = 0; CENTRAL_ZERO), else Eq. (2)
+      S_ban           export ban stress scenario, (1 + S) exp(lambda_b b^S_q) - 1, i.e. exp(lambda_b b^S_q) - 1
+                      when S = 0: only the ban coefficient enters
+      S_roni_est      Eq. (2) with the estimated B^R (sensitivity)
+      S_roni_est_ban  the ban scenario on top of S_roni_est (sensitivity)"""
+    central_zero = CENTRAL_ZERO if central_zero is None else central_zero
     rows = []
     for name, p in (path_set or paths()).items():
         s = shock_path(fit, p)
-        s["S_upper_ban"] = shock_path(fit, p, upper_ban=True)["S"].to_numpy()
+        est, est_ban = s["S"].to_numpy(), shock_path(fit, p, upper_ban=True)["S"].to_numpy()
+        if central_zero:
+            s["S"] = shock_path(fit, p, with_roni=False)["S"].to_numpy()
+            s["S_ban"] = shock_path(fit, p, upper_ban=True, with_roni=False)["S"].to_numpy()
+        else:
+            s["S_ban"] = est_ban
+        s["S_roni_est"], s["S_roni_est_ban"] = est, est_ban
         s.insert(0, "path", name)
         rows.append(s)
     return pd.concat(rows, ignore_index=True)

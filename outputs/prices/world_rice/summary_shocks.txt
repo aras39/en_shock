@@ -1,71 +1,81 @@
-World rice price shock (Eq. 2): Thai 5%, MUV-deflated, RONI only, K = 6, urea and oil controls, 1960Q1-2025Q4; provisional
-theta_R = 0.95, B_R = -0.0298, ban coefficient = 0.1594 (+17.3% for a quarter with a ban)
-bootstrap: 1000 reps, moving blocks of 5 years; theta_R in the draws: median 0.90, 5-95% 0.05-0.95
+World rice price shock (price note 2.3): Thai 5%, MUV-deflated, RONI only, K = 6, urea and oil controls, 1960Q1-2025Q4; central shock S = 0 (B^R set to zero)
+theta_R = 0.95; B_R = -0.0307 (sustained +1 RONI: -3.0%, Newey-West s.e. 0.0266, p = 0.248); bootstrap: 1000 reps, moving blocks of 5 years; theta_R in the draws: median 0.95, 5-95% 0.05-0.95
 
-Shock by path and quarter, % (S = main, excludes export bans; S_upper_ban adds a ban in the quarters with ban_quarter = True: every path quarter of a scenario, the forecast quarters with RONI >= 0.5)
-                             path scenario_q  step  in_path  roni_path  ban_quarter    S  S_p05  S_p95  S_upper_ban  S_upper_ban_p05  S_upper_ban_p95
- C3S forecast (Jan 2026-Jun 2028)     2026Q1     0     True  -0.760000        False  2.7   -5.4    7.9          2.7             -5.4              7.9
- C3S forecast (Jan 2026-Jun 2028)     2026Q2     1     True   0.486667        False  2.4   -5.8    7.3          2.4             -5.8              7.3
- C3S forecast (Jan 2026-Jun 2028)     2026Q3     2     True   1.656667         True -0.6   -5.1    2.0         16.6             -6.2             32.1
- C3S forecast (Jan 2026-Jun 2028)     2026Q4     3     True   2.807730         True -4.0  -10.9    0.4         12.6             -9.1             27.8
- C3S forecast (Jan 2026-Jun 2028)     2027Q1     4     True   2.468707         True -7.2  -19.3    0.7          8.8            -14.8             26.0
- C3S forecast (Jan 2026-Jun 2028)     2027Q2     5     True   1.072020         True -7.2  -19.8    2.9          8.8            -14.8             26.8
- C3S forecast (Jan 2026-Jun 2028)     2027Q3     6     True   0.000000        False -4.1  -12.1    7.6         -4.1            -12.1              7.6
- C3S forecast (Jan 2026-Jun 2028)     2027Q4     7     True   0.000000        False -0.8   -4.3   13.4         -0.8             -4.3             13.4
- C3S forecast (Jan 2026-Jun 2028)     2028Q1     8     True   0.000000        False -0.1   -3.6   17.8         -0.1             -3.6             17.8
- C3S forecast (Jan 2026-Jun 2028)     2028Q2     9     True   0.000000        False -0.0   -1.2   18.6         -0.0             -1.2             18.6
- C3S forecast (Jan 2026-Jun 2028)     2028Q3    10    False   0.000000        False -0.0   -0.2   12.3         -0.0             -0.2             12.3
- C3S forecast (Jan 2026-Jun 2028)     2028Q4    11    False   0.000000        False -0.0   -0.0    4.3         -0.0             -0.0              4.3
- C3S forecast (Jan 2026-Jun 2028)     2029Q1    12    False   0.000000        False  0.0    0.0    0.0          0.0              0.0              0.0
- C3S forecast (Jan 2026-Jun 2028)     2029Q2    13    False   0.000000        False  0.0    0.0    0.0          0.0              0.0              0.0
- C3S forecast (Jan 2026-Jun 2028)     2029Q3    14    False   0.000000        False  0.0    0.0    0.0          0.0              0.0              0.0
- C3S forecast (Jan 2026-Jun 2028)     2029Q4    15    False   0.000000        False  0.0    0.0    0.0          0.0              0.0              0.0
-                          1997-98     1997Q2     0     True   0.826667         True  0.0    0.0    0.0         17.3             -3.4             33.1
-                          1997-98     1997Q3     1     True   1.840000         True -1.9   -5.2    0.0         15.1             -5.0             30.3
-                          1997-98     1997Q4     2     True   2.246667         True -4.6  -12.6    0.5         11.8             -9.4             28.1
-                          1997-98     1998Q1     3     True   1.823333         True -6.2  -16.8    1.8         10.1            -12.4             27.3
-                          1997-98     1998Q2     4    False   0.000000        False -5.5  -15.5    4.6         -5.5            -15.5              4.6
-                          1997-98     1998Q3     5    False   0.000000        False -1.2   -5.2    8.4         -1.2             -5.2              8.4
-                          1997-98     1998Q4     6    False   0.000000        False -0.1   -3.1   12.6         -0.1             -3.1             12.6
-                          1997-98     1999Q1     7    False   0.000000        False -0.0   -1.7   15.2         -0.0             -1.7             15.2
-                          1997-98     1999Q2     8    False   0.000000        False -0.0   -0.4   13.2         -0.0             -0.4             13.2
-                          1997-98     1999Q3     9    False   0.000000        False -0.0   -0.0    7.5         -0.0             -0.0              7.5
-                          2015-16     2015Q2     0     True   0.890000         True  0.0    0.0    0.0         17.3             -3.4             33.1
-                          2015-16     2015Q3     1     True   1.543333         True -2.0   -5.6    0.1         14.9             -5.2             30.0
-                          2015-16     2015Q4     2     True   2.176667         True -4.0  -11.0    0.5         12.6             -8.0             28.2
-                          2015-16     2016Q1     3     True   1.806667         True -5.8  -16.0    1.7         10.4            -11.7             27.3
-                          2015-16     2016Q2     4    False   0.000000        False -5.4  -15.2    4.3         -5.4            -15.2              4.3
-                          2015-16     2016Q3     5    False   0.000000        False -1.2   -5.0    7.9         -1.2             -5.0              7.9
-                          2015-16     2016Q4     6    False   0.000000        False -0.1   -3.0   11.9         -0.1             -3.0             11.9
-                          2015-16     2017Q1     7    False   0.000000        False -0.0   -1.7   14.0         -0.0             -1.7             14.0
-                          2015-16     2017Q2     8    False   0.000000        False -0.0   -0.4   12.8         -0.0             -0.4             12.8
-                          2015-16     2017Q3     9    False   0.000000        False -0.0   -0.0    7.4         -0.0             -0.0              7.4
-                          2023-24     2023Q3     0     True   0.786667         True  0.0    0.0    0.0         17.3             -3.4             33.1
-                          2023-24     2023Q4     1     True   1.426667         True -1.8   -5.0    0.0         15.2             -5.0             30.3
-                          2023-24     2024Q1     2     True   0.776667         True -3.7  -10.1    0.4         12.9             -7.4             28.5
-                          2023-24     2024Q2     3    False   0.000000        False -2.7   -7.8    1.5         -2.7             -7.8              1.5
-                          2023-24     2024Q3     4    False   0.000000        False -0.6   -2.4    3.3         -0.6             -2.4              3.3
-                          2023-24     2024Q4     5    False   0.000000        False -0.1   -0.9    5.5         -0.1             -0.9              5.5
-                          2023-24     2025Q1     6    False   0.000000        False -0.0   -0.8    7.7         -0.0             -0.8              7.7
-                          2023-24     2025Q2     7    False   0.000000        False -0.0   -0.2    7.3         -0.0             -0.2              7.3
-                          2023-24     2025Q3     8    False   0.000000        False -0.0   -0.0    3.1         -0.0             -0.0              3.1
-unit RONI +1 (4 quarters from Q3)     2001Q3     0     True   1.000000         True  0.0    0.0    0.0         17.3             -3.4             33.1
-unit RONI +1 (4 quarters from Q3)     2001Q4     1     True   1.000000         True -2.3   -6.3    0.1         14.6             -5.6             29.9
-unit RONI +1 (4 quarters from Q3)     2002Q1     2     True   1.000000         True -2.9   -8.1    0.5         13.9             -6.2             29.1
-unit RONI +1 (4 quarters from Q3)     2002Q2     3     True   1.000000         True -2.9   -8.4    1.6         13.8             -6.3             29.0
-unit RONI +1 (4 quarters from Q3)     2002Q3     4    False   0.000000        False -2.9   -8.4    3.4         -2.9             -8.4              3.4
-unit RONI +1 (4 quarters from Q3)     2002Q4     5    False   0.000000        False -0.7   -3.0    5.7         -0.7             -3.0              5.7
-unit RONI +1 (4 quarters from Q3)     2003Q1     6    False   0.000000        False -0.1   -2.0    8.0         -0.1             -2.0              8.0
-unit RONI +1 (4 quarters from Q3)     2003Q2     7    False   0.000000        False -0.0   -0.9    7.3         -0.0             -0.9              7.3
-unit RONI +1 (4 quarters from Q3)     2003Q3     8    False   0.000000        False -0.0   -0.2    6.1         -0.0             -0.2              6.1
-unit RONI +1 (4 quarters from Q3)     2003Q4     9    False   0.000000        False -0.0   -0.0    4.0         -0.0             -0.0              4.0
+Central shock: S = 0 for every path and quarter (B^R set to zero: not significant, and its sign depends on the timing).
+Export ban stress scenario: S_ban = (1 + S) exp(lambda_b b) - 1 = exp(lambda_b) - 1 in each ban quarter, 0 otherwise; only the ban coefficient enters, not the RONI effect.
+  ban definition: 1 in a quarter with a ban by India, Thailand or Viet Nam on its main traded rice (any day of the quarter); main specification, 1960Q1-2025Q4
+  lambda_b = 0.1984 (Newey-West s.e. 0.0670): exp(lambda_b) - 1 = 21.9% (bootstrap 90% 2.6 to 39.9; Newey-West 95% 6.9 to 39.1; 90% 9.2 to 36.2)
+  ban quarters (assumed duration) by path:
+    C3S forecast (Jan 2026-Jun 2028): 4 quarters, 2026Q3-2027Q2
+    1997-98: 4 quarters, 1997Q2-1998Q1
+    2015-16: 4 quarters, 2015Q2-2016Q1
+    2023-24: 3 quarters, 2023Q3-2024Q1
+    unit RONI +1 (4 quarters from Q3): 4 quarters, 2001Q3-2002Q2
 
-Largest shock (in either direction), and mean over the path and the K quarters after it (%)
-                             path largest_quarter  largest_S_pct  largest_p05  largest_p95  mean_S_pct_path_plus_K  draws_with_rise_there_pct
- C3S forecast (Jan 2026-Jun 2028)          2027Q1           -7.2        -19.3          0.7                    -1.2                        7.4
-                          1997-98          1998Q1           -6.2        -16.8          1.8                    -2.0                       38.3
-                          2015-16          2016Q1           -5.8        -16.0          1.7                    -1.9                       38.3
-                          2023-24          2024Q1           -3.7        -10.1          0.4                    -1.0                       38.3
-unit RONI +1 (4 quarters from Q3)          2002Q3           -2.9         -8.4          3.4                    -1.2                       38.3
+Shock by path and quarter, % (S central; S_ban export ban scenario; S_roni_est with the estimated B^R, sensitivity; S_roni_est_ban both)
+                             path scenario_q  step  in_path  roni_path  ban_quarter   S  S_p05  S_p95  S_ban  S_ban_p05  S_ban_p95  S_roni_est  S_roni_est_p05  S_roni_est_p95  S_roni_est_ban  S_roni_est_ban_p05  S_roni_est_ban_p95
+ C3S forecast (Jan 2026-Jun 2028)     2026Q1     0     True  -0.760000        False 0.0    0.0    0.0    0.0        0.0        0.0         2.8            -5.2             8.0             2.8                -5.2                 8.0
+ C3S forecast (Jan 2026-Jun 2028)     2026Q2     1     True   0.486667        False 0.0    0.0    0.0    0.0        0.0        0.0         2.5            -5.8             7.3             2.5                -5.8                 7.3
+ C3S forecast (Jan 2026-Jun 2028)     2026Q3     2     True   1.656667         True 0.0    0.0    0.0   21.9        2.6       39.9        -0.6            -5.0             2.3            21.2                -0.5                38.8
+ C3S forecast (Jan 2026-Jun 2028)     2026Q4     3     True   2.807730         True 0.0    0.0    0.0   21.9        2.6       39.9        -4.1           -11.0             0.6            16.9                -4.8                33.8
+ C3S forecast (Jan 2026-Jun 2028)     2027Q1     4     True   2.468707         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.4           -19.4             0.9            12.9               -11.7                32.0
+ C3S forecast (Jan 2026-Jun 2028)     2027Q2     5     True   1.072020         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.4           -19.9             2.7            12.9               -12.2                33.0
+ C3S forecast (Jan 2026-Jun 2028)     2027Q3     6     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -4.2           -12.5             6.7            -4.2               -12.5                 6.7
+ C3S forecast (Jan 2026-Jun 2028)     2027Q4     7     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.8            -5.1            12.5            -0.8                -5.1                12.5
+ C3S forecast (Jan 2026-Jun 2028)     2028Q1     8     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -4.2            17.2            -0.1                -4.2                17.2
+ C3S forecast (Jan 2026-Jun 2028)     2028Q2     9     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.8            18.7            -0.0                -1.8                18.7
+ C3S forecast (Jan 2026-Jun 2028)     2028Q3    10    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.4            12.6            -0.0                -0.4                12.6
+ C3S forecast (Jan 2026-Jun 2028)     2028Q4    11    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.1             4.5            -0.0                -0.1                 4.5
+ C3S forecast (Jan 2026-Jun 2028)     2029Q1    12    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0         0.0             0.0             0.0             0.0                 0.0                 0.0
+ C3S forecast (Jan 2026-Jun 2028)     2029Q2    13    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0         0.0             0.0             0.0             0.0                 0.0                 0.0
+ C3S forecast (Jan 2026-Jun 2028)     2029Q3    14    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0         0.0             0.0             0.0             0.0                 0.0                 0.0
+ C3S forecast (Jan 2026-Jun 2028)     2029Q4    15    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0         0.0             0.0             0.0             0.0                 0.0                 0.0
+                          1997-98     1997Q2     0     True   0.826667         True 0.0    0.0    0.0   21.9        2.6       39.9         0.0             0.0             0.0            21.9                 2.6                39.9
+                          1997-98     1997Q3     1     True   1.840000         True 0.0    0.0    0.0   21.9        2.6       39.9        -1.9            -5.3             0.0            19.6                -0.1                37.3
+                          1997-98     1997Q4     2     True   2.246667         True 0.0    0.0    0.0   21.9        2.6       39.9        -4.8           -12.7             0.4            16.1                -5.9                35.0
+                          1997-98     1998Q1     3     True   1.823333         True 0.0    0.0    0.0   21.9        2.6       39.9        -6.3           -17.0             1.5            14.2                -9.1                34.4
+                          1997-98     1998Q2     4    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -5.7           -15.5             4.0            -5.7               -15.5                 4.0
+                          1997-98     1998Q3     5    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -1.3            -5.8             7.7            -1.3                -5.8                 7.7
+                          1997-98     1998Q4     6    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -3.5            12.1            -0.1                -3.5                12.1
+                          1997-98     1999Q1     7    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -2.0            15.0            -0.0                -2.0                15.0
+                          1997-98     1999Q2     8    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.7            13.3            -0.0                -0.7                13.3
+                          1997-98     1999Q3     9    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.1             7.8            -0.0                -0.1                 7.8
+                          2015-16     2015Q2     0     True   0.890000         True 0.0    0.0    0.0   21.9        2.6       39.9         0.0             0.0             0.0            21.9                 2.6                39.9
+                          2015-16     2015Q3     1     True   1.543333         True 0.0    0.0    0.0   21.9        2.6       39.9        -2.1            -5.7             0.0            19.4                -0.3                37.0
+                          2015-16     2015Q4     2     True   2.176667         True 0.0    0.0    0.0   21.9        2.6       39.9        -4.1           -11.1             0.4            16.9                -4.7                35.4
+                          2015-16     2016Q1     3     True   1.806667         True 0.0    0.0    0.0   21.9        2.6       39.9        -6.0           -16.1             1.5            14.6                -8.1                34.6
+                          2015-16     2016Q2     4    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -5.6           -15.3             3.7            -5.6               -15.3                 3.7
+                          2015-16     2016Q3     5    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -1.3            -5.6             7.2            -1.3                -5.6                 7.2
+                          2015-16     2016Q4     6    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -3.3            11.2            -0.1                -3.3                11.2
+                          2015-16     2017Q1     7    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.9            13.5            -0.0                -1.9                13.5
+                          2015-16     2017Q2     8    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.7            12.9            -0.0                -0.7                12.9
+                          2015-16     2017Q3     9    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.1             7.7            -0.0                -0.1                 7.7
+                          2023-24     2023Q3     0     True   0.786667         True 0.0    0.0    0.0   21.9        2.6       39.9         0.0             0.0             0.0            21.9                 2.6                39.9
+                          2023-24     2023Q4     1     True   1.426667         True 0.0    0.0    0.0   21.9        2.6       39.9        -1.8            -5.0             0.0            19.7                 0.1                37.3
+                          2023-24     2024Q1     2     True   0.776667         True 0.0    0.0    0.0   21.9        2.6       39.9        -3.8           -10.3             0.4            17.3                -3.9                35.5
+                          2023-24     2024Q2     3    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -2.7            -7.8             1.3            -2.7                -7.8                 1.3
+                          2023-24     2024Q3     4    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.6            -2.7             2.9            -0.6                -2.7                 2.9
+                          2023-24     2024Q4     5    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -1.1             5.0            -0.1                -1.1                 5.0
+                          2023-24     2025Q1     6    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.0             7.4            -0.0                -1.0                 7.4
+                          2023-24     2025Q2     7    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.3             7.4            -0.0                -0.3                 7.4
+                          2023-24     2025Q3     8    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.0             3.2            -0.0                -0.0                 3.2
+unit RONI +1 (4 quarters from Q3)     2001Q3     0     True   1.000000         True 0.0    0.0    0.0   21.9        2.6       39.9         0.0             0.0             0.0            21.9                 2.6                39.9
+unit RONI +1 (4 quarters from Q3)     2001Q4     1     True   1.000000         True 0.0    0.0    0.0   21.9        2.6       39.9        -2.3            -6.4             0.0            19.1                -0.8                36.5
+unit RONI +1 (4 quarters from Q3)     2002Q1     2     True   1.000000         True 0.0    0.0    0.0   21.9        2.6       39.9        -3.0            -8.2             0.4            18.3                -2.1                36.1
+unit RONI +1 (4 quarters from Q3)     2002Q2     3     True   1.000000         True 0.0    0.0    0.0   21.9        2.6       39.9        -3.0            -8.5             1.4            18.3                -2.2                36.1
+unit RONI +1 (4 quarters from Q3)     2002Q3     4    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -3.0            -8.5             3.0            -3.0                -8.5                 3.0
+unit RONI +1 (4 quarters from Q3)     2002Q4     5    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.7            -3.2             5.3            -0.7                -3.2                 5.3
+unit RONI +1 (4 quarters from Q3)     2003Q1     6    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -2.4             7.7            -0.1                -2.4                 7.7
+unit RONI +1 (4 quarters from Q3)     2003Q2     7    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.0             7.3            -0.0                -1.0                 7.3
+unit RONI +1 (4 quarters from Q3)     2003Q3     8    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.4             6.1            -0.0                -0.4                 6.1
+unit RONI +1 (4 quarters from Q3)     2003Q4     9    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.1             4.2            -0.0                -0.1                 4.2
 
-Into DEFINE-PH (note Eq. 2a): multiply S by the share of rice in real agricultural imports in the model.
+Sensitivity: largest shock with the estimated B^R (in either direction), %
+                             path quarter  S_roni_est_pct   p05  p95
+ C3S forecast (Jan 2026-Jun 2028)  2027Q1            -7.4 -19.4  0.9
+                          1997-98  1998Q1            -6.3 -17.0  1.5
+                          2015-16  2016Q1            -6.0 -16.1  1.5
+                          2023-24  2024Q1            -3.8 -10.3  0.4
+unit RONI +1 (4 quarters from Q3)  2002Q3            -3.0  -8.5  3.0
+
+Into DEFINE-PH: S (= 0) and S_ban, the % difference of the world rice price from the neutral path (values in shocks.csv are fractions), with ban_quarter; SOAS applies them to rice imports, with no Eq. (2a) scaling, and can run the ban scenario on its own or with the El Nino scenario.

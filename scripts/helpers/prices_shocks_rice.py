@@ -1,26 +1,35 @@
-"""World rice price shock, price note Section 2.3, Eq. (2), with its range and the upper estimate.
+"""World rice price shock, price note Section 2.3: the central shock and the export ban stress scenario.
 
-For a climate-mode path, the shock is the relative rise of the real world rice price against the
-neutral path (RONI = 0), with the controls at their neutral values, so it excludes export bans:
+Eq. (2), for a climate-mode path against the neutral path (RONI = 0), controls at neutral values:
 
   S_q = exp( B^R sum_j w_j(theta^R) RONI^S_{q-j} ) - 1                                          (2)
 
-Upper estimate (note 2.3): adds the price effect of an export ban, the coefficient of the restriction
-indicator in Eq. (1), in the quarters of the path (as India's restrictions of 2022-24 coincided with
-the 2023-24 El Nino). How long such a ban lasts is not set by the note; here, the quarters of the path.
+Central shock (Alper, Dec 2026): B^R is not significant (p = 0.25) and its sign depends on the timing
+parameter, so the central shock sets B^R = 0: S_q = 0 for every path (world_rice.CENTRAL_ZERO). Eq. (2)
+with the estimated B^R is kept as a sensitivity (S_roni_est), with its range.
 
-Paths, as scripts/shocks_direct.py on ginevra-agriculture: the RONI of the quarters with RONI >= 0.5
-of the three strong episodes (1997Q2-1998Q1, 2015Q2-2016Q1, 2023Q3-2024Q1), replayed, and a unit path
-(RONI +1 for four quarters from Q3). Delivered for the quarters of the path and the K = 6 quarters
-after it.
+Export ban stress scenario: the price effect of a ban, the coefficient lambda_b of the ban indicator in
+Eq. (1), on top of the central shock,
+
+  S^ban_q = (1 + S_q) exp(lambda_b b^S_q) - 1 = exp(lambda_b b^S_q) - 1   (since S_q = 0)          (2b)
+
+so it depends only on the ban coefficient; the insignificant RONI effect does not enter it. Bans are no
+more frequent in El Nino quarters (prices_ban_risk.py), so this is a separate stress scenario that can
+be combined with the El Nino scenario, not an effect of El Nino. Ban definition: 1 in a quarter in which
+India, Thailand or Viet Nam had a ban on its main traded rice in force; its effect comes mainly from bans
+by India or by several exporters at once (check "ban effect by exporter" in checks.csv). The ban is
+assumed to last for b^S_q = 1: the quarters of an episode path (its quarters with RONI >= 0.5) and the
+forecast quarters with RONI >= 0.5.
+
+Paths: the RONI of the quarters with RONI >= 0.5 of the three strong episodes (1997Q2-1998Q1,
+2015Q2-2016Q1, 2023Q3-2024Q1), replayed, a unit path (RONI +1 for four quarters from Q3) and the C3S
+forecast path of Stage 1. Delivered for the quarters of the path and the K = 6 quarters after it.
 
 Range: moving-block bootstrap over years (blocks of 5 consecutive years, whole years), re-estimating
-the timing in each replication; 5th and 95th percentiles. The price is far more persistent than the
-crop series (long swings), so blocks of one year, as for the crops, would understate the range; they
-are reported as a check (shocks_block1_check.csv).
+the timing in each replication; 5th and 95th percentiles. Blocks of one year are a check
+(shocks_block1_check.csv).
 
-Entry into DEFINE-PH (note Eq. 2a): S^imp = S x (share of rice in real agricultural imports in the
-model); the share comes from DEFINE-PH (SOAS). The shock delivered here is S.
+SOAS applies the shocks to rice imports only (Alper, Nov 2026), with no Eq. (2a) scaling.
 
 Run:  python scripts/08_prices.py [--reps 1000] [--block-years 5] (both parts), or this part alone:
       python scripts/helpers/prices_shocks_rice.py [--reps 1000] [--block-years 5]
@@ -44,11 +53,14 @@ MAIN = W.Spec()
 KEY = ["path", "scenario_q"]
 
 
+SHOCKS = ("S", "S_ban", "S_roni_est", "S_roni_est_ban")
+COLUMNS = ["path", "scenario_q", "step", "in_path", "roni_path", "ban_quarter"] + \
+    [c for s in SHOCKS for c in (s, f"{s}_p05", f"{s}_p95")]
+
+
 def ranges(draws: pd.DataFrame, prefix: str = "") -> pd.DataFrame:
     g = draws.groupby(KEY, sort=False)
-    out = pd.DataFrame({f"{prefix}S_p05": g["S"].quantile(0.05), f"{prefix}S_p95": g["S"].quantile(0.95),
-                        f"{prefix}S_upper_ban_p05": g["S_upper_ban"].quantile(0.05),
-                        f"{prefix}S_upper_ban_p95": g["S_upper_ban"].quantile(0.95)})
+    out = pd.DataFrame({f"{prefix}{s}_{n}": g[s].quantile(q) for s in SHOCKS for n, q in (("p05", 0.05), ("p95", 0.95))})
     return out.reset_index()
 
 
@@ -72,9 +84,13 @@ def figure(out: pd.DataFrame):
         ax.axvspan(-0.5, e[e.in_path].step.max() + 0.5, color="#ecebe7", lw=0, zorder=0)
         if name.startswith("C3S"):
             ax.set_xticks(e.step)
-        ax.fill_between(e.step, e.S_p05 * 100, e.S_p95 * 100, color=BAND, lw=0, label="90% range (block bootstrap)")
-        ax.plot(e.step, e.S * 100, color=BLUE, lw=2, marker="o", ms=4, label="shock, Eq. (2)")
-        ax.plot(e.step, e.S_upper_ban * 100, color=RED, lw=1.2, ls="--", label="upper estimate (with an export ban)")
+        ax.fill_between(e.step, e.S_ban_p05 * 100, e.S_ban_p95 * 100, color="#f6c9c9", lw=0, alpha=0.8,
+                        label="export ban scenario, 90% range")
+        ax.plot(e.step, e.S_ban * 100, color=RED, lw=2, marker="o", ms=4, label="export ban scenario, exp(lambda_b) - 1")
+        ax.fill_between(e.step, e.S_roni_est_p05 * 100, e.S_roni_est_p95 * 100, color=BAND, lw=0, alpha=0.6,
+                        label="estimated RONI effect, 90% range (sensitivity)")
+        ax.plot(e.step, e.S_roni_est * 100, color=BLUE, lw=1.2, ls="--", label="estimated RONI effect (sensitivity)")
+        ax.plot(e.step, e.S * 100, color=INK, lw=2.2, label="central shock, S = 0")
         ax.axhline(0, color=INK2, lw=0.8)
         labels = [f"+{v}" for v in e.step] if name == W.UNIT_PATH else list(e.scenario_q)
         ax.set_xticks(e.step, labels, fontsize=8, rotation=45)
@@ -86,8 +102,8 @@ def figure(out: pd.DataFrame):
     for ax in axes[:, 0]:
         ax.set_ylabel("rise of the real world rice price (%)", fontsize=8, color=INK2)
     axes[0, 0].legend(frameon=False, fontsize=8, loc="upper left")
-    fig.suptitle("PROVISIONAL. World rice price shock (Thai 5%, RONI only, price note Eq. 2); "
-                 "shaded: quarters of the path", fontsize=10, color=INK)
+    fig.suptitle("World rice price: central shock S = 0 and export ban stress scenario (Thai 5%, price note 2.3); "
+                 "grey: quarters of the path", fontsize=10, color=INK)
     fig.savefig(OUT / "figure_shocks.png", dpi=160, facecolor="white")
     plt.close(fig)
 
@@ -118,42 +134,62 @@ def main(argv=None):
     draws = W.block_bootstrap(d, MAIN, a.reps, a.block_years, seed=1, path_set=path_set)
     draws.round(6).to_csv(OUT / "shocks_bootstrap.csv", index=False)
     out = central.merge(ranges(draws), on=KEY, how="left")
-    out = out[["path", "scenario_q", "step", "in_path", "roni_path", "ban_quarter", "S", "S_p05", "S_p95",
-               "S_upper_ban", "S_upper_ban_p05", "S_upper_ban_p95"]]
-    note = f"Thai 5%, MUV-deflated, RONI only, K = {MAIN.K}, urea and oil controls, {f.sample}; provisional"
+    out = out[COLUMNS]
+    note = (f"Thai 5%, MUV-deflated, RONI only, K = {MAIN.K}, urea and oil controls, {f.sample}; "
+            f"central shock {'S = 0 (B^R set to zero)' if W.CENTRAL_ZERO else 'with the estimated B^R'}")
     out.assign(reps=a.reps, block_years=a.block_years, spec_note=note).round(5).to_csv(OUT / "shocks.csv", index=False)
 
     chk = W.block_bootstrap(d, MAIN, min(a.reps, 500), 1, seed=2, path_set=path_set)
-    out.merge(ranges(chk, "block1_"), on=KEY)[["path", "scenario_q", "S", "S_p05", "S_p95", "block1_S_p05",
-                                               "block1_S_p95"]].round(5).to_csv(OUT / "shocks_block1_check.csv",
-                                                                                index=False)
+    out.merge(ranges(chk, "block1_"), on=KEY)[["path", "scenario_q", "S_ban", "S_ban_p05", "S_ban_p95",
+                                               "block1_S_ban_p05", "block1_S_ban_p95", "S_roni_est",
+                                               "S_roni_est_p05", "S_roni_est_p95", "block1_S_roni_est_p05",
+                                               "block1_S_roni_est_p95"]].round(5).to_csv(
+        OUT / "shocks_block1_check.csv", index=False)
     figure(out)
 
-    pd.set_option("display.width", 220, "display.max_rows", 200)
+    pd.set_option("display.width", 250, "display.max_rows", 200)
     show = out.copy()
-    for c in ("S", "S_p05", "S_p95", "S_upper_ban", "S_upper_ban_p05", "S_upper_ban_p95"):
+    for c in COLUMNS[6:]:
         show[c] = (show[c] * 100).round(1)
+    th = draws.groupby("rep").theta_R.first()
+    lam = draws.groupby("rep").B_ban.first()
+    ban = f.params.get("ban", np.nan)
+    ban_se = f.se.get("ban", np.nan) if "ban" in f.params else np.nan
+    pct = lambda b: 100 * (np.exp(b) - 1)
+    BR, BR_se = W.total_effect(f)
+    nban = out[out.ban_quarter].groupby("path", sort=False).scenario_q.agg(["count", "first", "last"])
     peaks = []
     for name, e in out.groupby("path", sort=False):
-        i = e.S.abs().idxmax()                       # the largest shock in either direction
-        s = draws[(draws.path == name) & (draws.scenario_q == e.loc[i, "scenario_q"])].S
-        peaks.append(dict(path=name, largest_quarter=e.loc[i, "scenario_q"], largest_S_pct=100 * e.loc[i, "S"],
-                          largest_p05=100 * e.loc[i, "S_p05"], largest_p95=100 * e.loc[i, "S_p95"],
-                          mean_S_pct_path_plus_K=100 * e.S.mean(), draws_with_rise_there_pct=100 * (s > 0).mean()))
-    th = draws.groupby("rep").theta_R.first()
-    ban = f.params.get("ban", np.nan)
-    lines = [f"World rice price shock (Eq. 2): {note}",
-             f"theta_R = {f.theta_R}, B_R = {f.params['BR']:.4f}, ban coefficient = {ban:.4f} "
-             f"(+{100 * (np.exp(ban) - 1):.1f}% for a quarter "
-             f"{'with a ban' if W.BAN_FORM == 'any' else 'fully under a ban; ban variable: share of the days'})",
-             f"bootstrap: {a.reps} reps, moving blocks of {a.block_years} years; theta_R in the draws: "
-             f"median {th.median():.2f}, 5-95% {th.quantile(0.05):.2f}-{th.quantile(0.95):.2f}",
-             "", "Shock by path and quarter, % (S = main, excludes export bans; S_upper_ban adds a ban in the "
-             "quarters with ban_quarter = True: every path quarter of a scenario, the forecast quarters with "
-             f"RONI >= {W.EL_NINO_THRESHOLD})", show.to_string(index=False), "",
-             "Largest shock (in either direction), and mean over the path and the K quarters after it (%)",
-             pd.DataFrame(peaks).round(1).to_string(index=False), "",
-             "Into DEFINE-PH (note Eq. 2a): multiply S by the share of rice in real agricultural imports in the model."]
+        i = e.S_roni_est.abs().idxmax()
+        peaks.append(dict(path=name, quarter=e.loc[i, "scenario_q"], S_roni_est_pct=100 * e.loc[i, "S_roni_est"],
+                          p05=100 * e.loc[i, "S_roni_est_p05"], p95=100 * e.loc[i, "S_roni_est_p95"]))
+    lines = [f"World rice price shock (price note 2.3): {note}",
+             f"theta_R = {f.theta_R}; B_R = {f.params['BR']:.4f} (sustained +1 RONI: {pct(BR):+.1f}%, "
+             f"Newey-West s.e. {BR_se:.4f}, p = {W.p_value(BR / BR_se):.3f}); "
+             f"bootstrap: {a.reps} reps, moving blocks of {a.block_years} years; theta_R in the draws: median "
+             f"{th.median():.2f}, 5-95% {th.quantile(0.05):.2f}-{th.quantile(0.95):.2f}",
+             "",
+             "Central shock: S = 0 for every path and quarter (B^R set to zero: not significant, and its sign depends "
+             "on the timing)." if W.CENTRAL_ZERO else "Central shock: Eq. (2) with the estimated B^R.",
+             f"Export ban stress scenario: S_ban = (1 + S) exp(lambda_b b) - 1 = exp(lambda_b) - 1 in each ban quarter, "
+             f"0 otherwise; only the ban coefficient enters, not the RONI effect.",
+             f"  ban definition: 1 in a quarter with a ban by India, Thailand or Viet Nam on its main traded rice "
+             f"({'any day of the quarter' if W.BAN_FORM == 'any' else 'share of the quarter days'}); "
+             f"main specification, {f.sample}",
+             f"  lambda_b = {ban:.4f} (Newey-West s.e. {ban_se:.4f}): exp(lambda_b) - 1 = {pct(ban):.1f}% "
+             f"(bootstrap 90% {pct(lam.quantile(0.05)):.1f} to {pct(lam.quantile(0.95)):.1f}; Newey-West 95% "
+             f"{pct(ban - 1.96 * ban_se):.1f} to {pct(ban + 1.96 * ban_se):.1f}; 90% {pct(ban - 1.645 * ban_se):.1f} "
+             f"to {pct(ban + 1.645 * ban_se):.1f})",
+             "  ban quarters (assumed duration) by path:"]
+    for name, r in nban.iterrows():
+        lines.append(f"    {name}: {int(r['count'])} quarters, {r['first']}-{r['last']}")
+    lines += ["", "Shock by path and quarter, % (S central; S_ban export ban scenario; S_roni_est with the estimated "
+              "B^R, sensitivity; S_roni_est_ban both)", show.to_string(index=False), "",
+              "Sensitivity: largest shock with the estimated B^R (in either direction), %",
+              pd.DataFrame(peaks).round(1).to_string(index=False), "",
+              "Into DEFINE-PH: S (= 0) and S_ban, the % difference of the world rice price from the neutral path (values in "
+              "shocks.csv are fractions), with ban_quarter; SOAS applies them to rice imports, with no Eq. (2a) scaling, "
+              "and can run the ban scenario on its own or with the El Nino scenario."]
     txt = "\n".join(lines)
     (OUT / "summary_shocks.txt").write_text(txt + "\n")
     print(txt)

@@ -9,10 +9,13 @@ a linear trend; timing by
 profile estimation; Newey-West standard errors.
 
 Checks named in the note (Section 2.2): year-on-year changes; the lagged price (long-run effect);
-Viet Nam 5% (from 2004, the first full quarter of the series); from 1990, with a test of whether the
-RONI effect differs after 1990. Further checks: DAP added (from 1967, when the series starts) next to
+Viet Nam 5% (from 2004, the first full quarter of the series); the FAO All Rice Price Index (all rice
+types): annual, 1990-2025 (fao_annual), since FAO shows it monthly only from 2022, and quarterly if a
+monthly series from 1990 is placed in data/prices/fao_all_rice_price_index.csv; from 1990, with a test
+of whether the RONI effect differs after 1990. Further checks: DAP added (from 1967, when the series starts) next to
 the main model on the same years; 4 lags; the US CPI as deflator; no export ban control;
 India's restriction from Sep 2022 (robustness asked by Alper); bans of all countries and rice types; the
+ban effect by exporter (India alone, Thailand or Viet Nam alone, several at once; Alper, Dec 2026); the
 DMI added.
 
 Validation (note Section 4): each episode (1997-98, 2015-16, 2023-24) is left out in turn, from the
@@ -23,7 +26,8 @@ real-time check: 2026, after the end of the estimation sample.
 
 Run:  python scripts/08_prices.py (both parts), or this part alone: python scripts/helpers/prices_estimate_rice.py
 Writes outputs/prices/world_rice/: coefficients.csv, lag_profile.csv, profile.csv, checks.csv,
-validation.csv, validation_2026.csv, estimation_data.csv, figure_price.png, summary_estimation.txt
+validation.csv, validation_2026.csv, fao_annual.csv, estimation_data.csv, figure_price.png,
+summary_estimation.txt
 """
 import sys
 from dataclasses import replace
@@ -51,11 +55,20 @@ def row(name, d, fit, note=""):
     w = W.binomial_weights(fit.theta_R, fit.spec.K)
     mean_lag = float(w @ np.arange(fit.spec.first_lag, fit.spec.first_lag + fit.spec.K))
     ban = fit.params.get("ban", np.nan)
+    ban_se = fit.se.get("ban", np.nan) if "ban" in fit.params else np.nan
     r = dict(check=name, price=d.price, deflator=d.deflator, form=fit.spec.form, K=fit.spec.K,
              controls=" ".join(fit.spec.controls), sample=fit.sample, n=fit.n, theta_R=fit.theta_R,
              mean_lag_quarters=round(mean_lag, 2), B_R=B, B_R_se=se, B_R_p=W.p_value(B / se) if se > 0 else np.nan,
              effect_pct_per_unit_RONI=pct(B), effect_lo90=pct(B - 1.645 * se), effect_hi90=pct(B + 1.645 * se),
-             ban_coef=ban, ban_pct=pct(ban), theta_on_grid_edge=fit.on_grid_edge, r2=fit.r2, note=note)
+             ban_coef=ban, ban_pct=pct(ban), ban_se=ban_se, ban_lo90=pct(ban - 1.645 * ban_se),
+             ban_hi90=pct(ban + 1.645 * ban_se), ban_lo95=pct(ban - 1.96 * ban_se), ban_hi95=pct(ban + 1.96 * ban_se),
+             ban_p=W.p_value(ban / ban_se) if ban_se > 0 else np.nan,
+             theta_on_grid_edge=fit.on_grid_edge, r2=fit.r2, note=note)
+    for c in W.BAN_SPLIT:
+        if c in fit.params:
+            b, s = fit.params[c], fit.se[c]
+            r.update({f"{c}_pct": pct(b), f"{c}_lo90": pct(b - 1.645 * s), f"{c}_hi90": pct(b + 1.645 * s),
+                      f"{c}_p": W.p_value(b / s), f"{c}_quarters": int(d.frame[c].sum())})
     if "BR_post" in fit.params:
         b, s = fit.lincom({"BR_post": 1.0})
         r.update(B_post_1990=b, B_post_1990_se=s, B_post_1990_p=W.p_value(b / s))
@@ -73,6 +86,16 @@ def checks(d_main, f_main):
                     "note 2.2; long-run effect B / (1 - rho)"))
     dv = W.build("rice_viet5", "muv", START, END)
     rows.append(row("Viet Nam 5%", dv, W.estimate(dv, MAIN), "note 2.2; the series starts in Dec 2003"))
+    if W.FAO_FILE.exists():
+        df = W.build(W.FAO_PRICE, "muv", START, END)
+        r = row("FAO All Rice Price Index", df, W.estimate(df, MAIN),
+                "note 2.2; FARPI, all rice types, from Jan 1990; same years as 'from 1990'")
+        yy = pd.concat([d_main.frame["y"], df.frame["y"]], axis=1, keys=["thai5", "fao"]).diff(4).dropna()
+        r["corr_4q_changes_with_thai5"] = yy.corr().iloc[0, 1]
+        rows.append(r)
+    else:
+        print(f"Quarterly FAO check skipped: no {W.FAO_FILE.relative_to(ROOT)} (the monthly series from 1990 "
+              "must be requested from FAO); the annual FAO check is in fao_annual.csv")
     d90 = d_main.subset(d_main.frame["year"] >= 1990)
     rows.append(row("from 1990", d90, W.estimate(d90, MAIN), "note 2.2"))
     rows.append(row("test: RONI effect after 1990", d_main,
@@ -95,9 +118,66 @@ def checks(d_main, f_main):
     da = W.build("rice_thai5", "muv", START, END, ban_variant="all")
     rows.append(row("bans of all countries and rice types", da, W.estimate(da, MAIN),
                     "every row of data/prices/rice_export_bans.csv"))
+    rows.append(row("ban effect by exporter", d_main,
+                    W.estimate(d_main, replace(MAIN, controls=("lnurea", "lnoil") + W.BAN_SPLIT)),
+                    "the ban quarters split: India alone / Thailand or Viet Nam alone / several of the three at once"))
     rows.append(row("DMI added (variant)", d_main, W.estimate(d_main, replace(MAIN, dmi=True)),
                     "not used: RONI only, as agreed"))
     return pd.DataFrame(rows)
+
+
+def fao_annual():
+    """The FAO All Rice Price Index check, at annual frequency (note Section 2.2), 1990-2025:
+
+    (a) the same annual version of Eq. (1) estimated on the real FAO index and on the real Thai 5% price,
+        ln p_y = a + b0 RONI_y + b1 RONI_(y-1) + l_u ln urea_y + l_o ln oil_y + l_b ban_y + tau t_y + e_y,
+        with calendar-year means (ban_y: share of the year's quarters with a ban), prices deflated by the
+        annual MUV and Newey-West standard errors; b0 + b1 is the effect of a sustained +1 RONI;
+    (b) the regression of the annual change of the real FAO index on that of the real Thai 5% price
+        (how far a Thai 5% shock carries over to the index of all rice types)."""
+    fa = W.fao_all_rice_annual()
+    years = pd.Index(range(int(fa.index.min()), int(END[:4]) + 1), name="year")
+    m = W.pink_sheet_monthly()
+    g = m.groupby(m.index.year)
+    ann = g.mean().where(g.count() == 12).reindex(years)
+    muv = W.muv_annual().reindex(years)
+    df = pd.DataFrame(index=years)
+    df["thai5"] = np.log(ann["rice_thai5"] / muv)
+    df["fao"] = np.log(fa.reindex(years) / muv)
+    df["lnurea"] = np.log(ann["urea"] / muv)
+    df["lnoil"] = np.log(ann["oil"] / muv)
+    q = pd.period_range(f"{years[0]}Q1", f"{years[-1]}Q4", freq="Q")
+    df["ban"] = W.ban_indicator(q).groupby(q.year).mean().reindex(years).to_numpy()
+    r = W.index_quarterly("roni")
+    gr = r.groupby(r.index.year)
+    ry = gr.mean().where(gr.count() == 4)
+    df["roni"] = ry.reindex(years).to_numpy()
+    df["roni_lag1"] = ry.reindex(years - 1).to_numpy()
+    df["t"] = (years.to_numpy() - 2000) / 10
+    names = ["const", "roni", "roni_lag1", "lnurea", "lnoil", "ban", "t"]
+    X = np.column_stack([np.ones(len(df)), df[names[1:]].to_numpy(float)])
+    rows = []
+    for s in ("thai5", "fao"):
+        b, e, ok = W._ols(df[s].to_numpy(float), X)
+        V = W.newey_west(X[ok], e)
+        yrs = df.index[ok]
+        for k, nm in enumerate(names[1:], start=1):
+            rows.append(dict(series=s, term=nm, coef=b[k], se=np.sqrt(V[k, k])))
+        tot, tse = b[1] + b[2], np.sqrt(V[1, 1] + V[2, 2] + 2 * V[1, 2])
+        rows.append(dict(series=s, term="roni + roni_lag1", coef=tot, se=tse))
+        for rr in rows[-len(names):]:
+            rr.update(sample=f"{yrs.min()}-{yrs.max()}", n=int(ok.sum()))
+    dy = df[["thai5", "fao"]].diff().dropna()
+    Z = np.column_stack([np.ones(len(dy)), dy["thai5"].to_numpy(float)])
+    b, e, ok = W._ols(dy["fao"].to_numpy(float), Z)
+    V = W.newey_west(Z[ok], e)
+    rows.append(dict(series="fao on thai5", term="slope of annual changes", coef=b[1], se=np.sqrt(V[1, 1]),
+                     sample=f"{dy.index.min()}-{dy.index.max()}", n=int(ok.sum()),
+                     r2=1 - e.var() / dy["fao"].var(ddof=0), corr=dy.corr().iloc[0, 1]))
+    out = pd.DataFrame(rows)
+    out["p"] = [W.p_value(c / s) if s > 0 else np.nan for c, s in zip(out.coef, out.se)]
+    out["pct"] = np.where(out.series.isin(["thai5", "fao"]) & out.term.str.startswith("roni"), pct(out.coef), np.nan)
+    return out
 
 
 def climate_part(fit, d):
@@ -240,6 +320,8 @@ def main(argv=None):
     V.round(3).to_csv(OUT / "validation.csv", index=False)
     V26 = validation_2026(f)
     V26.round(3).to_csv(OUT / "validation_2026.csv", index=False)
+    FA = fao_annual()
+    FA.round(4).to_csv(OUT / "fao_annual.csv", index=False)
     figure(d, f)
 
     pd.set_option("display.width", 220, "display.max_columns", 30, "display.max_colwidth", 40)
@@ -258,6 +340,32 @@ def main(argv=None):
     post = C[C.check.str.startswith("test")].iloc[0]
     lines.append(f"\nRONI effect after 1990 minus before: {post.B_post_1990:.4f} (s.e. {post.B_post_1990_se:.4f}, "
                  f"p = {post.B_post_1990_p:.3f})")
+    if "corr_4q_changes_with_thai5" in C:
+        c = C.corr_4q_changes_with_thai5.dropna().iloc[0]
+        lines.append(f"FAO All Rice Price Index: correlation of its 4-quarter real changes with Thai 5% = {c:.2f}")
+    t = FA.set_index(["series", "term"])
+    s = t.loc[("fao on thai5", "slope of annual changes")]
+    lines += ["", f"FAO All Rice Price Index, annual check {t.loc[('fao', 'roni')]['sample']} (FAO shows the index "
+              "monthly only from 2022)",
+              "  same annual Eq. (1) on each series, effect of a sustained +1 RONI (RONI_y + RONI_y-1), %:"]
+    for k, lab in (("thai5", "Thai 5%"), ("fao", "FAO All Rice")):
+        x = t.loc[(k, "roni + roni_lag1")]
+        lines.append(f"    {lab:13s} {pct(x.coef):6.1f} (90% {pct(x.coef - 1.645 * x.se):.1f} to "
+                     f"{pct(x.coef + 1.645 * x.se):.1f}), p = {x['p']:.3f}, n = {x['n']}")
+    lines.append(f"  annual change of the FAO index on that of Thai 5%: slope {s.coef:.2f} (s.e. {s.se:.2f}), "
+                 f"R2 = {s['r2']:.2f}, correlation {s['corr']:.2f}, {s['sample']}")
+    m0 = C.iloc[0]
+    lines += ["", f"Export ban coefficient (main): {m0.ban_coef:.4f} (s.e. {m0.ban_se:.4f}, p = {m0.ban_p:.3f}): "
+              f"{m0.ban_pct:+.1f}% in a quarter with a ban (90% {m0.ban_lo90:+.1f} to {m0.ban_hi90:+.1f}; "
+              f"95% {m0.ban_lo95:+.1f} to {m0.ban_hi95:+.1f}), {int(d.frame['ban'].sum())} ban quarters"]
+    sp = C[C.check == "ban effect by exporter"]
+    if len(sp):
+        r0 = sp.iloc[0]
+        lines.append("Ban effect by exporter (check), % in a quarter with a ban (90% interval), p, quarters:")
+        for c, lab in (("ban_india_alone", "India alone"), ("ban_other_alone", "Thailand or Viet Nam alone"),
+                       ("ban_multi", "several at once")):
+            lines.append(f"  {lab:27s} {r0[c + '_pct']:+6.1f} ({r0[c + '_lo90']:+.1f} to {r0[c + '_hi90']:+.1f}), "
+                         f"p = {r0[c + '_p']:.3f}, {int(r0[c + '_quarters'])} quarters")
     va = V.groupby("episode", sort=False)[["predicted_pct", "observed_vs_pre_pct", "observed_vs_pre_incl_ban_pct",
                                            "in_sample_predicted_pct"]].mean()
     lines += ["", "Validation, episode left out (mean over the path and the K quarters after it, %; observed",

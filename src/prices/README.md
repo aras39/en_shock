@@ -1,6 +1,6 @@
 # World rice price shock (price note, Section 2)
 
-The world rice price shock of the DEFINE-PH methodology (v5, price note "El Niño and food prices", Section 2, Eqs. 1–2a): how much an El Niño raises the real world rice price, quarter by quarter, for a RONI path. It uses the same direct approach as the crop models on `ginevra-agriculture`: lagged RONI with a binomial lag profile (K = 6 quarters, timing chosen by profile estimation), Newey–West errors and a block bootstrap for the range. RONI only, as agreed for all channels.
+The world rice price shock of the DEFINE-PH methodology (v5, price note "El Niño and food prices", Section 2, Eqs. 1–2): how much an El Niño raises the real world rice price, quarter by quarter, for a RONI path. It uses the same direct approach as the crop models on `ginevra-agriculture`: lagged RONI with a binomial lag profile (K = 6 quarters, timing chosen by profile estimation), Newey–West errors and a block bootstrap for the range. RONI only, as agreed for all channels.
 
 ## Run
 
@@ -14,6 +14,18 @@ python scripts/08_prices.py --ban-form both    # both forms of the ban variable,
 ```
 
 The two parts are `scripts/helpers/prices_estimate_rice.py` and `scripts/helpers/prices_shocks_rice.py`; each also runs alone. The shocks include the C3S forecast path of Stage 1 (`outputs/shared/path.csv`, step 04) when it is there; `prices_shocks_rice.py --no-forecast` leaves it out. Run step 08 again after each new forecast.
+
+Ban risk (does El Niño raise the probability of a ban?) and the Eq. 1 coefficients with their 90% and 95% intervals (needs scipy; `outputs/prices/world_rice/ban_risk/`). The shocks with and without a ban are step 08's, in `shocks.csv`:
+
+```bash
+python scripts/helpers/prices_ban_risk.py
+```
+
+The delivery for SOAS, in the format of the agricultural and labour deliveries, from step 08's outputs (`outputs/delivery/`: `world_rice_shocks_define_ph.csv`, `world_rice_shocks_episode_totals.csv` and `README_world_rice_shocks.md`):
+
+```bash
+python scripts/deliver_world_rice_shocks.py
+```
 
 ## Method
 
@@ -39,11 +51,15 @@ Because the weights sum to one, a sustained +1 RONI changes the real price by $e
 
 $$S_q = \exp\!\Big(B^R \sum_{j=1}^{K} w_j(\theta^R)\,\mathrm{RONI}^S_{q-j}\Big) - 1$$
 
-**Upper estimate.** The same with an export ban added in the El Niño quarters of the path: $B^S_q = 1$ in every path quarter of a scenario, and in the forecast quarters with RONI ≥ 0.5. The note does not say how long a ban lasts.
+**Central shock: $S_q = 0$ (Alper, Dec 2026).** $B^R$ is not significant (p = 0.25) and its sign is not robust (see Results), so the central shock sets $B^R = 0$ (`CENTRAL_ZERO` in `world_rice.py`). Eq. (2) with the estimated $B^R$ is kept as a sensitivity (`S_roni_est`).
 
-$$S^{\mathrm{ban}}_q = \exp\!\Big(B^R \sum_{j} w_j(\theta^R)\,\mathrm{RONI}^S_{q-j} + \lambda_b B^S_q\Big) - 1$$
+**Export ban stress scenario.** The price effect of a ban on top of the central shock, with $b^S_q = 1$ in every path quarter of a scenario and in the forecast quarters with RONI ≥ 0.5:
 
-**Eq. (2a), into DEFINE-PH.** $S^{\mathrm{imp}}_q = S_q \cdot v^{\mathrm{RICE}}\,\mathrm{IMP}^{\mathrm{RICE}}_q / \mathrm{IMP}^{\mathrm{AGR}}_q$. Rice's share of real agricultural imports comes from the model (SOAS); the shock delivered here is $S$.
+$$S^{\mathrm{ban}}_q = (1 + S_q)\,e^{\lambda_b b^S_q} - 1 = e^{\lambda_b b^S_q} - 1 \quad (S_q = 0)$$
+
+It depends only on the ban coefficient; the insignificant RONI effect does not enter it. Bans are no more frequent in El Niño quarters (`ban_risk/`), so it is a separate stress scenario that can be combined with the El Niño scenario, not an effect of El Niño. Ban definition: the indicator of Eq. (1) (a ban by India, Thailand or Viet Nam on its main traded rice in force on any day of the quarter); estimate: $\lambda_b$ of the main specification, $e^{\lambda_b} - 1$ = +21.9% per ban quarter (bootstrap 90%: +2.6 to +39.9; Newey–West 95%: +6.9 to +39.1). The effect comes from bans by India alone (+34.6%) and by several exporters at once (+29.0%); bans by Thailand or Viet Nam alone show none (+3.3%, p = 0.74). Assumed duration: the path quarters with RONI ≥ 0.5 (4 quarters in the C3S forecast, 1997–98 and 2015–16; 3 in 2023–24). A supplementary report, not in the repository, sets out the evidence.
+
+**Into DEFINE-PH.** SOAS applies the shocks to rice imports only (Alper, Nov 2026), so the scaling of Eq. (2a) by rice's share of agricultural imports is dropped. The two deliverables are $S_q$ (= 0) and $S^{\mathrm{ban}}_q$, each the % difference of the world rice price from the neutral path, by quarter, with `ban_quarter` so that SOAS can run the ban scenario on its own or with the El Niño scenario. The delivery (`outputs/delivery/world_rice_shocks_define_ph.csv`) has both cases, `no ban` and `ban`, on the paths and quarters of the agricultural and labour deliveries, with the columns of the labour delivery: `S`, its 90% range (`S_p05`, `S_p95`) and `S_stress`, the stress path (the mean path of the draws whose total over the delivered quarters lies between the 92.5th and 97.5th percentiles; close to `S_p95`, since each draw has one $\lambda_b$ for all its ban quarters).
 
 **Range.** A moving-block bootstrap over calendar years (blocks of 5 years drawn with replacement, 1,000 replications) re-estimates Eq. (1), $\theta^R$ included, in every draw. The 5th and 95th percentiles of $S$ across draws give the 90% range.
 
@@ -67,7 +83,7 @@ $$S^{\mathrm{ban}}_q = \exp\!\Big(B^R \sum_{j} w_j(\theta^R)\,\mathrm{RONI}^S_{q
 
 | File | Content |
 |---|---|
-| `shocks.csv` | **The deliverable.** Shock `S` by path and quarter (path quarters and the 6 after), its 90% range (`S_p05`, `S_p95`), and the upper estimate with an export ban (`S_upper_ban`, with the ban in the quarters where `ban_quarter` is True). Values are fractions (−0.072 = −7.2%). Paths: the C3S forecast (`C3S forecast (...)`), the three episodes and the unit path |
+| `shocks.csv` | **The shocks** (the delivery for SOAS, `outputs/delivery/world_rice_shocks_define_ph.csv`, is built from them). By path and quarter (path quarters and the 6 after): the central shock `S` (= 0), the export ban scenario `S_ban` (in the quarters where `ban_quarter` is True), and, as a sensitivity, `S_roni_est` (Eq. 2 with the estimated $B^R$) and `S_roni_est_ban`; each with its 90% range (`_p05`, `_p95`). Values are fractions (−0.072 = −7.2%). Paths: the C3S forecast (`C3S forecast (...)`), the three episodes and the unit path |
 | `summary_estimation.txt`, `summary_shocks.txt` | Readable summaries of both runs |
 | `coefficients.csv`, `lag_profile.csv`, `profile.csv` | Eq. 1 coefficients, the lag weights, and the fit for each timing parameter |
 | `checks.csv` | The note's checks (year-on-year changes, lagged price, Viet Nam 5%, from 1990, test after 1990) and further ones |
@@ -75,63 +91,88 @@ $$S^{\mathrm{ban}}_q = \exp\!\Big(B^R \sum_{j} w_j(\theta^R)\,\mathrm{RONI}^S_{q
 | `shocks_bootstrap.csv`, `shocks_block1_check.csv` | Every bootstrap draw; the range with 1-year blocks as a check |
 | `figure_price.png`, `figure_shocks.png`, `estimation_data.csv` | Figures and the quarterly estimation data |
 
-## Results (run of 1 December 2026; ban variable: any day; November 2026 C3S forecast)
+## Results (run of 3 December 2026; ban variable: any day; November 2026 C3S forecast)
 
-**Eq. (1).** n = 264 quarters, R² = 0.628.
+**Eq. (1).** n = 264 quarters, R² = 0.636.
 
 | Term | Coefficient | s.e. | p | In % |
 |---|---|---|---|---|
-| $B^R$ (sustained +1 RONI) | −0.0298 | 0.0268 | 0.27 | −2.9 (90%: −7.1 to +1.4) |
+| $B^R$ (sustained +1 RONI) | −0.0307 | 0.0266 | 0.25 | −3.0 (90%: −7.2 to +1.3) |
 | $\theta^R$ (mean lag 1.25 quarters; weight 0.77 on lag 1, 0.20 on lag 2) | 0.95 | | | grid edge |
-| ln urea | 0.512 | 0.069 | <0.001 | |
-| ln oil | −0.165 | 0.060 | 0.006 | |
-| Ban quarter, $\lambda_b$ | 0.159 | 0.070 | 0.02 | +17.3 |
+| ln urea | 0.505 | 0.068 | <0.001 | |
+| ln oil | −0.166 | 0.060 | 0.006 | |
+| Ban quarter, $\lambda_b$ | 0.198 | 0.067 | 0.003 | +21.9 |
 | Trend (per decade) | −0.076 | 0.023 | 0.001 | |
 
-With the share of days as the ban variable: $B^R$ −2.8% (p = 0.28), ban +25.2% for a fully banned quarter, R² 0.637.
+With the share of days as the ban variable: $B^R$ −2.8% (p = 0.27), ban +27.4% for a fully banned quarter, R² 0.641.
 
-**The RONI effect is not identified.** The profile over $\theta^R$ has two minima less than 0.5% apart in the sum of squares:
-- a long lag ($\theta^R$ ≈ 0.1, mean about 5 quarters), with a small rise of about +3%;
+**Ban effect by exporter (check, Dec 2026).** The 30 ban quarters split into India alone (12 quarters: 2010–11, 2023–24) +34.6% (90%: +18.1 to +53.5, p < 0.001), several of the three at once (9 quarters, 2007Q4–2009Q4) +29.0% (+10.2 to +51.1, p = 0.008), and Thailand or Viet Nam alone (9 quarters: 1973, 1998, 2004–06, 2020) +3.3% (−11.9 to +21.2, p = 0.74). The ban scenario therefore represents a ban by India or by several large exporters at once.
+
+**The RONI effect is not identified.** The profile over $\theta^R$ has two minima less than 1% apart in the sum of squares:
+- a long lag ($\theta^R$ ≈ 0.1, mean about 5 quarters), with a small rise of about +2%;
 - a short lag ($\theta^R$ = 0.95), with a small fall of about −3%.
 
-Small changes to the ban variable move the choice between them. The earlier restriction file gave +3.0% ($\theta^R$ = 0.15). Adding the pre-2007 Viet Nam bans, or starting India's 2022–24 ban in July 2023, gives about −2.7%. The checks with a long lag are positive: year-on-year changes +3.9% (p = 0.09), lagged price +19.5% long run (p = 0.09), DAP +4.3%, US CPI +3.2%. No version is significant at 5%. Read the shocks below with their ranges: the bootstrap draws take both timings ($\theta^R$ from 0.05 to 0.95).
+Small changes to the ban variable move the choice between them. The earlier restriction file gave +3.0% ($\theta^R$ = 0.15). Adding the pre-2007 Viet Nam bans, or starting India's 2022–24 ban in July 2023, gives about −2.7%. Leaving out the Viet Nam measure of Dec 2001 (reviewed and excluded, see Choices) keeps the short lag and moves $B^R$ from −2.9% to −3.0%. The checks with a long lag are positive: year-on-year changes +3.8% (p = 0.10), lagged price +18.0% long run (p = 0.09), DAP +4.1%, US CPI +3.0%. No version is significant at 5%. Read the shocks below with their ranges: the bootstrap draws take both timings ($\theta^R$ from 0.05 to 0.95).
 
-**Eq. (2), the C3S forecast.** Shock in %, with the 90% range; RONI is the quarterly mean used in Eq. (2).
+**The C3S forecast.** Shocks in %, with the 90% range; RONI is the quarterly mean used in Eq. (2).
 
-| Quarter | RONI | $S$ | 90% range | $S^{\mathrm{ban}}$ |
+| Quarter | RONI | Central $S$ | Ban scenario $S^{\mathrm{ban}}$ | Sensitivity: Eq. (2) with the estimated $B^R$ |
 |---|---|---|---|---|
-| 2026Q1 | −0.76 | +2.7 | −5.4 to +7.9 | +2.7 |
-| 2026Q2 | 0.49 | +2.4 | −5.8 to +7.3 | +2.4 |
-| 2026Q3 | 1.66 | −0.6 | −5.1 to +2.0 | +16.6 |
-| 2026Q4 | 2.81 | −4.0 | −10.9 to +0.4 | +12.6 |
-| 2027Q1 | 2.47 | −7.2 | −19.3 to +0.7 | +8.8 |
-| 2027Q2 | 1.07 | −7.2 | −19.8 to +2.9 | +8.8 |
-| 2027Q3 | 0 | −4.1 | −12.1 to +7.6 | −4.1 |
-| 2027Q4 | 0 | −0.8 | −4.3 to +13.4 | −0.8 |
-| 2028Q1 | 0 | −0.1 | −3.6 to +17.8 | −0.1 |
-| 2028Q2 | 0 | 0.0 | −1.2 to +18.6 | 0.0 |
-| 2028Q3–2029Q4 | 0 | 0.0 | up to +12.3 (2028Q3) | 0.0 |
+| 2026Q1 | −0.76 | 0 | 0 | +2.8 (−5.2 to +8.0) |
+| 2026Q2 | 0.49 | 0 | 0 | +2.5 (−5.8 to +7.3) |
+| 2026Q3 | 1.66 | 0 | +21.9 (+2.6 to +39.9) | −0.6 (−5.0 to +2.3) |
+| 2026Q4 | 2.81 | 0 | +21.9 (+2.6 to +39.9) | −4.1 (−11.0 to +0.6) |
+| 2027Q1 | 2.47 | 0 | +21.9 (+2.6 to +39.9) | −7.4 (−19.4 to +0.9) |
+| 2027Q2 | 1.07 | 0 | +21.9 (+2.6 to +39.9) | −7.4 (−19.9 to +2.7) |
+| 2027Q3 | 0 | 0 | 0 | −4.2 (−12.5 to +6.7) |
+| 2027Q4 | 0 | 0 | 0 | −0.8 (−5.1 to +12.5) |
+| 2028Q1 | 0 | 0 | 0 | −0.1 (−4.2 to +17.2) |
+| 2028Q2 | 0 | 0 | 0 | 0.0 (−1.8 to +18.7) |
+| 2028Q3–2029Q4 | 0 | 0 | 0 | 0.0 (up to +12.6 in 2028Q3) |
+
+The bullets below describe the sensitivity (estimated $B^R$).
 
 - **2026Q1–Q2: +2–3%.** The lags still see the 2025–26 La Niña.
-- **2027Q1–Q2: −7% at the trough.** El Niño peaks at RONI 2.8 in 2026Q4.
+- **2027Q1–Q2: −7.4% at the trough.** El Niño peaks at RONI 2.8 in 2026Q4.
 - **The upper ends of the ranges rise in 2027Q4–2028Q3, to +13–19%.** These are the long-lag draws, which put the El Niño effect 4–6 quarters later and with a positive sign. That is the timing question above, not noise.
-- **Export bans** add +17% in each quarter with RONI ≥ 0.5 (2026Q3–2027Q2), if one is imposed.
+- **Export ban scenario:** +21.9% (90%: +2.6 to +39.9) in each quarter with RONI ≥ 0.5 (2026Q3–2027Q2), if a ban is imposed.
 
-**Check against 2026.** For the quarters already observed, the model predicted +2.7%, +2.4% and −0.6% for 2026Q1–Q3. The price was 6.7% and 5.3% below 2025Q4 in Q1 and Q2, then 32.6% above it in Q3 (`validation_2026.csv`).
+**Check against 2026.** For the quarters already observed, the model predicted +2.8%, +2.5% and −0.6% for 2026Q1–Q3. The price was 6.4% and 4.7% below 2025Q4 in Q1 and Q2, then 33.3% above it in Q3 (`validation_2026.csv`).
 
-**The episodes** (largest shock and its quarter): 1997–98 −6.2% (1998Q1), 2015–16 −5.8% (2016Q1), 2023–24 −3.7% (2024Q1), unit path −2.9%. The upper estimates are +10% to +17% in the path quarters. Every number here comes from `summary_estimation.txt` and `summary_shocks.txt`, and changes when step 08 is run again.
+**The episodes** (largest shock and its quarter): 1997–98 −6.3% (1998Q1), 2015–16 −6.0% (2016Q1), 2023–24 −3.8% (2024Q1), unit path −3.0%. The ban scenario is +21.9% in each path quarter. Every number here comes from `summary_estimation.txt` and `summary_shocks.txt`, and changes when step 08 is run again.
+
+**Checked and not kept: Viet Nam's Q2 1998 export cap (Alper, Dec 2026).** Coding 1998Q2 as a restriction quarter (Viet Nam capped second-quarter exports at 1.5 million tonnes during the 1997–98 El Niño drought) moved $B^R$ from −3.0% to −3.2% at the same timing and left the ban coefficient at +21.9%. The indicator stays as it is, and the check is not in the code.
+
+**Does El Niño raise the risk of an export ban? (`ban_risk/`, Dec 2026).** Logit of the ban indicator on the RONI, 1960–2025, with Newey–West errors, a likelihood-ratio test and a circular-shift permutation test (RONI shifted against the bans by at least 8 quarters, keeping the persistence of both):
+
+| Outcome | RONI measure | Logit coefficient (95% CI) | p (HAC / permutation, one-sided) |
+|---|---|---|---|
+| Ban in force (30 quarters) | same quarter | −0.64 (−1.45 to +0.17) | 0.12 / 0.92 |
+| Ban in force | previous 4 quarters | −0.21 (−1.11 to +0.70) | 0.66 / 0.72 |
+| Ban onset (8 onsets) | same quarter | −0.40 (−1.27 to +0.48) | 0.38 / 0.80 |
+| Ban onset | previous 4 quarters | +0.71 (−0.34 to +1.77) | 0.18 / 0.16 |
+| Ban onset, with a trend | previous 4 quarters | +0.99 (+0.08 to +1.90) | 0.03 / 0.06 |
+
+- **Bans in force are not more common in El Niño quarters:** 11.1% of El Niño quarters (RONI ≥ 0.5) against 11.4% of the others. The long 2007–11 spell fell mostly in La Niña years.
+- **New bans tend to follow an El Niño year:** the two pre-2007 onsets came after the strongest El Niños (1973Q2 after 1972–73, previous-year RONI 1.3; 1998Q3 after 1997–98, 1.5). The onset probability per quarter is about 3% after a neutral year and 11.5% after a year at RONI +2. With 8 onsets this is not significant without a trend, and borderline with one.
+- **Implication:** the ban shock is a separate stress scenario, not an effect of El Niño (Alper, Dec 2026); the evidence that an El Niño triggers a ban comes from two episodes.
 
 ## Choices to confirm
 
-- **Timing of the RONI effect (to decide with Alper).** $\theta^R$ is estimated, and its two near-equal optima give opposite signs (see Results). The alternatives are to fix a long lag in advance, from the harvest channel, or to report both timings.
+- **Central shock $S = 0$ (decided with Alper, Dec 2026).** $\theta^R$ is estimated, and its two near-equal optima give opposite signs (see Results); the checks that move the timing to longer lags are positive, two of them significant at 10%, and the DMI variant is significantly negative. The central shock sets $B^R = 0$; Eq. (2) with the estimated $B^R$ is a sensitivity.
 
 - **Fertiliser control: urea alone from 1960.** The note names fertiliser prices; DAP starts only in January 1967, and requiring it would start the sample in 1967 and drop the 1963 and 1965–66 El Niños. DAP is added as a check from 1967 (`CONTROLS_WITH_DAP` in `world_rice.py`), next to the main model on the same years.
 - **Export bans: India, Thailand and Viet Nam, main traded rice only (agreed with Alper, Nov 2026).** The indicator is 1 in any quarter in which one of the three had a ban in force (`ban_indicator` in `world_rice.py`). India's main traded rice is non-basmati white rice: its broken-rice ban and 20 % duty of September 2022 enter only the robustness check *India's restriction from Sep 2022*. Bans by other countries stay in the file and enter only the check *bans of all countries and rice types*. Limitations: the indicator covers bans on main rice types by the three largest exporters, and dates before 2007 are compiled from the literature rather than from the IFPRI tracker.
+  - **Reviewed and excluded (Alper, Dec 2026): Viet Nam, 1 Dec 2001 – 15 Feb 2002.** The row stays in `rice_export_bans.csv` but enters no variant (`REVIEWED_EXCLUDED` in `world_rice.py`). It was a non-binding call to limit exports, not a ban, and had no visible effect on the market: world rice prices were close to a 15-year low at the end of 2001, and Viet Nam's exports rose from about 3.5 million tonnes in 2001 to a planned 3.8 million tonnes in 2002. The period was not an El Niño episode, so leaving it out cannot bias the El Niño coefficient.
+  - **Quotas stay out of the indicator:** only bans count (Alper, Nov 2026).
 - **Deflator: MUV** (the note says "a world price index"); annual, interpolated to quarters and extended through 2026 at its 2025 growth. US CPI is an added check.
 - **Bootstrap: moving blocks of 5 years**, not single years as for the crops, because the price moves in long swings (residual autocorrelation 0.84); 1-year blocks are reported as a check.
-- **Upper estimate: the ban lasts for the quarters of the path.** The note does not say how long.
-- **FAO All Rice Price Index: not used.** FAO only publishes 2022–2026 in its dashboard, which holds one El Niño.
-- **Eq. 2a** needs rice's share of real agricultural imports in DEFINE-PH (SOAS); the shock here is S, to be multiplied by that share.
+- **Ban scenario: the ban lasts for the path quarters with RONI ≥ 0.5** (Alper asked that this be stated). India's bans lasted 16 quarters (2007–11) and 5 (2023–24); the shock is the same in every ban quarter, so a different duration only changes the number of quarters.
+- **FAO All Rice Price Index: an annual check, 1990–2025.** The index (21 export quotations covering all rice types, 2014–2016 = 100) exists monthly from 1990. However, the public dashboard of the FAO Rice Price Update shows it monthly only from January 2022, and as annual averages from 1990. Those annual averages (`data/prices/fao_all_rice_price_index_annual.csv`, read from the dashboard, November 2026 issue) feed `fao_annual.csv`:
+  - the same annual version of Eq. (1), estimated on the FAO index and on the Thai 5% price;
+  - the regression of the FAO index's annual changes on the Thai price's.
+
+  Result: +3.0% for the FAO index against +4.2% for the Thai price per sustained +1 RONI, neither significant. The ban effect is +27% against +42%. The FAO index moves 0.70 for each 1 of the Thai price (R² 0.82): a Thai 5% shock overstates the move of the all-rice index by about a third, as expected, since aromatic and japonica prices move less. If FAO supplies the monthly series (Rice-Network@fao.org), save it as `data/prices/fao_all_rice_price_index.csv` (columns `month`, `farpi`), and the quarterly check *FAO All Rice Price Index* in `checks.csv` runs as well.
 
 # Pass-through of import prices to domestic rice prices (price note 2.4, Eqs. 3–4; framework paper, Eq. F8)
 

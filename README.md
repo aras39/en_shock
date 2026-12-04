@@ -75,13 +75,14 @@ python scripts/helpers/electricity_daily.py                                     
 python scripts/helpers/electricity_daily.py --only simulate --bootstrap         # also the paired weather + parameter draws (about 1 minute a path)
 python scripts/06_labour.py --from shocks --bootstrap --scenarios                # labour shocks with the paired draws, forecast and scenarios
 python scripts/deliver_labour_shocks.py                                          # the labour delivery for DEFINE-PH (outputs/delivery/)
+python scripts/deliver_world_rice_shocks.py                                      # the world rice delivery for DEFINE-PH (outputs/delivery/)
 ```
 
-**Helpers** (`scripts/helpers/`): the parts of steps 04, 06 and 07 (`make_path.py`, `simulate_path.py`, `run_scenarios.py`, `hourly_wbgt_edd.py`, `labour_wbgt_hourly.py`, `labour_fit_wbgt.py`, `labour_shocks.py`, `electricity_daily.py`) and of step 08 (`prices_estimate_rice.py`, `prices_shocks_rice.py`); the hourly ERA5 tools (`download_era5_hourly.py` from the CDS, `era5_azure_upload.sh` and `sync_era5_hourly.py` for Azure); one-off tools (`make_regions.py` for the region boundaries, `draft_services_table.py` for Table 2a); and `analysis/`, the stand-alone checks behind the model choices (DMI, lags, SST predictors, non-linearity) with the EOF–CCA explainer notebook. They do not change the main run.
+**Helpers** (`scripts/helpers/`): the parts of steps 04, 06 and 07 (`make_path.py`, `simulate_path.py`, `run_scenarios.py`, `hourly_wbgt_edd.py`, `labour_wbgt_hourly.py`, `labour_fit_wbgt.py`, `labour_shocks.py`, `electricity_daily.py`) and of step 08 (`prices_estimate_rice.py`, `prices_shocks_rice.py`, `prices_ban_risk.py`); the hourly ERA5 tools (`download_era5_hourly.py` from the CDS, `era5_azure_upload.sh` and `sync_era5_hourly.py` for Azure); one-off tools (`make_regions.py` for the region boundaries, `draft_services_table.py` for Table 2a); and `analysis/`, the stand-alone checks behind the model choices (DMI, lags, SST predictors, non-linearity) with the EOF–CCA explainer notebook. They do not change the main run.
 
 **Indices.** `data/indices/` holds one copy of each index, shared by every part of the repository. Stage 1 reads the seasonal RONI (`roni/roni_nino34_seasonal_ersst.csv`, CPC's RONI, centred 3-month means) and the DMI (`dmi/dmi_had.csv`); with `indices.refresh: true` it downloads the latest values on each run and updates those two files when they change. The world rice price uses the monthly RONI (`roni/roni_nino34_monthly_ersst.csv`), which is not refreshed automatically.
 
-**Prices.** See [`src/prices/README.md`](src/prices/README.md) for the world rice price shock: inputs, outputs and the choices to confirm.
+**Prices.** See [`src/prices/README.md`](src/prices/README.md) for the world rice price shock: inputs, outputs and the choices to confirm. `scripts/deliver_world_rice_shocks.py` writes its delivery for SOAS (`outputs/delivery/`: `world_rice_shocks_define_ph.csv`, `world_rice_shocks_episode_totals.csv` and `README_world_rice_shocks.md`): the cases `no ban` (S = 0) and `ban`, on the paths and quarters of the agricultural delivery.
 
 ---
 

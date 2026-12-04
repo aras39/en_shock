@@ -49,6 +49,10 @@ outputs/**
 !outputs/delivery/labour_shocks_define_ph.csv
 !outputs/delivery/labour_shocks_episode_totals.csv
 !outputs/delivery/README_labour_shocks.md
+# delivery to SOAS (scripts/deliver_world_rice_shocks.py)
+!outputs/delivery/world_rice_shocks_define_ph.csv
+!outputs/delivery/world_rice_shocks_episode_totals.csv
+!outputs/delivery/README_world_rice_shocks.md
 # prices
 !outputs/prices/world_rice/shocks.csv
 !outputs/prices/world_rice/summary_estimation.txt

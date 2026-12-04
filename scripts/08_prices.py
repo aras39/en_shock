@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Step 8, prices: the world rice price shock (price note of the methodology, Section 2, Eqs. 1-2a).
+"""Step 8, prices: the world rice price shock (price note of the methodology, Section 2, Eqs. 1-2).
 
   1 estimate  helpers/prices_estimate_rice.py   Eq. (1) on the real Thai 5% export price, 1960-2025, its checks and
                                                   the episode validation (a few seconds)
-  2 shocks    helpers/prices_shocks_rice.py     Eq. (2) for the El Nino paths, with the block-bootstrap range and the
-                                                  upper estimate with an export ban (under a minute)
+  2 shocks    helpers/prices_shocks_rice.py     the central shock (S = 0) and the export ban stress scenario for the
+                                                  El Nino paths, with the block-bootstrap range (under a minute)
 
 Inputs in data/prices/ and data/indices/; outputs in outputs/prices/world_rice/ (shocks.csv is the hand-off). It
 uses the RONI directly (no Stage 1 weather), so it can run at any time. See src/prices/README.md.
