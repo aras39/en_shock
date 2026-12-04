@@ -1,0 +1,67 @@
+F8 pass-through of import prices to domestic rice prices (framework paper Eq. 8; src/prices/passthrough.py)
+Main: 1995-01-2026-09, n = 381, R2 = 0.325; import-price lags 0-6; Newey-West errors.
+
+Pass-through chi-bar (sum of chi_k): % change in the rice CPI from a sustained 1% rise in the import unit value
+  before the RTL (to Feb 2019): 0.040 (s.e. 0.034, p = 0.236; 90%: -0.015 to 0.095)
+  after the RTL (from Mar 2019): 0.442 (s.e. 0.085, p = 0.000; 90%: 0.302 to 0.583)
+  difference after - before: 0.402 (p = 0.000)
+
+Cumulative pass-through by month (after the RTL):
+  0 months: 0.044 (90%: 0.000 to 0.087)
+  1 months: 0.081 (90%: 0.024 to 0.139)
+  2 months: 0.119 (90%: 0.038 to 0.200)
+  3 months: 0.189 (90%: 0.064 to 0.315)
+  4 months: 0.298 (90%: 0.169 to 0.427)
+  5 months: 0.361 (90%: 0.228 to 0.495)
+  6 months: 0.442 (90%: 0.302 to 0.583)
+
+Converted to quarters (after the RTL; sustained 1% rise from the first month of quarter 0): cumulative pass-through and quarterly lag coefficient
+  quarter 0: cumulative 0.081 (90%: 0.025 to 0.138); coefficient 0.081 (s.e. 0.034)
+  quarter 1: cumulative 0.283 (90%: 0.156 to 0.409); coefficient 0.201 (s.e. 0.055)
+  quarter 2: cumulative 0.442 (90%: 0.302 to 0.583); coefficient 0.160 (s.e. 0.039)
+
+Cumulative pass-through by month (before the RTL):
+  0 months: -0.002 (90%: -0.025 to 0.020)
+  1 months: 0.010 (90%: -0.020 to 0.039)
+  2 months: 0.027 (90%: -0.012 to 0.066)
+  3 months: 0.028 (90%: -0.017 to 0.072)
+  4 months: 0.030 (90%: -0.020 to 0.079)
+  5 months: 0.034 (90%: -0.019 to 0.087)
+  6 months: 0.040 (90%: -0.015 to 0.095)
+
+RONI (domestic channel, holding the import price): B^R = -0.0021 (s.e. 0.0011, p = 0.046); theta^R = 0.95 (mean lag 1.6 months, grid edge).
+  Each month of RONI at +1 raises the rice CPI by -0.21% over the following 12 months.
+
+World link (W): Viet Nam 5% (USD) -> import unit value (USD), 2019-03-2026-09, n = 91:
+  beta-bar = 0.714 (s.e. 0.183; 90%: 0.412 to 1.015)
+World price (USD) -> rice CPI after the RTL: beta-bar x chi-bar = 0.316 (s.e. 0.101, delta method)
+  with Eq. (W) on the Thai 5% price (the price of the world rice shock): beta-bar = 0.564 (s.e. 0.186); beta-bar x chi-bar = 0.249 (s.e. 0.096; 90%: 0.092 to 0.407)
+  reduced-form check (Viet Nam 5% in pesos straight into the rice CPI, lags 0-9): 0.294 (s.e. 0.074)
+
+Checks (pass-through before / after the RTL):
+  main: pooled 1995-2026, rice CPI, CIF unit value, lags 0-6: 0.040 / 0.442 (p 0.000), n = 381
+  post-RTL sample alone (Mar 2019 - Sep 2026):   -   / 0.368 (p 0.000), n = 91
+  pooled from Jul 2005 (HS-era trade data from 2007, QR extension): 0.068 / 0.434 (p 0.000), n = 255
+  pooled from Jan 2011 (after the NFA contract years 2008-10): -0.001 / 0.405 (p 0.000), n = 189
+  flagged unit values dropped, not interpolated: 0.080 / 0.409 (p 0.000), n = 173
+  landed cost with the tariff (post-RTL only):   -   / 0.370 (p 0.000), n = 84
+  prices relative to the all-items CPI: 0.022 / 0.405 (p 0.000), n = 381
+  food CPI as the dependent variable (F8 as written): 0.027 / 0.074 (p 0.020), n = 381
+  DMI added (own binomial profile): 0.038 / 0.442 (p 0.000), n = 380
+  import-price lags 0-3: 0.022 / 0.143 (p 0.237), n = 381
+  import-price lags 0-9: 0.065 / 0.477 (p 0.000), n = 381
+  no oil or price-ceiling controls: 0.036 / 0.470 (p 0.000), n = 381
+  trade-policy dummies added (suspension, SPSIC, volume cap, grade): 0.040 / 0.440 (p 0.000), n = 381
+  India's 2023-24 ban period left out (Aug 2023 - Jun 2024): 0.041 / 0.302 (p 0.003), n = 370
+  sample ends Aug 2025 (before the import suspension): 0.040 / 0.448 (p 0.000), n = 368
+  lagged rice inflation added (ARDL; long run = sum / (1 - rho)): 0.019 / 0.306 (p 0.000; long run 0.509), n = 381
+  Newey-West bandwidth 12: 0.040 / 0.442 (p 0.000), n = 381
+  reduced form: Viet Nam 5% in pesos -> rice CPI, lags 0-9, post-RTL:   -   / 0.294 (p 0.000), n = 91
+
+World-link checks (beta-bar):
+  main: Viet Nam 5%, lags 0-4, Mar 2019 - Sep 2026: 0.714 (s.e. 0.183), 2019-03-2026-09, n = 91
+  Thai 5%: 0.564 (s.e. 0.186), 2019-03-2026-09, n = 91
+  lags 0-6: 0.601 (s.e. 0.184), 2019-03-2026-09, n = 91
+  Jan 2004 - Sep 2026 (Viet Nam 5% from Dec 2003): 0.817 (s.e. 0.211), 2004-05-2026-09, n = 269
+  Jan 2004 - Feb 2019 (before the RTL): 0.859 (s.e. 0.261), 2004-05-2019-02, n = 178
+  flagged unit values dropped: 0.705 (s.e. 0.186), 2019-03-2026-09, n = 89

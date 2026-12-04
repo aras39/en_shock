@@ -1,7 +1,8 @@
 # PSA consumer price index (2018 = 100)
 
-Inputs of the residual food price shock (price note, Section 3.1, Eq. 3): food CPI and rice CPI relative to the
-all-items CPI, Philippines. Downloaded by hand from PSA OpenSTAT, database "CPI 2018-based (New Geographic Code)"
+Inputs of the pass-through of import prices to domestic rice prices (price note, Section 2.4, Eq. 3; framework
+paper Eq. F8; `src/prices/passthrough.py`): the rice CPI is the dependent variable, and the food CPI and the
+all-items CPI enter two checks (the food CPI as the dependent variable; prices relative to the all-items CPI). Downloaded by hand from PSA OpenSTAT, database "CPI 2018-based (New Geographic Code)"
 (https://openstat.psa.gov.ph/PXWeb/pxweb/en/DB/DB__2M__PI__CPI__2018NEW/), on 24 November 2026, as the full
 tables (all geolocations and 354 commodity items, monthly and annual averages; CSV export).
 
@@ -16,5 +17,8 @@ the values before 2018 are PSA's backcast. Rows used: geolocation `PHILIPPINES`,
 The national series is the same under the old and the new geographic codes, which differ only in how provinces are
 grouped into regions.
 
-Not tracked by git: the backcast file is larger than GitHub's 100 MB limit. The code will extract the national rows
-into a small tracked file.
+The two full tables are not tracked by git: the backcast file is larger than GitHub's 100 MB limit.
+`passthrough.cpi_national()` extracts the national rows into `psa_cpi_national_monthly.csv`, which is tracked (columns
+`month`, `cpi_all`, `cpi_food`, `cpi_rice`; January 1994 to October 2026, with empty rows for the months not yet
+released). The code reads that file when it is there, so the full tables are needed only to refresh it
+(`cpi_national(refresh=True)`) after a new PSA release.

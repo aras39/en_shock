@@ -132,3 +132,72 @@ Small changes to the ban variable move the choice between them. The earlier rest
 - **Upper estimate: the ban lasts for the quarters of the path.** The note does not say how long.
 - **FAO All Rice Price Index: not used.** FAO only publishes 2022–2026 in its dashboard, which holds one El Niño.
 - **Eq. 2a** needs rice's share of real agricultural imports in DEFINE-PH (SOAS); the shock here is S, to be multiplied by that share.
+
+# Pass-through of import prices to domestic rice prices (price note 2.4, Eqs. 3–4; framework paper, Eq. F8)
+
+Asked by SOAS (via Alper, Nov 2026) to calibrate DEFINE-PH's rice import elasticity: how much of a rise in the price of imported rice reaches the domestic rice price. The framework paper ("Bringing El Niño into the Central Bank's Macro-Financial Framework", Section 4.4) sets out Eq. (8) and lists estimating it as a step; this is that estimate. Code: `src/prices/passthrough.py`, run by `scripts/helpers/prices_passthrough_f8.py` (a few seconds; not yet part of step 08).
+
+```bash
+python scripts/helpers/prices_passthrough_f8.py
+```
+
+## Method
+
+Monthly, January 1995 – September 2026:
+
+$$\Delta\ln P^r_t = \alpha + \delta D_t + B^R \sum_{j=1}^{12} w_j(\theta^R)\,\mathrm{RONI}_{t-j} + \sum_{k=0}^{6}\left[\chi^{\mathrm{pre}}_k (1-D_t) + \chi^{\mathrm{post}}_k D_t\right]\Delta\ln P^M_{t-k} + \lambda' Z_t + s_{m(t)} + e_t \qquad (\mathrm{F8}')$$
+
+$$\Delta\ln P^{M,\$}_t = a + \sum_{j=0}^{4}\beta_j\,\Delta\ln P^W_{t-j} + s_{m(t)} + u_t \qquad (\mathrm{W})$$
+
+- $P^r$: rice CPI (PSA, 2018 = 100; national rows extracted to `data/prices/psa_cpi/psa_cpi_national_monthly.csv`).
+- $P^M$: rice import unit value in pesos per kg, PSA CIF value over net quantity times BSP PHP/USD (`data/prices/f8_inputs_monthly.csv`; flagged months filled by log-linear interpolation).
+- $D_t$: 1 from March 2019 (Rice Tariffication Law). The import-price terms are interacted with it, so the pass-through can differ before and after; F8 as written only shifts the intercept.
+- RONI with the binomial lag profile of the agricultural note (A5), $K = 12$ months, $\theta^R$ by profile estimation: the "profile method" the paper names. RONI instead of ONI, as in every channel; DMI only as a check.
+- $Z$: $\Delta\ln$ crude oil in pesos (lags 0–2); the change in the share of the month under a mandated retail price ceiling (EO 39, 2023; EO 118, 2026). $s$: month-of-year effects. Newey–West errors.
+- (W): $P^W$ is the Pink Sheet Viet Nam 5% price, the main supplier's grade and the benchmark of EO 105; $P^{M,\$}$ the unit value in dollars; March 2019 – September 2026.
+- **Pass-through** $\bar\chi = \sum_k \chi_k$: the % change in the rice CPI, after 6 months, from a sustained 1% rise in the import price. **World to domestic:** $\bar\beta\,\bar\chi$, with a delta-method standard error (the two equations are estimated separately).
+- **In quarters, for DEFINE-PH** (`passthrough.quarterly`): for a sustained 1% rise from the first month of quarter 0, the cumulative pass-through of quarter $n$ is the mean of the monthly cumulative pass-through over its three months, $\bar\chi^Q_n = \tfrac13\sum_{h=3n}^{3n+2}\sum_{k=0}^{\min(h,6)}\chi_k$; its increase over the quarter before is the coefficient of the quarterly import-price change lagged $n$ quarters.
+
+## Results (run of 3 December 2026)
+
+| | Estimate | 90% interval |
+|---|---|---|
+| $\bar\chi$ after the RTL (Mar 2019 – Sep 2026) | **0.44** | 0.30 to 0.58 |
+| $\bar\chi$ before the RTL (1995 – Feb 2019) | 0.04 | −0.02 to 0.10 |
+| $\bar\beta$, Viet Nam 5% → unit value (USD) | 0.71 | 0.41 to 1.01 |
+| $\bar\beta\,\bar\chi$, world price (USD) → rice CPI | 0.32 | s.e. 0.10 |
+| $\bar\beta$, Thai 5% → unit value (USD) | 0.56 | 0.26 to 0.87 |
+| $\bar\beta\,\bar\chi$, Thai 5% (the price of the world rice shock) → rice CPI | 0.25 | 0.09 to 0.41 |
+| Reduced form, Viet Nam 5% in pesos → rice CPI (lags 0–9) | 0.29 | s.e. 0.07 |
+
+**In quarters** (after the RTL; `quarterly.csv`): cumulative 0.08 in the quarter of the rise (90%: 0.03 to 0.14), 0.28 in the next (0.16 to 0.41) and 0.44 from the third (0.30 to 0.58); quarterly lag coefficients 0.08, 0.20 and 0.16.
+
+- **After the RTL, about 0.44 of an import-price rise reaches the rice CPI within 6 months**, building up mostly in months 3–6 (0.12 after 2 months, 0.30 after 4). Before it, under NFA state trading, almost none (0.04, not significant). The difference is significant (p < 0.001).
+- **Checks** (`checks.csv`):
+  - **About 0.40–0.45 in most versions:** samples from 2005 or 2011, flagged months dropped, prices relative to the all-items CPI, DMI added, no oil or ceiling controls, trade-policy dummies, sample ending before the 2025 import suspension.
+  - Post-RTL sample alone: 0.37.
+  - Landed cost with the tariff: 0.37.
+  - Lags 0–9: 0.48.
+  - Lagged rice inflation added: 0.31 short run, 0.51 long run.
+  - **Lags 0–3: 0.14 (not significant).** The pass-through takes 3–6 months.
+  - **India's 2023–24 ban period left out: 0.30** (s.e. 0.10). That episode raises the estimate.
+  - Food CPI as the dependent variable: 0.074 (90%: 0.022 to 0.127). Rice is 8.87 of the food index's 34.78 weight points (25%, PSA 2018-based weights), so 0.44 on rice alone would imply about 0.11 on food: within the interval, but the point estimate is lower.
+- **World link:**
+  - $\bar\beta$ is 0.71 after the RTL. With Thai 5% it is 0.56, with 0–6 lags 0.60, and over 2004–2026 0.82.
+  - Composite and reduced form agree: 0.29–0.32 of a world-price rise in dollars reaches the rice CPI.
+  - A 1% depreciation of the peso raises $P^M$ in pesos by 1% by construction, so the rice CPI rises by about $\bar\chi$.
+- **The RONI term is not identified.** $B^R = -0.002$ per month of RONI at +1 (p = 0.05) at the grid edge ($\theta^R = 0.95$). The profile is flat, and $B^R$ is near zero at every timing. $\bar\chi$ does not depend on the timing (0.42–0.44 across the grid). The El Niño effect on rice prices comes from the domestic harvest (palay) shock and the world rice price shock, not from this term.
+
+## Choices to confirm
+
+- **Which value for the calibration:** the 6-month sum (0.44) or the ARDL long run (0.51); with or without the 2023–24 episode (0.30).
+- **CIF or landed cost** for $P^M$ (0.44 vs 0.37 on the post sample; the tariff changes in July 2024).
+- **(W) uses the Viet Nam 5% price.** SOAS's world rice shock (Section 2) is on Thai 5%; with Thai 5%, $\bar\beta$ = 0.56 and $\bar\beta\,\bar\chi$ = 0.25 (`world_to_cpi.csv`). Use the Thai value if the model's elasticity acts on the world price shock directly, and $\bar\chi$ if it acts on the import price in pesos.
+- **Caveats:**
+  - Unit values in 2020–24 sit about 15% below the Viet Nam 5% FOB price (`data/prices/README_f8_data.md`).
+  - Common shocks (e.g. 2023) move both import and domestic prices.
+  - There are no monthly typhoon or flood controls.
+
+## Outputs (`outputs/prices/f8_passthrough/`)
+
+`summary.txt` (everything above), `passthrough.csv` ($\chi_k$ and the cumulative pass-through by month, before and after), `quarterly.csv` (the same in quarters), `world_to_cpi.csv` ($\bar\beta$, $\bar\chi$ and their product, Viet Nam and Thai 5%), `coefficients.csv`, `world_link.csv`, `checks.csv`, `checks_world.csv`, `profile.csv` (fit by $\theta^R$), `estimation_data.csv`, `figure_passthrough.png`.

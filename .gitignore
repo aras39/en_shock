@@ -54,6 +54,14 @@ outputs/**
 !outputs/prices/world_rice/validation.csv
 !outputs/prices/world_rice/figure_price.png
 !outputs/prices/world_rice/figure_shocks.png
+!outputs/prices/f8_passthrough/summary.txt
+!outputs/prices/f8_passthrough/passthrough.csv
+!outputs/prices/f8_passthrough/checks.csv
+!outputs/prices/f8_passthrough/checks_world.csv
+!outputs/prices/f8_passthrough/world_link.csv
+!outputs/prices/f8_passthrough/figure_passthrough.png
+!outputs/prices/f8_passthrough/quarterly.csv
+!outputs/prices/f8_passthrough/world_to_cpi.csv
 # shared: cells, model settings, the path and its blocks, skill, analyses, scenarios, the RONI + DMI variant
 !outputs/shared/cells.csv
 !outputs/shared/island_reassignment_17regions.csv
