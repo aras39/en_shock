@@ -1,6 +1,6 @@
 # Sensitivity and stress shocks for DEFINE-PH (Alper Aras, December 2026)
 
-These files sit next to Ginevra's delivery (`outputs/delivery/`), which is unchanged and remains the
+These files sit next to the delivery (`outputs/delivery/`), which is unchanged and remains the
 central shock. They use the same columns as `food_shocks_define_ph.csv`, so DEFINE-PH can read them the
 same way (`S_D` is the input, Eq. 13b). Losses are positive.
 
