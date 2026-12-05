@@ -1,0 +1,17 @@
+approach,series,episodes,mean_corr,mean_rmse,peak_match_share
+direct,corn,8 episodes,0.506,14.764,0.75
+direct,corn,3 strong,0.666,15.509,1.0
+direct,irrigated,8 episodes,0.209,10.936,0.25
+direct,irrigated,3 strong,0.292,11.466,0.333
+direct,palay,8 episodes,0.355,10.047,0.125
+direct,palay,3 strong,0.368,10.676,0.0
+direct,rainfed,8 episodes,0.542,16.073,0.625
+direct,rainfed,3 strong,0.416,18.421,0.333
+two-stage,corn,8 episodes,0.761,14.699,0.75
+two-stage,corn,3 strong,0.83,13.883,1.0
+two-stage,irrigated,8 episodes,0.481,10.32,0.375
+two-stage,irrigated,3 strong,0.422,8.522,0.667
+two-stage,palay,8 episodes,0.622,10.049,0.375
+two-stage,palay,3 strong,0.589,8.04,0.667
+two-stage,rainfed,8 episodes,0.692,14.895,0.625
+two-stage,rainfed,3 strong,0.562,14.098,0.333
