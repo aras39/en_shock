@@ -1,0 +1,10 @@
+series,model,1997-98,2015-16,2023-24,mean abs error
+corn,"Ginevra (4 quarters of lags, delivered)",-9.5,1.7,2.2,4.5
+corn,3 quarters of lags,-9.2,2.9,1.0,4.4
+corn,growing window,-2.4,-15.1,1.1,6.2
+irrigated,"Ginevra (4 quarters of lags, delivered)",-2.7,1.6,-0.3,1.5
+irrigated,3 quarters of lags,-2.9,0.8,-0.3,1.3
+irrigated,growing window,-7.9,3.7,-0.4,4.0
+rainfed,"Ginevra (4 quarters of lags, delivered)",-16.7,0.3,3.4,6.8
+rainfed,3 quarters of lags,-17.4,0.2,3.6,7.1
+rainfed,growing window,-18.6,-5.0,1.8,8.5
