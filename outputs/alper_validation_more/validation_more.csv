@@ -1,0 +1,18 @@
+crop,series,variant,episode,chosen_break,theta_R,theta_D,n_train,observed_loss_pct,predicted_loss_pct,error_pts
+rice,irrigated,"recommended, no DMI (nested break)",1991-92,2000,0.5,,2288,10.139,13.504,3.366
+rice,irrigated,"recommended, no DMI (nested break)",1994-95,2000,0.65,,2336,5.23,7.382,2.152
+rice,irrigated,"recommended, no DMI (nested break)",2002-03,2000,0.65,,2352,4.236,1.471,-2.765
+rice,irrigated,"recommended, no DMI (nested break)",2009-10,2000,0.65,,2352,9.97,-0.174,-10.145
+rice,irrigated,"recommended, no DMI (nested break)",2018-19,2000,0.65,,2352,1.45,0.236,-1.214
+rice,rainfed,"recommended, no DMI (nested break)",1991-92,2000,0.6,,2288,16.153,21.976,5.823
+rice,rainfed,"recommended, no DMI (nested break)",1994-95,2000,0.7,,2336,1.998,9.925,7.927
+rice,rainfed,"recommended, no DMI (nested break)",2002-03,2005,0.7,,2352,1.472,10.031,8.56
+rice,rainfed,"recommended, no DMI (nested break)",2009-10,2005,0.75,,2352,13.26,2.346,-10.914
+rice,rainfed,"recommended, no DMI (nested break)",2018-19,2000,0.7,,2352,0.559,1.885,1.327
+corn,corn,"recommended, no DMI (nested break)",1991-92,2010,0.5,,2288,-4.433,5.724,10.157
+corn,corn,"recommended, no DMI (nested break)",1994-95,2010,0.55,,2336,-2.273,0.436,2.71
+corn,corn,"recommended, no DMI (nested break)",2002-03,2005,0.55,,2352,18.549,4.758,-13.792
+corn,corn,"recommended, no DMI (nested break)",2009-10,2010,0.55,,2352,7.478,5.913,-1.566
+corn,corn,"recommended, no DMI (nested break)",2018-19,2010,0.55,,2352,3.018,3.129,0.11
+vr,vr,"recommended, no DMI",2018-19,none,0.95,,880,2.573,-0.176,-2.749
+pf,pf,"recommended, no DMI",2018-19,none,0.25,,880,-0.084,-0.027,0.057

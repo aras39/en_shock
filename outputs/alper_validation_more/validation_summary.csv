@@ -1,0 +1,6 @@
+series,episodes,mean_error,mean_abs_error,mae_strong3,under,over
+corn,8,-1.0,5.2,4.5,3,5
+irrigated,8,-1.2,3.0,1.5,5,3
+pf,3,0.8,0.8,1.2,0,3
+rainfed,8,-0.0,6.9,6.8,2,6
+vr,3,-0.8,3.5,3.9,2,1
