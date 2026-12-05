@@ -232,9 +232,9 @@ def stress_text(i, tabs):
              "episodes, and" if i["peak_q"] > 2.25 else
              "is below the 1997Q4 peak (2.25), the highest since 1950, but")
     return (f"The forecast El Niño peak (quarterly RONI of {i['peak_q']:.1f} in {i['peak_quarter']}) {above} the "
-            "validation on past episodes shows that severe droughts are understated. For stress scenarios, the "
-            "central shocks should therefore be read as lower bounds. For stress runs, use the 'Stress paths' "
-            "sheet. Do not combine the quarterly 90% ranges of the 'Quarterly ranges' sheet into one path: all "
+            "validation on all eight El Niño episodes in the data shows errors of 10 points or more in single "
+            "episodes, in both directions (1997–98 and 2009–10 under-predicted, 1991–92 over-predicted). For "
+            "stress runs, use the 'Stress paths' sheet rather than the central shocks. Do not combine the quarterly 90% ranges of the 'Quarterly ranges' sheet into one path: all "
             "quarters are unlikely to be at the upper end of their range at the same time, and such a path gives a "
             f"total loss well above the 95th percentile (for the C3S forecast, {comb('Rice'):.1f}% against "
             f"{p95('Rice'):.1f}% of a year's production for rice, and {comb('Corn (net)'):.1f}% against "
