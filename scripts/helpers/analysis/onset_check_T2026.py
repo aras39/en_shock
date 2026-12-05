@@ -10,6 +10,10 @@ T_obs of 2024-2025 exactly). Model neutral year: T_fitted minus the RONI effect,
 trend over 1996-2025 (same result for windows starting 1986, 2006, 2011).
 Writes outputs/shared/analysis/onset_T2026/: regions_2026.csv, onset_years.csv, summary.txt.
 """
+import glob, pathlib, sys
+import numpy as np
+import pandas as pd
+import xarray as xr
 R0=str(__import__('pathlib').Path(__file__).resolve().parents[3])+'/'
 w=pd.read_csv(R0+'outputs/labour/cell_weights_17regions.csv')
 ds=xr.concat([xr.open_dataset(f) for f in sorted(__import__('glob').glob(R0+'data/alper_check/era5_monthly_t2m_d2m_*.nc'))],dim='valid_time')
@@ -68,4 +72,4 @@ ny=hj.groupby('y').apply(lambda g: pd.Series({'dep':np.average(g.dep,weights=g['
 print('onset years',on); print(ny.loc[on].round(2).T.to_string())
 print('mean onset: observed dep',round(ny.loc[on].dep.mean(),2),'model eff',round(ny.loc[on].eff.mean(),2))
 resid=(ny.dep-ny.eff); print('sd of (observed dep - model effect), all years 1996-2025:',round(resid.loc[1996:2025].std(),2))
-x.to_csv('R0+'outputs/shared/analysis/onset_T2026/regions_2026.csv'',index=False); ny.to_csv('R0+'outputs/shared/analysis/onset_T2026/onset_years.csv'')
+x.to_csv(R0+'outputs/shared/analysis/onset_T2026/regions_2026.csv',index=False); ny.to_csv(R0+'outputs/shared/analysis/onset_T2026/onset_years.csv')
