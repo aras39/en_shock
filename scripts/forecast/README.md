@@ -18,8 +18,8 @@ Every month the Copernicus Climate Change Service (C3S) publishes new seasonal f
    and stress paths), with only the forecast
    rows and the texts that describe the forecast changed; the past episodes and the unit path are kept as
    they are. In the 'Sensitivity paths' sheet, the vegetable and fruit 1998 stress paths are recomputed
-   from the new central paths (factors 8.1 and 4.5); the corn two-stage path is not recomputed monthly, so
-   it is kept for the November 2026 forecast (rows labelled 'C3S forecast, Nov 2026') and the Notes say so;
+   from the new central paths (factors 8.1 and 4.5); the rice and corn two-stage timing paths are not recomputed monthly,
+   so they are kept for the November 2026 forecast (rows labelled 'C3S forecast, Nov 2026') and the Notes say so;
 4. opens a pull request into `forecast-auto` with a summary against the previous forecast. Nothing is
    sent to anyone automatically.
 

@@ -85,24 +85,31 @@ def _totals_block(ws, block, label, tabs):
 
 
 def _sensitivity(ws, label, tabs):
-    """C3S rows of the 'Sensitivity paths' sheet: the vegetable and fruit stress paths are the new central paths
-    times the 1998 factors; the corn two-stage path is not recomputed monthly, so it is kept for the November 2026
-    forecast (rows labelled with that forecast) and left blank for a newer one."""
+    """C3S rows of the 'Sensitivity paths' sheet: the vegetable and fruit 1998 stress paths are the new central
+    paths times the 1998 factors; the two-stage timing paths (rice, corn) are not recomputed monthly, so they
+    are kept for the November 2026 forecast (rows labelled with that forecast) and left blank for a newer one."""
     header = [c.value for c in ws[2]]
     ncol = len(header)
     styles = [_style(ws.cell(3, j + 1)) for j in range(ncol)]
+    two = [j for j, h in enumerate(header) if h and "two-stage" in str(h)]
+    stress = {j: str(h).split(",")[0] for j, h in enumerate(header) if h and "1998 stress" in str(h)}
     old = [[c.value for c in row[:ncol]] for row in ws.iter_rows(min_row=3, max_row=ws.max_row)]
     old = [r for r in old if r[0] is not None]
-    nov = {r[1]: r[4] for r in old if r[0] == NOV}
+    nov = {r[1]: r for r in old if r[0] == NOV}
     keep = [r for r in old if not str(r[0]).startswith("C3S forecast")]
     q = tabs["Quarterly shocks"]
     new = []
     for _, x in q.iterrows():
-        corn = nov.get(x["Quarter"]) if label == NOV else None
-        new.append([label, x["Quarter"], x["Quarters from start"], x["In El Niño path"], corn,
-                    x["Vegetables"] * STRESS_K["Vegetables"], x["Fruits"] * STRESS_K["Fruits"]])
+        row = [label, x["Quarter"], x["Quarters from start"], x["In El Niño path"]] + [None] * (ncol - 4)
+        for j in two:
+            row[j] = nov[x["Quarter"]][j] if (label == NOV and x["Quarter"] in nov) else None
+        for j, cat in stress.items():
+            row[j] = x[cat] * STRESS_K[cat]
+        new.append(row)
     if label != NOV:
-        new += [[NOV, qq, r[2], r[3], r[4], None, None] for r in old if r[0] == NOV for qq in [r[1]]]
+        for r in old:
+            if r[0] == NOV:
+                new.append([r[k] if (k < 4 or k in two) else None for k in range(ncol)])
     rows = new + keep
     for r in range(3, ws.max_row + 1):
         for j in range(ncol):
@@ -142,13 +149,13 @@ def write(template, out, label, tabs, info, version):
             cell.value = ("The two-stage approach (climate indices to weather to production) gave totals inside the 90% "
                           "range of the direct approach for every scenario of the version of 3 December 2026 (C3S "
                           "forecast of November 2026), so only the direct shocks are delivered. The monthly forecast "
-                          "update recomputes the direct shocks only; the two-stage check is not repeated. For corn, "
-                          "the two-stage path is given in the 'Sensitivity paths' sheet.")
+                          "update recomputes the direct shocks only; the two-stage check is not repeated. For rice "
+                          "and corn, the two-stage paths are given in the 'Sensitivity paths' sheet.")
         elif topic == "Sensitivity paths" and label != NOV:
-            cell.value = cell.value.rstrip() + (" For the current forecast the corn two-stage path is not recomputed "
-                                                "each month: the rows labelled 'C3S forecast, Nov 2026' give it for the "
+            cell.value = cell.value.rstrip() + (" For the current forecast the two-stage timing paths are not recomputed "
+                                                "each month: the rows labelled 'C3S forecast, Nov 2026' give them for the "
                                                 "November 2026 forecast.")
-        elif topic == "Corn, timing sensitivity":
+        elif topic in ("Corn, timing sensitivity", "Rice and corn, timing sensitivity"):
             cell.value = cell.value.replace("(C3S forecast: ", "(C3S forecast of November 2026: ")
         elif topic == "Vegetables and fruits, 1998 stress":
             t = tabs["Totals"].set_index("Food type")["Total loss"]
