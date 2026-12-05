@@ -7,8 +7,8 @@ config.yaml) and its list of systems (outputs/shared/path_systems.csv).
 Steps: (1) quarterly path from the El Nino onset to the last non-zero quarter, as in
 scripts/shocks_direct.py; (2) shocks of every series from the stored fits (data/processed/forecast/fit_cache/),
 central and 200 bootstrap draws, without re-estimation; (3) the delivery tables (totals, quarterly
-shocks, quarterly ranges, stress paths), as in the file of 3 December 2026; (4) a new workbook from that
-file, with only the forecast rows replaced; (5) a summary against the previous forecast.
+shocks, quarterly ranges, stress paths), as in the file of 3 December 2026; (4) a new workbook from version 2 of
+that file (6 December 2026, with the sensitivity and stress paths), with only the forecast rows replaced; (5) a summary against the previous forecast.
 
 Run:  python scripts/forecast/update_forecast.py --path <path.csv> --systems <path_systems.csv>
 Writes data/processed/forecast/c3s_path_<YYYY-MM>.csv, outputs/forecast/<YYYY-MM>/ (workbook, tables, summary.md)
@@ -25,7 +25,7 @@ from compute import all_shocks
 from deliver import CATEGORIES, tables
 import excel
 
-TEMPLATE = ROOT / "data/forecast/template_ElNino_agricultural_shocks_DEFINE-PH_Dec2026_v1.xlsx"
+TEMPLATE = ROOT / "data/forecast/template_ElNino_agricultural_shocks_DEFINE-PH_Dec2026_v2.xlsx"
 HISTORY = ROOT / "data/processed/forecast/history.csv"
 
 
@@ -113,7 +113,7 @@ def main():
         prev = prev_rows[prev_rows.issue == last].set_index("food_type").total.to_dict()
     (out / "summary.md").write_text(summary(info, tabs, prev))
     version = a.version or (f"Monthly forecast update, C3S forecast of {info['issue_long']}, built "
-                            f"{dt.date.today().day} {dt.date.today():%B %Y} from the version of 3 December 2026 (only the forecast rows "
+                            f"{dt.date.today().day} {dt.date.today():%B %Y} from version 2 of 6 December 2026 (only the forecast rows "
                             "and texts changed).")
     xl = out / f"ElNino_agricultural_shocks_DEFINE-PH_C3S_{info['issue']}.xlsx"
     excel.write(TEMPLATE, xl, info["label"], tabs, info, version)

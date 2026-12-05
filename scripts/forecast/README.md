@@ -10,9 +10,12 @@ Every month the Copernicus Climate Change Service (C3S) publishes new seasonal f
    zero over three months after the last forecast month);
 2. recomputes the agricultural shocks of the forecast path for rice, corn (net and timing-adjusted gross),
    vegetables, fruits and the rice upper bound (`update_forecast.py`), central and 200 bootstrap draws;
-3. writes a new workbook in the format of the file delivered on 3 December 2026, with only the forecast
+3. writes a new workbook from version 2 of the delivered file (6 December 2026, with the sensitivity
+   and stress paths), with only the forecast
    rows and the texts that describe the forecast changed; the past episodes and the unit path are kept as
-   they are;
+   they are. In the 'Sensitivity paths' sheet, the vegetable and fruit 1998 stress paths are recomputed
+   from the new central paths (factors 8.1 and 4.5); the corn two-stage path is not recomputed monthly, so
+   it is kept for the November 2026 forecast (rows labelled 'C3S forecast, Nov 2026') and the Notes say so;
 4. opens a pull request into `forecast-auto` with a summary against the previous forecast. Nothing is
    sent to anyone automatically.
 

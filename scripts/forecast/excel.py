@@ -1,4 +1,4 @@
-"""Write the delivery workbook for a new forecast: the workbook delivered on 3 December 2026 is the template;
+"""Write the delivery workbook for a new forecast: version 2 of the workbook (6 December 2026) is the template;
 the rows of the C3S forecast are replaced in every sheet, the other scenarios are kept as they are, and the
 texts that describe the forecast are rewritten."""
 import copy
@@ -35,10 +35,93 @@ def _replace_rows(ws, label, new_rows):
         ws.delete_rows(3 + len(rows), ws.max_row - 2 - len(rows))
 
 
+NOV = "C3S forecast, Nov 2026"
+# 1998 stress factors: FAOSTAT 1998 loss below trend / model loss in 1998 (supplementary report, Table 11a and section 8.2)
+STRESS_K = {"Vegetables": 3.17 / 0.39, "Fruits": 6.32 / 1.41}
+SENS_HEAD = "Sensitivity and stress paths"
+
+
+def _cut_block(ws):
+    """Remove the sensitivity block at the end of 'Totals' (blank row, header, rows) and return it."""
+    start = next((r for r in range(3, ws.max_row + 1) if str(ws.cell(r, 1).value or "").startswith(SENS_HEAD)), None)
+    if start is None:
+        return None
+    ncol = ws.max_column
+    head = (ws.cell(start, 1).value, _style(ws.cell(start, 1)))
+    rows = [[ws.cell(r, j + 1).value for j in range(ncol)] for r in range(start + 1, ws.max_row + 1)]
+    styles = [_style(ws.cell(start + 1, j + 1)) for j in range(ncol)]
+    ws.delete_rows(start - 1, ws.max_row - start + 2)
+    return head, rows, styles
+
+
+def _put(ws, r, vals, styles):
+    for j, v in enumerate(vals):
+        c = ws.cell(r, j + 1)
+        v = v.item() if hasattr(v, "item") else v
+        c.value = round(v, 6) if isinstance(v, float) else v
+        for k, st in styles[j].items():
+            setattr(c, k, copy.copy(st))
+
+
+def _totals_block(ws, block, label, tabs):
+    head, rows, styles = block
+    t = tabs["Totals"].set_index("Food type")
+    out = []
+    for r in rows:
+        if r[0] is None:
+            continue
+        name = str(r[1])
+        if str(r[0]).startswith("C3S forecast") and "1998 stress" in name:
+            k = STRESS_K[name.split(",")[0]]
+            x = t.loc[name.split(",")[0]]
+            r = [label, name, x["Total loss"] * k, x["90% range, low"] * k, x["90% range, high"] * k] + r[5:]
+        out.append(r)
+    r0 = ws.max_row + 2
+    c = ws.cell(r0, 1, head[0])
+    for k, st in head[1].items():
+        setattr(c, k, copy.copy(st))
+    for i, r in enumerate(out):
+        _put(ws, r0 + 1 + i, r, styles)
+
+
+def _sensitivity(ws, label, tabs):
+    """C3S rows of the 'Sensitivity paths' sheet: the vegetable and fruit stress paths are the new central paths
+    times the 1998 factors; the corn two-stage path is not recomputed monthly, so it is kept for the November 2026
+    forecast (rows labelled with that forecast) and left blank for a newer one."""
+    header = [c.value for c in ws[2]]
+    ncol = len(header)
+    styles = [_style(ws.cell(3, j + 1)) for j in range(ncol)]
+    old = [[c.value for c in row[:ncol]] for row in ws.iter_rows(min_row=3, max_row=ws.max_row)]
+    old = [r for r in old if r[0] is not None]
+    nov = {r[1]: r[4] for r in old if r[0] == NOV}
+    keep = [r for r in old if not str(r[0]).startswith("C3S forecast")]
+    q = tabs["Quarterly shocks"]
+    new = []
+    for _, x in q.iterrows():
+        corn = nov.get(x["Quarter"]) if label == NOV else None
+        new.append([label, x["Quarter"], x["Quarters from start"], x["In El Niño path"], corn,
+                    x["Vegetables"] * STRESS_K["Vegetables"], x["Fruits"] * STRESS_K["Fruits"]])
+    if label != NOV:
+        new += [[NOV, qq, r[2], r[3], r[4], None, None] for r in old if r[0] == NOV for qq in [r[1]]]
+    rows = new + keep
+    for r in range(3, ws.max_row + 1):
+        for j in range(ncol):
+            ws.cell(r, j + 1).value = None
+    for i, vals in enumerate(rows):
+        _put(ws, 3 + i, vals, styles)
+    if ws.max_row > 2 + len(rows):
+        ws.delete_rows(3 + len(rows), ws.max_row - 2 - len(rows))
+
+
 def write(template, out, label, tabs, info, version):
     wb = openpyxl.load_workbook(template)
+    block = _cut_block(wb["Totals"])
     for name in DATA_SHEETS:
         _replace_rows(wb[name], label, tabs[name].to_dict("records"))
+    if block:
+        _totals_block(wb["Totals"], block, label, tabs)
+    if "Sensitivity paths" in wb.sheetnames:
+        _sensitivity(wb["Sensitivity paths"], label, tabs)
     sc = wb["Scenarios"]
     for r in range(3, sc.max_row + 1):
         if str(sc.cell(r, 1).value or "").startswith("C3S forecast"):
@@ -57,7 +140,22 @@ def write(template, out, label, tabs, info, version):
             cell.value = ("The two-stage approach (climate indices to weather to production) gave totals inside the 90% "
                           "range of the direct approach for every scenario of the version of 3 December 2026 (C3S "
                           "forecast of November 2026), so only the direct shocks are delivered. The monthly forecast "
-                          "update recomputes the direct shocks only; the two-stage check is not repeated.")
+                          "update recomputes the direct shocks only; the two-stage check is not repeated. For corn, "
+                          "the two-stage path is given in the 'Sensitivity paths' sheet.")
+        elif topic == "Sensitivity paths" and label != NOV:
+            cell.value = cell.value.rstrip() + (" For the current forecast the corn two-stage path is not recomputed "
+                                                "each month: the rows labelled 'C3S forecast, Nov 2026' give it for the "
+                                                "November 2026 forecast.")
+        elif topic == "Corn, timing sensitivity":
+            cell.value = cell.value.replace("(C3S forecast: ", "(C3S forecast of November 2026: ")
+        elif topic == "Vegetables and fruits, 1998 stress":
+            t = tabs["Totals"].set_index("Food type")["Total loss"]
+            cell.value = re.sub(r"C3S forecast[^:]*totals: vegetables [0-9.]+% \(central [0-9.]+%\), fruits [0-9.]+% "
+                                r"\(central [0-9.]+%\)",
+                                f"C3S forecast of {info['issue_long']} totals: vegetables "
+                                f"{t['Vegetables'] * STRESS_K['Vegetables'] * 100:.1f}% (central {t['Vegetables'] * 100:.1f}%), "
+                                f"fruits {t['Fruits'] * STRESS_K['Fruits'] * 100:.1f}% (central {t['Fruits'] * 100:.1f}%)",
+                                cell.value)
         elif topic == "Stress paths":
             cell.value = re.sub(r":\s*for rice, the stress path spreads the loss[^.]*\.", ".", cell.value)
         elif topic == "Version":
