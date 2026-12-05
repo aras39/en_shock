@@ -45,6 +45,12 @@ one (mean absolute error 5.1 against 4.5 points, `outputs/validation_two_stage.m
 proposed as the central shock. Note that it starts with small gains in 2026Q2-Q3, where the direct path
 is set to zero at the start.
 
+## 1b. Rice: two-stage timing (`rice_two_stage_timing_define_ph.csv`)
+
+The same for rice (palay), main variant of the two-stage approach. C3S totals: two-stage 7.69%, direct 6.79%;
+the two-stage path places more of the loss in the wet-season harvests (2027Q3 9.4% against 2.2%, 2027Q4 4.2%
+against 0.4%, S_D) and less in the dry-season ones (2027Q1-Q2 7.9% and 9.3% against 10.3% and 10.9%).
+
 ## 2. Vegetables and fruits: 1997-98 stress (`vegetables_fruits_stress_1998_define_ph.csv`)
 
 Quarterly vegetable and fruit data start in 2010, so the model learns only from 2015-16 and 2023-24,
