@@ -67,3 +67,7 @@ Caveats, to state when the stress path is used:
 - Recent episodes do not show these losses, which is consistent with adaptation since 1998. The stress
   path describes a 1998-type outcome, not the expected one.
 - Scaling keeps the quarterly profile of the direct model, which is the least certain part.
+
+Note (6 December 2026): for the C3S forecast, the 90% ranges of the stress paths (`S_D_p05`, `S_D_p95`) are
+scaled from the delivered ranges, which include the spread of the C3S members as well as the uncertainty of
+the estimates (supplementary report, section 8.3).
