@@ -21,7 +21,7 @@ import shutil
 import pandas as pd
 
 from common import ROOT
-from compute import all_shocks
+from compute import all_shocks, joint_shocks
 from deliver import CATEGORIES, tables
 import excel
 
@@ -30,7 +30,10 @@ HISTORY = ROOT / "data/processed/forecast/history.csv"
 
 
 def read_path(f):
-    p = pd.read_csv(f, parse_dates=["date"])
+    return read_path_df(pd.read_csv(f, parse_dates=["date"]))
+
+
+def read_path_df(p):
     if "lead_in" in p:
         p = p[~p.lead_in.astype(str).str.lower().eq("true")]
     src = p.roni_source.astype(str)
@@ -58,6 +61,40 @@ def read_path(f):
     return path, info
 
 
+def member_paths(base_file, members_file):
+    """One full monthly path per C3S member, built as the median path is (dev_Van make_path.py): the
+    forecast months take the member's values and the decay months fall linearly from its last forecast
+    month to zero; observed and zero months are those of the median path. Returns member id -> quarterly path."""
+    base = pd.read_csv(base_file, parse_dates=["date"])
+    mem = pd.read_csv(members_file, parse_dates=["date"])
+    src = base.roni_source.astype(str)
+    fmask, dmask = src.str.startswith("forecast"), src.str.startswith("decay")
+    n_decay = int(dmask.sum())
+    out = {}
+    for (sysn, m), g in mem.groupby(["system", "member"]):
+        g = g.set_index("date").roni
+        p = base.copy()
+        p.loc[fmask, "roni"] = g.reindex(p.loc[fmask, "date"]).to_numpy()
+        last = p.loc[fmask, "roni"].iloc[-1]
+        p.loc[dmask, "roni"] = [last * (n_decay - i) / (n_decay + 1) for i in range(n_decay)]
+        if p.roni.isna().any():
+            raise SystemExit(f"Member {sysn} {m} lacks forecast months")
+        out[f"{sysn} {m}"] = read_path_df(p)[0]
+    return out
+
+
+def forecast_spread(fc):
+    """5th-95th percentiles of the totals over the members, with the central estimates, by food type."""
+    from deliver import CATEGORIES, _prep
+    out = {}
+    for cat, (name, gross) in CATEGORIES.items():
+        d = fc[name].rename(columns={"member": "rep"})
+        c, d = _prep(d[d.rep == d.rep.iloc[0]], d, gross)
+        t = d.groupby("rep").S_D.sum() / 4
+        out[cat] = (t.quantile(0.05), t.quantile(0.95), t.mean())
+    return out
+
+
 def summary(info, tabs, prev):
     t = tabs["Totals"].set_index("Food type")
     years = tabs["Quarterly shocks"].assign(year=lambda x: x.Quarter.str[:4]).groupby("year")[list(CATEGORIES)].sum() / 4
@@ -78,6 +115,11 @@ def summary(info, tabs, prev):
               "| Year | " + " | ".join(CATEGORIES) + " |", "|---" * (len(CATEGORIES) + 1) + "|"]
     for y, r in years.iterrows():
         lines.append(f"| {y} | " + " | ".join(f"{v * 100:.1f}" for v in r) + " |")
+    if "forecast_spread" in info:
+        lines += ["", f"## Forecast uncertainty alone ({info['n_member_paths']} C3S members, central estimates), % of a year's production", "",
+                  "| Food type | 5th percentile | 95th percentile | Mean over members |", "|---|---|---|---|"]
+        for cat, (lo, hi, mean) in info["forecast_spread"].items():
+            lines.append(f"| {cat} | {lo * 100:.1f} | {hi * 100:.1f} | {mean * 100:.1f} |")
     lines += ["", "Check before sending: the forecast rows of the workbook are recomputed from the stored fits; the other "
               "scenarios are unchanged. The two-stage check is not repeated."]
     return "\n".join(lines) + "\n"
@@ -87,6 +129,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--path", required=True)
     ap.add_argument("--systems")
+    ap.add_argument("--members", help="path_members.csv of make_path.py: adds the forecast uncertainty "
+                    "(the C3S members) to the ranges and stress paths")
     ap.add_argument("--version")
     ap.add_argument("--expect", help="YYYY-MM: stop if the path is not built from this forecast")
     a = ap.parse_args()
@@ -101,8 +145,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     shutil.copy(a.path, ROOT / f"data/processed/forecast/c3s_path_{info['issue']}.csv")
     print(f"{info['label']}: quarterly path {info['onset']} to {info['path_end']}, peak {info['peak_q']:.2f}", flush=True)
-    res = all_shocks(info["label"], path)
+    if a.members:
+        mp = member_paths(a.path, a.members)
+        res, fc = joint_shocks(info["label"], path, mp)
+        info["forecast_spread"] = forecast_spread(fc)
+        info["n_member_paths"] = len(mp)
+    else:
+        res = all_shocks(info["label"], path)
     tabs = tables({k: (c, d) for k, (c, d) in res.items()})
+    info["central"] = dict(zip(tabs["Totals"]["Food type"], tabs["Totals"]["Total loss"]))
     for name in excel.DATA_SHEETS:
         tabs[name].to_csv(out / f"{name.lower().replace(' ', '_')}.csv", index=False)
     hist = pd.read_csv(HISTORY) if HISTORY.exists() else pd.DataFrame(columns=["issue", "food_type", "total"])

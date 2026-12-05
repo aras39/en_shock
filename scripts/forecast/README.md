@@ -9,7 +9,11 @@ Every month the Copernicus Climate Change Service (C3S) publishes new seasonal f
    `scripts/helpers/make_path.py`, with the settings of its `config.yaml`: onset April 2026, linear decay to
    zero over three months after the last forecast month);
 2. recomputes the agricultural shocks of the forecast path for rice, corn (net and timing-adjusted gross),
-   vegetables, fruits and the rice upper bound (`update_forecast.py`), central and 200 bootstrap draws;
+   vegetables, fruits and the rice upper bound (`update_forecast.py`): the central shocks from the median
+   path, and 200 draws in which each bootstrap draw is combined with the path of one C3S member (each member
+   equally often, `--members path_members.csv`), so that the ranges and stress paths include the uncertainty of
+   the forecast as well as that of the estimates; the spread of the members alone is reported in the summary
+   and in the 'Forecast uncertainty' note;
 3. writes a new workbook from version 2 of the delivered file (6 December 2026, with the sensitivity
    and stress paths), with only the forecast
    rows and the texts that describe the forecast changed; the past episodes and the unit path are kept as

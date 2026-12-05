@@ -129,6 +129,8 @@ def write(template, out, label, tabs, info, version):
             sc.cell(r, 2).value = f"{info['peak_q']:.1f} ({info['peak_quarter']})"
             sc.cell(r, 3).value = scenario_text(info)
     notes = wb["Notes"]
+    if "forecast_spread" in info:
+        _forecast_notes(notes, info)
     for r in range(3, notes.max_row + 1):
         topic, cell = notes.cell(r, 1).value, notes.cell(r, 2)
         if topic == "Scenarios":
@@ -161,6 +163,42 @@ def write(template, out, label, tabs, info, version):
         elif topic == "Version":
             cell.value = version
     wb.save(out)
+
+
+RANGE_ADD = (" For the C3S forecast, each of the 200 draws also uses one of the C3S member paths (each member equally "
+             "often), so its range includes the uncertainty of the forecast as well as that of the estimates.")
+STRESS_ADD = (" For the C3S forecast, the draws include the spread of the C3S members, so the stress path also "
+              "covers a forecast El Niño stronger than the median.")
+
+
+def _forecast_notes(notes, info):
+    """'90% range' and 'Stress paths' notes say that the forecast range includes the C3S members; the
+    'Forecast uncertainty' note gives the spread of the members alone."""
+    fs = info["forecast_spread"]
+    txt = ("The central shocks of the C3S forecast use the median path of the C3S members. With the estimates at "
+           f"their central values, the {info['n_member_paths']} member paths give total losses of "
+           + "; ".join(f"{c.lower()} {lo * 100:.1f}% to {hi * 100:.1f}%" for c, (lo, hi, _) in fs.items()
+                       if c in ("Rice", "Corn (net)", "Vegetables", "Fruits"))
+           + " of a year's production (5th to 95th percentiles). The mean over the members differs from the "
+           f"central shock by at most {max(abs(m - info['central'][cat]) for cat, (_, _, m) in fs.items()) * 100:.1f} "
+           "percentage points, so the forecast spread changes the ranges and stress paths much less than the "
+           "uncertainty of the estimates does.")
+    rows = {notes.cell(r, 1).value: r for r in range(3, notes.max_row + 1)}
+    for topic, add in (("90% range", RANGE_ADD), ("Stress paths", STRESS_ADD)):
+        if topic in rows:
+            c = notes.cell(rows[topic], 2)
+            if add.strip() not in c.value:
+                c.value = c.value.rstrip() + add
+    if "Forecast uncertainty" in rows:
+        notes.cell(rows["Forecast uncertainty"], 2).value = txt
+    else:
+        r = rows["90% range"] + 1
+        notes.insert_rows(r, 1)
+        for j, v in ((1, "Forecast uncertainty"), (2, txt)):
+            c = notes.cell(r, j, v)
+            ref = notes.cell(r - 1, j)
+            c.font, c.alignment = copy.copy(ref.font), copy.copy(ref.alignment)
+        notes.row_dimensions[r].height = 80
 
 
 def scenario_text(i):
