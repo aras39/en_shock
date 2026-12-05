@@ -64,7 +64,7 @@ SELECTIONS = {"separate": [], "rice_common": ["irrigated", "rainfed"],
               "rice_corn_common": ["irrigated", "rainfed", "corn"]}
 KEEP = ["palay", "irrigated", "rainfed", "corn"]
 EPISODES = {**vs.EPISODES, **MORE}
-STRONG = list(vs.EPISODES)
+STRONG = ["1997-98", "2015-16", "2023-24"]  # vs.EPISODES is extended by alper_validate_more on import
 
 
 # ---------------------------------------------------------------- shocks and bootstrap

@@ -74,15 +74,15 @@ Built by `scripts/alper_common_timing.py` (see its docstring). Estimation uncert
 
 | selection        | series    |   mean_error |   mae_8 |   mae_strong3 |   max_abs_error |
 |:-----------------|:----------|-------------:|--------:|--------------:|----------------:|
-| rice_common      | corn      |        -0.99 |    5.21 |          5.21 |           13.79 |
-| rice_common      | irrigated |        -1.25 |    3.02 |          3.02 |           10.19 |
-| rice_common      | rainfed   |         0.15 |    6.88 |          6.88 |           16.22 |
-| rice_corn_common | corn      |        -1.17 |    5.45 |          5.45 |           12.92 |
-| rice_corn_common | irrigated |        -1.41 |    3.14 |          3.14 |           10.14 |
-| rice_corn_common | rainfed   |         0.26 |    7.23 |          7.23 |           17.31 |
-| separate         | corn      |        -0.99 |    5.21 |          5.21 |           13.79 |
-| separate         | irrigated |        -1.25 |    3.02 |          3.02 |           10.14 |
-| separate         | rainfed   |        -0.03 |    6.87 |          6.87 |           16.67 |
+| rice_common      | corn      |        -0.99 |    5.21 |          4.46 |           13.79 |
+| rice_common      | irrigated |        -1.25 |    3.02 |          1.62 |           10.19 |
+| rice_common      | rainfed   |         0.15 |    6.88 |          6.78 |           16.22 |
+| rice_corn_common | corn      |        -1.17 |    5.45 |          4.17 |           12.92 |
+| rice_corn_common | irrigated |        -1.41 |    3.14 |          1.86 |           10.14 |
+| rice_corn_common | rainfed   |         0.26 |    7.23 |          8.11 |           17.31 |
+| separate         | corn      |        -0.99 |    5.21 |          4.46 |           13.79 |
+| separate         | irrigated |        -1.25 |    3.02 |          1.51 |           10.14 |
+| separate         | rainfed   |        -0.03 |    6.87 |          6.8  |           16.67 |
 
 ## Validation by episode
 
