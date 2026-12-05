@@ -1,0 +1,61 @@
+selection,path,crop,central,p05,p95,width
+rice_common,1997-98,corn,9.06,-5.6,16.56,22.16
+rice_common,1997-98,irrigated,3.39,-3.14,11.11,14.25
+rice_common,1997-98,palay,5.83,-0.01,13.78,13.79
+rice_common,1997-98,rainfed,14.01,4.85,25.37,20.53
+rice_common,2015-16,corn,8.39,-5.58,15.87,21.45
+rice_common,2015-16,irrigated,3.2,-2.9,10.57,13.47
+rice_common,2015-16,palay,5.54,0.04,13.06,13.02
+rice_common,2015-16,rainfed,13.35,4.64,24.41,19.77
+rice_common,2023-24,corn,5.19,1.32,8.26,6.94
+rice_common,2023-24,irrigated,1.83,-1.04,4.98,6.01
+rice_common,2023-24,palay,2.97,0.71,5.78,5.06
+rice_common,2023-24,rainfed,6.79,2.99,11.44,8.45
+rice_common,C3S forecast (Nov 2026),corn,9.65,-11.1,20.07,31.18
+rice_common,C3S forecast (Nov 2026),irrigated,3.99,-4.05,13.6,17.65
+rice_common,C3S forecast (Nov 2026),palay,6.99,-0.57,16.91,17.48
+rice_common,C3S forecast (Nov 2026),rainfed,17.03,5.28,31.2,25.91
+rice_common,unit RONI +1 (4 quarters from Q3),corn,6.89,-5.94,12.87,18.81
+rice_common,unit RONI +1 (4 quarters from Q3),irrigated,1.83,-2.16,7.76,9.92
+rice_common,unit RONI +1 (4 quarters from Q3),palay,3.47,-0.29,9.25,9.54
+rice_common,unit RONI +1 (4 quarters from Q3),rainfed,8.93,3.13,17.27,14.14
+rice_corn_common,1997-98,corn,6.58,-4.47,14.03,18.51
+rice_corn_common,1997-98,irrigated,3.45,-4.58,11.49,16.07
+rice_corn_common,1997-98,palay,6.0,-0.35,13.43,13.79
+rice_corn_common,1997-98,rainfed,14.55,6.43,25.37,18.94
+rice_corn_common,2015-16,corn,5.98,-4.48,13.32,17.8
+rice_corn_common,2015-16,irrigated,3.23,-4.3,10.97,15.27
+rice_corn_common,2015-16,palay,5.68,-0.36,12.71,13.06
+rice_corn_common,2015-16,rainfed,13.87,6.07,24.43,18.36
+rice_corn_common,2023-24,corn,4.92,1.32,8.18,6.86
+rice_corn_common,2023-24,irrigated,1.84,-1.45,4.98,6.43
+rice_corn_common,2023-24,palay,3.02,0.29,5.79,5.49
+rice_corn_common,2023-24,rainfed,6.96,3.91,11.45,7.54
+rice_corn_common,C3S forecast (Nov 2026),corn,5.76,-9.1,15.83,24.93
+rice_corn_common,C3S forecast (Nov 2026),irrigated,3.99,-6.04,14.19,20.23
+rice_corn_common,C3S forecast (Nov 2026),palay,7.16,-1.45,16.54,17.99
+rice_corn_common,C3S forecast (Nov 2026),rainfed,17.76,6.97,31.35,24.38
+rice_corn_common,unit RONI +1 (4 quarters from Q3),corn,4.27,-4.29,10.3,14.59
+rice_corn_common,unit RONI +1 (4 quarters from Q3),irrigated,1.89,-2.59,7.44,10.03
+rice_corn_common,unit RONI +1 (4 quarters from Q3),palay,3.62,-0.34,9.0,9.33
+rice_corn_common,unit RONI +1 (4 quarters from Q3),rainfed,9.37,4.19,17.26,13.07
+separate,1997-98,corn,9.06,-5.6,16.56,22.16
+separate,1997-98,irrigated,3.45,-3.44,11.36,14.8
+separate,1997-98,palay,5.72,-0.34,13.67,14.01
+separate,1997-98,rainfed,13.36,3.57,24.94,21.37
+separate,2015-16,corn,8.39,-5.58,15.87,21.45
+separate,2015-16,irrigated,3.23,-3.37,10.7,14.07
+separate,2015-16,palay,5.41,-0.29,12.86,13.15
+separate,2015-16,rainfed,12.73,3.45,23.8,20.35
+separate,2023-24,corn,5.19,1.32,8.26,6.94
+separate,2023-24,irrigated,1.84,-1.16,5.18,6.34
+separate,2023-24,palay,2.92,0.6,5.7,5.1
+separate,2023-24,rainfed,6.55,2.34,11.05,8.72
+separate,C3S forecast (Nov 2026),corn,9.65,-11.1,20.07,31.18
+separate,C3S forecast (Nov 2026),irrigated,3.99,-4.83,13.91,18.74
+separate,C3S forecast (Nov 2026),palay,6.79,-1.04,16.68,17.72
+separate,C3S forecast (Nov 2026),rainfed,16.19,3.61,30.83,27.22
+separate,unit RONI +1 (4 quarters from Q3),corn,6.89,-5.94,12.87,18.81
+separate,unit RONI +1 (4 quarters from Q3),irrigated,1.89,-2.14,7.63,9.77
+separate,unit RONI +1 (4 quarters from Q3),palay,3.39,-0.33,9.53,9.85
+separate,unit RONI +1 (4 quarters from Q3),rainfed,8.42,2.81,16.82,14.01
