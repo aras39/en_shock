@@ -49,6 +49,8 @@ outputs/**
 !outputs/delivery/labour_shocks_define_ph.csv
 !outputs/delivery/labour_shocks_episode_totals.csv
 !outputs/delivery/README_labour_shocks.md
+!outputs/delivery/labour_shocks_define_ph_supplement.csv
+!outputs/delivery/README_labour_shocks_supplement.md
 # prices
 !outputs/prices/world_rice/shocks.csv
 !outputs/prices/world_rice/summary_estimation.txt
@@ -87,6 +89,9 @@ outputs/**
 !outputs/shared/analysis/lags/*.png
 !outputs/shared/analysis/lag_rules/summary.txt
 !outputs/shared/analysis/lag_rules/roni_dmi/summary.txt
+!outputs/shared/analysis/labour_review/
+!outputs/shared/analysis/labour_review/*.csv
+!outputs/shared/analysis/labour_review/summary.txt
 !outputs/shared/scenarios/**
 !outputs/shared/variants/roni_dmi/agriculture/hist_fitted_16regions.csv
 !outputs/shared/variants/roni_dmi/skill/skill_summary.csv

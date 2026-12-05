@@ -1,0 +1,13 @@
+path,sector,total_loss_pct_of_annual
+"C3S forecast (Nov 2026), median El Nino",agriculture,2.53
+"C3S forecast (Nov 2026), median El Nino",electricity,0.204
+"C3S forecast (Nov 2026), median El Nino",other,0.59
+"C3S forecast (Nov 2026), onset gain removed",agriculture,3.591
+"C3S forecast (Nov 2026), onset gain removed",electricity,0.283
+"C3S forecast (Nov 2026), onset gain removed",other,0.883
+"C3S forecast (Nov 2026), strong (90th percentile) El Nino",agriculture,3.283
+"C3S forecast (Nov 2026), strong (90th percentile) El Nino",electricity,0.236
+"C3S forecast (Nov 2026), strong (90th percentile) El Nino",other,0.759
+"C3S forecast (Nov 2026), weak (10th percentile) El Nino",agriculture,2.18
+"C3S forecast (Nov 2026), weak (10th percentile) El Nino",electricity,0.191
+"C3S forecast (Nov 2026), weak (10th percentile) El Nino",other,0.512

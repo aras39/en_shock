@@ -1,0 +1,109 @@
+sector,path,scenario_q,step,S,S_lower,status
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q2,0,-0.0018121,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q2,0,-0.000244495,-0.000244495,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q2,0,-0.000859543,-0.000859543,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q3,1,-0.0405934,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q3,1,-0.00291683,-0.00291683,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q3,1,-0.0108708,-0.0108708,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q4,2,0.026811443030760166,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q4,2,-0.0006601671381341944,-0.0006601671381341944,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2026Q4,2,0.003485938741053771,0.003485938741053771,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q1,3,0.02550153845358811,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q1,3,0.0008052053129541546,0.0008052053129541546,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q1,3,0.005397359368348134,0.005397359368348134,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q2,4,0.04779322003192474,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q2,4,0.0066032094790137155,0.0066032094790137155,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q2,4,0.01328274608251998,0.01328274608251998,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q3,5,0.026984666680950523,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q3,5,0.0033271830549274125,0.0033271830549274125,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q3,5,0.008952918447168667,0.008952918447168667,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q4,6,0.0025131899143090693,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q4,6,0.0007245760700674278,0.0007245760700674278,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2027Q4,6,0.001077324320787132,0.001077324320787132,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), weak (10th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2026Q2,0,-0.0018121,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2026Q2,0,-0.000244495,-0.000244495,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2026Q2,0,-0.000859543,-0.000859543,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2026Q3,1,-0.0405934,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2026Q3,1,-0.00291683,-0.00291683,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2026Q3,1,-0.0108708,-0.0108708,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2026Q4,2,0.0291322,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2026Q4,2,-0.000760191,-0.000760191,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2026Q4,2,0.0037575,0.0037575,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2027Q1,3,0.0224469,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2027Q1,3,-0.000266105,-0.000266105,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2027Q1,3,0.00386293,0.00386293,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2027Q2,4,0.0531595,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2027Q2,4,0.00683148,0.00683148,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2027Q2,4,0.0144482,0.0144482,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2027Q3,5,0.03451,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2027Q3,5,0.00428076,0.00428076,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2027Q3,5,0.0114224,0.0114224,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2027Q4,6,0.00437603,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2027Q4,6,0.00122432,0.00122432,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2027Q4,6,0.00184164,0.00184164,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), median El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), median El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), median El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q2,0,-0.0018121,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q2,0,-0.000244495,-0.000244495,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q2,0,-0.000859543,-0.000859543,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q3,1,-0.0405934,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q3,1,-0.00291683,-0.00291683,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q3,1,-0.0108708,-0.0108708,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q4,2,0.03502011080530992,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q4,2,-0.0010041608155842772,-0.0010041608155842772,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2026Q4,2,0.004433147413686087,0.004433147413686087,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q1,3,0.016329062463152973,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q1,3,-0.0022769350210950336,-0.0022769350210950336,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q1,3,0.0009093850770319346,0.0009093850770319346,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q2,4,0.06629724757722286,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q2,4,0.00764025113910649,0.00764025113910649,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q2,4,0.017512456822425394,0.017512456822425394,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q3,5,0.047851403608460255,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q3,5,0.005995552007747823,0.005995552007747823,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q3,5,0.015793011201608087,0.015793011201608087,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q4,6,0.008244000455943559,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q4,6,0.0022619821111015672,0.0022619821111015672,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2027Q4,6,0.0034286534379153414,0.0034286534379153414,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q1,7,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+electricity,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+other,"C3S forecast (Nov 2026), strong (90th percentile) El Nino",2028Q2,8,0.0,0.0,"emulator of the labour channel (labour_review.py), median plus emulated difference"
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2026Q2,0,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2026Q3,1,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2026Q4,2,0.029132,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2027Q1,3,0.022447,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2027Q2,4,0.05316,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2027Q3,5,0.03451,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2027Q4,6,0.004376,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2028Q1,7,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+agriculture,"C3S forecast (Nov 2026), onset gain removed",2028Q2,8,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2026Q2,0,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2026Q3,1,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2026Q4,2,-0.00076,-0.00076,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2027Q1,3,-0.000266,-0.000266,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2027Q2,4,0.006831,0.006831,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2027Q3,5,0.004281,0.004281,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2027Q4,6,0.001224,0.001224,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2028Q1,7,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+electricity,"C3S forecast (Nov 2026), onset gain removed",2028Q2,8,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2026Q2,0,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2026Q3,1,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2026Q4,2,0.003758,0.003758,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2027Q1,3,0.003863,0.003863,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2027Q2,4,0.014448,0.014448,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2027Q3,5,0.011422,0.011422,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2027Q4,6,0.001842,0.001842,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2028Q1,7,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero
+other,"C3S forecast (Nov 2026), onset gain removed",2028Q2,8,0.0,0.0,delivered median with the gains of 2026Q2 and 2026Q3 set to zero

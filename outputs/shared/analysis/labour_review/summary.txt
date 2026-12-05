@@ -1,0 +1,23 @@
+Labour review (labour_review.py)
+WBGT shift: exact linear in RONI(t), RONI(t-6) by region, environment, percentile and month
+Capacity: leave-one-scenario-out RMSE 0.00043, standard deviation of the changes 0.00745
+Validation on the C3S median: largest quarterly gap 0.09 percentage points
+
+                    path  members  mean_roni_nov_apr
+                  median      100               2.52
+  weak (10th percentile)       10               1.98
+strong (90th percentile)       10               3.55
+
+path                                                       sector     
+C3S forecast (Nov 2026), median El Nino                    agriculture    2.530
+                                                           electricity    0.204
+                                                           other          0.590
+C3S forecast (Nov 2026), onset gain removed                agriculture    3.591
+                                                           electricity    0.283
+                                                           other          0.883
+C3S forecast (Nov 2026), strong (90th percentile) El Nino  agriculture    3.283
+                                                           electricity    0.236
+                                                           other          0.759
+C3S forecast (Nov 2026), weak (10th percentile) El Nino    agriculture    2.180
+                                                           electricity    0.191
+                                                           other          0.512
