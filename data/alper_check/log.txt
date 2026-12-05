@@ -1,0 +1,13 @@
+2026-12-05 19:09:25,001 INFO [2026-10-06T00:00:00Z] **Data Stores Service protection measures** affecting data downloads and account access: [please read our Announcement](https://forum.ecmwf.int/t/data-stores-service-protection-measures-affecting-data-downloads-and-account-access-cds-ads-ewds-ecds/15481) before enquiring with ECMWF Support.
+2026-12-05 19:09:25,595 INFO Request ID is 2e120630-83d6-4d9e-a85a-f3195611dfcf
+2026-12-05 19:09:25,760 INFO status has been updated to accepted
+2026-12-05 19:11:23,405 INFO status has been updated to successful
+d33bbcd3a2a6a47673add8623a8167a2.nc:   0%|          | 0.00/151k [00:00<?, ?B/s]d33bbcd3a2a6a47673add8623a8167a2.nc: 100%|██████████| 151k/151k [00:00<00:00, 266kB/s]                                                                                      2026-12-05 19:11:25,761 INFO Request ID is b26c23d7-33d1-4761-bfde-7ac905c49832
+2026-12-05 19:11:25,929 INFO status has been updated to accepted
+2026-12-05 19:11:47,624 INFO status has been updated to running
+2026-12-05 19:12:16,414 INFO status has been updated to successful
+8b4a1aafc48f3fe711b57286d0d41297.nc:   0%|          | 0.00/150k [00:00<?, ?B/s]8b4a1aafc48f3fe711b57286d0d41297.nc: 100%|██████████| 150k/150k [00:00<00:00, 273kB/s]                                                                                      2026-12-05 19:12:18,729 INFO Request ID is 6a0e8aa1-18a7-4087-9724-ba2d84427e45
+2026-12-05 19:12:18,894 INFO status has been updated to accepted
+2026-12-05 19:12:43,473 INFO status has been updated to running
+2026-12-05 19:12:55,481 INFO status has been updated to successful
+330f40da6a4628fe9e3109b04883cd9a.nc:   0%|          | 0.00/134k [00:00<?, ?B/s]330f40da6a4628fe9e3109b04883cd9a.nc: 100%|██████████| 134k/134k [00:00<00:00, 189kB/s]                                                                                      

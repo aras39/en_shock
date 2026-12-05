@@ -1,0 +1,6 @@
+total 444
+-rw-r--r-- 1 runner runner 154356 Dec  5 19:11 era5_monthly_t2m_d2m_2024.nc
+-rw-r--r-- 1 runner runner 153940 Dec  5 19:12 era5_monthly_t2m_d2m_2025.nc
+-rw-r--r-- 1 runner runner 137584 Dec  5 19:12 era5_monthly_t2m_d2m_2026.nc
+-rw-r--r-- 1 runner runner   1933 Dec  5 19:12 log.txt
+-rw-r--r-- 1 runner runner      0 Dec  5 19:12 status.txt
