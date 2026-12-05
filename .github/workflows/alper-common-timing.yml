@@ -1,0 +1,71 @@
+name: Common timing parameter test (rice and corn)
+
+# Experiment (Alper Aras, Dec 2026): do the quarterly ranges narrow, without a worse out-of-sample fit, if
+# irrigated and rainfed palay (and corn) share one timing parameter? scripts/alper_common_timing.py.
+# Runs on GitHub's machines, so it does not depend on any personal computer staying on.
+
+on:
+  push:
+    branches: [alper-agri-growing-window]
+    paths: [scripts/alper_common_timing.py, .github/workflows/alper-common-timing.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alper-common-timing
+  cancel-in-progress: true
+
+jobs:
+  boot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [central, "0", "1", "2", "3", "4", "5", "6", "7"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy pandas scipy statsmodels patsy matplotlib tabulate
+      - run: python scripts/alper_common_timing.py boot --chunk ${{ matrix.chunk }} --out part
+      - uses: actions/upload-artifact@v4
+        with: {name: "boot-${{ matrix.chunk }}", path: part/}
+
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        episode: ["1991-92", "1994-95", "1997-98", "2002-03", "2009-10", "2015-16", "2018-19", "2023-24"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy pandas scipy statsmodels patsy matplotlib tabulate
+      - run: python scripts/alper_common_timing.py validate --episode ${{ matrix.episode }} --out part
+      - uses: actions/upload-artifact@v4
+        with: {name: "validate-${{ matrix.episode }}", path: part/}
+
+  combine:
+    needs: [boot, validate]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy pandas scipy statsmodels patsy matplotlib tabulate
+      - uses: actions/download-artifact@v4
+        with: {path: part, merge-multiple: true}
+      - run: python scripts/alper_common_timing.py combine --parts part
+      - name: Commit the results
+        run: |
+          git config user.name "Alper Aras"
+          git config user.email "arasa@un.org"
+          git add outputs/alper_common_timing
+          git commit -m "Common timing parameter test: results (GitHub Actions run ${{ github.run_id }})" || exit 0
+          git pull --rebase origin alper-agri-growing-window
+          git push origin HEAD:alper-agri-growing-window
