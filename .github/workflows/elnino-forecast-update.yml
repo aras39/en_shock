@@ -109,7 +109,8 @@ jobs:
         working-directory: agri
         run: |
           python scripts/forecast/update_forecast.py --path ../van/outputs/shared/path.csv \
-            --systems ../van/outputs/shared/path_systems.csv --expect "${{ steps.month.outputs.issue }}"
+            --systems ../van/outputs/shared/path_systems.csv --members ../van/outputs/shared/path_members.csv \
+            --expect "${{ steps.month.outputs.issue }}"
 
       - name: Open a pull request
         if: steps.month.outputs.done == 'false'
