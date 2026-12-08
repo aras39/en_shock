@@ -51,13 +51,18 @@ may change slightly.
 
 ## `php_per_usd_monthly.csv`
 
-**Content:** monthly average exchange rate, pesos per US dollar, January 2013 – October 2026.
+**Content:** monthly average exchange rate, pesos per US dollar, January 2013 – November 2026 (November
+provisional, see Source).
 
 **Columns:** `month` (YYYY-MM), `php_per_usd_avg` (monthly average, PHP per USD).
 
 **Source:** Bangko Sentral ng Pilipinas, “Daily, Monthly (Average and End-of-Period) and Annual Peso
-per US Dollar” (pesodollar.xlsx), sheet “monthly”, column “Average”, downloaded 19 Nov 2026. The
-original Excel is on the team drive as pesodollar_2026-11.xlsx.
+per US Dollar” (pesodollar.xlsx), sheet “monthly”, column “Average”, downloaded 19 Nov 2026 (January 2013 –
+October 2026). The original Excel is on the team drive as pesodollar_2026-11.xlsx. **November 2026 is
+provisional:** the file downloaded on 8 Dec 2026 (pesodollar_2026-12.xlsx, to be filed on the team drive) has
+no November value in the “monthly” sheet yet, so it is the mean of the 13 daily rates of 1–19 November in the
+“daily” sheet (the same calculation reproduces BSP's monthly averages for August, September and October 2026
+to 4 decimals). Replace it with BSP's monthly average once published.
 
 **Use:** converts the Pink Sheet fuel prices (pinksheet_crude_coal_monthly.csv, same months) to pesos
 for the fuel controls in the electricity price equation (methodology v5, Eq. 5). Also used in the food
