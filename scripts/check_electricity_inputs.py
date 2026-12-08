@@ -1,10 +1,12 @@
-"""E1: check of Van's electricity files (dev_Van 40db708, 27 Nov 2026) before they enter the demand and price
-equations (electricity note, Eqs. 1-3). A check, not a result.
+"""E1: check of Van's electricity files (dev_Van 0228614, 3 Dec 2026; first run on 40db708, 27 Nov) before they
+enter the price equation (electricity note, Eqs. 1-3). A check, not a result.
 
-Files (data/reference/van/40db708/): electricity/ observed_daily_3grids.csv, observed_hourly_3grids.csv.gz,
+Files (data/reference/van/0228614/): electricity/ observed_daily_3grids.csv, observed_hourly_3grids.csv.gz,
 cell_weights_17regions.csv, region_grid_map.csv, shift_by_block_{3grids,17regions}.csv,
-simulated_daily_3grids.csv.gz (forecast path); scenarios/<name>/roni/ simulated_daily_3grids.csv.gz and
-shift_by_block_3grids.csv (1997-98, 2015-16, 2023-24, unit).
+simulated_daily_3grids.csv.gz (forecast path, from the onset 2026Q2); scenarios/<name>/roni/
+simulated_daily_3grids.csv.gz and shift_by_block_3grids.csv (1997-98, 2015-16, 2023-24, unit); for each path
+also the paired bootstrap files simulated_daily_3grids_boot.csv.gz and shift_by_block_3grids_boot.csv (8115ae1:
+each draw keeps its historical block and gets its own Stage 1 fit, so the range includes parameter uncertainty).
 
 Checks
 1. Structure: rows, dates, grids, draws, missing values (NaN or -9999), plausible temperatures.
@@ -14,17 +16,23 @@ Checks
    and per hour); TMIN <= TMEAN <= TMAX; TMEAN = daily mean of the hourly grid file (same PHT days).
 4. Simulated vs observed: each simulated day is its historical day plus Eq. 3's shift, so TMEAN, TMAX and
    TMIN of a draw minus the observed values of hist_date equal the grid shift exactly; CDD moves by no more
-   than the shift (forecast: bounds from the 17 regions' shifts).
+   than the shift (forecast: bounds from the 17 regions' shifts). Checks 1, 4, 5 and 7 are run on the bootstrap
+   files too ("<path> boot"); check 6 is not, since there each draw has its own fit.
 5. Same residual days: hist_date is the same month of the year as date, one block (shift in years) per draw,
    the same hist_date in the three grids, and a path month has the days of its historical month.
 6. Neutral run: its shift depends only on the historical month, so it is the same in every path.
 7. Timing: scenario - neutral is exactly zero in the leading zero months and from 7 months after the last
    non-zero RONI month (the Stage 1 predictors are the RONI of the month and of 6 months earlier).
-8. Forecast path: Van's shared/path.csv against ours (data/processed/c3s_path_2026-11.csv), and the months of
-   the simulated forecast table against the path.
+8. Forecast path: Van's shared/path.csv against ours (data/processed/c3s_path_2026-11.csv) with RONI set to zero
+   before the onset 2026Q2 (Alper, 2 Dec), and the months of the simulated forecast table against the path.
 9. 2026 observed CDD: our recomputation (src/electricity/cdd.py) reproduces Van's observed days of Nov-Dec 2025
-   from the raw hourly ERA5 files (Azure, --check-dir), then gives the same series for Aug-Nov 2026 from our
+   from the raw hourly ERA5 files (Azure, --check-dir), then gives the same series from Aug 2026 to the latest ERA5T day from our
    t2m files (--era5-2026), which his record (to 2025) does not cover.
+10. Bootstrap against main draws: same draws, dates and historical days (paired), one Stage 1 replicate per draw;
+   the 10th-90th percentile range across draws of the monthly El Nino effect on CDD24 (scenario - neutral) is
+   at least as wide as in the main files (median ratio over month-grids >= 0.95). Not on TMEAN: in the main
+   files its effect is the same shift in every draw (the weather cancels in scenario - neutral), so the main
+   range is ~0 and the boot range of TMEAN (parameter uncertainty only) is reported in degrees instead.
 
 Run:  python scripts/check_electricity_inputs.py [--check-dir ~/data_tmp/era5_2025_check/full]
                                                  [--era5-2026 ~/data_tmp/era5_2026]
@@ -48,7 +56,8 @@ import pandas as pd  # noqa: E402
 
 from electricity.cdd import BASES, GRIDS, daily_grid, grid_weights, hourly_cells, hourly_grid  # noqa: E402
 
-VAN = ROOT / "data/reference/van/40db708"
+VAN = ROOT / "data/reference/van/0228614"
+ONSET = pd.Timestamp("2026-04-01")  # forecast path starts at the onset 2026Q2 (Alper, 2 Dec)
 ELEC = VAN / "electricity"
 OURS_PATH = ROOT / "data/processed/c3s_path_2026-11.csv"
 PROC, TAB, FIG, OUT = (ROOT / "data/processed", ROOT / "outputs/tables", ROOT / "outputs/figures",
@@ -69,13 +78,15 @@ def add(path, check, ok, detail):
     print(f"[{'ok ' if ok else 'BAD'}] {path:8s} {check}: {detail}")
 
 
-def load_paths():
-    """{name: (simulated daily, grid shifts, RONI path)} for the forecast and the four scenarios."""
-    out = {"forecast": (ELEC / "simulated_daily_3grids.csv.gz", ELEC / "shift_by_block_3grids.csv",
-                        VAN / "shared/path.csv")}
+def load_paths(boot=False):
+    """{name: (simulated daily, grid shifts, RONI path)} for the forecast and the four scenarios (boot: the paired
+    bootstrap files, names "<path> boot")."""
+    b, sfx = ("_boot", " boot") if boot else ("", "")
+    out = {"forecast" + sfx: (ELEC / f"simulated_daily_3grids{b}.csv.gz", ELEC / f"shift_by_block_3grids{b}.csv",
+                              VAN / "shared/path.csv")}
     for s in SCEN:
         f = VAN / "scenarios" / s / "roni"
-        out[s] = (f / "simulated_daily_3grids.csv.gz", f / "shift_by_block_3grids.csv", f / "path.csv")
+        out[s + sfx] = (f / f"simulated_daily_3grids{b}.csv.gz", f / f"shift_by_block_3grids{b}.csv", f / "path.csv")
     res = {}
     for k, (fs, fh, fp) in out.items():
         sim = pd.read_csv(fs, parse_dates=["date", "hist_date"])
@@ -214,7 +225,7 @@ def check_path(name, sim, sh, path, obs, sh17=None, w_all=None):
     p["month"] = p.date
     active = p[(p.roni != 0) & (p.lead_in.astype(str) == "False")]
     lead = p[p.lead_in.astype(str) == "True"]
-    if name != "forecast":
+    if not name.startswith("forecast"):
         first, last = active.month.min(), active.month.max()
         quiet = (m.month < first) | (m.month > last + pd.DateOffset(months=6))
         mx = float(m.loc[quiet, ["dCDD24", "dTMEAN"]].abs().max().max()) if quiet.any() else 0.0
@@ -247,14 +258,42 @@ def check_neutral(paths):
 
 def check_forecast_path(sim, path):
     ours = pd.read_csv(OURS_PATH, parse_dates=["date"])
+    ours.loc[ours.date < ONSET, "roni"] = 0.0
     m = path.merge(ours, on="date", suffixes=("_van", "_ours"))
     d = float((m.roni_van - m.roni_ours).abs().max())
-    add("forecast", "8 RONI path = ours (c3s_path_2026-11.csv)", d < 1e-5 and len(m) == len(path) == len(ours),
+    add("forecast", "8 RONI path = ours (c3s_path_2026-11.csv, zero before the onset 2026Q2)",
+        d < 1e-5 and len(m) == len(path) == len(ours),
         f"{len(m)} common months ({path.date.min():%Y-%m} to {path.date.max():%Y-%m}), max |difference| {d:.2g}")
     sm = set(sim.date.dt.to_period("M").astype(str))
     pm = set(path[path.lead_in.astype(str) == "False"].date.dt.to_period("M").astype(str))
     add("forecast", "8 simulated months = path months after the lead-in", sm == pm,
         f"simulated {min(sm)} to {max(sm)} ({len(sm)}); path {min(pm)} to {max(pm)} ({len(pm)})")
+
+
+def check_boot(name, sim, simb):
+    key = ["draw", "date", "grid"]
+    v = ["TMEAN_scenario", "TMEAN_neutral", "CDD24_scenario", "CDD24_neutral"]
+    m = sim[key + ["hist_date"] + v].merge(simb[key + ["hist_date", "replicate"] + v], on=key, how="outer",
+                                          suffixes=("", "_b"), indicator=True)
+    paired = (m._merge == "both").all() and (m.hist_date == m.hist_date_b).all()
+    one_rep = simb.groupby("draw").replicate.nunique().max() == 1
+    m["month"] = m.date.dt.to_period("M")
+    mm = m.assign(d=m.CDD24_scenario - m.CDD24_neutral, db=m.CDD24_scenario_b - m.CDD24_neutral_b,
+                  tb=m.TMEAN_scenario_b - m.TMEAN_neutral_b).groupby(["month", "grid", "draw"])[["d", "db", "tb"]].mean()
+    q = mm.groupby(["month", "grid"]).quantile([.1, .9]).unstack()
+    w, wb = q[("d", .9)] - q[("d", .1)], q[("db", .9)] - q[("db", .1)]
+    wt = q[("tb", .9)] - q[("tb", .1)]
+    act = w > 1e-3  # month-grids with an effect (not the zero months)
+    r = wb[act] / w[act]
+    ratio = float(r.median()) if act.any() else float("nan")
+    mean_d = float((mm.db - mm.d).groupby(["month", "grid"]).mean().abs().max())
+    add(name + " boot", "10 paired with the main draws; range at least as wide",
+        paired and one_rep and ratio >= 0.95,
+        f"same draw-day-grid rows and hist_date: {paired}; one replicate per draw: {one_rep}; "
+        f"{simb.replicate.nunique()} replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over "
+        f"{int(act.sum())} month-grids {ratio:.2f} (min {float(r.min()):.2f}, max {float(r.max()):.2f}); max |mean "
+        f"CDD24 effect boot - main| {mean_d:.3f}; boot 10-90 range of the TMEAN effect, median {float(wt[act].median()):.3f}, "
+        f"max {float(wt[act].max()):.3f} °C (main: one shift, range 0)")
 
 
 def check_2026(obs, w, check_dir, era5_2026, hourly_van):
@@ -276,13 +315,13 @@ def check_2026(obs, w, check_dir, era5_2026, hourly_van):
     else:
         add("2026", "9 our CDD reproduces Van's observed days", False, f"no files in {check_dir}")
     # 2026
-    files = sorted(Path(era5_2026).glob("era5_2026_*.nc"))
+    files = sorted(f for f in Path(era5_2026).glob("era5_2026_*.nc") if not f.name.endswith(".old.nc"))
     h = hourly_cells(files, w)
     d26 = daily_grid(h, w)
     PROC.mkdir(parents=True, exist_ok=True)
     d26.round({v: 4 for v in VALS}).to_csv(PROC / "electricity_observed_daily_3grids_2026.csv", index=False, date_format="%Y-%m-%d")
     n_exp = len(pd.date_range(d26.date.min(), d26.date.max()))
-    add("2026", "9 observed daily CDD Aug-Nov 2026 (our t2m, Van's weights)",
+    add("2026", f"9 observed daily CDD {d26.date.min():%b}-{d26.date.max():%b %Y} (our t2m, Van's weights)",
         d26.groupby("grid").size().eq(n_exp).all() and missing(d26, VALS) == 0,
         f"{d26.date.min():%Y-%m-%d} to {d26.date.max():%Y-%m-%d}, {n_exp} days x 3 grids, no gaps; "
         f"written to data/processed/electricity_observed_daily_3grids_2026.csv")
@@ -304,13 +343,13 @@ def check_2026(obs, w, check_dir, era5_2026, hourly_van):
 
 
 def report(chk, an):
-    s = ["# E1: check of Van's electricity files (40db708)", "",
+    s = ["# E1: check of Van's electricity files (0228614)", "",
          "A check, not a result. Script: `scripts/check_electricity_inputs.py`.", "",
          f"{int(chk.ok.sum())} of {len(chk)} checks pass.", "", "| path | check | ok | detail |", "|---|---|---|---|"]
     s += [f"| {r.path} | {r.check} | {'yes' if r.ok else '**NO**'} | {r.detail} |" for r in chk.itertuples()]
     s += ["", "## 2026 against 1991-2020 (diagnostic)", "",
           "Monthly mean of daily CDD24 and TMEAN, 2026 minus the 1991-2020 mean of the same month; rank = place of "
-          "2026 among 1950-2026 (1 = highest CDD24). November 2026 covers 1-14 Nov only (ERA5T).", "",
+          "2026 among 1950-2026 (1 = highest CDD24). Recent days are ERA5T; the last month may be partial.", "",
           "| month | grid | CDD24 2026 | CDD24 - clim | TMEAN - clim | rank |", "|---|---|---|---|---|---|"]
     s += [f"| {r.m} | {r.grid} | {r.CDD24_2026:.2f} | {r.CDD24_minus_1991_2020:+.2f} | {r.TMEAN_minus_1991_2020:+.2f} "
           f"| {r.rank_of_77} |" for r in an.itertuples()]
@@ -318,7 +357,7 @@ def report(chk, an):
 
 
 def figure(eff):
-    names = ["forecast"] + SCEN
+    names = ["forecast"] + SCEN  # main draws only; the boot effects are in the table
     fig, axes = plt.subplots(len(names), 1, figsize=(8, 2.1 * len(names)), sharey=True)
     for ax, k in zip(axes, names):
         e = eff[eff.path == k]
@@ -358,6 +397,10 @@ def main():
         _, e = check_path(k, sim, sh, path, obs, sh17 if k == "forecast" else None, w_all)
         effs.append(e)
     check_neutral(paths)
+    for k, (sim, sh, path) in load_paths(boot=True).items():
+        _, e = check_path(k, sim, sh, path, obs, None, w_all)
+        effs.append(e)
+        check_boot(k.removesuffix(" boot"), paths[k.removesuffix(" boot")][0], sim)
     check_forecast_path(paths["forecast"][0], paths["forecast"][2])
     an = check_2026(obs, grid_weights(), a.check_dir, a.era5_2026, hourly)
     chk = pd.DataFrame(rows)

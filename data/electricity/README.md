@@ -31,14 +31,16 @@ y−1, y−2 and y−3.
 
 ## `pinksheet_crude_coal_monthly.csv`
 
-**Content:** monthly world fuel prices, January 2013 – October 2026. One row per month.
+**Content:** monthly world fuel prices, January 2013 – November 2026. One row per month.
 
 **Columns:** `month` (YYYY-MM), `crude_avg_usd_bbl` (crude oil, average of Brent, Dubai and WTI,
 US$/bbl), `coal_aus_usd_mt` (coal, Australian, US$/metric ton). Nominal US dollars.
 
 **Source:** World Bank Commodity Price Data (Pink Sheet), “CMO-Historical-Data-Monthly.xlsx”, sheet
-“Monthly Prices”, updated 3 November 2026; columns “Crude oil, average” and “Coal, Australian”. The
-original Excel is on the team drive as CMO-Historical-Data-Monthly_2026-11.xlsx.
+“Monthly Prices”; columns “Crude oil, average” and “Coal, Australian”. January 2013 – October 2026 from the
+release of 3 November 2026 (CMO-Historical-Data-Monthly_2026-11.xlsx, on the team drive); November 2026 added
+from the release of 2 December 2026 (CMO-Historical-Data-Monthly_2026-12.xlsx, downloaded 8 Dec 2026, to be
+filed on the team drive), which revises none of the earlier months.
 
 **Use:** fuel price controls F_m in the electricity price equation (methodology v5, Eq. 5), converted
 to pesos with the monthly PHP/USD rate (to be added). The same crude oil series is also used in the

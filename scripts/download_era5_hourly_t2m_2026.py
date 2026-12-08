@@ -1,5 +1,4 @@
-"""Download hourly ERA5 2 m temperature, 31 Jul 2026 (16-23 UTC) to the latest available day of
-Nov 2026, for the electricity pipeline test (tracker G3). Download and verification only: no
+"""Download hourly ERA5 2 m temperature, 31 Jul 2026 (16-23 UTC) to the latest available day, for the electricity pipeline test (tracker G3). Download and verification only: no
 processing.
 
 Same CDS set-up as the hourly 1950-1969 download (~/era5_tmp/download_era5.py): dataset
@@ -10,12 +9,12 @@ month named era5_YYYY_MM.nc. Only the variable differs (2m_temperature only).
 Requests, one per month:
 - era5_2026_07.nc: 31 Jul only, 16:00-23:00 UTC (the first Philippine day of August at UTC+8);
   note that this file holds 8 hours, not a whole month.
-- era5_2026_08.nc, _09, _10: whole months.
-- era5_2026_11.nc: 1 Nov to the latest day available. ERA5 runs about 5 days behind, so the
-  request starts at today - 5 days and, if the CDS refuses it, steps back one day at a time
-  (up to 5 times).
-Resumable: months already downloaded are skipped (delete era5_2026_11.nc to extend November
-later). Each file is written to a .part file and renamed when complete.
+- era5_YYYY_MM.nc from Aug 2026: whole months, except the latest month, which runs from day 1
+  to the latest day available. ERA5 runs about 5 days behind, so that request ends at
+  today - 5 days and, if the CDS refuses it, steps back one day at a time (up to 5 times).
+Resumable: a month file is skipped when it already holds every hour requested; a shorter file
+(a month downloaded before it was complete) is renamed to era5_YYYY_MM.old.nc, kept, and
+downloaded again. Each file is written to a .part file and renamed when complete.
 
 Verification (after the downloads, or alone with --verify-only): hours per file against the
 hours requested, with no gaps; first and last UTC time stamp; whether the file has an expver
@@ -47,15 +46,25 @@ def request(year, month, days, hours):
 
 
 def jobs(today):
-    """(file name, year, month, days, hours) for each request; November up to the latest day
-    that can be available (today - LAG_DAYS)."""
-    out = [("era5_2026_07.nc", 2026, 7, [31], range(16, 24))]
-    for m in (8, 9, 10):
-        out.append((f"era5_2026_{m:02d}.nc", 2026, m, range(1, calendar.monthrange(2026, m)[1] + 1), range(24)))
-    last = min(date(2026, 11, 30), today - timedelta(days=LAG_DAYS))
-    if last >= date(2026, 11, 1):
-        out.append(("era5_2026_11.nc", 2026, 11, range(1, last.day + 1), range(24)))
+    """(file name, year, month, days, hours, latest) for each request: whole months from Aug
+    2026, the latest month up to the latest day that can be available (today - LAG_DAYS)."""
+    out = [("era5_2026_07.nc", 2026, 7, [31], range(16, 24), False)]
+    last = today - timedelta(days=LAG_DAYS)
+    y, m = 2026, 8
+    while date(y, m, 1) <= last:
+        end = calendar.monthrange(y, m)[1]
+        latest = (y, m) == (last.year, last.month)
+        if latest:
+            end = last.day
+        out.append((f"era5_{y}_{m:02d}.nc", y, m, range(1, end + 1), range(24), latest))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
     return out
+
+
+def hours_in(path):
+    import xarray as xr
+    with xr.open_dataset(path) as ds:
+        return ds.sizes["valid_time" if "valid_time" in ds.sizes else "time"]
 
 
 def looks_like_zip(path):
@@ -67,14 +76,21 @@ def download(out, today):
     import cdsapi
     client = None
     failed = []
-    for name, y, m, days, hours in jobs(today):
+    for name, y, m, days, hours, latest in jobs(today):
         dest = out / name
-        if dest.exists() and dest.stat().st_size > 0:
-            print(f"[skip] {name} already exists")
-            continue
-        client = client or cdsapi.Client()
         days = list(days)
-        tries = STEP_BACK + 1 if m == 11 else 1
+        if dest.exists() and dest.stat().st_size > 0:
+            have = hours_in(dest)
+            # the latest month may have stepped back up to STEP_BACK days on an earlier run today
+            need = (len(days) - (STEP_BACK if latest else 0)) * len(list(hours))
+            if have >= need:
+                print(f"[skip] {name} already exists ({have} hours)")
+                continue
+            old = dest.with_suffix(".old.nc")
+            dest.rename(old)
+            print(f"[old ] {name} holds {have} hours, fewer than requested; kept as {old.name}")
+        client = client or cdsapi.Client()
+        tries = STEP_BACK + 1 if latest else 1
         for t in range(tries):
             d = days[: len(days) - t]
             tmp = dest.with_suffix(".nc.part")
@@ -101,16 +117,18 @@ def verify(out, reference, today):
     import pandas as pd
     import xarray as xr
     ref = xr.open_dataset(reference) if reference.exists() else None
-    expected = {name: len(list(days)) * len(list(hours)) for name, _, _, days, hours in jobs(today)}
+    jl = jobs(today)
+    expected = {name: len(list(days)) * len(list(hours)) for name, _, _, days, hours, _ in jl}
+    latest_name = jl[-1][0]
     print(f"\nVerification (reference grid: {reference if ref is not None else 'not found'})")
-    for f in sorted(out.glob("era5_2026_*.nc")):
+    for f in sorted(p for p in out.glob("era5_20*_*.nc") if not p.name.endswith(".old.nc")):
         with xr.open_dataset(f) as ds:
             tname = "valid_time" if "valid_time" in ds.coords else "time"
             t = pd.DatetimeIndex(ds[tname].values)
             step = pd.Series(t).diff().dropna()
             gaps = int((step != pd.Timedelta(hours=1)).sum())
             exp_hours = expected.get(f.name)
-            if f.name == "era5_2026_11.nc":  # November length depends on the day it was downloaded
+            if f.name == latest_name:  # the latest month's length depends on the day it was downloaded
                 exp_hours = (t.max().normalize() - t.min().normalize()).days * 24 + 24
             expver = ("dimension" if "expver" in ds.dims else
                       "variable/coordinate" if ("expver" in ds.variables) else "no")
