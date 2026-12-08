@@ -1,6 +1,6 @@
 # El Niño world rice price shock for DEFINE-PH, without and with an export ban
 
-Built by `scripts/deliver_world_rice_shocks.py` (price note in methodology v5, Section 2; `src/prices/README.md`). The
+Built by `scripts/10_deliver_world_rice_shocks.py` (price note in methodology v5, Section 2; `src/prices/README.md`). The
 real export price of Thai 5% broken rice (MUV-deflated, 1960Q1–2025Q4) regressed on the lagged RONI, with urea, oil, an
 export ban indicator, quarter effects and a trend (Eq. 1). All shocks are quarterly, against the neutral path
 (RONI = 0, no ban). Same paths and quarters as the agricultural and labour deliveries (`food_shocks_define_ph.csv`,

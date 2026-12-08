@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """World rice price shocks for DEFINE-PH, without and with an export ban, in the format of the agricultural and
-labour deliveries (scripts/deliver_food_shocks.py on ginevra-agriculture, scripts/deliver_labour_shocks.py): one row
+labour deliveries (scripts/deliver_food_shocks.py on ginevra-agriculture, scripts/09_deliver_labour_shocks.py): one row
 per case, path and quarter, on the same paths and quarters, with the value columns of the labour delivery
 (S, S_p05, S_p95, S_stress) and the case (no ban, ban) in place of the sector.
 
@@ -21,12 +21,15 @@ the same lambda_b, so it is close to the 95th percentile of the range.
 
 The pass-through to domestic rice prices is not part of this delivery.
 
-Run:  python scripts/deliver_world_rice_shocks.py      (after python scripts/08_prices.py)
+Paths and quarters: delivery: in config.yaml, as for the labour delivery.
+
+Run:  python scripts/10_deliver_world_rice_shocks.py      (after python scripts/08_prices.py, ban risk included)
 Writes outputs/delivery/world_rice_shocks_define_ph.csv (path x quarter),
 outputs/delivery/world_rice_shocks_episode_totals.csv and outputs/delivery/README_world_rice_shocks.md.
 """
 from __future__ import annotations
 
+import argparse
 import pathlib
 import sys
 
@@ -36,20 +39,14 @@ import pandas as pd
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from prices import world_rice as W  # noqa: E402
+from stage1 import config as SC  # noqa: E402
+from stage1 import delivery as DL  # noqa: E402
 
-WR = ROOT / "outputs" / "prices" / "world_rice"
-OUT = ROOT / "outputs" / "delivery"
+WR = W.OUTPUTS / "prices" / "world_rice"       # set again from --config in main()
+OUT = W.OUTPUTS / "delivery"
 
-# The paths and quarters of the agricultural delivery (outputs/delivery/food_shocks_define_ph.csv, 3 Dec 2026), as in
-# scripts/deliver_labour_shocks.py: name, name in shocks.csv (None: the C3S forecast path), first quarter,
-# number of quarters, quarters inside the El Nino path.
-PATHS = [
-    ("1997-98", "1997-98", "1997Q2", 8, 4),
-    ("2015-16", "2015-16", "2015Q2", 8, 4),
-    ("2023-24", "2023-24", "2023Q3", 7, 3),
-    ("C3S forecast (Nov 2026)", None, "2026Q2", 9, 5),
-    ("unit RONI +1 (4 quarters from Q3)", W.UNIT_PATH, "2001Q3", 8, 4),
-]
+# The paths and quarters of the agricultural delivery are delivery.paths in config.yaml (as for the labour delivery);
+# a path's name in shocks.csv is its label, and the C3S forecast is found by its prefix.
 BASE = "Thai 5% export price, MUV-deflated, Eq. 1 1960Q1-2025Q4"
 NOTE = "price note in methodology v5, updated December 2026"
 STATUS = {"no ban": f"{BASE}; RONI coefficient set to zero, S = 0 ({NOTE})",
@@ -139,15 +136,15 @@ def india_spells():
     return spells
 
 
-def readme(D, T) -> str:
+def readme(D, T, fl: str, month: str) -> str:
     C = pd.read_csv(WR / "checks.csv")
     m = C.iloc[0]
     sp = C[C["check"] == "ban effect by exporter"]
     bt = pd.read_csv(WR / "ban_risk" / "ban_table.csv")
     bt = bt[(bt.get("variant", "main") == "main") & bt["sample"].str.startswith("1960") & (bt["outcome"] == "in force")]
     Tb = T[T["case"] == "ban"].set_index("path")
-    f = Tb.loc["C3S forecast (Nov 2026)"]
-    fd = D[(D["case"] == "ban") & (D["path"] == "C3S forecast (Nov 2026)")]
+    f = Tb.loc[fl]
+    fd = D[(D["case"] == "ban") & (D["path"] == fl)]
     pre_ban = fd[fd["in_path"] & ~fd["ban"]]
     sens = pd.read_csv(WR / "shocks.csv")
     sens = sens[sens["path"].str.startswith("C3S")]
@@ -178,7 +175,7 @@ def readme(D, T) -> str:
                      f"{f['first_ban_quarter']}. A ban from {q['scenario_q']} would add one more quarter of the same size.")
     return f"""# El Niño world rice price shock for DEFINE-PH, without and with an export ban
 
-Built by `scripts/deliver_world_rice_shocks.py` (price note in methodology v5, Section 2; `src/prices/README.md`). The
+Built by `scripts/10_deliver_world_rice_shocks.py` (price note in methodology v5, Section 2; `src/prices/README.md`). The
 real export price of Thai 5% broken rice (MUV-deflated, 1960Q1–2025Q4) regressed on the lagged RONI, with urea, oil, an
 export ban indicator, quarter effects and a trend (Eq. 1). All shocks are quarterly, against the neutral path
 (RONI = 0, no ban). Same paths and quarters as the agricultural and labour deliveries (`food_shocks_define_ph.csv`,
@@ -240,7 +237,7 @@ the quarterly range (`S_p95`). The no-ban case has no stress path (zero).
 
 ## Paths
 The El Niño quarters of 1997–98, 2015–16 and 2023–24, replayed, a unit path (RONI +1 for four quarters from Q3) and
-the **C3S forecast of November 2026**, each continued through the quarters after the El Niño, as in the agricultural
+the **C3S forecast of {month}**, each continued through the quarters after the El Niño, as in the agricultural
 delivery. In the forecast the quarterly RONI is the observed index where there is one (through 2026Q2), then the
 median of the C3S members (Stage 1's path, `outputs/shared/path.csv`).
 
@@ -267,25 +264,35 @@ median of the C3S members (Stage 1's path, `outputs/shared/path.csv`).
 """
 
 
-def main():
+def main(argv=None):
+    global WR, OUT
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config")
+    a = ap.parse_args(argv)
+    cfg = SC.load(a.config)
+    W.configure(a.config)
+    WR, OUT = W.OUTPUTS / "prices" / "world_rice", W.OUTPUTS / "delivery"
+    DL.check_forecast(cfg)
     S = pd.read_csv(WR / "shocks.csv")
     B = pd.read_csv(WR / "shocks_bootstrap.csv")
     rows, tots = [], []
-    for p in PATHS:
-        r, t = one_path(S, B, *p)
+    for p in DL.paths(cfg):
+        r, t = one_path(S, B, p["label"], None if p["key"] == "forecast" else p["label"], p["first"], p["quarters"],
+                        p["in_path"])
         rows += r
         tots += t
     D, T = pd.DataFrame(rows), pd.DataFrame(tots)
     OUT.mkdir(parents=True, exist_ok=True)
     D.round(6).to_csv(OUT / "world_rice_shocks_define_ph.csv", index=False)
     T.round(3).to_csv(OUT / "world_rice_shocks_episode_totals.csv", index=False)
-    (OUT / "README_world_rice_shocks.md").write_text(readme(D, T))
+    (OUT / "README_world_rice_shocks.md").write_text(readme(D, T, DL.forecast_label(cfg), DL.forecast_month(cfg)))
     pd.set_option("display.width", 200)
     print(T[["case", "path", "ban_quarters", "first_ban_quarter", "last_ban_quarter", "S_per_ban_quarter_pct",
              "total_pct_of_annual", "p05", "p95", "stress_total_pct_of_annual", "stress_draws"]].round(2)
           .to_string(index=False))
     print(f"\nwrote {OUT}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

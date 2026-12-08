@@ -1,7 +1,8 @@
 """Hand-off check of a section: are the files that Stage 1 writes for it there, complete and up to date?
 
 Stage 1 writes each section's files while it runs (step 1 the weights and observed tables, step 3 the historical
-fitted values, step 4 the simulation of the path). The section scripts (05_agriculture.py, 07_electricity.py) list
+fitted values, step 4 the simulation of the path; for electricity, step 7 the daily tables by grid). The section
+scripts (05_agriculture.py, 07_electricity.py) list
 them, check that each one exists, is newer than the model it comes from and covers the months it should, and are the
 place where the section's own code (Stage 2) runs once it is in this repository.
 """
@@ -36,14 +37,32 @@ FILES = {
         ("electricity", "path_response_17regions.csv", 4, "temperature of the path and of the neutral path (Eq. 3)"),
         ("electricity", "shift_by_block_17regions.csv", 4, "shift by historical block (Eq. 3)"),
         ("electricity", "cells_path_response.csv.gz", 4, "the path response at every cell"),
+        ("electricity", "observed_daily_3grids.csv", 7, "daily CDD and temperatures by grid, observed (Eqs. 1-2)"),
+        ("electricity", "observed_hourly_3grids.csv.gz", 7, "hourly temperature by grid, observed"),
+        ("electricity", "simulated_daily_3grids.csv.gz", 7, "the same by draw, path and neutral path (Eq. 3)"),
+        ("electricity", "shift_by_block_3grids.csv", 7, "shift of each draw by grid (Eq. 3)"),
+        ("electricity", "simulated_daily_3grids_boot.csv.gz", 7, "simulated daily, paired weather + parameter draws"),
+        ("electricity", "shift_by_block_3grids_boot.csv", 7, "shifts of the paired draws"),
+        ("electricity", "effect_quarterly_3grids.csv", 7, "path minus neutral by quarter and grid, with its ranges"),
+        ("electricity", "check_section32_tmax_tmin.csv", 7, "Section 3.2 (1): TMAX and TMIN responses against T"),
+        ("electricity", "check_section32_tmax_tmin_summary.csv", 7, "the same, summary"),
+        ("electricity", "check_section32_hot_days.csv", 7, "Section 3.2 (2): hot days, Stage 1 against a shift by T"),
+        ("electricity", "check_section32_hot_days_summary.csv", 7, "the same, summary"),
     ],
 }
+# Step 7 files that do not depend on the model: written once, in the main run's folders, for every variant
+# (like step 1's), and stale only against the weights.
+OBSERVED = {"observed_daily_3grids.csv", "observed_hourly_3grids.csv.gz"}
+# Step 7 files of the main run only: the Section 3.2 checks
+MAIN_ONLY = {"check_section32_tmax_tmin.csv", "check_section32_tmax_tmin_summary.csv", "check_section32_hot_days.csv",
+             "check_section32_hot_days_summary.csv"}
 # the work file each step's outputs derive from. A step writes its outputs within minutes of saving that file
 # (step 3 even writes them just before it saves models.pkl), so an output counts as stale only when the file is more
 # than STALE_AFTER seconds newer: the model was refitted, or the weights rebuilt, after the output was written.
-SOURCE = {1: "weights.pkl", 3: "models.pkl", 4: "models.pkl"}
+SOURCE = {1: "weights.pkl", 3: "models.pkl", 4: "models.pkl", 7: "models.pkl"}
 STALE_AFTER = 3600
-SCRIPT = {1: "scripts/01_prepare_inputs.py", 3: "scripts/03_fit_climate_model.py", 4: "scripts/04_simulate.py"}
+SCRIPT = {1: "scripts/01_prepare_inputs.py", 3: "scripts/03_fit_climate_model.py", 4: "scripts/04_simulate.py",
+          7: "scripts/07_electricity.py"}
 
 
 def _rows_and_dates(p: pathlib.Path) -> tuple[int, str]:
@@ -64,9 +83,12 @@ def check(cfg: dict, section: str) -> int:
     print(f"{section} hand-off, {C.label(cfg)}\n")
     rows = []
     for folder, name, step, what in FILES[section]:
-        # step 1 outputs are shared by every variant; steps 3-4 are the variant's own
-        p = C.out_in(cfg, folder, name) if step == 1 else C.out(cfg, folder, name)
-        src = C.work(cfg, SOURCE[step])
+        if cfg.get("_variant") and name in MAIN_ONLY:
+            continue
+        # step 1 outputs (and the observed tables of step 7) are shared by every variant; the others are its own
+        shared = step == 1 or name in OBSERVED
+        p = C.out_in(cfg, folder, name) if shared else C.out(cfg, folder, name)
+        src = C.work(cfg, "weights.pkl" if name in OBSERVED else SOURCE[step])
         if not p.exists():
             status, n, dates, when = "MISSING", "", "", ""
             bad += 1
@@ -86,7 +108,7 @@ def check(cfg: dict, section: str) -> int:
         steps = sorted({r["step"] for r in rows if r["status"] != "ok"})
         flag = f" --variant {cfg['_variant']}" if cfg.get("_variant") else ""
         print(f"\n{bad} file(s) missing, or written before the model they come from was refitted: re-run "
-              + ", then ".join(f"python {SCRIPT[int(s)]}{flag if int(s) > 1 else ''}" for s in steps))
+              + ", then ".join(f"python {SCRIPT[int(s)]}{flag if 1 < int(s) < 7 else ''}" for s in steps))
     else:
         print("\nEvery file is there and up to date.")
     return bad

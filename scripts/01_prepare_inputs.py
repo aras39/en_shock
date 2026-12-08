@@ -28,7 +28,7 @@ def main(argv=None):
     lat, lon, times = E5["lat"], E5["lon"], E5["times"]
     print(f"  {len(times)} months, {times[0]:%Y-%m} to {times[-1]:%Y-%m}; grid {len(lat)} x {len(lon)}")
 
-    land, land_kind, land_info = regions.land_mask(cfg, lat, lon, E5["grids"]["swvl_root"])
+    land, _, land_info = regions.land_mask(cfg, lat, lon, E5["grids"]["swvl_root"])
     print(f"  land cells: {land_info['source']}")
     if "cells_differing_from_fallback_rule" in land_info:
         print(f"  cells where the mask and the fallback rule disagree: {land_info['cells_differing_from_fallback_rule']}")
@@ -51,8 +51,7 @@ def main(argv=None):
         T2 = era5.table2_fields(E5["grids"], cells, times, tuple(cfg["period"]["clim"]))
     C.save(dict(fields=T2["fields"], cwb_clim=T2["cwb_clim"], times=times, cells=cells, lat=lat, lon=lon,
                 land_info=land_info), C.work(cfg, "fields_monthly.pkl"))
-    W_save = {k: v for k, v in W.items()}
-    C.save(W_save, C.work(cfg, "weights.pkl"))
+    C.save(W, C.work(cfg, "weights.pkl"))
 
     with C.Timer("writing observed tables and weights"):
         outputs.export_weights(cfg, W)

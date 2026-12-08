@@ -10,7 +10,7 @@ Built 1 December 2026. Monthly data, 1991 onward. Location: `en_shock/data/price
 | `rice_policy_events.csv` | 22 dated rice trade and price policy events, with sources | 1995 – Nov 2026 |
 | `rice_policy_monthly.csv` | Monthly policy variables built from the events (share of days in force) | Jan 1991 – Nov 2026 |
 | `f8_inputs_monthly.csv` | The above merged: unit value in USD and PHP, landed cost with tariff, dummies | Jan 1991 – Oct 2026 |
-| `fetch_psa_rice_imports.py` | Re-downloads the PSA tables (for the Oct 2026 release and later) | — |
+| `scripts/helpers/fetch_psa_rice_imports.py` | Re-downloads the PSA tables (for the Oct 2026 release and later) | — |
 
 ## 1. Rice imports (PSA OpenSTAT)
 
@@ -27,7 +27,7 @@ Built 1 December 2026. Monthly data, 1991 onward. Location: `en_shock/data/price
 - `unit_value_usd_per_t = cif_usd / qty_kg_matched × 1000`. Here `qty_kg_matched` is the quantity of code × country cells that also carry a value. This rule handles two PSA quirks:
   - In 1997, 2002–04 and 2014–15, PSA books the value and the quantity of the same shipments under different partner countries (e.g. April 2015: value under Vietnam, quantity under Thailand). Totals agree; cells don't. `share_value_without_qty_same_cell` shows how much this happens each month.
   - In 2012, the value table is missing rows that the quantity table has. Those quantities are dropped. All twelve 2012 months are flagged (seven with more than 10% of tonnes lacking a value, five with 4–9%), and 2012 is best left out or treated with care.
-- **October 2026** is not released yet (all blank in PSA's table). Rerun `fetch_psa_rice_imports.py` after release.
+- **October 2026** is not released yet (all blank in PSA's table). Rerun `scripts/helpers/fetch_psa_rice_imports.py` after release.
 
 **`uv_flag`.** `ok` (313 months), `low_volume_lt_5kt` (93), `no_imports` (10), `qty_without_value_gt_10pct` (7, all 2012),
 `check_2012_value_qty_mismatch` (5), `qty_from_gross_kilos` (1). Low-volume months are mostly 1991–2007 and the off-season
@@ -103,4 +103,4 @@ Each month takes the regime in force for most of its days.
 - Tariff and event sources: see `rice_policy_events.csv` and `legal_basis` in `rice_tariff_monthly.csv`
 - DOF on NFA tax subsidies: https://business.inquirer.net/242719/rice-imports-tariff-kilo-prices-dof-department-of-finance-economy-trade
 
-`fetch_psa_rice_imports.py` follows the same steps as the browser pull. It was tested on mocked PSA responses, not against the live API.
+`scripts/helpers/fetch_psa_rice_imports.py` follows the same steps as the browser pull. It was tested on mocked PSA responses, not against the live API.

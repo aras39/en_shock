@@ -4,8 +4,13 @@ data/shared/era5/monthly/
 data/shared/era5/hourly/
 # C3S seasonal forecasts (scripts/00_download_inputs.py --c3s)
 data/shared/c3s/
-# inputs that no step of the run reads (see data/shared/archive/README.md)
+# inputs that no step of the run reads (e.g. ERSSTv5 for the archived SST analyses in analysis/)
 data/shared/archive/
+
+# ---------------------------------------------------------------- analysis: the stand-alone checks behind the model
+# choices (DMI, lags, SST predictors, non-linearity, panel vs EOF-CCA, the labour checks), kept locally and not part
+# of the run; their outputs (outputs/shared/analysis/) are not tracked either
+/analysis/
 # PSA CPI full tables (the backcast is over GitHub's 100 MB limit; see data/prices/psa_cpi/README.md)
 data/prices/psa_cpi/*.csv
 !data/prices/psa_cpi/psa_cpi_national_monthly.csv
@@ -49,11 +54,11 @@ outputs/**
 !outputs/labour/shocks_quarterly_members.csv
 !outputs/labour/wbgt_skill_summary.csv
 !outputs/labour/wbgt_skill_17regions.csv
-# delivery to SOAS (scripts/deliver_labour_shocks.py)
+# delivery to SOAS (scripts/09_deliver_labour_shocks.py)
 !outputs/delivery/labour_shocks_define_ph.csv
 !outputs/delivery/labour_shocks_episode_totals.csv
 !outputs/delivery/README_labour_shocks.md
-# delivery to SOAS (scripts/deliver_world_rice_shocks.py)
+# delivery to SOAS (scripts/10_deliver_world_rice_shocks.py)
 !outputs/delivery/world_rice_shocks_define_ph.csv
 !outputs/delivery/world_rice_shocks_episode_totals.csv
 !outputs/delivery/README_world_rice_shocks.md
@@ -74,7 +79,7 @@ outputs/**
 !outputs/prices/f8_passthrough/figure_passthrough.png
 !outputs/prices/f8_passthrough/quarterly.csv
 !outputs/prices/f8_passthrough/world_to_cpi.csv
-# shared: cells, model settings, the path and its blocks, skill, analyses, scenarios, the RONI + DMI variant
+# shared: cells, model settings, the path and its blocks, skill, scenarios, the RONI + DMI variant
 !outputs/shared/cells.csv
 !outputs/shared/island_reassignment_17regions.csv
 !outputs/shared/model_configs.csv
@@ -86,21 +91,6 @@ outputs/**
 !outputs/shared/blocks.csv
 !outputs/shared/bootstrap_replicates.csv
 !outputs/shared/skill/skill_summary.csv
-!outputs/shared/analysis/dmi/summary.txt
-!outputs/shared/analysis/dmi/dmi_summary.png
-!outputs/shared/analysis/sst/summary.txt
-!outputs/shared/analysis/sst/sst_summary.png
-!outputs/shared/analysis/nonlinear/summary.txt
-!outputs/shared/analysis/nonlinear/nonlinear_summary.png
-!outputs/shared/analysis/lags/*.png
-!outputs/shared/analysis/lag_rules/summary.txt
-!outputs/shared/analysis/lag_rules/roni_dmi/summary.txt
-!outputs/shared/analysis/dmi_labour/*.csv
-!outputs/shared/analysis/dmi_labour/summary.txt
-!outputs/shared/analysis/wbgt_episodes/*
-!outputs/shared/analysis/onset_check/*
-!outputs/shared/analysis/jas2026/*
-!outputs/shared/analysis/march_response/*
 !outputs/shared/scenarios/**
 !outputs/shared/variants/roni_dmi/agriculture/hist_fitted_16regions.csv
 !outputs/shared/variants/roni_dmi/skill/skill_summary.csv
@@ -118,5 +108,3 @@ outputs/shared/work/
 __pycache__/
 .ipynb_checkpoints/
 .DS_Store
-scripts/helpers/analysis/*.html
-scripts/azure_upload.sh

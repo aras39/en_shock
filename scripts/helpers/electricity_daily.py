@@ -477,7 +477,7 @@ def stage_simulate(cfg: dict, S: dict, which, with_dmi: bool, boot: bool = False
         diff = pd.DataFrame(eff.to_numpy() - neu.to_numpy(), index=eff.index,
                             columns=[c.removesuffix("_scenario") for c in eff.columns])
         cols = [c for c in (f"CDD{S['bases'][len(S['bases']) // 2]:g}", "TMEAN", "TMAX", "TMIN") if c in diff]
-        print(f"    scenario minus neutral, mean over draws and days (by quarter):\n"
+        print("    scenario minus neutral, mean over draws and days (by quarter):\n"
               + diff[cols].unstack("grid").round(3).to_string().replace("\n", "\n    "))
 
 

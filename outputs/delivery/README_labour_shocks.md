@@ -1,6 +1,6 @@
 # El Niño labour-productivity shocks for DEFINE-PH, by sector
 
-Built by `scripts/deliver_labour_shocks.py` (labour note in methodology v5, Sections 9 to 12). Hourly WBGT, shifted
+Built by `scripts/09_deliver_labour_shocks.py` (labour note in methodology v5, Sections 9 to 12). Hourly WBGT, shifted
 by the El Niño effect of the WBGT EOF-CCA (RONI only), through the Hothaps capacity functions, aggregated to
 regions, sectors and quarters. All shocks are national, quarterly, against the neutral path (RONI = 0), under
 today's climate. Same paths and quarters as the agricultural delivery (`food_shocks_define_ph.csv`).
@@ -64,7 +64,8 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
 ## Caveats
 - **Gains in the onset quarters, set to zero.** The model gives a gain in 2026Q2 and 2026Q3 (agriculture
   0.2% in 2026Q2 and 4.0% in 2026Q3; other 0.1% in 2026Q2 and 1.1% in 2026Q3): in the months of an onset the model cools WBGT while the RONI
-  rises. In July–September of the 12 El Niño onset years since 1950, outdoor WBGT was 0.24 °C below the model's neutral year (90% interval 0.08 to 0.40 °C) and the model gives 0.21 °C, so the gain is supported on average, but the three most recent onsets (1997, 2015, 2023) cooled less than the model (scripts/helpers/analysis/onset_check.py). July–September 2026 is now observed and was warmer than the model's neutral year: the observed hours give a loss in 2026Q3 (agriculture 1.6%, other 0.1%) where the forecast path gives a gain; for agriculture the difference is larger than the model's error in all but one year since 1951 (`scripts/helpers/analysis/jas2026_check.py`). In the delivered forecast these quarters are therefore set to zero in every draw (`S`, the range and
+  rises, a gain that the recent onsets (1997, 2015, 2023) and the observed July–September 2026 do not support. In
+  the delivered forecast these quarters are therefore set to zero in every draw (`S`, the range and
   the stress path; Alper, 8 Dec 2026) until it is tested whether the onset response has changed in recent episodes;
   `outputs/labour/shocks_quarterly.csv` keeps the model's values. Without the gains the forecast totals are
   agriculture 3.58% (model 2.53%),
@@ -79,6 +80,6 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
 - **The forecast is above the record.** The forecast RONI peak is above anything in the data; the WBGT model is
   linear in RONI and extrapolates. `S` is the mean of the weather draws on the median C3S path; the range and the
   stress path of the forecast include the spread of the 100 members.
-- **Episodes.** The model is fitted on all El Niño episodes and gives their average effect. With each of the 12 El Niño episodes since 1950 left out of the fit in turn, the outdoor median WBGT of March–May after the onset is predicted with a mean absolute error of 0.30 °C, about the spread of the observed anomalies (0.36 °C): the model captures the average El Niño effect, not the WBGT of a particular episode. Over the quarters of 1997–98, 2015–16 and 2023–24 it predicts 0.09 °C against 0.21 °C observed, so it underpredicts the warming of the strong episodes (`outputs/shared/analysis/wbgt_episodes/`, `scripts/helpers/analysis/wbgt_episodes.py`).
+- **Episodes.** The model is fitted on all El Niño episodes and gives their average effect.
 - **The stress path of the past episodes rests on few draws** (4 of 73); it is a guide to the shape of a
   stress path, not a precise percentile. The forecast's rests on 365.

@@ -41,7 +41,7 @@ import pandas as pd  # noqa: E402
 
 from prices import world_rice as W  # noqa: E402
 
-OUT = ROOT / "outputs" / "prices" / "world_rice"
+OUT = W.OUTPUTS / "prices" / "world_rice"      # set again from --config in main()
 MAIN = W.Spec()
 START, END = "1960Q1", "2025Q4"
 
@@ -94,7 +94,7 @@ def checks(d_main, f_main):
         r["corr_4q_changes_with_thai5"] = yy.corr().iloc[0, 1]
         rows.append(r)
     else:
-        print(f"Quarterly FAO check skipped: no {W.FAO_FILE.relative_to(ROOT)} (the monthly series from 1990 "
+        print(f"Quarterly FAO check skipped: no {W.rel(W.FAO_FILE)} (the monthly series from 1990 "
               "must be requested from FAO); the annual FAO check is in fao_annual.csv")
     d90 = d_main.subset(d_main.frame["year"] >= 1990)
     rows.append(row("from 1990", d90, W.estimate(d90, MAIN), "note 2.2"))
@@ -285,7 +285,7 @@ def figure(d, f):
 
 def out_dir(form: str) -> Path:
     """outputs/prices/world_rice for the main form (any), world_rice_ban_<form> otherwise."""
-    base = ROOT / "outputs" / "prices"
+    base = W.OUTPUTS / "prices"
     return base / "world_rice" if form == "any" else base / f"world_rice_ban_{form}"
 
 
@@ -293,13 +293,15 @@ def main(argv=None):
     global OUT
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", help="config file (default: config.yaml): paths of the inputs and outputs")
     ap.add_argument("--ban-form", choices=W.BAN_FORMS, default="any",
                     help="any: 1 in a quarter with a ban on any day (main); share: share of the quarter's days")
     a = ap.parse_args(argv)
+    W.configure(a.config)
     W.BAN_FORM = a.ban_form
     OUT = out_dir(a.ban_form)
     OUT.mkdir(parents=True, exist_ok=True)
-    print(f"ban variable: {a.ban_form}; outputs in {OUT.relative_to(ROOT)}")
+    print(f"ban variable: {a.ban_form}; outputs in {W.rel(OUT)}")
     d = W.build("rice_thai5", "muv", START, END)
     f = W.estimate(d, MAIN)
     tab = pd.DataFrame({"coef": f.params, "se": f.se})

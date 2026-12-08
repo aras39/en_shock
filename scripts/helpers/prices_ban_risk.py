@@ -33,7 +33,7 @@ from scipy import optimize, stats  # noqa: E402
 
 from prices import world_rice as W  # noqa: E402
 
-OUT = ROOT / "outputs" / "prices" / "world_rice" / "ban_risk"
+OUT = W.OUTPUTS / "prices" / "world_rice" / "ban_risk"      # set again from --config in main()
 START, END = "1960Q1", "2025Q4"
 MIN_SHIFT = 8
 HAC_LAGS = 4
@@ -149,7 +149,12 @@ def coef_rows(f):
 
 
 def main(argv=None):
-    argparse.ArgumentParser(description=__doc__.splitlines()[0]).parse_args(argv)
+    global OUT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--config", help="config file (default: config.yaml): paths of the inputs and outputs")
+    a = ap.parse_args(argv)
+    W.configure(a.config)
+    OUT = W.OUTPUTS / "prices" / "world_rice" / "ban_risk"
     OUT.mkdir(parents=True, exist_ok=True)
     W.BAN_FORM = "any"
 

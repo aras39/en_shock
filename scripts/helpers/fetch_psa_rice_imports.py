@@ -19,7 +19,9 @@ Aggregation rules (same as the delivered file):
   - "matched" columns keep only code x country cells that have both a value
     and a quantity. Unit value = cif_usd / qty_kg_matched.
 
-Usage: python fetch_psa_rice_imports.py [first_year]
+Usage: python scripts/helpers/fetch_psa_rice_imports.py [first_year]   (writes the two files in the current folder;
+data/prices/psa_rice_imports_monthly.csv and f8_inputs_monthly.csv were built from them, see
+data/prices/README_f8_data.md)
 Needs: requests. PSA sits behind Cloudflare; if requests are refused, run it
 from a normal desktop network or a browser session.
 """

@@ -38,13 +38,10 @@ import pandas as pd
 
 from . import world_rice as W
 
-PRICES = W.PRICES
-DATA = W.DATA
-CPI_DIR = PRICES / "psa_cpi"
 CPI_SOURCES = ("psa_cpi_2018base_1994-01_2017-12_backcast.csv", "psa_cpi_2018base_2018-01_2026-10.csv")
 CPI_ITEMS = {"0 - ALL ITEMS": "cpi_all", "01.1 - FOOD": "cpi_food", "01.1.1.12 - Rice": "cpi_rice"}
-CPI_NATIONAL = CPI_DIR / "psa_cpi_national_monthly.csv"
-F8_INPUTS = PRICES / "f8_inputs_monthly.csv"
+# Inputs in paths.prices_dir (world_rice.configure): psa_cpi/ (the PSA tables and their national rows) and
+# f8_inputs_monthly.csv
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct",
                                        "Nov", "Dec"], 1)}
 THETA_GRID = W.THETA_GRID
@@ -55,12 +52,13 @@ RTL_START = "2019-03"
 def cpi_national(refresh: bool = False) -> pd.DataFrame:
     """National all-items, food and rice CPI (2018 = 100), monthly from January 1994. Extracted from the
     two PSA tables (the national rows are at the top) into psa_cpi_national_monthly.csv on first use."""
-    if CPI_NATIONAL.exists() and not refresh:
-        df = pd.read_csv(CPI_NATIONAL)
+    national = W.PRICES / "psa_cpi" / "psa_cpi_national_monthly.csv"
+    if national.exists() and not refresh:
+        df = pd.read_csv(national)
         return df.set_index(W._monthly_index(df.pop("month")))
     recs: dict[str, dict] = {}
     for f in CPI_SOURCES:
-        raw = pd.read_csv(CPI_DIR / f, skiprows=1, nrows=60, dtype=str)
+        raw = pd.read_csv(W.PRICES / "psa_cpi" / f, skiprows=1, nrows=60, dtype=str)
         raw.columns = [c.strip() for c in raw.columns]
         raw = raw[raw["Geolocation"].str.strip().str.upper().eq("PHILIPPINES")
                   & raw["Commodity Description"].str.strip().isin(CPI_ITEMS)]
@@ -75,18 +73,18 @@ def cpi_national(refresh: bool = False) -> pd.DataFrame:
                         pd.to_numeric(r[c], errors="coerce")
     df = pd.DataFrame.from_dict(recs, orient="index").sort_index()
     df = df[list(CPI_ITEMS.values())]
-    df.rename_axis("month").reset_index().to_csv(CPI_NATIONAL, index=False, float_format="%.6f")
+    df.rename_axis("month").reset_index().to_csv(national, index=False, float_format="%.6f")
     return df.set_index(W._monthly_index(df.index))
 
 
 @lru_cache(maxsize=None)
 def _index_monthly(name: str) -> pd.Series:
     if name == "roni":
-        df = pd.read_csv(DATA / "indices" / "roni" / "roni_nino34_monthly_ersst.csv")
+        df = pd.read_csv(W.RONI_MONTHLY_FILE)
         s = pd.Series(pd.to_numeric(df["rel_ssta"], errors="coerce").to_numpy(float),
                       index=W._monthly_index(df["month"]))
     elif name == "dmi":
-        df = pd.read_csv(DATA / "indices" / "dmi" / "dmi_had.csv", skipinitialspace=True)
+        df = pd.read_csv(W.DMI_FILE, skipinitialspace=True)
         df.columns = df.columns.str.strip()
         s = pd.Series(pd.to_numeric(df["DMI"], errors="coerce").to_numpy(float),
                       index=pd.DatetimeIndex(pd.to_datetime(df["Date"])).to_period("M"))
@@ -113,7 +111,7 @@ def _log_import_price(level: pd.Series, ok: pd.Series, rule: str) -> pd.Series:
 
 def frame(uv_rule: str = "interpolate") -> pd.DataFrame:
     """The monthly estimation frame: levels and the log changes used by F8' and (W)."""
-    f8 = pd.read_csv(F8_INPUTS)
+    f8 = pd.read_csv(W.PRICES / "f8_inputs_monthly.csv")
     f8 = f8.set_index(W._monthly_index(f8.pop("month")))
     cpi = cpi_national()
     pink = W.pink_sheet_monthly()

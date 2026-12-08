@@ -26,7 +26,7 @@ def update_metadata(cfg: dict, step: str, info: dict):
     p.write_text(json.dumps(meta, indent=2, default=str))
 
 
-def regional_observed(fields: dict, W: np.ndarray, variables: list[str], cwb_reg_clim, clim_years) -> dict:
+def regional_observed(fields: dict, W: np.ndarray, variables: list[str], clim_years) -> dict:
     """Observed regional series with the cell weights W: dict var -> DataFrame (months x regions)."""
     out = {}
     for v in variables:
@@ -69,7 +69,7 @@ def export_observed(cfg: dict, fields: dict, weights: dict):
         for ws in sets:
             rs, kind = ws.split("_", 1)
             s = weights["sets"][rs]
-            reg = regional_observed(fields, s["W"][kind], variables, None, clim)
+            reg = regional_observed(fields, s["W"][kind], variables, clim)
             extra = {"grid": grid} if rs == "r17" else None
             df = long_table(reg, s["regions"], s["codes"], extra)
             df.insert(1, "weights", s["flags"][kind]["source"] + (" [FALLBACK]" if s["flags"][kind]["fallback"] else ""))

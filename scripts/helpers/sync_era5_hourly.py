@@ -23,7 +23,6 @@ import argparse
 import getpass
 import pathlib
 import sys
-from datetime import datetime, timezone
 
 import pandas as pd
 

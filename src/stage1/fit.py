@@ -136,11 +136,6 @@ def window_choice(scores_by_month: dict, width: int) -> dict:
     return out
 
 
-def max_lag(cfg: dict) -> int:
-    """Longest predictor lag (months) of the configured lag sets: the path needs this many lead-in months."""
-    return max(max(v) for v in cfg["model"]["lag_sets"].values())
-
-
 def sustained(c: np.ndarray, k: int = 2) -> np.ndarray:
     """Sum of the coefficients over the lag blocks (..., k predictors per lag) -> (..., k): the response to an
     anomaly that holds steady from the earliest lagged month to the target month."""

@@ -65,11 +65,10 @@ def main(argv=None):
         print(f"  test run written to {target} (not used by the model)")
         print(pd.concat({k: v.iloc[:, :3] for k, v in F.items()}, axis=1).round(2).T.to_string())
         return
-    full = F
-    C.save(dict(fields=full, log=log), C.work(cfg, "fields_hourly.pkl"))
+    C.save(dict(fields=F, log=log), C.work(cfg, "fields_hourly.pkl"))
     log.to_csv(C.work(cfg, "hourly_log.csv"), index=False)
     W = C.load_pickle(C.work(cfg, "weights.pkl"), "scripts/01_prepare_inputs.py")
-    fields = {**M["fields"], **full}
+    fields = {**M["fields"], **F}
     with C.Timer("re-writing the observed tables with the hourly columns"):
         outputs.export_observed(cfg, fields, W)
     outputs.update_metadata(cfg, "02_hourly_metrics", dict(folder=str(folder) if have_folder else None,

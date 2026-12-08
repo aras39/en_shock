@@ -48,7 +48,7 @@ import pandas as pd  # noqa: E402
 
 from prices import world_rice as W  # noqa: E402
 
-OUT = ROOT / "outputs" / "prices" / "world_rice"
+OUT = W.OUTPUTS / "prices" / "world_rice"      # set again from --config in main()
 MAIN = W.Spec()
 KEY = ["path", "scenario_q"]
 
@@ -110,6 +110,7 @@ def figure(out: pd.DataFrame):
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
+    ap.add_argument("--config", help="config file (default: config.yaml): paths of the inputs and outputs")
     ap.add_argument("--reps", type=int, default=1000)
     ap.add_argument("--block-years", type=int, default=5)
     ap.add_argument("--no-forecast", action="store_true", help="leave out the C3S forecast path (outputs/shared/path.csv)")
@@ -117,11 +118,11 @@ def main(argv=None):
                     help="any: 1 in a quarter with a ban on any day (main); share: share of the quarter's days")
     a = ap.parse_args(argv)
     global OUT
+    W.configure(a.config)
     W.BAN_FORM = a.ban_form
-    if a.ban_form != "any":
-        OUT = OUT.parent / f"world_rice_ban_{a.ban_form}"
+    OUT = W.OUTPUTS / "prices" / ("world_rice" if a.ban_form == "any" else f"world_rice_ban_{a.ban_form}")
     OUT.mkdir(parents=True, exist_ok=True)
-    print(f"ban variable: {a.ban_form}; outputs in {OUT.relative_to(ROOT)}")
+    print(f"ban variable: {a.ban_form}; outputs in {W.rel(OUT)}")
     d = W.build("rice_thai5", "muv", "1960Q1", "2025Q4")
     f = W.estimate(d, MAIN)
     path_set = W.paths()
@@ -129,7 +130,7 @@ def main(argv=None):
         fname, fpath = W.forecast_path(K=MAIN.K, first_lag=MAIN.first_lag)
         path_set = {fname: fpath, **path_set}
     elif not a.no_forecast:
-        print(f"no forecast path ({W.FORECAST_PATH.relative_to(ROOT)}; run scripts/04_simulate.py): scenarios only")
+        print(f"no forecast path ({W.rel(W.FORECAST_PATH)}; run scripts/04_simulate.py): scenarios only")
     central = W.all_shocks(f, path_set)
     draws = W.block_bootstrap(d, MAIN, a.reps, a.block_years, seed=1, path_set=path_set)
     draws.round(6).to_csv(OUT / "shocks_bootstrap.csv", index=False)
@@ -171,8 +172,8 @@ def main(argv=None):
              "",
              "Central shock: S = 0 for every path and quarter (B^R set to zero: not significant, and its sign depends "
              "on the timing)." if W.CENTRAL_ZERO else "Central shock: Eq. (2) with the estimated B^R.",
-             f"Export ban stress scenario: S_ban = (1 + S) exp(lambda_b b) - 1 = exp(lambda_b) - 1 in each ban quarter, "
-             f"0 otherwise; only the ban coefficient enters, not the RONI effect.",
+             "Export ban stress scenario: S_ban = (1 + S) exp(lambda_b b) - 1 = exp(lambda_b) - 1 in each ban quarter, "
+             "0 otherwise; only the ban coefficient enters, not the RONI effect.",
              f"  ban definition: 1 in a quarter with a ban by India, Thailand or Viet Nam on its main traded rice "
              f"({'any day of the quarter' if W.BAN_FORM == 'any' else 'share of the quarter days'}); "
              f"main specification, {f.sample}",

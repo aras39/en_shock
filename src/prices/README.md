@@ -4,10 +4,13 @@ The world rice price shock of the DEFINE-PH methodology (v5, price note "El Niñ
 
 ## Run
 
-Step 08 of the main run (needs numpy, pandas, openpyxl; matplotlib for the figures):
+Step 08 of the main run (needs numpy, pandas, openpyxl and pyyaml; scipy for the ban risk; matplotlib for the figures). It
+runs four stages: Eq. 1, Eq. 2, the ban risk and the F8 pass-through (below). The input and output folders are those of
+`config.yaml` (`paths.prices_dir`, `paths.roni_monthly_file`, `paths.dmi_file`, `paths.outputs_dir`; `--config` for another file).
 
 ```bash
-python scripts/08_prices.py                    # Eq. 1 with its checks and validation, then Eq. 2 with its range (about a minute)
+python scripts/08_prices.py                    # all four stages (about two minutes)
+python scripts/08_prices.py --only estimate shocks   # Eq. 1 with its checks and validation, then Eq. 2 with its range
 python scripts/08_prices.py --reps 200         # a quicker bootstrap; --block-years sets the block length (default 5)
 python scripts/08_prices.py --ban-form share   # ban variable as the share of the quarter's days (outputs/prices/world_rice_ban_share/)
 python scripts/08_prices.py --ban-form both    # both forms of the ban variable, one after the other
@@ -15,16 +18,16 @@ python scripts/08_prices.py --ban-form both    # both forms of the ban variable,
 
 The two parts are `scripts/helpers/prices_estimate_rice.py` and `scripts/helpers/prices_shocks_rice.py`; each also runs alone. The shocks include the C3S forecast path of Stage 1 (`outputs/shared/path.csv`, step 04) when it is there; `prices_shocks_rice.py --no-forecast` leaves it out. Run step 08 again after each new forecast.
 
-Ban risk (does El Niño raise the probability of a ban?) and the Eq. 1 coefficients with their 90% and 95% intervals (needs scipy; `outputs/prices/world_rice/ban_risk/`). The shocks with and without a ban are step 08's, in `shocks.csv`:
+Ban risk (does El Niño raise the probability of a ban?) and the Eq. 1 coefficients with their 90% and 95% intervals (`outputs/prices/world_rice/ban_risk/`; the ban table is read by the delivery). The shocks with and without a ban are in `shocks.csv`:
 
 ```bash
-python scripts/helpers/prices_ban_risk.py
+python scripts/08_prices.py --only ban_risk     # or python scripts/helpers/prices_ban_risk.py
 ```
 
 The delivery for SOAS, in the format of the agricultural and labour deliveries, from step 08's outputs (`outputs/delivery/`: `world_rice_shocks_define_ph.csv`, `world_rice_shocks_episode_totals.csv` and `README_world_rice_shocks.md`):
 
 ```bash
-python scripts/deliver_world_rice_shocks.py
+python scripts/10_deliver_world_rice_shocks.py   # step 10; the paths and quarters are delivery: in config.yaml
 ```
 
 ## Method
@@ -176,10 +179,10 @@ The bullets below describe the sensitivity (estimated $B^R$).
 
 # Pass-through of import prices to domestic rice prices (price note 2.4, Eqs. 3–4; framework paper, Eq. F8)
 
-Asked by SOAS (via Alper, Nov 2026) to calibrate DEFINE-PH's rice import elasticity: how much of a rise in the price of imported rice reaches the domestic rice price. The framework paper ("Bringing El Niño into the Central Bank's Macro-Financial Framework", Section 4.4) sets out Eq. (8) and lists estimating it as a step; this is that estimate. Code: `src/prices/passthrough.py`, run by `scripts/helpers/prices_passthrough_f8.py` (a few seconds; not yet part of step 08).
+Asked by SOAS (via Alper, Nov 2026) to calibrate DEFINE-PH's rice import elasticity: how much of a rise in the price of imported rice reaches the domestic rice price. The framework paper ("Bringing El Niño into the Central Bank's Macro-Financial Framework", Section 4.4) sets out Eq. (8) and lists estimating it as a step; this is that estimate. Code: `src/prices/passthrough.py`, run by `scripts/helpers/prices_passthrough_f8.py` (a few seconds; the last stage of step 08).
 
 ```bash
-python scripts/helpers/prices_passthrough_f8.py
+python scripts/08_prices.py --only passthrough    # or python scripts/helpers/prices_passthrough_f8.py
 ```
 
 ## Method

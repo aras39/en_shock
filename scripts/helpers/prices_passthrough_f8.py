@@ -25,6 +25,7 @@ beta-bar x chi-bar with Eq. (W) on the Thai 5% price, the price of the world ric
 Writes outputs/prices/f8_passthrough/: summary.txt, passthrough.csv, quarterly.csv, coefficients.csv, world_link.csv,
 checks.csv, checks_world.csv, profile.csv, estimation_data.csv, figure_passthrough.png
 """
+import argparse
 import sys
 from dataclasses import replace
 from pathlib import Path
@@ -38,7 +39,7 @@ import pandas as pd  # noqa: E402
 from prices import passthrough as P  # noqa: E402
 from prices import world_rice as W  # noqa: E402
 
-OUT = ROOT / "outputs" / "prices" / "f8_passthrough"
+OUT = W.OUTPUTS / "prices" / "f8_passthrough"      # set again from --config in main()
 MAIN = P.Spec()
 WMAIN = P.WSpec()
 POLICY = ("d_import_suspension", "d_spsic_restriction", "d_import_volume_cap", "d_grade_restriction")
@@ -140,6 +141,12 @@ def figure(fit, wfit, path):
 
 
 def main(argv=None):
+    global OUT
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--config", help="config file (default: config.yaml): paths of the inputs and outputs")
+    a = ap.parse_args(argv)
+    W.configure(a.config)
+    OUT = W.OUTPUTS / "prices" / "f8_passthrough"
     OUT.mkdir(parents=True, exist_ok=True)
     frames = {r: P.frame(r) for r in ("interpolate", "drop")}
     fit = P.estimate(frames["interpolate"], MAIN)

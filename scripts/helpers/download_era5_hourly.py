@@ -28,7 +28,7 @@ NetCDF files. The script detects this and merges them into one NetCDF per month
 automatically (needs xarray and netcdf4); a file already downloaded as a zip is
 repaired in place by simply re-running the same command.
 
-Setup (once) - see the accompanying LaTeX guide for the full walkthrough:
+Setup (once):
   1. Create a free account at https://cds.climate.copernicus.eu
   2. Accept the ERA5 licence on the dataset page:
      https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels
@@ -127,18 +127,33 @@ def merge_zip_to_netcdf(path):
     return list(merged.data_vars)
 
 
+def default_outdir() -> Path:
+    """paths.era5_hourly_dir of en_shock's config.yaml (relative to it), else data/shared/era5/hourly of the repository;
+    read with PyYAML when it is installed, so that the script also runs on its own with only cdsapi."""
+    root = Path(__file__).resolve().parents[2]
+    try:
+        import yaml
+        d = yaml.safe_load((root / "config.yaml").read_text(encoding="utf-8"))["paths"].get("era5_hourly_dir")
+        if d:
+            p = Path(d).expanduser()
+            return p if p.is_absolute() else root / p
+    except Exception:  # noqa: BLE001  (no PyYAML, no config.yaml: the default folder)
+        pass
+    return root / "data" / "shared" / "era5" / "hourly"
+
+
 def main():
     p = argparse.ArgumentParser(
         description="Download hourly ERA5 single-levels inputs for WBGT plus "
                     "total precipitation (one NetCDF per month).",
-        epilog="See the module docstring (or the LaTeX guide) for setup and examples.",
+        epilog="See the module docstring for setup and examples.",
     )
     p.add_argument("--start", type=int, required=True, help="first year")
     p.add_argument("--end", type=int, required=True, help="last year (inclusive)")
     p.add_argument("--months", type=int, nargs="+", default=list(range(1, 13)),
                    metavar="M", help="months to fetch, 1-12 (default: all)")
-    p.add_argument("--outdir", default=str(Path(__file__).resolve().parents[2] / "data" / "shared" / "era5" / "hourly"),
-                   help="output directory (default: en_shock/data/shared/era5/hourly)")
+    p.add_argument("--outdir", default=str(default_outdir()),
+                   help="output directory (default: paths.era5_hourly_dir of en_shock's config.yaml)")
     p.add_argument("--area", type=float, nargs=4, default=PHILIPPINES_AREA,
                    metavar=("N", "W", "S", "E"),
                    help="bounding box in degrees (default: Philippines)")

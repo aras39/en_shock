@@ -43,6 +43,7 @@ merged. Only numpy and pandas are needed (no scipy or statsmodels).
 from __future__ import annotations
 
 import math
+import os
 import re
 from dataclasses import dataclass, field
 from functools import lru_cache
@@ -53,8 +54,41 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
-DATA = ROOT / "data"
-PRICES = DATA / "prices"
+
+
+def configure(config=None) -> None:
+    """Points the inputs and outputs at the paths of a config file: config.yaml (or the file in STAGE1_CONFIG, as for
+    Stage 1) by default, with relative paths taken from the config file's folder. paths.prices_dir holds the price
+    inputs, paths.roni_monthly_file and paths.dmi_file the indices, paths.outputs_dir the outputs (the C3S forecast
+    path of step 04 is outputs/shared/path.csv). The scripts call it with their --config before reading anything."""
+    global PRICES, RONI_MONTHLY_FILE, DMI_FILE, OUTPUTS, FAO_FILE, FAO_ANNUAL_FILE, BAN_FILE, FORECAST_PATH
+    import yaml
+    f = Path(config or os.environ.get("STAGE1_CONFIG", ROOT / "config.yaml")).resolve()
+    paths = yaml.safe_load(f.read_text(encoding="utf-8"))["paths"]
+
+    def get(key: str) -> Path:
+        p = Path(os.path.expanduser(str(paths[key])))
+        return p if p.is_absolute() else f.parent / p
+    PRICES, RONI_MONTHLY_FILE, DMI_FILE, OUTPUTS = (get("prices_dir"), get("roni_monthly_file"), get("dmi_file"),
+                                                    get("outputs_dir"))
+    FAO_FILE = PRICES / "fao_all_rice_price_index.csv"
+    FAO_ANNUAL_FILE = PRICES / "fao_all_rice_price_index_annual.csv"
+    BAN_FILE = PRICES / "rice_export_bans.csv"
+    FORECAST_PATH = OUTPUTS / "shared" / "path.csv"
+    for name in ("_pink_sheet_monthly", "_muv_annual", "_index_quarterly"):    # files read before are read again
+        if name in globals():
+            globals()[name].cache_clear()
+
+
+def rel(p: Path) -> str:
+    """A path relative to the repository when it is inside it (for messages)."""
+    try:
+        return str(Path(p).resolve().relative_to(ROOT))
+    except ValueError:
+        return str(p)
+
+
+configure()
 THETA_GRID = np.round(np.arange(0.05, 0.951, 0.05), 2)
 
 # Pink Sheet column -> short name (matched on the start of the header, case-insensitive)
@@ -80,10 +114,10 @@ def _monthly_index(strings) -> pd.PeriodIndex:
     return pd.DatetimeIndex(pd.to_datetime(pd.Series(strings).astype(str), format="%Y-%m")).to_period("M")
 
 
-def pink_sheet_monthly(path: Path = PRICES / "CMO-Historical-Data-Monthly.xlsx") -> pd.DataFrame:
+def pink_sheet_monthly(path: Path | None = None) -> pd.DataFrame:
     """Monthly nominal prices (USD) from the 'Monthly Prices' sheet of the Pink Sheet, for the series
     of PINK; missing values ('...') become NaN. Read once per run."""
-    return _pink_sheet_monthly(str(path)).copy()
+    return _pink_sheet_monthly(str(path or PRICES / "CMO-Historical-Data-Monthly.xlsx")).copy()
 
 
 @lru_cache(maxsize=None)
@@ -104,16 +138,16 @@ def _pink_sheet_monthly(path: str) -> pd.DataFrame:
     return pd.DataFrame(out, index=idx)
 
 
-FAO_FILE = PRICES / "fao_all_rice_price_index.csv"
 FAO_PRICE = "fao_all_rice"   # price option of build() for the FAO check
 
 
-def fao_all_rice_monthly(path: Path = FAO_FILE) -> pd.Series:
+def fao_all_rice_monthly(path: Path | None = None) -> pd.Series:
     """The FAO All Rice Price Index (FARPI): a Laspeyres index of 21 export quotations covering all rice
     types (2014-2016 = 100, nominal, US dollars), monthly from January 1990 (FAO Rice Price Update).
     FAO's public dashboard shows it monthly only from January 2022, so the series from 1990 has to be
     requested from FAO (Rice-Network@fao.org) and saved as data/prices/fao_all_rice_price_index.csv,
     with columns month (YYYY-MM) and farpi. Until then the FAO check is annual (fao_all_rice_annual)."""
+    path = path or FAO_FILE
     if not path.exists():
         raise FileNotFoundError(f"{path} not found: the monthly FAO All Rice Price Index from 1990, "
                                 "requested from FAO, with columns month (YYYY-MM) and farpi")
@@ -124,24 +158,21 @@ def fao_all_rice_monthly(path: Path = FAO_FILE) -> pd.Series:
     return s.dropna().sort_index()
 
 
-FAO_ANNUAL_FILE = PRICES / "fao_all_rice_price_index_annual.csv"
-
-
-def fao_all_rice_annual(path: Path = FAO_ANNUAL_FILE) -> pd.Series:
+def fao_all_rice_annual(path: Path | None = None) -> pd.Series:
     """Annual averages of the FAO All Rice Price Index (2014-2016 = 100, nominal), 1990-2025, as shown in
     the 'FAO ALL RICE PRICE INDEX' chart of the FAO Rice Price Update dashboard (November 2026 issue, read
     on 2 Dec 2026; 2021-2025 agree with the issue's table). FAO shows the index monthly only from January
     2022, so the check that uses this series is annual (fao_annual in scripts/helpers/prices_estimate_rice.py)."""
-    df = pd.read_csv(path)
+    df = pd.read_csv(path or FAO_ANNUAL_FILE)
     return pd.Series(df["farpi"].to_numpy(float), index=pd.Index(df["year"].astype(int), name="year"),
                      name="farpi")
 
 
-def muv_annual(path: Path = PRICES / "CMO-Historical-Data-Annual.xlsx") -> pd.Series:
+def muv_annual(path: Path | None = None) -> pd.Series:
     """The World Bank MUV index, annual, from the first sheet of the annual Pink Sheet file that has
     a column headed 'MUV' (in the September 2026 file: 'Annual Prices (Real)', 1960-2025). Read once
     per run; the usual sheet is tried first, since reading the whole book takes several seconds."""
-    return _muv_annual(str(path)).copy()
+    return _muv_annual(str(path or PRICES / "CMO-Historical-Data-Annual.xlsx")).copy()
 
 
 @lru_cache(maxsize=None)
@@ -213,11 +244,11 @@ def index_quarterly(name: str) -> pd.Series:
 @lru_cache(maxsize=None)
 def _index_quarterly(name: str) -> pd.Series:
     if name == "roni":
-        df = pd.read_csv(DATA / "indices" / "roni" / "roni_nino34_monthly_ersst.csv")
+        df = pd.read_csv(RONI_MONTHLY_FILE)
         s = pd.Series(pd.to_numeric(df["rel_ssta"], errors="coerce").to_numpy(float),
                       index=_monthly_index(df["month"]))
     elif name == "dmi":
-        df = pd.read_csv(DATA / "indices" / "dmi" / "dmi_had.csv", skipinitialspace=True)
+        df = pd.read_csv(DMI_FILE, skipinitialspace=True)
         df.columns = df.columns.str.strip()
         s = pd.Series(pd.to_numeric(df["DMI"], errors="coerce").to_numpy(float),
                       index=pd.DatetimeIndex(pd.to_datetime(df["Date"])).to_period("M"))
@@ -227,7 +258,6 @@ def _index_quarterly(name: str) -> pd.Series:
     return quarterly_mean(s).rename(name)
 
 
-BAN_FILE = PRICES / "rice_export_bans.csv"
 MAJOR_EXPORTERS = ("india", "thailand", "vietnam")   # large enough to move the world price (Alper, Nov 2026)
 MINOR_TYPES = ("broken rice",)                       # not the exporter's main traded rice (India: non-basmati white)
 BAN_VARIANTS = ("main", "india_sep2022", "all")
@@ -555,12 +585,11 @@ def paths() -> dict[str, pd.DataFrame]:
     return out
 
 
-FORECAST_PATH = ROOT / "outputs" / "shared" / "path.csv"
 EL_NINO_THRESHOLD = 0.5      # quarters of a forecast path that get the ban in the ban scenario
 CENTRAL_ZERO = True          # central shock S = 0: B^R not significant, sign set by the timing (Alper, Dec 2026)
 
 
-def forecast_path(path_csv: Path = FORECAST_PATH, K: int = 6, first_lag: int = 1) -> tuple[str, pd.DataFrame]:
+def forecast_path(path_csv: Path | None = None, K: int = 6, first_lag: int = 1) -> tuple[str, pd.DataFrame]:
     """The C3S forecast path of Stage 1 (outputs/shared/path.csv, step 04) as a quarterly RONI path.
 
     Months: the observed monthly RONI of data/indices/roni/roni_nino34_monthly_ersst.csv wherever it
@@ -569,10 +598,11 @@ def forecast_path(path_csv: Path = FORECAST_PATH, K: int = 6, first_lag: int = 1
     their three months. The path starts in the first quarter of path.csv; the first_lag + K quarters before
     it are the observed RONI (lead_in), so the lags see the observed indices, as Stage 1 does. The upper
     estimate's ban goes in the path quarters with RONI >= EL_NINO_THRESHOLD (column ban)."""
+    path_csv = path_csv or FORECAST_PATH
     p = pd.read_csv(path_csv, parse_dates=["date"])
     p = p[~p["lead_in"].astype(bool)] if "lead_in" in p else p
     pm = pd.Series(p["roni"].to_numpy(float), index=p["date"].dt.to_period("M"))
-    obs = pd.read_csv(DATA / "indices" / "roni" / "roni_nino34_monthly_ersst.csv")
+    obs = pd.read_csv(RONI_MONTHLY_FILE)
     om = pd.Series(pd.to_numeric(obs["rel_ssta"], errors="coerce").to_numpy(float),
                    index=_monthly_index(obs["month"])).mask(lambda s: s <= -9998).dropna()
     months = pd.period_range(pm.index.min(), pm.index.max(), freq="M")
