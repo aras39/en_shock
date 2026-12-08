@@ -45,6 +45,10 @@ outputs/**
 !outputs/labour/cell_weights_17regions.csv
 !outputs/labour/shocks_quarterly.csv
 !outputs/labour/shocks_quarterly_boot.csv
+!outputs/labour/shocks_by_draw_quarterly_members.csv.gz
+!outputs/labour/shocks_quarterly_members.csv
+!outputs/labour/wbgt_skill_summary.csv
+!outputs/labour/wbgt_skill_17regions.csv
 # delivery to SOAS (scripts/deliver_labour_shocks.py)
 !outputs/delivery/labour_shocks_define_ph.csv
 !outputs/delivery/labour_shocks_episode_totals.csv
@@ -91,6 +95,11 @@ outputs/**
 !outputs/shared/analysis/lags/*.png
 !outputs/shared/analysis/lag_rules/summary.txt
 !outputs/shared/analysis/lag_rules/roni_dmi/summary.txt
+!outputs/shared/analysis/dmi_labour/*.csv
+!outputs/shared/analysis/dmi_labour/summary.txt
+!outputs/shared/analysis/wbgt_episodes/*
+!outputs/shared/analysis/onset_check/*
+!outputs/shared/analysis/jas2026/*
 !outputs/shared/scenarios/**
 !outputs/shared/variants/roni_dmi/agriculture/hist_fitted_16regions.csv
 !outputs/shared/variants/roni_dmi/skill/skill_summary.csv

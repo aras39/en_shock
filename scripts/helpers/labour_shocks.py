@@ -17,13 +17,17 @@ one weather path per draw) and every month d of the path:
 
 The shock of a draw is 1 - capacity(scenario) / capacity(neutral) (Eqs. 3, 12, 13 and 19).
 
+Cases (column case): central; the Table 2a ranges (outdoor_low/high, aircon_low/high, aircon_all_indoor, aircon_none);
+the data sensitivity cases of labour.data_sensitivity in config.yaml (data_2021: the 2021 employment weights and
+occupation mix in place of 2023); and the two alternative spatial weightings.
+
 Writes in outputs/labour/:
   shocks_quarterly.csv            sector x quarter x case: mean and quantiles of the shock across draws
   shocks_monthly.csv              the same by month (central case)
   shocks_by_draw_quarterly.csv    the central case for every draw
   capacity_regional_monthly.csv   regional capacity by environment and intensity, neutral and scenario
   wbgt_shift_monthly.csv          the shifts D50 and D90 of the scenario against neutral, by region
-  employment_shares.csv           the employment figures and shares used
+  employment_shares.csv           the employment figures and shares used (central and the data sensitivity cases)
 
   python scripts/helpers/labour_shocks.py
   python scripts/helpers/labour_shocks.py --bootstrap                 # also the paired weather + parameter draws
@@ -136,10 +140,17 @@ def main(argv=None):
     Wsets["national area average of the cells (Eq. 9, no regional employment)"] = np.tile(cosw / cosw.sum(), (len(codes), 1))
     wnames = list(Wsets)
     ld = C.path(cfg, "labour_dir")
-    emp, emp_year = L.read_regional_employment(ld / cfg["labour"]["regional_employment_table"], cfg["labour"].get("employment_year", "latest"))
+    lc = cfg["labour"]
+    emp, emp_year = L.read_regional_employment(ld / lc["regional_employment_table"], lc.get("employment_year", "latest"))
     emp = emp.loc[codes]
-    svc = L.read_services_table(ld / cfg["labour"]["services_table"])
-    print(f"employment: PSA Table 11.9, {emp_year}; services assumptions: {cfg['labour']['services_table']}")
+    svc = L.read_services_table(ld / lc["services_table"])
+    print(f"employment: {lc['regional_employment_table']} ({emp_year}); services assumptions: {lc['services_table']}")
+    sens = {}                                                         # data sensitivity cases: name -> (employment, Table 2a, year)
+    for name, sd in (lc.get("data_sensitivity") or {}).items():
+        e2, y2 = L.read_regional_employment(ld / sd.get("regional_employment_table", lc["regional_employment_table"]),
+                                            sd.get("employment_year", lc.get("employment_year", "latest")))
+        sens[name] = (e2.loc[codes], L.read_services_table(ld / sd.get("services_table", lc["services_table"])), y2)
+        print(f"  case {name}: employment {y2}, services assumptions {sd.get('services_table', lc['services_table'])}")
 
     hist = {}                                                         # fitted response to the observed indices, by year
     for k in models:
@@ -206,8 +217,9 @@ def main(argv=None):
     def shock_tables(Creg, sfx=""):
         rows_q, rows_m, rows_d = [], [], []
         for kw, wn in enumerate(wnames):
-            for case in (L.CASES if kw == 0 else ["central"]):
-                cap = L.sector_capacity(Creg[kw], emp, svc, case)          # sector -> [path, draw, month]
+            for case in (L.CASES + list(sens) if kw == 0 else ["central"]):
+                e_, s_, c_ = (sens[case][0], sens[case][1], "central") if case in sens else (emp, svc, case)
+                cap = L.sector_capacity(Creg[kw], e_, s_, c_)              # sector -> [path, draw, month]
                 label = case if kw == 0 else ("area_weights_in_regions" if "area weights within" in wn else "national_area_average")
                 for sct in SECTORS:
                     Cq = quarterly(cap[sct])
@@ -250,9 +262,10 @@ def main(argv=None):
                  shift_median=shift[0, jm, ke, kr], shift_p90=shift[1, jm, ke, kr])
             for jm, dm in enumerate(dates) for ke, e in enumerate(WB.ENVS) for kr, cd in enumerate(codes)]
     write_csv(pd.DataFrame(rows), out("wbgt_shift_monthly.csv"))
-    es = L.employment_shares(emp)
-    es.insert(0, "year", emp_year)
-    write_csv(es, out("employment_shares.csv"))
+    es = [L.employment_shares(emp).assign(case="central", year=emp_year)]
+    es += [L.employment_shares(e2).assign(case=nm, year=y2) for nm, (e2, _, y2) in sens.items()]
+    es = pd.concat(es, ignore_index=True)
+    write_csv(es[["case", "year"] + [c for c in es.columns if c not in ("case", "year")]], out("employment_shares.csv"))
 
     pd.set_option("display.width", 200)
     cen = SQ[SQ["case"] == "central"]
@@ -267,7 +280,10 @@ def main(argv=None):
         print((100 * pd.DataFrame({"mean": w["shock_mean"], "weather_q05": w["shock_q05"], "weather_q95": w["shock_q95"],
                                    "paired_q05": pb["shock_q05"], "paired_q95": pb["shock_q95"]})).round(3).to_string())
     update_metadata(cfg, "08_labour_shocks", dict(path=f"{dates[0]:%Y-%m} to {dates[-1]:%Y-%m}", quarters=qlab, n_draws=nb,
-                                                  blocks=src, t_star=t_star, employment_year=emp_year, weights=wnames,
+                                                  blocks=src, t_star=t_star, employment_year=emp_year,
+                                                  employment_table=lc["regional_employment_table"],
+                                                  services_table=lc["services_table"],
+                                                  data_sensitivity={k: v[2] for k, v in sens.items()}, weights=wnames,
                                                   wbgt=S))
 
 

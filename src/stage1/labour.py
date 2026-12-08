@@ -96,7 +96,8 @@ def _rows(path: pathlib.Path):
 
 
 def read_regional_employment(path: pathlib.Path, year="latest") -> tuple[pd.DataFrame, int]:
-    """Employed persons (thousands) by region (17 codes) and industry key, from PSA Table 11.9."""
+    """Employed persons (thousands) by region (17 codes) and industry key, from a region x industry table of the PSA
+    Statistical Yearbook (PSY 2025 Table 11.8, 2019-2023; PSY 2022 Table 11.9, 2018-2021)."""
     rows = _rows(path)
     years, col = None, None
     out, cur = {}, None
@@ -141,8 +142,10 @@ def read_regional_employment(path: pathlib.Path, year="latest") -> tuple[pd.Data
     return E, want
 
 
-def read_occupations(path: pathlib.Path, year="latest") -> tuple[pd.DataFrame, int]:
-    """Employed persons (thousands) by industry key and major occupation group, from PSA Table 11.8."""
+def occupation_blocks(path: pathlib.Path) -> dict[int, pd.DataFrame]:
+    """Employed persons (thousands) by industry key and major occupation group, one table per year, from the
+    industry x occupation table of the PSA Statistical Yearbook (PSY 2022 Table 11.8, 2017-2021: the latest
+    cross-tabulation published)."""
     rows = _rows(path)
     blocks, cur = {}, None
     for r in rows:
@@ -157,9 +160,106 @@ def read_occupations(path: pathlib.Path, year="latest") -> tuple[pd.DataFrame, i
         key = _industry_key(a)
         if cur and key:
             blocks[cur][key] = [_num(x) for x in r[1:12]]
+    return {y: pd.DataFrame(b, index=["all"] + OCCUPATIONS).T.reindex(list(INDUSTRIES)).fillna(0.0) for y, b in blocks.items()}
+
+
+def read_occupations(path: pathlib.Path, year="latest") -> tuple[pd.DataFrame, int]:
+    """Employed persons (thousands) by industry key and major occupation group in one year of the cross-tabulation."""
+    blocks = occupation_blocks(path)
     want = max(blocks) if year in (None, "latest") else int(year)
-    df = pd.DataFrame(blocks[want], index=["all"] + OCCUPATIONS).T
-    return df.reindex(list(INDUSTRIES)).fillna(0.0), want
+    if want not in blocks:
+        raise SystemExit(f"{path.name} has no block for {want} (years: {sorted(blocks)})")
+    return blocks[want], want
+
+
+# start of the PSA label of each major occupation group, in lower case
+OCCUPATION_LABELS = {"managers": "managers", "professionals": "professionals", "technicians": "technicians",
+                     "clerical": "clerical", "service_sales": "service and sales", "skilled_agricultural": "skilled agricultural",
+                     "craft": "craft", "operators": "plant and machine", "elementary": "elementary",
+                     "armed_forces": "armed forces"}
+
+
+def read_occupation_totals(path: pathlib.Path, year="latest") -> tuple[pd.Series, int]:
+    """National employed persons (thousands) by major occupation group, from the PHILIPPINES block of the region x
+    occupation table of the PSA Statistical Yearbook (PSY 2025 Table 11.9, 2017-2023)."""
+    rows = _rows(path)
+    col, want, out, total, inside = None, None, {}, None, False
+    for r in rows:
+        a = r[0]
+        if a is None:
+            continue
+        s = re.sub(r"\s+", " ", str(a)).strip().lower()
+        if s.startswith("region and major occupation"):
+            years = [int(float(str(x))) for x in r[1:] if x is not None and re.fullmatch(r"\d{4}(\.0)?", str(x).strip())]
+            want = max(years) if year in (None, "latest") else int(year)
+            if want not in years:
+                raise SystemExit(f"{path.name} has no column for {want} (years: {years})")
+            col = 1 + years.index(want)
+            continue
+        if col is None:
+            continue
+        if s == "philippines":
+            inside, total = True, _num(r[col])
+            continue
+        if inside:
+            key = next((k for k, lab in OCCUPATION_LABELS.items() if s.startswith(lab)), None)
+            if key:
+                out[key] = _num(r[col])
+            elif not s.startswith("others"):
+                break                                  # the first region: the national block is over
+    missing = [k for k in OCCUPATIONS if k not in out]
+    if total is None or missing:
+        raise SystemExit(f"{path.name}: national occupation totals not found (missing: {missing})")
+    tot = pd.Series(out)[OCCUPATIONS]
+    if abs(tot.sum() - total) / total > 0.01:
+        raise SystemExit(f"{path.name}: the occupations sum to {tot.sum():,.0f} thousand, the national row is {total:,.0f}")
+    return tot, want
+
+
+def rake(seed: pd.DataFrame, rows: pd.Series, cols: pd.Series, tol: float = 1e-9, max_iter: int = 10_000) -> pd.DataFrame:
+    """Iterative proportional fitting (raking): the table with row totals `rows` and column totals `cols` that is
+    closest to `seed` in the Kullback-Leibler sense; zero cells of the seed stay zero. The column totals are first
+    scaled to the sum of the row totals (the two published tables differ by rounding)."""
+    X = seed.to_numpy(float).copy()
+    r = rows.reindex(seed.index).fillna(0.0).to_numpy(float)
+    c = cols.reindex(seed.columns).to_numpy(float)
+    c = c * r.sum() / c.sum()
+    if ((r > 0) & (X.sum(1) == 0)).any() or ((c > 0) & (X.sum(0) == 0)).any():
+        raise ValueError("a positive total has no employment in the seed table")
+    for _ in range(max_iter):
+        rs = X.sum(1)
+        X *= np.divide(r, rs, out=np.zeros_like(r), where=rs > 0)[:, None]
+        cs = X.sum(0)
+        X *= np.divide(c, cs, out=np.zeros_like(c), where=cs > 0)[None, :]
+        if np.abs(X.sum(1) - r).max() <= tol * r.sum():
+            break
+    else:
+        raise RuntimeError("raking did not converge")
+    return pd.DataFrame(X, index=seed.index, columns=seed.columns)
+
+
+def occupations_for_year(cross_path: pathlib.Path, year, emp_path: pathlib.Path | None = None,
+                         totals_path: pathlib.Path | None = None) -> tuple[pd.DataFrame, int, str]:
+    """Employment by industry key and occupation in `year`, with the column "all" (thousands), and a description.
+
+    A year of the cross-tabulation is used as published. A later year is estimated: the latest cross-tabulation
+    raked (IPF) to that year's national employment by industry (the regions of the region x industry table,
+    emp_path) and by occupation (the national block of the region x occupation table, totals_path). Raking keeps
+    the industries' occupation mix as close to the cross-tabulation as the new totals allow."""
+    blocks = occupation_blocks(cross_path)
+    want = max(blocks) if year in (None, "latest") else int(year)
+    if want in blocks:
+        return blocks[want], want, f"PSA Table 11.8 ({want})"
+    base = max(y for y in blocks if y < want) if any(y < want for y in blocks) else None
+    if base is None or emp_path is None or totals_path is None:
+        raise SystemExit(f"{cross_path.name} has no block for {want} (years: {sorted(blocks)}), and the tables to rake "
+                         "a later year (region x industry, region x occupation) were not given")
+    E, _ = read_regional_employment(emp_path, want)
+    ind = E.sum(axis=0)                                            # national employment by industry key
+    occ, _ = read_occupation_totals(totals_path, want)
+    X = rake(blocks[base][OCCUPATIONS], ind, occ)
+    X.insert(0, "all", X.sum(axis=1))
+    return X, want, f"PSA Table 11.8 ({base}) raked to the {want} industry and occupation totals"
 
 
 def read_services_table(path: pathlib.Path) -> pd.DataFrame:

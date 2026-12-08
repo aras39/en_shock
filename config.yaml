@@ -162,10 +162,16 @@ wbgt:                    # labour (step 6)
   allow_partial_months: false
 
 labour:
-  regional_employment_table: 2022_T11_9.xlsx   # PSA Statistical Yearbook Table 11.9: region x industry
-  occupation_table: 2022_T11_8.xlsx            # Table 11.8: industry x occupation (basis of the outdoor shares)
-  employment_year: latest                      # column of Table 11.9 (latest = 2021)
-  services_table: services_assumptions.csv     # Table 2a: outdoor share, air-conditioned share, intensity
+  # PSA Statistical Yearbook (PSY) tables; PSY 2025 numbers them differently from PSY 2022
+  regional_employment_table: 2025_T11_8.xlsx   # PSY 2025 Table 11.8: region x industry, 2019-2023 (sector and regional weights)
+  employment_year: latest                      # column of the regional table (latest = 2023)
+  occupation_table: 2022_T11_8.xlsx            # PSY 2022 Table 11.8: industry x occupation, 2017-2021 (the latest cross-tabulation)
+  occupation_totals_table: 2025_T11_9.xlsx     # PSY 2025 Table 11.9: region x occupation, 2017-2023 (national occupation totals)
+  occupation_year: 2023                        # Table 2a's occupation mix: the 2021 cross-tabulation raked to the 2023 industry and
+                                               # occupation totals (scripts/helpers/draft_services_table.py); 2017-2021 as published
+  services_table: services_assumptions.csv     # Table 2a for occupation_year: outdoor share, air-conditioned share, intensity
+  data_sensitivity:                            # extra cases of step 8: other data years, central assumptions otherwise
+    data_2021: {employment_year: 2021, services_table: services_assumptions_2021.csv}   # 2021 weights and occupation mix
   quantiles: [0.05, 0.5, 0.9, 0.95]            # of the shock across draws (the mean is always reported)
 
 sections:

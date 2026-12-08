@@ -1,9 +1,17 @@
-year,item,value,unit
-2021,employment_agriculture,10656.4,thousand persons
-2021,employment_construction,4319.16,thousand persons
-2021,employment_electricity,75.8442,thousand persons
-2021,employment_industry,3697.46,thousand persons
-2021,employment_services,25240.7,thousand persons
-2021,omega_construction,0.129871,share of the other sector
-2021,omega_industry,0.111177,share of the other sector
-2021,omega_services,0.758951,share of the other sector
+case,year,item,value,unit
+central,2023,employment_agriculture,11154.5,thousand persons
+central,2023,employment_construction,4548.81,thousand persons
+central,2023,employment_electricity,94.464,thousand persons
+central,2023,employment_industry,3796.63,thousand persons
+central,2023,employment_services,28585.2,thousand persons
+central,2023,omega_construction,0.123172,share of the other sector
+central,2023,omega_industry,0.102804,share of the other sector
+central,2023,omega_services,0.774024,share of the other sector
+data_2021,2021,employment_agriculture,10656.4,thousand persons
+data_2021,2021,employment_construction,4319.16,thousand persons
+data_2021,2021,employment_electricity,75.845,thousand persons
+data_2021,2021,employment_industry,3697.46,thousand persons
+data_2021,2021,employment_services,25240.7,thousand persons
+data_2021,2021,omega_construction,0.129871,share of the other sector
+data_2021,2021,omega_industry,0.111177,share of the other sector
+data_2021,2021,omega_services,0.758952,share of the other sector

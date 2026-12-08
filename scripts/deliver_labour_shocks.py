@@ -8,13 +8,17 @@ scripts/helpers/analysis/labour_dmi_test.py):
   past episodes  outputs/shared/scenarios/<name>/roni/labour/
 each with shocks_quarterly.csv (central estimate: shock_mean, case central), shocks_quarterly_boot.csv (the 90 % range
 of the paired weather + parameter draws) and shocks_by_draw_quarterly_boot.csv (the same draws one by one).
+For the C3S forecast, the range and the stress path come instead from outputs/labour/shocks_by_draw_quarterly_members.csv.gz
+(scripts/helpers/labour_members.py; Alper, 8 Dec 2026): every C3S member's path with every paired draw, 100 x 73 draws,
+so that they include the spread of the forecast. The central estimate stays the mean of the median path's weather draws.
 
 Sectors: the three of DEFINE-PH: agriculture, electricity and other (construction, industry and services).
 
-Bounds (labour note, Sections 9 and 9.1; Alper, 1 and 2 Dec 2026): S, the full productivity loss, is the upper bound
-on the extra labour cost and zero the lower bound (S_lower); SOAS run both. For agriculture the lower bound also means
-that the heat effect on farm work is already in the production shock, and the upper bound adds the cost of working
-longer or hiring help.
+Bounds (labour note, Sections 9 and 9.1; Alper, 1, 2 and 8 Dec 2026): S, the full productivity loss, is the upper
+bound on the extra labour cost. The lower bound (S_lower) is zero for agriculture, where the heat effect on farm work
+may already be in the production shock (the upper bound adds the cost of working longer or hiring help), and S_p05,
+the lower end of the 90 % range, for electricity and other, where the heat effect on workers enters DEFINE-PH only
+through this shock. SOAS run both bounds.
 
 Stress path (Alper, 4 Dec 2026): for each sector and path, the mean quarterly path of the draws whose total loss over
 the delivered quarters lies between the 92.5th and 97.5th percentiles of the totals (src/stage1/labour.py,
@@ -28,6 +32,7 @@ from __future__ import annotations
 
 import pathlib
 import sys
+import textwrap
 
 import numpy as np
 import pandas as pd
@@ -50,6 +55,7 @@ SECTORS = ["agriculture", "electricity", "other"]
 STATUS = "Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)"
 STRESS = (92.5, 97.5)
 TOL = 1e-6                      # a shock outside the delivered quarters must be zero
+MEMBERS = "shocks_by_draw_quarterly_members.csv.gz"   # the C3S members x paired draws (scripts/helpers/labour_members.py)
 
 
 def folder(cfg, sub):
@@ -63,25 +69,48 @@ def one_path(cfg, name, sub, first, n, n_in):
     qb = pd.read_csv(d / "shocks_quarterly_boot.csv")
     bd = pd.read_csv(d / "shocks_by_draw_quarterly_boot.csv")
     qs, qb = qs[qs["case"] == "central"], qb[qb["case"] == "central"]
+    mp = d / MEMBERS if sub is None else None
+    members = mp is not None and mp.exists()
+    if members:                                    # the C3S forecast: members x paired draws
+        bm = pd.read_csv(mp)
+        bm["draw"] = bm["member"] + " | " + bm["draw"].astype(str)
+        draws = bm
+    else:
+        draws = bd
     outside = qs[~qs["quarter"].isin(grid) & qs["sector"].isin(SECTORS)]["shock_mean"].abs().max()
     if outside > TOL:
         raise SystemExit(f"{name}: a shock of {outside:.2e} lies outside the delivered quarters {grid[0]}-{grid[-1]}")
     rows, tots = [], []
     for s in SECTORS:
         c = qs[qs["sector"] == s].set_index("quarter").reindex(grid)
-        b = qb[qb["sector"] == s].set_index("quarter").reindex(grid)
-        path, keep, total = L.stress_path(bd[bd["sector"] == s], grid, *STRESS)
-        blocks = bd[(bd["sector"] == s) & bd["draw"].isin(keep)].groupby("draw")["block_year"].first()
+        ds = draws[draws["sector"] == s]
+        if members:                                # quarterly 5th and 95th percentiles of the member draws
+            Sq = ds.pivot_table(index="draw", columns="quarter", values="shock").reindex(columns=grid).fillna(0.0)
+            b = pd.DataFrame({"shock_q05": np.percentile(Sq, 5, axis=0), "shock_q95": np.percentile(Sq, 95, axis=0)},
+                             index=grid)
+        else:
+            b = qb[qb["sector"] == s].set_index("quarter").reindex(grid)
+        path, keep, total = L.stress_path(ds, grid, *STRESS)
+        kept = ds[ds["draw"].isin(keep)].groupby("draw")[["block_year"] + (["member"] if members else [])].first()
+        years = sorted(set(kept["block_year"].astype(int)))
+        detail = " ".join(map(str, years)) if len(years) <= 12 else f"{len(years)} block years"
+        if members:
+            detail += f"; {kept['member'].nunique()} members"
+        lower = (lambda q: 0.0) if s == "agriculture" else (lambda q: b.loc[q, "shock_q05"])
         for k, q in enumerate(grid):
             rows.append(dict(sector=s, path=name, scenario_q=q, q=int(q[-1]), step=k, in_path=k < n_in,
                              S=c.loc[q, "shock_mean"], S_p05=b.loc[q, "shock_q05"], S_p95=b.loc[q, "shock_q95"],
-                             S_stress=path[q], S_lower=0.0, status=STATUS))
+                             S_stress=path[q], S_lower=lower(q), status=STATUS))
+        p05 = 100 * np.percentile(total, 5) / 4
         tots.append(dict(sector=s, path=name,
                          total_loss_pct_of_annual=100 * c["shock_mean"].fillna(0).sum() / 4,
-                         p05=100 * np.percentile(total, 5) / 4, p95=100 * np.percentile(total, 95) / 4,
-                         stress_total_pct_of_annual=100 * path.sum() / 4, lower_bound=0.0,
-                         stress_draws=len(keep), stress_block_years=" ".join(str(int(y)) for y in sorted(blocks)),
-                         n_draws=int(bd["draw"].nunique()), status=STATUS))
+                         p05=p05, p95=100 * np.percentile(total, 95) / 4,
+                         stress_total_pct_of_annual=100 * path.sum() / 4,
+                         lower_bound=0.0 if s == "agriculture" else p05,
+                         stress_draws=len(keep), stress_block_years=detail,
+                         n_draws=int(ds["draw"].nunique()),
+                         draws="C3S members x weather + parameter" if members else "weather + parameter",
+                         status=STATUS))
     return rows, tots
 
 
@@ -93,8 +122,27 @@ def readme(cfg, D, T) -> str:
     f = T[T["path"] == "C3S forecast (Nov 2026)"].set_index("sector")
     e97 = T[T["path"] == "1997-98"].set_index("sector")
     q3 = D[(D["path"] == "C3S forecast (Nov 2026)") & (D["scenario_q"] == "2026Q3")].set_index("sector")
-    nd = int(T["n_draws"].iloc[0])
-    ns = int(T["stress_draws"].median())
+    fc = T["path"] == "C3S forecast (Nov 2026)"
+    nd = int(T.loc[~fc, "n_draws"].iloc[0])
+    ns = int(T.loc[~fc, "stress_draws"].median())
+    ndm = int(T.loc[fc, "n_draws"].iloc[0])
+    nsm = int(T.loc[fc, "stress_draws"].median())
+    nmem = ndm // nd
+    ew = C.out(cfg, "analysis", "wbgt_episodes", "peak_mam.csv")
+    valid = ""
+    if ew.exists():
+        e = pd.read_csv(ew)
+        e = e[e["var"] == "WBGTSUN_P50"]
+        qs_ = pd.read_csv(ew.parent / "quarters_strong.csv")
+        qs_ = qs_[qs_["var"] == "WBGTSUN_P50"]
+        valid = (f" With each of the {len(e)} El Niño episodes since 1950 left out of the fit in turn, the outdoor median "
+                 f"WBGT of March–May after the onset is predicted with a mean absolute error of "
+                 f"{e['err_agri_employment'].abs().mean():.2f} °C, about the spread of the observed anomalies "
+                 f"({e['obs_agri_employment'].std():.2f} °C): the model captures the average El Niño effect, not the "
+                 f"WBGT of a particular episode. Over the quarters of 1997–98, 2015–16 and 2023–24 it predicts "
+                 f"{qs_['pred_agri_employment'].mean():.2f} °C against {qs_['obs_agri_employment'].mean():.2f} °C "
+                 f"observed, so it underpredicts the warming of the strong episodes "
+                 f"(`outputs/shared/analysis/wbgt_episodes/`, `scripts/helpers/analysis/wbgt_episodes.py`).")
     oc = C.out(cfg, "analysis", "onset_check", "composite.csv")
     onset = ""
     if oc.exists():
@@ -106,6 +154,32 @@ def readme(cfg, D, T) -> str:
                  f"and the model gives {abs(o['effect_agri_employment']):.2f} °C, so the gain is supported on average, "
                  f"but the three most recent onsets (1997, 2015, 2023) cooled less than the model "
                  f"(scripts/helpers/analysis/onset_check.py).")
+    jc = C.out(cfg, "analysis", "jas2026", "shock_2026q3.csv")
+    if jc.exists():
+        j = pd.read_csv(jc).set_index("sector")
+        onset += (f" July–September 2026 is now observed and was warmer than the model's neutral year: the observed "
+                  f"hours give a loss in 2026Q3 (agriculture {pct(j.loc['agriculture', 'realised'])}, other "
+                  f"{pct(j.loc['other', 'realised'])}) where the forecast path gives a gain; for agriculture the "
+                  f"difference is larger than the model's error in all but one year since 1951 "
+                  f"(`scripts/helpers/analysis/jas2026_check.py`).")
+
+    es = pd.read_csv(C.out(cfg, "labour", "employment_shares.csv"))
+    emp_year = int(es.loc[es["case"] == "central", "year"].iloc[0])
+    name, _, first, n, _ = next(p for p in PATHS if p[1] is None)
+    grid = [str(p) for p in pd.period_range(pd.Period(first, "Q"), periods=n, freq="Q")]
+    fq = pd.read_csv(folder(cfg, None) / "shocks_quarterly.csv")
+    fq = fq[fq["quarter"].isin(grid)]
+
+    def case_total(case, s):
+        return 100 * fq.loc[(fq["case"] == case) & (fq["sector"] == s), "shock_mean"].sum() / 4
+
+    data21 = ""
+    if (fq["case"] == "data_2021").any():
+        data21 = ("**Employment year.** With the 2021 employment weights and occupation mix in place of "
+                  f"{emp_year} (case `data_2021` in `outputs/labour/shocks_quarterly.csv`), the forecast totals are "
+                  + "; ".join(f"{s} {case_total('data_2021', s):.2f}% (central {case_total('central', s):.2f}%)"
+                              for s in SECTORS) + ".")
+        data21 = "\n- " + textwrap.fill(data21, 115, subsequent_indent="  ")
 
     def tot(s, row):
         return (f"{row.loc[s, 'total_loss_pct_of_annual']:.2f}% ({row.loc[s, 'p05']:.2f} to {row.loc[s, 'p95']:.2f}), "
@@ -121,35 +195,43 @@ today's climate. Same paths and quarters as the agricultural delivery (`food_sho
 ## Files
 - `labour_shocks_define_ph.csv`: one row per sector, path and quarter.
   - `S`: the share of labour productivity lost in the quarter, 1 − capacity(El Niño) / capacity(neutral)
-    (positive = loss, negative = gain). DEFINE-PH applies it as λ = λ_N (1 − S) (equations of November 2026,
-    Eqs. 39 and 40), in its own quarter only, so no adjustment for persistence (Eq. 13a) is needed.
+    (positive = loss, negative = gain). DEFINE-PH applies it as λ = λ_N (1 − S) (Eqs. D101, D162 and D218 of
+    the methodology v5, Table 1), in its own quarter only, so no adjustment for persistence (Eq. 13a) is needed.
   - `S_p05`, `S_p95`: 90% range of the {nd} paired draws: each draw has the weather of one historical year and
     its own refit of the WBGT models on a bootstrap resample of the years (the draws of the electricity channel).
+    For the C3S forecast, each of these draws is run with each of the {nmem} C3S members' paths ({ndm} draws), so
+    that the range includes the spread of the forecast.
   - `S_stress`: the stress path (below).
-  - `S_lower`: the lower bound, zero (below).
+  - `S_lower`: the lower bound: zero for agriculture, `S_p05` for electricity and other (below).
   - `step`: quarters since the start of the path; `in_path`: quarter inside the El Niño path.
 - `labour_shocks_episode_totals.csv`: total loss over the delivered quarters, % of one year's labour
-  productivity (Σ S / 4), with the 90% range of the draws, the stress path's total and the historical years of the
+  productivity (Σ S / 4), with the 90% range of the draws, the stress path's total, the lower bound's total, the
+  draws used (`draws`, `n_draws`) and the historical years (and, for the forecast, the number of members) of the
   draws that make up the stress path.
 
 ## Sectors
 The three sectors of DEFINE-PH: `agriculture` (outdoor, heavy work), `electricity` (indoor, moderate) and `other`
 (construction, outdoor heavy; industry, indoor moderate; services by group with the outdoor and air-conditioned
-shares of Table 2a), combined with national employment shares (PSA Table 11.9, 2021).
+shares of Table 2a), combined with national employment shares. Employment is for {emp_year}: regional employment by
+industry from the PSA Statistical Yearbook 2025, Table 11.8; the occupation mix behind Table 2a is the 2021
+industry × occupation table (PSA Statistical Yearbook 2022, Table 11.8, the latest published) raked to the {emp_year}
+employment by industry and by occupation (Yearbook 2025, Tables 11.8 and 11.9).
 
 ## Upper and lower bounds
 `S` is the full productivity loss. It is the upper bound on the extra labour cost: in DEFINE-PH heat raises the
-labour input, and so the wage bill, of each sector (Eqs. 40 and 41). Zero (`S_lower`) is the lower bound. SOAS run
-the model with both (agreed 1 and 2 December 2026).
-- **Agriculture.** The lower bound assumes that the heat effect on farm work is already in the agricultural
-  production shock, so that passing it again would count it twice; the upper bound adds the cost of working
-  longer hours or hiring help to keep production up, which the production shock does not include.
-- **Electricity and other sectors.** Zero is the case where the hours lost to heat are not paid for, the full
-  shock the case where they all are.
+labour input, and so the wage bill, of each sector (Eqs. D101, D162 and D218). The Hothaps functions do not allow
+for adaptation, such as moving work to cooler hours or taking longer breaks, which is one reason the full shock is
+an upper end. SOAS run the model with both bounds (agreed 1, 2 and 8 December 2026).
+- **Agriculture.** The lower bound (`S_lower`) is zero: it assumes that the heat effect on farm work is already in
+  the agricultural production shock, so that passing it again would count it twice; the upper bound adds the cost
+  of working longer hours or hiring help to keep production up, which the production shock does not include.
+- **Electricity and other.** The heat effect on workers enters DEFINE-PH only through this shock, so a zero lower
+  bound would leave it out altogether. The lower bound (`S_lower`) is the lower end of the 90% range, `S_p05`.
 
 ## Stress path
 For each sector and path, `S_stress` is the mean quarterly path of the draws whose total loss over the delivered
-quarters lies between the {STRESS[0]}th and {STRESS[1]}th percentiles of the totals ({ns} of the {nd} draws). It is
+quarters lies between the {STRESS[0]}th and {STRESS[1]}th percentiles of the totals ({ns} of the {nd} draws for the
+past episodes and the unit path, {nsm} of the {ndm} member draws for the C3S forecast). It is
 one consistent path: combining the upper ends of the quarterly ranges (`S_p95`) into one path would overstate the
 stress, since all quarters are unlikely to be at the upper end at the same time. The total is the signed sum, so
 gains offset losses.
@@ -170,11 +252,13 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
   other {pct(-q3.loc['other', 'S'])}): in July–September of an onset year the model cools WBGT while the RONI rises.{onset}
 - **Services assumptions.** The outdoor and air-conditioned shares of the services groups (Table 2a) are documented
   assumptions; `outputs/labour/shocks_quarterly.csv` has the sensitivity cases (outdoor shares, air conditioning,
-  area weights).
+  area weights).{data21}
 - **The forecast is above the record.** The forecast RONI peak is above anything in the data; the WBGT model is
-  linear in RONI and extrapolates. The shocks use the median C3S path only.
-- **The stress path rests on few draws** ({ns} of {nd}); it is a guide to the shape of a stress path, not a
-  precise percentile.
+  linear in RONI and extrapolates. `S` is the mean of the weather draws on the median C3S path; the range and the
+  stress path of the forecast include the spread of the {nmem} members.
+- **Episodes.** The model is fitted on all El Niño episodes and gives their average effect.{valid}
+- **The stress path of the past episodes rests on few draws** ({ns} of {nd}); it is a guide to the shape of a
+  stress path, not a precise percentile. The forecast's rests on {nsm}.
 """
 
 
