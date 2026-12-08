@@ -39,8 +39,8 @@ US$/bbl), `coal_aus_usd_mt` (coal, Australian, US$/metric ton). Nominal US dolla
 **Source:** World Bank Commodity Price Data (Pink Sheet), “CMO-Historical-Data-Monthly.xlsx”, sheet
 “Monthly Prices”; columns “Crude oil, average” and “Coal, Australian”. January 2013 – October 2026 from the
 release of 3 November 2026 (CMO-Historical-Data-Monthly_2026-11.xlsx, on the team drive); November 2026 added
-from the release of 2 December 2026 (CMO-Historical-Data-Monthly_2026-12.xlsx, downloaded 8 Dec 2026, to be
-filed on the team drive), which revises none of the earlier months.
+from the release of 2 December 2026 (CMO-Historical-Data-Monthly_2026-12.xlsx, downloaded 8 Dec 2026, kept
+locally and listed in `raw_manifest.csv`), which revises none of the earlier months.
 
 **Use:** fuel price controls F_m in the electricity price equation (methodology v5, Eq. 5), converted
 to pesos with the monthly PHP/USD rate (to be added). The same crude oil series is also used in the
@@ -59,7 +59,8 @@ provisional, see Source).
 **Source:** Bangko Sentral ng Pilipinas, “Daily, Monthly (Average and End-of-Period) and Annual Peso
 per US Dollar” (pesodollar.xlsx), sheet “monthly”, column “Average”, downloaded 19 Nov 2026 (January 2013 –
 October 2026). The original Excel is on the team drive as pesodollar_2026-11.xlsx. **November 2026 is
-provisional:** the file downloaded on 8 Dec 2026 (pesodollar_2026-12.xlsx, to be filed on the team drive) has
+provisional:** the file downloaded on 8 Dec 2026 (pesodollar_2026-12.xlsx, kept locally and listed in
+`raw_manifest.csv`) has
 no November value in the “monthly” sheet yet, so it is the mean of the 13 daily rates of 1–19 November in the
 “daily” sheet (the same calculation reproduces BSP's monthly averages for August, September and October 2026
 to 4 decimals). Replace it with BSP's monthly average once published.
@@ -128,3 +129,20 @@ with a 9,000 trigger; the resolutions show it was 72 hours and 8,186 (Res. No. 8
 **Use:** censoring of the daily price in the electricity price equation (methodology v5, Eq. 5): prices at
 the offer cap, and intervals under the SPC, are treated as censored. For the 2026 public IEMOP months the
 SPC is 7,423 PHP/MWh with a 12,413 trigger over 72 hours.
+
+## `raw_manifest.csv`
+
+**Content:** one row per raw electricity download kept outside the repo (in `~/data_tmp/`): IEMOP final prices
+(`finallwap`), regional summaries (`RTDREG`) and hourly files (`AP`); hourly ERA5 2 m temperature from August 2026;
+the World Bank Pink Sheet and BSP peso-dollar Excel files of December 2026.
+
+**Columns:** `path` (relative to `~/data_tmp`), `dataset`, `source` (URL or how it was obtained), `downloaded`
+(date), `bytes`, `sha256` (checksum of the file).
+
+**Why:** the raw files are too large for the repo (about 280 MB), and IEMOP and the World Bank revise recent
+values, so downloading again later may not give the same files. The checksums show whether a local copy is
+exactly the one used for the results.
+
+**Use:** `python scripts/build_raw_manifest.py --check` checks a copy in `~/data_tmp` (or `--root DIR`) against
+the manifest; `python scripts/build_raw_manifest.py` rebuilds it after new downloads. The BSP history, when it
+arrives, is confidential: it will not be listed here.
