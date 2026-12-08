@@ -41,6 +41,7 @@ def step(name: str):
     f = ROOT / "scripts" / "helpers" / name
     spec = importlib.util.spec_from_file_location(f"_step_{f.stem}", f)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod   # registered, so that multiprocessing can pickle its functions
     spec.loader.exec_module(mod)
     return mod.main
 

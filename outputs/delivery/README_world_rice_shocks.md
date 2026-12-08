@@ -76,8 +76,8 @@ median of the C3S members (Stage 1's path, `outputs/shared/path.csv`).
 
 ## Caveats
 - **The RONI effect is not robust, either way.** With the estimated coefficient the C3S forecast would give
-  -7.4% in 2027Q1 (-19.4 to
-  0.9); this is a sensitivity only (`S_roni_est` in
+  -7.3% in 2027Q2 (-19.6 to
+  2.7); this is a sensitivity only (`S_roni_est` in
   `outputs/prices/world_rice/shocks.csv`). The checks that move the timing to longer lags give positive effects, two
   of them significant at 10%, and in 1997–98 and 2015–16 the price rose while the model predicts a fall, so a small
   positive effect cannot be ruled out.

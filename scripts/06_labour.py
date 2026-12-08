@@ -53,6 +53,7 @@ STAGES = ("hourly", "tables", "fit", "shocks", "members")
 def script(name: str):
     spec = importlib.util.spec_from_file_location(f"_labour_{name.removesuffix('.py')}", HELPERS / name)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod   # registered, so that multiprocessing can pickle its functions
     spec.loader.exec_module(mod)
     return mod.main
 

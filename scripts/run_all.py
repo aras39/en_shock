@@ -136,6 +136,7 @@ def plan(a) -> list[tuple[int, pathlib.Path, list[str]]]:
 def run(f: pathlib.Path, args: list[str]):
     spec = importlib.util.spec_from_file_location(f"_run_{f.stem}", f)
     mod = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = mod   # registered, so that multiprocessing can pickle its functions
     spec.loader.exec_module(mod)
     return mod.main(args)
 

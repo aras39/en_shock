@@ -16,14 +16,14 @@ Shock by path and quarter, % (S central; S_ban export ban scenario; S_roni_est w
                              path scenario_q  step  in_path  roni_path  ban_quarter   S  S_p05  S_p95  S_ban  S_ban_p05  S_ban_p95  S_roni_est  S_roni_est_p05  S_roni_est_p95  S_roni_est_ban  S_roni_est_ban_p05  S_roni_est_ban_p95
  C3S forecast (Jan 2026-Jun 2028)     2026Q1     0     True  -0.760000        False 0.0    0.0    0.0    0.0        0.0        0.0         2.8            -5.2             8.0             2.8                -5.2                 8.0
  C3S forecast (Jan 2026-Jun 2028)     2026Q2     1     True   0.486667        False 0.0    0.0    0.0    0.0        0.0        0.0         2.5            -5.8             7.3             2.5                -5.8                 7.3
- C3S forecast (Jan 2026-Jun 2028)     2026Q3     2     True   1.656667         True 0.0    0.0    0.0   21.9        2.6       39.9        -0.6            -5.0             2.3            21.2                -0.5                38.8
- C3S forecast (Jan 2026-Jun 2028)     2026Q4     3     True   2.807730         True 0.0    0.0    0.0   21.9        2.6       39.9        -4.1           -11.0             0.6            16.9                -4.8                33.8
- C3S forecast (Jan 2026-Jun 2028)     2027Q1     4     True   2.468707         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.4           -19.4             0.9            12.9               -11.7                32.0
- C3S forecast (Jan 2026-Jun 2028)     2027Q2     5     True   1.072020         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.4           -19.9             2.7            12.9               -12.2                33.0
- C3S forecast (Jan 2026-Jun 2028)     2027Q3     6     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -4.2           -12.5             6.7            -4.2               -12.5                 6.7
- C3S forecast (Jan 2026-Jun 2028)     2027Q4     7     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.8            -5.1            12.5            -0.8                -5.1                12.5
- C3S forecast (Jan 2026-Jun 2028)     2028Q1     8     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -4.2            17.2            -0.1                -4.2                17.2
- C3S forecast (Jan 2026-Jun 2028)     2028Q2     9     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.8            18.7            -0.0                -1.8                18.7
+ C3S forecast (Jan 2026-Jun 2028)     2026Q3     2     True   1.670000         True 0.0    0.0    0.0   21.9        2.6       39.9        -0.6            -5.0             2.3            21.2                -0.5                38.8
+ C3S forecast (Jan 2026-Jun 2028)     2026Q4     3     True   2.616160         True 0.0    0.0    0.0   21.9        2.6       39.9        -4.1           -11.0             0.6            16.9                -4.9                33.8
+ C3S forecast (Jan 2026-Jun 2028)     2027Q1     4     True   2.468707         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.0           -18.5             0.9            13.4               -10.8                32.0
+ C3S forecast (Jan 2026-Jun 2028)     2027Q2     5     True   1.072020         True 0.0    0.0    0.0   21.9        2.6       39.9        -7.3           -19.6             2.7            13.0               -12.0                32.9
+ C3S forecast (Jan 2026-Jun 2028)     2027Q3     6     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -4.2           -12.4             6.5            -4.2               -12.4                 6.5
+ C3S forecast (Jan 2026-Jun 2028)     2027Q4     7     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.8            -5.0            12.2            -0.8                -5.0                12.2
+ C3S forecast (Jan 2026-Jun 2028)     2028Q1     8     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.1            -4.1            16.7            -0.1                -4.1                16.7
+ C3S forecast (Jan 2026-Jun 2028)     2028Q2     9     True   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -1.8            17.7            -0.0                -1.8                17.7
  C3S forecast (Jan 2026-Jun 2028)     2028Q3    10    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.4            12.6            -0.0                -0.4                12.6
  C3S forecast (Jan 2026-Jun 2028)     2028Q4    11    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0        -0.0            -0.1             4.5            -0.0                -0.1                 4.5
  C3S forecast (Jan 2026-Jun 2028)     2029Q1    12    False   0.000000        False 0.0    0.0    0.0    0.0        0.0        0.0         0.0             0.0             0.0             0.0                 0.0                 0.0
@@ -72,7 +72,7 @@ unit RONI +1 (4 quarters from Q3)     2003Q4     9    False   0.000000        Fa
 
 Sensitivity: largest shock with the estimated B^R (in either direction), %
                              path quarter  S_roni_est_pct   p05  p95
- C3S forecast (Jan 2026-Jun 2028)  2027Q1            -7.4 -19.4  0.9
+ C3S forecast (Jan 2026-Jun 2028)  2027Q2            -7.3 -19.6  2.7
                           1997-98  1998Q1            -6.3 -17.0  1.5
                           2015-16  2016Q1            -6.0 -16.1  1.5
                           2023-24  2024Q1            -3.8 -10.3  0.4

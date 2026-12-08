@@ -57,8 +57,8 @@ the 2025–26 La Niña left out of the path and of the lags, as in the agricultu
 for the quarters after the El Niño, through the six-month lag of the WBGT model.
 
 ## Results in brief
-- C3S forecast: agriculture 3.58% (2.44 to 5.35), stress path 5.41%; electricity 0.30% (0.14 to 0.55), stress path 0.56%; other
-  0.89% (0.57 to 1.45), stress path 1.47% (total over 2026Q2–2028Q2, % of a year, with 2026Q2 and 2026Q3 set to zero).
+- C3S forecast: agriculture 3.47% (2.41 to 5.18), stress path 5.23%; electricity 0.29% (0.14 to 0.53), stress path 0.54%; other
+  0.87% (0.56 to 1.42), stress path 1.43% (total over 2026Q2–2028Q2, % of a year, with 2026Q2 and 2026Q3 set to zero).
 - 1997–98: agriculture 1.77% (0.84 to 2.72), stress path 2.72%; other 0.42% (0.17 to 0.72), stress path 0.73%.
 
 ## Caveats
@@ -68,15 +68,15 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
   the delivered forecast these quarters are therefore set to zero in every draw (`S`, the range and
   the stress path; Alper, 8 Dec 2026) until it is tested whether the onset response has changed in recent episodes;
   `outputs/labour/shocks_quarterly.csv` keeps the model's values. Without the gains the forecast totals are
-  agriculture 3.58% (model 2.53%),
-  electricity 0.30% (0.22%) and
-  other 0.89% (0.60%).
+  agriculture 3.47% (model 2.41%),
+  electricity 0.29% (0.21%) and
+  other 0.87% (0.57%).
 - **Services assumptions.** The outdoor and air-conditioned shares of the services groups (Table 2a) are documented
   assumptions; `outputs/labour/shocks_quarterly.csv` has the sensitivity cases (outdoor shares, air conditioning,
   area weights).
 - **Employment year.** With the 2021 employment weights and occupation mix in place of 2023 (case `data_2021` in
-  `outputs/labour/shocks_quarterly.csv`), the forecast totals are agriculture 2.53% (central 2.53%); electricity
-  0.20% (central 0.22%); other 0.59% (central 0.60%).
+  `outputs/labour/shocks_quarterly.csv`), the forecast totals are agriculture 2.41% (central 2.41%); electricity
+  0.19% (central 0.21%); other 0.57% (central 0.57%).
 - **The forecast is above the record.** The forecast RONI peak is above anything in the data; the WBGT model is
   linear in RONI and extrapolates. `S` is the mean of the weather draws on the median C3S path; the range and the
   stress path of the forecast include the spread of the 100 members.
