@@ -1,0 +1,5 @@
+check,ok,detail
+1 coverage,True,97 days (2026-08-21 to 2026-11-25) x 3 grids; intervals per grid-day used 287-288 (288 = full day); 3 price intervals without demand (left out of the weighting)
+2 daily price: hourly weighting = direct weighting,True,"max |difference| 1.1e-14 PHP/kWh; demand-weighted vs simple mean, median by grid: Luzon +2.5%, Visayas +5.7%, Mindanao +7.0%"
+"3 no missing CDD, reserve margin, fuel or caps",True,"none missing; capacity year used: 2026 -> 2025; reserve margin Luzon 0.510, Visayas 0.338, Mindanao 0.595"
+4 censoring evidence (not yet a rule),True,"grid-days with intervals at or above the offer cap: Luzon 16 days (88 intervals); Mindanao 88 days (3,411 intervals); Visayas 82 days (2,365 intervals); grid-days with intervals at the SPC (within 1 PHP/MWh): Luzon 0, Visayas 9, Mindanao 3; trigger proxy fires on 1 days: 2026-11-25"
