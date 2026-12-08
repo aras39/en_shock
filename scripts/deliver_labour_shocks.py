@@ -56,6 +56,12 @@ STATUS = "Hothaps capacity on hourly WBGT, RONI only (labour note in methodology
 STRESS = (92.5, 97.5)
 TOL = 1e-6                      # a shock outside the delivered quarters must be zero
 MEMBERS = "shocks_by_draw_quarterly_members.csv.gz"   # the C3S members x paired draws (scripts/helpers/labour_members.py)
+# Quarters set to zero in the delivery (Alper, 8 Dec 2026): the model's WBGT cooling in the months of the onset gives a gain
+# that the recent onsets (1997, 2015, 2023) and the observed July-September 2026 do not support
+# (scripts/helpers/analysis/onset_check.py, jas2026_check.py). Every draw is set to zero in these quarters, so the central
+# shock, the range and the stress path all leave them out; shocks_quarterly.csv keeps the model's values.
+ZERO = {"C3S forecast (Nov 2026)": ("2026Q2", "2026Q3")}
+ZERO_NOTE = "; set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)"
 
 
 def folder(cfg, sub):
@@ -83,13 +89,18 @@ def one_path(cfg, name, sub, first, n, n_in):
     rows, tots = [], []
     for s in SECTORS:
         c = qs[qs["sector"] == s].set_index("quarter").reindex(grid)
-        ds = draws[draws["sector"] == s]
+        z = [q for q in ZERO.get(name, ()) if q in grid]
+        model_total = 100 * c["shock_mean"].fillna(0).sum() / 4
+        c.loc[z, "shock_mean"] = 0.0
+        ds = draws[draws["sector"] == s].copy()
+        ds.loc[ds["quarter"].isin(z), "shock"] = 0.0
         if members:                                # quarterly 5th and 95th percentiles of the member draws
             Sq = ds.pivot_table(index="draw", columns="quarter", values="shock").reindex(columns=grid).fillna(0.0)
             b = pd.DataFrame({"shock_q05": np.percentile(Sq, 5, axis=0), "shock_q95": np.percentile(Sq, 95, axis=0)},
                              index=grid)
         else:
             b = qb[qb["sector"] == s].set_index("quarter").reindex(grid)
+            b.loc[z, ["shock_q05", "shock_q95"]] = 0.0
         path, keep, total = L.stress_path(ds, grid, *STRESS)
         kept = ds[ds["draw"].isin(keep)].groupby("draw")[["block_year"] + (["member"] if members else [])].first()
         years = sorted(set(kept["block_year"].astype(int)))
@@ -100,10 +111,11 @@ def one_path(cfg, name, sub, first, n, n_in):
         for k, q in enumerate(grid):
             rows.append(dict(sector=s, path=name, scenario_q=q, q=int(q[-1]), step=k, in_path=k < n_in,
                              S=c.loc[q, "shock_mean"], S_p05=b.loc[q, "shock_q05"], S_p95=b.loc[q, "shock_q95"],
-                             S_stress=path[q], S_lower=lower(q), status=STATUS))
+                             S_stress=path[q], S_lower=lower(q), status=STATUS + (ZERO_NOTE if q in z else "")))
         p05 = 100 * np.percentile(total, 5) / 4
         tots.append(dict(sector=s, path=name,
                          total_loss_pct_of_annual=100 * c["shock_mean"].fillna(0).sum() / 4,
+                         total_before_zeroing=model_total, zeroed_quarters=" ".join(z),
                          p05=p05, p95=100 * np.percentile(total, 95) / 4,
                          stress_total_pct_of_annual=100 * path.sum() / 4,
                          lower_bound=0.0 if s == "agriculture" else p05,
@@ -121,7 +133,12 @@ def pct(x):
 def readme(cfg, D, T) -> str:
     f = T[T["path"] == "C3S forecast (Nov 2026)"].set_index("sector")
     e97 = T[T["path"] == "1997-98"].set_index("sector")
-    q3 = D[(D["path"] == "C3S forecast (Nov 2026)") & (D["scenario_q"] == "2026Q3")].set_index("sector")
+    raw = pd.read_csv(folder(cfg, None) / "shocks_quarterly.csv")
+    raw = raw[raw["case"] == "central"].set_index(["sector", "quarter"])["shock_mean"]
+    zq = ZERO.get("C3S forecast (Nov 2026)", ())
+
+    def gains(s):
+        return " and ".join(f"{pct(-raw[(s, q)])} in {q}" for q in zq)
     fc = T["path"] == "C3S forecast (Nov 2026)"
     nd = int(T.loc[~fc, "n_draws"].iloc[0])
     ns = int(T.loc[~fc, "stress_draws"].median())
@@ -207,7 +224,8 @@ today's climate. Same paths and quarters as the agricultural delivery (`food_sho
 - `labour_shocks_episode_totals.csv`: total loss over the delivered quarters, % of one year's labour
   productivity (Σ S / 4), with the 90% range of the draws, the stress path's total, the lower bound's total, the
   draws used (`draws`, `n_draws`) and the historical years (and, for the forecast, the number of members) of the
-  draws that make up the stress path.
+  draws that make up the stress path; `total_before_zeroing` and `zeroed_quarters` give the model's total and the
+  quarters set to zero (below).
 
 ## Sectors
 The three sectors of DEFINE-PH: `agriculture` (outdoor, heavy work), `electricity` (indoor, moderate) and `other`
@@ -244,12 +262,18 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
 
 ## Results in brief
 - C3S forecast: agriculture {tot('agriculture', f)}; electricity {tot('electricity', f)}; other
-  {tot('other', f)} (total over 2026Q2–2028Q2, % of a year).
+  {tot('other', f)} (total over 2026Q2–2028Q2, % of a year, with {' and '.join(zq)} set to zero).
 - 1997–98: agriculture {tot('agriculture', e97)}; other {tot('other', e97)}.
 
 ## Caveats
-- **Gains in the onset quarter.** The forecast gives a gain in 2026Q3 (agriculture {pct(-q3.loc['agriculture', 'S'])},
-  other {pct(-q3.loc['other', 'S'])}): in July–September of an onset year the model cools WBGT while the RONI rises.{onset}
+- **Gains in the onset quarters, set to zero.** The model gives a gain in {' and '.join(zq)} (agriculture
+  {gains('agriculture')}; other {gains('other')}): in the months of an onset the model cools WBGT while the RONI
+  rises.{onset} In the delivered forecast these quarters are therefore set to zero in every draw (`S`, the range and
+  the stress path; Alper, 8 Dec 2026) until it is tested whether the onset response has changed in recent episodes;
+  `outputs/labour/shocks_quarterly.csv` keeps the model's values. Without the gains the forecast totals are
+  agriculture {f.loc['agriculture', 'total_loss_pct_of_annual']:.2f}% (model {f.loc['agriculture', 'total_before_zeroing']:.2f}%),
+  electricity {f.loc['electricity', 'total_loss_pct_of_annual']:.2f}% ({f.loc['electricity', 'total_before_zeroing']:.2f}%) and
+  other {f.loc['other', 'total_loss_pct_of_annual']:.2f}% ({f.loc['other', 'total_before_zeroing']:.2f}%).
 - **Services assumptions.** The outdoor and air-conditioned shares of the services groups (Table 2a) are documented
   assumptions; `outputs/labour/shocks_quarterly.csv` has the sensitivity cases (outdoor shares, air conditioning,
   area weights).{data21}
