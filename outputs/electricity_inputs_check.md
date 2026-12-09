@@ -73,7 +73,7 @@ A check, not a result. Script: `scripts/check_electricity_inputs.py`.
 | forecast | 8 RONI path = ours (c3s_path_2026-11.csv, zero before the onset 2026Q2) | yes | 36 common months (2025-07 to 2028-06), max |difference| 0 |
 | forecast | 8 simulated months = path months after the lead-in | yes | simulated 2026-01 to 2028-06 (30); path 2026-01 to 2028-06 (30) |
 | 2026 | 9 our CDD reproduces Van's observed days (Nov-Dec 2025, raw Azure files) | yes | 180 grid-days 2025-11-02 to 2025-12-31; max |error| CDD22 5e-05, CDD23 5e-05, CDD24 5e-05, CDD25 5e-05, CDD26 5e-05, TMEAN 7e-05, TMAX 7e-05, TMIN 7e-05; hourly grid temperature 0.0005 °C |
-| 2026 | 9 observed daily CDD Aug-Nov 2026 (our t2m, Van's weights) | yes | 2026-08-01 to 2026-11-30, 122 days x 3 grids, no gaps; written to data/processed/electricity_observed_daily_3grids_2026.csv |
+| 2026 | 9 observed daily CDD Aug-Dec 2026 (our t2m, Van's weights) | yes | 2026-08-01 to 2026-12-02, 124 days x 3 grids, no gaps; written to data/processed/electricity_observed_daily_3grids_2026.csv |
 
 ## 2026 against 1991-2020 (diagnostic)
 
@@ -93,3 +93,6 @@ Monthly mean of daily CDD24 and TMEAN, 2026 minus the 1991-2020 mean of the same
 | 11 | Luzon | 3.50 | +0.82 | +0.89 | 3 |
 | 11 | Mindanao | 3.15 | +0.90 | +1.05 | 1 |
 | 11 | Visayas | 4.00 | +1.03 | +1.06 | 2 |
+| 12 | Luzon | 2.86 | +0.88 | +1.15 | 2 |
+| 12 | Mindanao | 3.00 | +0.93 | +1.16 | 1 |
+| 12 | Visayas | 3.60 | +1.06 | +1.11 | 1 |
