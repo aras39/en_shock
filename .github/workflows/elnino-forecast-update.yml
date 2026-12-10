@@ -102,7 +102,45 @@ jobs:
             if [ "$partial" = "true" ] && [ "$n_have" -ge 8 ]; then echo "::warning::Only $n_have of $n_need systems"; 
             else echo "::error::Only $n_have of $n_need systems are available; try again later"; exit 1; fi
           fi
-          python scripts/helpers/make_path.py --forecast-start "$m"
+          set -o pipefail
+          python scripts/helpers/make_path.py --forecast-start "$m" 2>&1 | tee "$RUNNER_TEMP/make_path.log"
+
+      # make_path.py downloads the observed RONI from NOAA's Climate Prediction Center (CPC) and, if the
+      # download fails, carries on with the file in the repository. This step says in the pull request which
+      # observed month the path ends with, and warns when it is older than expected (two months before the
+      # forecast issue month: the RONI is a centred 3-month mean, so in December the latest is September-November).
+      - name: Check the observed RONI
+        if: steps.month.outputs.done == 'false'
+        continue-on-error: true
+        working-directory: van
+        env:
+          M: ${{ steps.month.outputs.issue }}
+        run: |
+          python - <<'EOF'
+          import os, pathlib
+          import pandas as pd
+          seasons = ["DJF", "JFM", "FMA", "MAM", "AMJ", "MJJ", "JJA", "JAS", "ASO", "SON", "OND", "NDJ"]
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          log = (tmp / "make_path.log").read_text(errors="replace") if (tmp / "make_path.log").exists() else ""
+          p = pd.read_csv("outputs/shared/path.csv", parse_dates=["date"])
+          obs = p[p.roni_source.astype(str).str.startswith("observed")]
+          last = obs.date.max()
+          val = float(obs.loc[obs.date == last, "roni"].iloc[0])
+          expected = pd.Timestamp(os.environ["M"] + "-01") - pd.DateOffset(months=2)
+          failed = "RONI: download failed" in log
+          src = ("NOAA CPC download failed in this run; the file in the repository was used"
+                 if failed else "NOAA CPC, checked in this run")
+          note = (f"\n\n**Last observed RONI:** {last:%B %Y} ({seasons[last.month - 1]} {last.year}), "
+                  f"{val:.2f}. Source: {src}.")
+          if last < expected:
+              note += (f"\n\n**Warning:** the latest observed month should be {expected:%B %Y}. "
+                       "Check the observed RONI before using these shocks.")
+              print(f"::warning::Last observed RONI is {last:%Y-%m}, expected {expected:%Y-%m}")
+          if failed:
+              print("::warning::The RONI download from NOAA CPC failed; the file in the repository was used")
+          (tmp / "roni_note.md").write_text(note)
+          print(note)
+          EOF
 
       - name: Recompute the shocks and the workbook
         if: steps.month.outputs.done == 'false'
@@ -123,5 +161,7 @@ jobs:
           git add data/processed/forecast/c3s_path_$m.csv data/processed/forecast/history.csv "outputs/forecast/$m"
           git commit -m "C3S forecast of $m: El Nino agricultural shocks and workbook"
           git push origin "forecast/$m"
+          cat "outputs/forecast/$m/summary.md" > "$RUNNER_TEMP/pr_body.md"
+          if [ -f "$RUNNER_TEMP/roni_note.md" ]; then cat "$RUNNER_TEMP/roni_note.md" >> "$RUNNER_TEMP/pr_body.md"; fi
           gh pr create --base forecast-auto --head "forecast/$m" \
-            --title "El Nino shocks for the C3S forecast of $m" --body-file "outputs/forecast/$m/summary.md"
+            --title "El Nino shocks for the C3S forecast of $m" --body-file "$RUNNER_TEMP/pr_body.md"
