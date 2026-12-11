@@ -1,0 +1,38 @@
+date,roni,roni_source,dmi,dmi_source,roni_q10,roni_q90,dmi_q10,dmi_q90,n_members,lead_in
+2025-07-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2025-08-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2025-09-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2025-10-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2025-11-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2025-12-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,True
+2026-01-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,False
+2026-02-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,False
+2026-03-01,0,zero before the onset (path.zero_before),0,zero before the onset (path.zero_before),,,,,,False
+2026-04-01,-0.04,observed,0.236667,observed,,,,,,False
+2026-05-01,0.49,observed,0.23,observed,,,,,,False
+2026-06-01,0.97,observed,0.316667,observed,1.165,1.165,0.402,0.402,100,False
+2026-07-01,1.36,observed,0.402,forecast with observed lead-in,1.34,1.34,0.402,0.402,100,False
+2026-08-01,1.69,observed,0.390734,interpolated,1.68667,1.68667,,,100,False
+2026-09-01,2.01,observed,0.379467,interpolated,1.95,1.95,,,100,False
+2026-10-01,2.15,observed,0.368201,interpolated,2.08,2.08,,,100,False
+2026-11-01,2.55004,forecast with observed lead-in,0.356935,interpolated,2.38049,2.83105,,,100,False
+2026-12-01,2.97893,forecast,0.345668,forecast,2.527,3.59654,-0.012573,0.599916,100,False
+2027-01-01,2.86105,forecast,0.183434,forecast,2.35175,3.5803,-0.145808,0.397796,100,False
+2027-02-01,2.50925,forecast,-0.0759848,forecast,1.92538,3.48009,-0.38596,0.142353,100,False
+2027-03-01,1.88226,forecast,-0.202152,forecast,1.37959,3.06802,-0.446277,0.103327,100,False
+2027-04-01,1.38457,forecast,-0.0627735,forecast,0.816677,2.6725,-0.357203,0.291741,100,False
+2027-05-01,1.18201,forecast,0.0360954,forecast,0.492427,2.46568,-0.344746,0.487202,100,False
+2027-06-01,0.788005,decay to zero (path.tail),0.0240636,decay to zero (path.tail),,,,,,False
+2027-07-01,0.394003,decay to zero (path.tail),0.0120318,decay to zero (path.tail),,,,,,False
+2027-08-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2027-09-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2027-10-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2027-11-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2027-12-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-01-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-02-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-03-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-04-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-05-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-06-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
+2028-07-01,0,zero (path.tail),0,zero (path.tail),,,,,,False
