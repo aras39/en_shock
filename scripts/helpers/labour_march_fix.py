@@ -38,8 +38,8 @@ def main():
     cfg = C.load()
     lab = pathlib.Path(C.out(cfg, "labour", "x")).parent
     cur, raw = lab / "shocks_by_draw_quarterly_members.csv.gz", lab / "shocks_by_draw_quarterly_members_unadjusted.csv.gz"
-    if not raw.exists():
-        cur.rename(raw)
+    if not raw.exists() or cur.stat().st_mtime > raw.stat().st_mtime:   # new draws from labour_members.py
+        cur.replace(raw)
     M = pd.read_csv(raw)
 
     path = pd.read_csv(C.out(cfg, "shared", "path.csv"), parse_dates=["date"]).set_index("date")

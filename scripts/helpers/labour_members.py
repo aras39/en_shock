@@ -233,6 +233,9 @@ def main(argv=None):
             R = R[R["member"] != "median path (check)"]
         R["replicate"] = R["block_year"].map(BS.replicates(cfg)["replicate"])
         write_csv(R.drop(columns="computed"), C.out(cfg, "labour", "shocks_by_draw_quarterly_members.csv.gz"))
+        stale = C.out(cfg, "labour", "shocks_by_draw_quarterly_members_unadjusted.csv.gz")
+        if stale.exists():                      # the March correction (labour_march_fix.py) must start from these new draws
+            stale.unlink()
         cen = pd.read_csv(C.out(cfg, "labour", "shocks_quarterly.csv"))
         cen = cen[cen["case"] == "central"].set_index(["sector", "quarter"])["shock_mean"]
         summ = R.groupby(["sector", "quarter"])["shock"].agg(
