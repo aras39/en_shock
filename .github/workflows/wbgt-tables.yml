@@ -1,0 +1,58 @@
+name: Export the WBGT tables for the labour checks
+
+# From the working files rebuilt on Azure (work/), writes the observed monthly WBGT by region and the fitted, cross-
+# validated and nested hindcasts of the WBGT models (Van's labour_wbgt_hourly.py and labour_fit_wbgt.py, branch
+# dev_Van), and commits these small tables to the branch wbgt-tables-data for the checks of the labour model.
+on:
+  push:
+    branches: [wbgt-tables]
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: dev_Van
+          path: van
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files and monthly ERA5 from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Tables and fit
+        working-directory: van
+        run: |
+          python scripts/01_prepare_inputs.py
+          python scripts/helpers/labour_wbgt_hourly.py --no-compute
+          python scripts/helpers/labour_fit_wbgt.py --no-refresh
+          ls -la outputs/labour
+      - name: Commit the tables to wbgt-tables-data
+        run: |
+          mkdir -p /tmp/data && cp van/outputs/labour/*.csv /tmp/data/ && cp van/outputs/shared/*.csv /tmp/data/ 2>/dev/null || true
+          cd tools
+          git config user.name "Alper Aras"
+          git config user.email "arasa@un.org"
+          git switch --orphan wbgt-tables-data
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p labour && cp /tmp/data/*.csv labour/
+          printf 'WBGT tables exported from the rebuilt working files (Van'"'"'s code, dev_Van), for the checks of the labour model.\n' > README.md
+          git add -A && git commit -qm "WBGT tables from the rebuilt working files" && git push -f origin wbgt-tables-data
