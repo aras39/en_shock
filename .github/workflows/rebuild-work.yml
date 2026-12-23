@@ -1,0 +1,131 @@
+name: Rebuild the El Nino working files on Azure
+
+# Rebuilds, from the hourly and monthly ERA5 on Azure, the working files that the monthly update needs and that were
+# only on Van's computer: the hourly WBGT and Stage 1 hourly metrics, the fitted Stage 1 models (RONI and RONI + DMI),
+# the fitted WBGT models and the hourly temperature store for electricity (Van's steps, message of 23 Dec 2026).
+# Code: branch dev_Van. Everything in outputs/shared/work is saved to the Azure container under work/ at the end of
+# every run, also when a run stops on the time limit, and restored at the start of the next, so a second run carries on
+# where the first stopped (the scripts skip months already done).
+# The SAS URL stays in the repository secret AZURE_SAS_URL; the scripts read it from the environment and never print it.
+# Check: the rebuilt fitted tables are compared with the tables Van committed (git diff of the tracked outputs).
+on:
+  push:
+    branches: [rebuild-work]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-work
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - name: Check out the helper scripts (this branch)
+        uses: actions/checkout@v4
+        with:
+          path: tools
+
+      - name: Check out Van's code (dev_Van)
+        uses: actions/checkout@v4
+        with:
+          ref: dev_Van
+          path: van
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+
+      - name: Disk layout (large files on /mnt)
+        run: |
+          df -h / /mnt
+          sudo mkdir -p /mnt/hourly /mnt/work && sudo chown -R "$USER" /mnt/hourly /mnt/work
+          mkdir -p van/data/shared/era5 van/outputs/shared
+          ln -sfn /mnt/hourly van/data/shared/era5/hourly
+          ln -sfn /mnt/work van/outputs/shared/work
+
+      - name: Restore the working files saved by an earlier run
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          du -sh /mnt/work
+
+      - name: Monthly ERA5 from Azure (monthly/)
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          ls van/data/shared/era5/monthly/*.nc | wc -l
+
+      - name: Hourly ERA5 from Azure (about 23 GB)
+        working-directory: van
+        env:
+          ERA5_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python scripts/helpers/sync_era5_hourly.py sync
+          python scripts/helpers/sync_era5_hourly.py list | tail -5
+          du -sh /mnt/hourly
+
+      - name: Step 01, cells, weights and monthly fields
+        working-directory: van
+        run: python scripts/01_prepare_inputs.py
+
+      - name: Hourly metrics and WBGT, then the tables
+        working-directory: van
+        run: python scripts/helpers/hourly_wbgt_edd.py --tables
+
+      - name: Fitted Stage 1 models (RONI and RONI + DMI)
+        working-directory: van
+        run: |
+          python scripts/03_fit_climate_model.py --no-refresh
+          python scripts/03_fit_climate_model.py --variant roni_dmi --no-refresh
+
+      - name: Fitted WBGT models
+        working-directory: van
+        run: python scripts/06_labour.py --local --from fit --to fit --no-refresh
+
+      - name: Hourly temperature store for electricity
+        working-directory: van
+        run: python scripts/helpers/electricity_daily.py --only store
+
+      - name: Compare the rebuilt fitted tables with Van's
+        if: always()
+        working-directory: van
+        run: |
+          git status --short | head -50
+          python3 - <<'PY'
+          import subprocess, io, pandas as pd
+          files = subprocess.run(["git", "diff", "--name-only"], capture_output=True, text=True).stdout.split()
+          print(f"{len(files)} tracked files changed")
+          for f in files:
+              if not f.endswith((".csv", ".csv.gz")):
+                  print(f"{f}: changed (not a table)"); continue
+              try:
+                  raw = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True).stdout
+                  old = pd.read_csv(io.BytesIO(raw), compression="gzip" if f.endswith(".gz") else None)
+                  new = pd.read_csv(f)
+                  if len(old) != len(new):
+                      print(f"{f}: rows {len(old)} -> {len(new)}"); continue
+                  num = old.select_dtypes("number").columns.intersection(new.columns)
+                  d = (new[num] - old[num]).abs().max().max() if len(num) else float("nan")
+                  print(f"{f}: max abs difference {d:.3g}")
+              except Exception as e:
+                  print(f"{f}: not compared ({type(e).__name__})")
+          PY
+
+      - name: Save the working files to Azure (work/)
+        if: always()
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          du -sh /mnt/work || true
+          python3 tools/.github/scripts/azure_blob.py upload /mnt/work work
