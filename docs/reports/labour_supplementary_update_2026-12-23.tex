@@ -1,0 +1,87 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setcounter{section}{4}
+\setcounter{table}{15}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Labour Productivity Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 23 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update adds Section 5 to the report of 8 December 2026. It records the reproduction of the delivered shocks, the tests of the strong El Niño episodes, the one-sided correction of the March response, the analogue stress scenarios and the revised delivery. The figures of Section 5.5 supersede those of the Introduction and of Table 15, which come from an earlier run: the files delivered in \texttt{outputs/delivery} give a forecast total for agriculture of 3.47\,\% (90\,\% range 2.42 to 5.18, stress path 5.23) before the changes below, not 3.58\,\%. The code and outputs are on the branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock}.
+
+\section{Update of 23 December 2026}
+
+\subsection{Reproduction of the delivered shocks}
+I rebuilt the working files from the hourly ERA5 data and ran \texttt{run\_all.py} from step 04 with the C3S forecast of November 2026, then steps 08 to 10. The agriculture and labour outputs match the committed files to within $10^{-5}$, including the member draws, and the labour and world rice deliveries are reproduced exactly. The rice price pass-through tables differ only by rounding ($10^{-15}$).
+
+\subsection{Tests of the strong episodes}
+Section 3.6 shows that the WBGT models capture the average El Niño but underpredict the strong episodes. I tested two explanations on the nested cross-validation errors of the outdoor WBGT (median and 90th percentile), national, with the 2023 agricultural employment weights, 1950--2025. The mean error of the outdoor median over the episode is $+0.07$\,°C in 1997--98, $+0.15$\,°C in 2015--16 and $+0.13$\,°C in 2023--24.
+
+\textbf{A change in the response after 2000.} The errors of the neutral months show no drift ($-0.035$, $-0.047$, $-0.024$ and $+0.011$\,°C in 1950--79, 1980--99, 2000--12 and 2013--25), and the errors outside the episodes have no trend ($-0.009$\,°C per decade, $p = 0.73$). With the RONI effects allowed to change after 2000, there is no significant change over all months. In April--June the lag-6 effect is larger after 2000 ($+0.15$\,°C per unit, $p = 0.049$, median; $+0.13$, $p = 0.014$, 90th percentile), but the estimate depends on the cut year (0.11 to 0.18, $p$ from 0.02 to 0.14 for cut years 1990 to 2005) and on one year (without 2010, $+0.12$, $p = 0.07$). In January--March the same-month and lag-6 changes offset each other ($-0.53$ and $+0.57$).
+
+\textbf{A response that grows faster than RONI.} A term in the excess of RONI above 1 adds nothing to the fit. Where it is significant it has the opposite sign: $-0.30$\,°C per unit above 1 in April--June at lag 6 ($p = 0.04$), and $-1.36$ in October--December at lag 6, on few observations. A linear response at a RONI near 3 is therefore more likely to overstate than to understate the effect.
+
+Neither test supports a change to the model, so the central shocks are kept. The underprediction of the strong episodes is instead covered by the analogue stress scenarios of Section 5.4.
+
+\subsection{The March response: one-sided correction}
+Section 3.7 shows that the smaller 2027Q1 loss of the strong C3S members rests on a same-month RONI effect that the data do not support after a strong El Niño. I therefore corrected the member draws on one side only (\texttt{scripts/helpers/labour\_march\_fix.py}, run between \texttt{labour\_members.py} and step 09). Members whose mean RONI over January--March 2027 is above the median path's (2.47; 49 of the 100 members) take, in 2027Q1, the median path's paired draw of the same block in place of their own. Members at or below the median path keep their own draws, since over all years the data give the model's negative effect. The central shocks do not change; the range and the stress path widen slightly (Table~\ref{tab:march}). The model's draws are kept in \texttt{shocks\_by\_draw\_quarterly\_members\_unadjusted.csv.gz}, and \texttt{march\_fix\_members.csv} lists each member's RONI and whether it was corrected.
+
+\begin{table}[h]
+\centering
+\caption{C3S forecast of November 2026: total over the delivered quarters (\% of a year's productivity) before and after the March correction.}
+\label{tab:march}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{90\,\% range} & \multicolumn{2}{c}{Stress path}\\
+Sector & Before & After & Before & After\\
+\midrule
+Agriculture & 2.42 to 5.18 & 2.44 to 5.26 & 5.23 & 5.31\\
+Electricity & 0.14 to 0.53 & 0.15 to 0.55 & 0.54 & 0.56\\
+Other & 0.56 to 1.42 & 0.57 to 1.44 & 1.43 & 1.46\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Analogue stress scenarios}
+An analogue scenario replays the observed WBGT of a past strong episode on the forecast path, in today's climate (\texttt{scripts/helpers/labour\_shocks\_analog.py}, then \texttt{labour\_analog\_delivery.py}). In path month $d$ the scenario's WBGT is the model's neutral year at $t^*$ plus the observed departure of the same calendar month of the episode from the model's neutral year of that year, cell by cell, for the median and the 90th percentile in the sun and in the shade:
+\begin{equation*}
+W_q^{\text{scen}}(d;\,t^*) = \widehat{W}_q(0;\,t^*) + \bigl[\,W_q^{\text{obs}}(Y_e, m) - \widehat{W}_q(0;\,Y_e)\,\bigr],\qquad q = \text{P50, P90},
+\end{equation*}
+where $m$ is the calendar month of $d$ and $Y_e$ the year of the episode, with the onset year aligned with 2026. The hours of the 73 blocks, the Hothaps functions and the weights are those of the forecast. An analogue carries all the weather of the episode's years, not only its El Niño, so only the quarters of the El Niño, 2026Q4 to 2027Q4, are kept. With the same code and no analogue, the forecast total of 3.47\,\% is reproduced.
+
+\begin{table}[h]
+\centering
+\caption{Total loss over 2026Q4--2027Q4 (\% of a year's productivity): the C3S forecast and the analogue scenarios, with the 90\,\% range of the 73 draws.}
+\label{tab:analog}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Agriculture & Electricity & Other\\
+\midrule
+C3S forecast, central & 3.47 & 0.29 & 0.87\\
+C3S forecast, stress path & 5.31 & 0.56 & 1.46\\
+Observed 1997--98 on the forecast path & 5.20 (4.82 to 5.59) & 0.88 (0.71 to 1.11) & 1.93 (1.70 to 2.13)\\
+Observed 2015--16 on the forecast path & 4.62 (4.16 to 5.04) & 0.41 (0.33 to 0.49) & 1.10 (0.96 to 1.25)\\
+Observed 2023--24 on the forecast path & 3.24 (2.98 to 3.50) & 0.38 (0.30 to 0.46) & 0.90 (0.78 to 1.00)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The agricultural stress path of the forecast is close to a repeat of 1997--98. For electricity and the other sector, a repeat of 1997--98 is heavier than the stress path, mainly because of the heat of July and August 1998, after the El Niño had ended in the Pacific: the national outdoor median WBGT was 1.19 and 1.12\,°C above its 1991--2010 mean in those months. This is an observed anomaly, not an artefact of the method. The analogues are single realisations that include weather unrelated to El Niño and assume the timing of the episode, so they are stress scenarios, not forecasts. The 1997--98 analogue is delivered as the upper stress scenario and the 2015--16 analogue as a middle one, in \texttt{outputs/delivery/labour\_shocks\_analog\_define\_ph.csv} and \texttt{labour\_shocks\_analog\_episode\_totals.csv}, in the format of the labour delivery.
+
+\subsection{The shocks delivered}
+The central value remains the mean of the median path's draws: agriculture 3.47\,\%, electricity 0.29\,\% and other 0.87\,\% of a year's productivity over 2026Q2--2028Q2, with 2026Q2 and 2026Q3 set to zero (2.41, 0.21 and 0.57\,\% without that). After the March correction, the 90\,\% range and the stress path are those of Table~\ref{tab:march}. For comparison, the mean over all 7,300 member draws is 3.71, 0.33 and 0.96\,\% (median 3.61, 0.31 and 0.92\,\%). The analogue scenarios of Table~\ref{tab:analog} are delivered alongside as stress scenarios.
+
+\subsection{Validation files}
+The validation scripts and their summaries that Sections 3.3 to 3.7 rely on (\texttt{wbgt\_episodes}, \texttt{march\_response}, \texttt{onset\_check}, \texttt{jas2026}, \texttt{dmi\_labour}, \texttt{nonlinear} and the others), removed from the repository in the clean-up of 8 December, are restored in \texttt{scripts/helpers/analysis/} and \texttt{outputs/shared/analysis/}, as the record of those checks.
+
+\end{document}

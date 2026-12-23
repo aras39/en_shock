@@ -1,0 +1,22 @@
+MSE reduction from adding the DMI to the WBGT models (%, nested CV, 17 regions, population weights; > 0 = the DMI helps; 90 % moving-block bootstrap interval)
+        var quarter  rho_nested_roni  rho_nested_roni_dmi  d_rho_nested  mse_reduction_pct  mse_reduction_p05  mse_reduction_p95 dmi_helps  pct_region_months_better_with_dmi
+WBGTSHD_P50      Q1            0.110                0.128         0.018             -1.103             -3.382              2.628        no                             41.176
+WBGTSHD_P50      Q2            0.296                0.263        -0.032             -2.138             -5.953              0.496        no                             17.647
+WBGTSHD_P50      Q3            0.217                0.260         0.043              3.115             -2.187              6.153        no                             82.353
+WBGTSHD_P50      Q4           -0.026                0.032         0.058             -0.139             -5.354              3.853        no                             58.824
+WBGTSHD_P50    year            0.149                0.171         0.022             -0.281             -3.177              2.153        no                             50.000
+WBGTSHD_P90      Q1            0.021                0.112         0.091              0.590             -2.122              3.920        no                             92.157
+WBGTSHD_P90      Q2            0.207                0.196        -0.011             -1.305             -4.609              1.919        no                             27.451
+WBGTSHD_P90      Q3            0.212                0.271         0.059              2.571             -2.961              5.555        no                             96.078
+WBGTSHD_P90      Q4           -0.045               -0.019         0.026              0.587             -4.436              2.821        no                             68.627
+WBGTSHD_P90    year            0.099                0.140         0.041              0.424             -2.153              2.234        no                             71.078
+WBGTSUN_P50      Q1            0.203                0.205         0.002             -0.060             -2.614              3.593        no                             62.745
+WBGTSUN_P50      Q2            0.229                0.204        -0.025             -1.720             -5.364              1.077        no                             21.569
+WBGTSUN_P50      Q3            0.205                0.241         0.036              0.621             -2.865              3.765        no                             72.549
+WBGTSUN_P50      Q4            0.152                0.184         0.033              0.595             -2.530              3.646        no                             80.392
+WBGTSUN_P50    year            0.197                0.209         0.011             -0.360             -2.160              1.653        no                             59.314
+WBGTSUN_P90      Q1            0.033                0.124         0.091              0.940             -2.923              4.926        no                             82.353
+WBGTSUN_P90      Q2            0.104                0.061        -0.043             -1.132             -3.950              1.093        no                             41.176
+WBGTSUN_P90      Q3            0.252                0.290         0.038              2.172             -2.845              6.151        no                             86.275
+WBGTSUN_P90      Q4           -0.067                0.009         0.076              1.400             -2.811              4.681        no                             64.706
+WBGTSUN_P90    year            0.080                0.121         0.041              0.604             -1.628              2.764        no                             68.627
