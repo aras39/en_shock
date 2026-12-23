@@ -57,8 +57,8 @@ the 2025–26 La Niña left out of the path and of the lags, as in the agricultu
 for the quarters after the El Niño, through the six-month lag of the WBGT model.
 
 ## Results in brief
-- C3S forecast: agriculture 3.47% (2.41 to 5.18), stress path 5.23%; electricity 0.29% (0.14 to 0.53), stress path 0.54%; other
-  0.87% (0.56 to 1.42), stress path 1.43% (total over 2026Q2–2028Q2, % of a year, with 2026Q2 and 2026Q3 set to zero).
+- C3S forecast: agriculture 3.47% (2.44 to 5.26), stress path 5.31%; electricity 0.29% (0.15 to 0.55), stress path 0.56%; other
+  0.87% (0.57 to 1.44), stress path 1.46% (total over 2026Q2–2028Q2, % of a year, with 2026Q2 and 2026Q3 set to zero).
 - 1997–98: agriculture 1.77% (0.84 to 2.72), stress path 2.72%; other 0.42% (0.17 to 0.72), stress path 0.73%.
 
 ## Caveats

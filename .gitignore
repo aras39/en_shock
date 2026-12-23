@@ -54,10 +54,18 @@ outputs/**
 !outputs/labour/shocks_quarterly_members.csv
 !outputs/labour/wbgt_skill_summary.csv
 !outputs/labour/wbgt_skill_17regions.csv
+# analogue stress paths and the March correction (Alper, 23 Dec 2026)
+!outputs/labour/analog_*/shocks_quarterly.csv
+!outputs/labour/analog_*/shocks_by_draw_quarterly.csv
+!outputs/labour/analog_*/wbgt_shift_monthly.csv
+!outputs/labour/shocks_by_draw_quarterly_members_unadjusted.csv.gz
+!outputs/labour/march_fix_members.csv
 # delivery to SOAS (scripts/09_deliver_labour_shocks.py)
 !outputs/delivery/labour_shocks_define_ph.csv
 !outputs/delivery/labour_shocks_episode_totals.csv
 !outputs/delivery/README_labour_shocks.md
+!outputs/delivery/labour_shocks_analog_define_ph.csv
+!outputs/delivery/labour_shocks_analog_episode_totals.csv
 # delivery to SOAS (scripts/10_deliver_world_rice_shocks.py)
 !outputs/delivery/world_rice_shocks_define_ph.csv
 !outputs/delivery/world_rice_shocks_episode_totals.csv
