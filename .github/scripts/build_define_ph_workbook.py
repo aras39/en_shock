@@ -54,6 +54,16 @@ REPLAY_NOTE = ("Replayed episodes and observed losses", "The replayed paths show
     "here to avoid counting them twice. Year-on-year changes in the production data (1998 against 1997) are also not "
     "the same measure as these shocks, which are losses against the production expected without El Niño.")
 fn = wb["Notes"]
+NOTE_ADD = {  # explanations appended to notes of the agriculture workbook (once)
+    "Entry into DEFINE-PH": (" This mostly reflects losses moving between quarters, such as a corn harvest delayed by "
+                             "the drought, not a gain from El Niño; over the episode the net effect is a loss."),
+    "Net and gross effects": (" With the supply response on, the model produces the recovery itself, so the net shock "
+                              "would count it twice."),
+}
+for r in fn.iter_rows(min_row=3):
+    add = NOTE_ADD.get(r[0].value)
+    if add and r[1].value and add.strip() not in r[1].value:
+        r[1].value = r[1].value.rstrip() + add
 if not any(r[0] == REPLAY_NOTE[0] for r in fn.iter_rows(min_row=3, values_only=True)):
     fn.append(list(REPLAY_NOTE))
     fn.cell(fn.max_row, 2).alignment = Alignment(wrap_text=True, vertical="top")
@@ -263,7 +273,9 @@ cs = wb.create_sheet("Contents")
 cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
 cs["A1"].font = Font(bold=True, size=13)
 cs.append(["All shocks are quarterly, national and measured against the neutral path (RONI = 0). Values are "
-           "fractions shown as percentages."])
+           "fractions shown as percentages. Each quarter's value is that quarter's own deviation from the neutral "
+           "path, not a cumulative change: enter each quarter as it is. The totals (the sum of the quarterly shocks "
+           "divided by four) summarise an episode and are not model inputs."])
 cs.append([])
 cs.append(["Sheet", "Contents"])
 for c in cs[4]:
