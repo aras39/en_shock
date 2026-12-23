@@ -59,6 +59,9 @@ NOTE_ADD = {  # explanations appended to notes of the agriculture workbook (once
                              "the drought, not a gain from El Niño; over the episode the net effect is a loss."),
     "Net and gross effects": (" With the supply response on, the model produces the recovery itself, so the net shock "
                               "would count it twice."),
+    "90% range": (" The lower ends of the range are statistical, not scenarios: in some draws the strong episodes are "
+                  "left out, and for corn (net) some draws give recovery gains far larger than any observed (down to "
+                  "a gain of more than 80% of a quarter-average in one quarter). Use the stress paths for stress runs."),
 }
 for r in fn.iter_rows(min_row=3):
     add = NOTE_ADD.get(r[0].value)
@@ -220,7 +223,8 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      "production and rice price shocks have no separate lower bound: they come with their 90% range and stress paths."),
     ("Onset quarters", "For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and "
      "the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by "
-     "the observed July to September 2026."),
+     "the observed July to September 2026. For the same reason, the onset-quarter gains of the replayed episodes "
+     "and the unit path are also set to zero (1997Q2-Q3, 2015Q2-Q3, 2023Q3 and 2001Q3)."),
     ("90% range and stress path", "The range is the 5th to 95th percentile of the draws: 73 historical weather years, "
      "each with its own refit of the WBGT models, and for the C3S forecast each with each of the 100 C3S members' "
      "paths (7,300 draws). The stress path is the mean path of the draws whose total lies between the 92.5th and "
@@ -257,7 +261,9 @@ notes("Rice price notes", "Notes on the El Niño world rice price shock for DEFI
      "p = 0.25) and its sign depends on the timing, so it is set to zero."),
     ("Ban case", f"A separate stress scenario: an export ban by India, or by several large exporters at once, in the "
      f"quarters of the path with RONI of 0.5 or more ({FC}: {int(ban.ban_quarters)} quarters, "
-     f"{ban.first_ban_quarter} to {ban.last_ban_quarter}). The price is 21.9% above the neutral path in each ban "
+     f"{ban.first_ban_quarter} to {ban.last_ban_quarter}). For the forecast, the ban starts in the first quarter after "
+     "the forecast issue, since no export ban by the main exporters was in force when it was issued, so no ban falls in "
+     "quarters already past. The price is 21.9% above the neutral path in each ban "
      "quarter (90% range 2.6% to 39.9%). Bans are no more frequent in El Niño quarters, so it can be run alone or "
      "with the El Niño scenarios of the other channels, as in 2023."),
     ("90% range and stress path", "1,000 moving-block bootstrap draws (blocks of 5 years) of the price equation. The "
