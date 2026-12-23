@@ -208,7 +208,7 @@ jobs:
             mkdir -p "$out/extras"
             gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
             cp van/outputs/shared/path.csv "$out/extras/"
-            (cd van && tar czf - $(ls -d outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
+            (cd van && tar czf - $(ls -d outputs/shared/scenarios/*/roni/labour outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
             ls -la "$out/extras"
           fi
           python3 tools/.github/scripts/build_define_ph_workbook.py "$out/ElNino_agricultural_shocks_DEFINE-PH_C3S_$m.xlsx" \
