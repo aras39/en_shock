@@ -230,7 +230,10 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      f"{a97.loc['other', 'total_loss_pct_of_annual']:.2f}%. Proposed use: the 1997–98 analogue as the upper stress "
      "scenario and 2015–16 as a middle one. They are stress scenarios, not forecasts."),
     ("Caveats", "The Hothaps functions allow no adaptation (shifting work to cooler hours, longer breaks), one reason S "
-     "is an upper end. The services shares of Table 2a are documented assumptions. The forecast RONI peak is above "
+     "is an upper end. The outdoor shares of the services groups (Table 2a) are documented assumptions. The air-conditioned "
+     "shares are calibrated to the 2025 Jobs and Skills Survey (PSA and ADB; Jandoc et al. 2026, Table 14: 35.7% of "
+     "workers have access to air conditioning at work): the central case is half of the calibrated share, the high "
+     "case all of it (sensitivity cases in the labour outputs). The forecast RONI peak is above "
      "any value since 1950, so the model extrapolates."),
 ])
 notes("Rice price notes", "Notes on the El Niño world rice price shock for DEFINE-PH", [
