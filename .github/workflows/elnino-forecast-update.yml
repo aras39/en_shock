@@ -3,11 +3,13 @@ name: El Nino forecast update
 # Each month, when the Copernicus Climate Change Service (C3S) publishes its seasonal forecasts (the 10th at
 # 12:00 UTC), rebuild the RONI path from the new forecast (Van's Stage 1 code, branch dev_Van) and recompute
 # the agricultural El Nino shocks and the delivery workbook (branch forecast-auto, scripts/forecast/).
-# The result is opened as a pull request into forecast-auto; nothing is sent to anyone automatically.
+# The result is opened as a pull request into forecast-auto, and the same output folder is copied to the Azure
+# Blob container (outputs/forecast/<month>/); nothing is sent to anyone automatically.
 #
 # Needs the repository secret CDSAPI_KEY: the personal access token of a Copernicus Climate Data Store
 # account that has accepted the licence of "Seasonal forecast monthly statistics on single levels"
 # (seasonal-postprocessed-single-levels). See scripts/forecast/README.md on forecast-auto.
+# Also needs AZURE_SAS_URL: the SAS URL of the project's Azure container (read, write and list rights).
 
 on:
   schedule:
@@ -60,6 +62,13 @@ jobs:
         with:
           ref: forecast-auto
           path: agri
+          fetch-depth: 1
+
+      - name: Check out the helper scripts (main)
+        if: steps.month.outputs.done == 'false'
+        uses: actions/checkout@v4
+        with:
+          path: tools
           fetch-depth: 1
 
       - name: Check out Van's Stage 1 code (dev_Van)
@@ -149,6 +158,14 @@ jobs:
           python scripts/forecast/update_forecast.py --path ../van/outputs/shared/path.csv \
             --systems ../van/outputs/shared/path_systems.csv --members ../van/outputs/shared/path_members.csv \
             --expect "${{ steps.month.outputs.issue }}"
+
+      - name: Copy the outputs to Azure
+        if: steps.month.outputs.done == 'false'
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          m="${{ steps.month.outputs.issue }}"
+          python3 tools/.github/scripts/azure_upload.py "agri/outputs/forecast/$m" "outputs/forecast/$m"
 
       - name: Open a pull request
         if: steps.month.outputs.done == 'false'
