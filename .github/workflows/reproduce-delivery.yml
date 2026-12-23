@@ -1,0 +1,103 @@
+name: Reproduce Van's delivery with run_all.py
+
+# Check of Van's end-to-end code (branch dev_Van): with the working files rebuilt on Azure (work/), run
+#   run_all.py --from 4 --forecast-start 2026-11 --labour-from shocks
+# (step 04 simulation on the C3S forecast of November 2026, labour shocks with the paired draws and members,
+# electricity daily tables, prices, both deliveries) and compare every tracked output with what Van committed.
+# The index files are used as committed (no RONI or DMI download), so the run sees the same data as Van's.
+on:
+  push:
+    branches: [reproduce-delivery]
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: dev_Van
+          path: van
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+
+      - name: Working files and monthly ERA5 from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          du -sh /mnt/work
+
+      - name: Use the committed index files (no download)
+        working-directory: van
+        run: |
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' config.yaml
+          grep -n "refresh:" config.yaml | head -3
+
+      - name: C3S forecast of November 2026
+        working-directory: van
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+          python scripts/00_download_inputs.py --c3s --c3s-start 2026-11
+          ls data/shared/c3s | head -20
+
+      - name: Step 01 (cells, weights, monthly fields)
+        working-directory: van
+        run: python scripts/run_all.py --from 1 --to 1
+
+      - name: run_all.py from step 04
+        working-directory: van
+        run: python scripts/run_all.py --from 4 --forecast-start 2026-11 --labour-from shocks
+
+      - name: Compare with Van's committed outputs
+        if: always()
+        working-directory: van
+        run: |
+          git diff --stat -- outputs | tail -5
+          python3 - <<'PY'
+          import subprocess, io, pandas as pd
+          files = subprocess.run(["git", "diff", "--name-only", "--", "outputs"], capture_output=True, text=True).stdout.split()
+          print(f"{len(files)} tracked output files changed")
+          for f in files:
+              if not f.endswith((".csv", ".csv.gz")):
+                  print(f"{f}: changed (not a table)"); continue
+              try:
+                  raw = subprocess.run(["git", "show", f"HEAD:{f}"], capture_output=True).stdout
+                  old = pd.read_csv(io.BytesIO(raw), compression="gzip" if f.endswith(".gz") else None)
+                  new = pd.read_csv(f)
+                  if len(old) != len(new) or list(old.columns) != list(new.columns):
+                      print(f"{f}: shape {old.shape} -> {new.shape}"); continue
+                  num = old.select_dtypes("number").columns
+                  d = (new[num] - old[num]).abs().max()
+                  top = d.sort_values(ascending=False).head(3)
+                  print(f"{f}: max abs difference {d.max():.3g} ({', '.join(f'{k} {v:.3g}' for k, v in top.items())})")
+              except Exception as e:
+                  print(f"{f}: not compared ({type(e).__name__})")
+          PY
+          echo "---- delivered totals (this run)"
+          cat outputs/delivery/labour_shocks_episode_totals.csv | cut -d, -f1-8 || true
+
+      - name: Save this run's outputs to Azure (reproduce/)
+        if: always()
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p /tmp/out && tar -C van --exclude=outputs/shared/work -czf /tmp/out/outputs_reproduce_2026-11.tar.gz outputs
+          git -C van diff -- outputs > /tmp/out/outputs_diff.patch || true
+          python3 tools/.github/scripts/azure_blob.py upload /tmp/out reproduce
