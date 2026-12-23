@@ -1,0 +1,277 @@
+#!/usr/bin/env python3
+"""One workbook with every El Nino shock for DEFINE-PH: food production, labour productivity and the world rice price.
+
+  python build_define_ph_workbook.py AGRI_XLSX DELIVERY_DIR OUT_XLSX
+
+AGRI_XLSX     the monthly agricultural workbook (outputs/forecast/<YYYY-MM>/ElNino_agricultural_shocks_*.xlsx)
+DELIVERY_DIR  outputs/delivery of the labour and world rice run of the same forecast month (labour_shocks_*,
+              labour_shocks_analog_*, world_rice_shocks_*)
+
+The food sheets are those of the agricultural workbook, renamed; the labour and rice price sheets follow the same
+layout (scenario, quarter, quarters from start, in El Nino path; one column per sector, or one row per case).
+"""
+from __future__ import annotations
+
+import re
+import sys
+
+import openpyxl
+import pandas as pd
+from openpyxl.styles import Alignment, Font, PatternFill
+
+AGRI, DEL, OUT = sys.argv[1:4]
+HEAD_FILL = PatternFill("solid", fgColor="FFF3F3F3")
+BOLD = Font(bold=True)
+PCT = "0.00%"
+
+lab = pd.read_csv(f"{DEL}/labour_shocks_define_ph.csv")
+labt = pd.read_csv(f"{DEL}/labour_shocks_episode_totals.csv")
+ana = pd.read_csv(f"{DEL}/labour_shocks_analog_define_ph.csv")
+anat = pd.read_csv(f"{DEL}/labour_shocks_analog_episode_totals.csv")
+ric = pd.read_csv(f"{DEL}/world_rice_shocks_define_ph.csv")
+rict = pd.read_csv(f"{DEL}/world_rice_shocks_episode_totals.csv")
+
+fc = next(p for p in lab["path"].unique() if p.startswith("C3S forecast"))
+m = re.search(r"\((\w+) (\d{4})\)", fc)
+FC = f"C3S forecast, {m.group(1)} {m.group(2)}"
+NAMES = {fc: FC, "1997-98": "1997–98 replayed", "2015-16": "2015–16 replayed", "2023-24": "2023–24 replayed",
+         "unit RONI +1 (4 quarters from Q3)": "Unit path (RONI +1, 4 quarters from Q3)"}
+for y in ("1997-98", "2015-16", "2023-24"):
+    NAMES[f"observed {y} on the forecast path"] = f"Analogue: observed {y.replace('-', '–')} heat on the {FC[14:]} forecast path"
+SECT = {"agriculture": "Agriculture", "electricity": "Electricity", "other": "Other sectors"}
+
+wb = openpyxl.load_workbook(AGRI)
+fc_agri = wb["Totals"]["A3"].value
+if fc_agri != FC:
+    raise SystemExit(f"the agricultural workbook is for {fc_agri!r}, the labour and rice files for {FC!r}")
+for old, new in [("Totals", "Food totals"), ("Quarterly shocks", "Food quarterly shocks"),
+                 ("Quarterly ranges", "Food quarterly ranges"), ("Stress paths", "Food stress paths"),
+                 ("Sensitivity paths", "Food sensitivity paths"), ("Notes", "Food notes")]:
+    wb[old].title = new
+
+
+def sheet(title, heading, header, rows, pct_from, widths=None, freeze="C3"):
+    ws = wb.create_sheet(title)
+    ws.append([heading])
+    ws["A1"].font = BOLD
+    ws.append(header)
+    for c in ws[2]:
+        c.font, c.fill = BOLD, HEAD_FILL
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+    for r in rows:
+        ws.append(r)
+    for row in ws.iter_rows(min_row=3, min_col=pct_from):
+        for c in row:
+            if isinstance(c.value, (int, float)) and not isinstance(c.value, bool):
+                c.number_format = PCT
+    ws.column_dimensions["A"].width = 40
+    for i, w in enumerate(widths or [], start=2):
+        ws.column_dimensions[openpyxl.utils.get_column_letter(i)].width = w
+    ws.freeze_panes = freeze
+    return ws
+
+
+def notes(title, heading, items):
+    ws = wb.create_sheet(title)
+    ws.append([heading])
+    ws["A1"].font = BOLD
+    ws.append(["Topic", "Note"])
+    for c in ws[2]:
+        c.font, c.fill = BOLD, HEAD_FILL
+    for t, n in items:
+        ws.append([t, n])
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["B"].width = 140
+    for row in ws.iter_rows(min_row=3):
+        for c in row:
+            c.alignment = Alignment(wrap_text=True, vertical="top")
+
+
+# ---------------------------------------------------------------- labour
+L = pd.concat([lab, ana], ignore_index=True)
+L["scen"] = L["path"].map(NAMES)
+order = [FC] + [NAMES[k] for k in NAMES if k.startswith("observed")] + \
+        [NAMES[k] for k in ("1997-98", "2015-16", "2023-24", "unit RONI +1 (4 quarters from Q3)")]
+L["o"] = L["scen"].map({s: i for i, s in enumerate(order)})
+L = L.sort_values(["o", "step"])
+sect = list(SECT)
+
+
+def wide(col):
+    rows = []
+    for (s, q), g in L.groupby(["scen", "scenario_q"], sort=False):
+        g = g.set_index("sector")
+        r0 = g.iloc[0]
+        rows.append([s, q, int(r0["step"]), "Yes" if r0["in_path"] else "No"] + [float(g.loc[x, col]) for x in sect])
+    return rows
+
+
+labour_cols = ["Scenario", "Quarter", "Quarters from start", "In El Niño path"] + [SECT[x] for x in sect]
+sheet("Labour quarterly shocks", "Quarterly labour productivity shocks for DEFINE-PH (S, share of the quarter's "
+      "labour productivity lost; central estimate and upper bound)", labour_cols, wide("S"), 5, [10, 12, 12, 14, 14, 14])
+sheet("Labour lower bounds", "Lower bounds of the quarterly labour productivity shocks (S_lower: zero for "
+      "agriculture, the 5th percentile for electricity and other sectors); SOAS run both bounds", labour_cols,
+      wide("S_lower"), 5, [10, 12, 12, 14, 14, 14])
+sheet("Labour stress paths", "Stress paths of the labour productivity shocks (S_stress): consistent quarterly paths "
+      "whose total lies between the 92.5th and 97.5th percentiles of the totals", labour_cols, wide("S_stress"), 5,
+      [10, 12, 12, 14, 14, 14])
+rng = [[r.scen, r.scenario_q, int(r.step), SECT[r.sector], float(r.S), float(r.S_p05), float(r.S_p95)]
+       for r in L.itertuples()]
+sheet("Labour quarterly ranges", "Quarterly labour productivity shocks with their 90% range (S, S_p05, S_p95)",
+      ["Scenario", "Quarter", "Quarters from start", "Sector", "Shock", "90% range, low", "90% range, high"],
+      rng, 5, [10, 12, 14, 12, 14, 14], freeze="A3")
+
+T = pd.concat([labt, anat], ignore_index=True)
+T["scen"] = T["path"].map(NAMES)
+T["o"] = T["scen"].map({s: i for i, s in enumerate(order)})
+T = T.sort_values(["o", "sector"], key=lambda c: c.map({x: i for i, x in enumerate(sect)}) if c.name == "sector" else c)
+tot = [[r.scen, SECT[r.sector], r.total_loss_pct_of_annual / 100, r.p05 / 100, r.p95 / 100,
+        r.stress_total_pct_of_annual / 100, r.lower_bound / 100] for r in T.itertuples()]
+sheet("Labour totals", "Total labour productivity loss over each scenario, % of a year's productivity (Σ S / 4)",
+      ["Scenario", "Sector", "Total loss (upper bound)", "90% range, low", "90% range, high", "Stress path total",
+       "Lower bound total"], tot, 3, [14, 14, 12, 12, 14, 14], freeze="A3")
+
+# ---------------------------------------------------------------- world rice price
+R = ric.copy()
+R["scen"] = R["path"].map(NAMES)
+R["o"] = R["scen"].map({s: i for i, s in enumerate(order)})
+R = R.sort_values(["o", "case", "step"], ascending=[True, False, True])
+rows = [[r.scen, r.case, r.scenario_q, int(r.step), "Yes" if r.in_path else "No", float(r.roni_path),
+         "Yes" if r.ban else "No", float(r.S), float(r.S_p05), float(r.S_p95), float(r.S_stress)] for r in R.itertuples()]
+ws = sheet("Rice price quarterly shocks", "Quarterly world rice price shocks for DEFINE-PH (S, relative change of the "
+           "world rice import price from the neutral path), without and with an export ban",
+           ["Scenario", "Case", "Quarter", "Quarters from start", "In El Niño path", "Quarterly RONI", "Export ban",
+            "Shock", "90% range, low", "90% range, high", "Stress path"], rows, 8, [10, 10, 12, 12, 10, 10, 12, 12, 12, 12])
+for row in ws.iter_rows(min_row=3, min_col=6, max_col=6):
+    for c in row:
+        c.number_format = "0.00"
+RT = rict.copy()
+RT["scen"] = RT["path"].map(NAMES)
+RT["o"] = RT["scen"].map({s: i for i, s in enumerate(order)})
+RT = RT.sort_values(["o", "case"], ascending=[True, False])
+rows = [[r.scen, r.case, r.total_pct_of_annual / 100, r.p05 / 100, r.p95 / 100, r.stress_total_pct_of_annual / 100,
+         int(r.ban_quarters), r.first_ban_quarter if isinstance(r.first_ban_quarter, str) else "",
+         r.last_ban_quarter if isinstance(r.last_ban_quarter, str) else ""] for r in RT.itertuples()]
+ws = sheet("Rice price totals", "Total world rice price shock over each scenario (Σ S / 4: extra cost of rice imports, "
+           "% of one year's import bill at the neutral price, volumes unchanged)",
+           ["Scenario", "Case", "Total", "90% range, low", "90% range, high", "Stress path total", "Ban quarters",
+            "First ban quarter", "Last ban quarter"], rows, 3, [10, 12, 12, 12, 14, 10, 12, 12], freeze="A3")
+for row in ws.iter_rows(min_row=3, min_col=7):
+    for c in row:
+        c.number_format = "0"
+
+# ---------------------------------------------------------------- scenarios: add the analogues
+sc = wb["Scenarios"]
+for y in ("1997-98", "2015-16", "2023-24"):
+    name = NAMES[f"observed {y} on the forecast path"]
+    sc.append([name, "", f"Labour only. The observed heat (WBGT) of {y.replace('-', '–')}, month by month, as its "
+               f"departure from that year's neutral weather, added to today's neutral weather on the quarters of the "
+               f"{FC[14:]} forecast path (onset year aligned with 2026). It carries all the weather of those years, not "
+               f"only the El Niño effect, so only 2026Q4 to 2027Q4 are kept.", "Labour stress scenario"])
+for row in sc.iter_rows(min_row=3):
+    for c in row:
+        c.alignment = Alignment(wrap_text=True, vertical="top")
+
+ag, el, ot = (T[(T["scen"] == FC) & (T["sector"] == s)].iloc[0] for s in sect)
+a97 = T[(T["scen"] == NAMES["observed 1997-98 on the forecast path"])].set_index("sector")
+ban = RT[(RT["scen"] == FC) & (RT["case"] == "ban")].iloc[0]
+notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFINE-PH", [
+    ("Method", "Hourly wet-bulb globe temperature (WBGT) from ERA5, shifted by the El Niño effect estimated with an "
+     "EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, passed through the Hothaps "
+     "work capacity functions and aggregated to regions, sectors and quarters with 2023 employment weights "
+     "(labour note in methodology v5, Sections 9 to 12). National, quarterly, against the neutral path (RONI = 0), "
+     "under today's climate."),
+    ("Entry into DEFINE-PH", "S is the share of the quarter's labour productivity lost, 1 minus capacity (El Niño) "
+     "over capacity (neutral); positive is a loss. DEFINE-PH applies it as λ = λ_N (1 − S) in Eqs. D101 (agriculture), "
+     "D162 (electricity) and D218 (other sectors), in its own quarter only."),
+    ("Sectors", "Agriculture (outdoor, heavy work), electricity (indoor, moderate) and other sectors (construction, "
+     "industry and services, with the outdoor and air-conditioned shares of Table 2a), with national employment "
+     "shares for 2023."),
+    ("Upper and lower bounds", "S is the full productivity loss and the upper bound on the extra labour cost. The "
+     "lower bound ('Labour lower bounds' sheet) is zero for agriculture, where the heat effect on farm work may "
+     "already be in the food production shock, and the 5th percentile of the range for electricity and other "
+     "sectors, where heat enters DEFINE-PH only through this shock. SOAS run both bounds."),
+    ("Onset quarters", "For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and "
+     "the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by "
+     "the observed July to September 2026."),
+    ("90% range and stress path", "The range is the 5th to 95th percentile of the draws: 73 historical weather years, "
+     "each with its own refit of the WBGT models, and for the C3S forecast each with each of the 100 C3S members' "
+     "paths (7,300 draws). The stress path is the mean path of the draws whose total lies between the 92.5th and "
+     "97.5th percentiles. For January to March 2027, members whose RONI is above the median path's take the median "
+     "path's response, since the model's smaller loss at higher RONI in those months is not supported by the data."),
+    ("Results, C3S forecast", f"Total loss, % of a year's productivity: agriculture {ag.total_loss_pct_of_annual:.2f}% "
+     f"(90% range {ag.p05:.2f} to {ag.p95:.2f}, stress path {ag.stress_total_pct_of_annual:.2f}%), electricity "
+     f"{el.total_loss_pct_of_annual:.2f}% ({el.p05:.2f} to {el.p95:.2f}, stress {el.stress_total_pct_of_annual:.2f}%), "
+     f"other sectors {ot.total_loss_pct_of_annual:.2f}% ({ot.p05:.2f} to {ot.p95:.2f}, stress "
+     f"{ot.stress_total_pct_of_annual:.2f}%)."),
+    ("Analogue stress scenarios", "The WBGT model captures the average El Niño but underpredicts the strong episodes "
+     "(0.09 °C against 0.21 °C observed over 1997–98, 2015–16 and 2023–24). Tests of a stronger response after 2000 "
+     "and of a response that grows faster than RONI did not support a change to the model. The analogue scenarios "
+     "replay the observed heat of the three episodes on the forecast path in today's climate. A repeat of 1997–98 "
+     f"gives agriculture {a97.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, electricity "
+     f"{a97.loc['electricity', 'total_loss_pct_of_annual']:.2f}% and other sectors "
+     f"{a97.loc['other', 'total_loss_pct_of_annual']:.2f}%. Proposed use: the 1997–98 analogue as the upper stress "
+     "scenario and 2015–16 as a middle one. They are stress scenarios, not forecasts."),
+    ("Caveats", "The Hothaps functions allow no adaptation (shifting work to cooler hours, longer breaks), one reason S "
+     "is an upper end. The services shares of Table 2a are documented assumptions. The forecast RONI peak is above "
+     "any value since 1950, so the model extrapolates."),
+])
+notes("Rice price notes", "Notes on the El Niño world rice price shock for DEFINE-PH", [
+    ("Method", "The real export price of Thai 5% broken rice (deflated by the Manufactures Unit Value index, "
+     "1960Q1 to 2025Q4) regressed on lagged RONI, urea and oil prices, an export ban indicator, quarter effects and "
+     "a trend (price note in methodology v5, Section 2)."),
+    ("Entry into DEFINE-PH", "S is the relative change of the world rice price from the neutral path (0.219 = 21.9%). "
+     "It raises the food import bill (Eq. D99) and lowers the importers' margin (Eq. D224), applied to rice imports "
+     "only. The pass-through to domestic rice prices (Eq. F8) is not part of this shock."),
+    ("No ban case", "S = 0 in every quarter: the effect of RONI on the world price is not significant (-3.0% per unit, "
+     "p = 0.25) and its sign depends on the timing, so it is set to zero."),
+    ("Ban case", f"A separate stress scenario: an export ban by India, or by several large exporters at once, in the "
+     f"quarters of the path with RONI of 0.5 or more ({FC}: {int(ban.ban_quarters)} quarters, "
+     f"{ban.first_ban_quarter} to {ban.last_ban_quarter}). The price is 21.9% above the neutral path in each ban "
+     "quarter (90% range 2.6% to 39.9%). Bans are no more frequent in El Niño quarters, so it can be run alone or "
+     "with the El Niño scenarios of the other channels, as in 2023."),
+    ("90% range and stress path", "1,000 moving-block bootstrap draws (blocks of 5 years) of the price equation. The "
+     "stress path is the mean path of the draws whose total lies between the 92.5th and 97.5th percentiles."),
+])
+
+# ---------------------------------------------------------------- contents and order
+order_sheets = ["Contents", "Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
+                "Food stress paths", "Food sensitivity paths", "Food notes", "Labour totals", "Labour quarterly shocks",
+                "Labour lower bounds", "Labour stress paths", "Labour quarterly ranges", "Labour notes",
+                "Rice price totals", "Rice price quarterly shocks", "Rice price notes"]
+cs = wb.create_sheet("Contents")
+cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
+cs["A1"].font = Font(bold=True, size=13)
+cs.append(["All shocks are quarterly, national and measured against the neutral path (RONI = 0). Values are "
+           "fractions shown as percentages."])
+cs.append([])
+cs.append(["Sheet", "Contents"])
+for c in cs[4]:
+    c.font, c.fill = BOLD, HEAD_FILL
+desc = {
+    "Scenarios": "The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path, the labour analogues",
+    "Food totals": "Food production: total loss by scenario and food type, with 90% range",
+    "Food quarterly shocks": "Food production: quarterly shocks S_D (central)",
+    "Food quarterly ranges": "Food production: quarterly shocks with 90% range",
+    "Food stress paths": "Food production: stress paths",
+    "Food sensitivity paths": "Food production: sensitivity paths for additional runs",
+    "Food notes": "Food production: method, entry into DEFINE-PH, caveats",
+    "Labour totals": "Labour productivity: total loss by scenario and sector, range, stress and lower bound",
+    "Labour quarterly shocks": "Labour productivity: quarterly shocks S (central, upper bound), incl. analogues",
+    "Labour lower bounds": "Labour productivity: quarterly lower bounds S_lower",
+    "Labour stress paths": "Labour productivity: stress paths S_stress",
+    "Labour quarterly ranges": "Labour productivity: quarterly shocks with 90% range",
+    "Labour notes": "Labour productivity: method, entry into DEFINE-PH, bounds, analogues, caveats",
+    "Rice price totals": "World rice price: totals without and with an export ban",
+    "Rice price quarterly shocks": "World rice price: quarterly shocks, range and stress path, by case",
+    "Rice price notes": "World rice price: method, entry into DEFINE-PH, the two cases",
+}
+for s in order_sheets[1:]:
+    cs.append([s, desc[s]])
+    cs.cell(cs.max_row, 1).hyperlink = f"#'{s}'!A1"
+cs.column_dimensions["A"].width = 30
+cs.column_dimensions["B"].width = 110
+wb._sheets = [wb[s] for s in order_sheets]
+wb.active = 0
+wb.save(OUT)
+print(f"wrote {OUT} ({len(order_sheets)} sheets)")
