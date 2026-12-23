@@ -1,0 +1,76 @@
+name: Labour analogue stress paths
+
+# Replays the observed WBGT of the El Nino episodes 1997-98, 2015-16 and 2023-24 as stress scenarios for the labour
+# shocks, on the path of the C3S forecast (onset 2026), with Van's labour code (branch dev_Van) and the working files
+# rebuilt on Azure (work/). The results are committed to the branch labour-analog-data.
+on:
+  push:
+    branches: [labour-analog]
+
+permissions:
+  contents: write
+
+jobs:
+  analog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          ref: dev_Van
+          path: van
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files and monthly ERA5 from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Prepare
+        working-directory: van
+        run: |
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' config.yaml
+          python scripts/01_prepare_inputs.py
+          python ../tools/.github/scripts/make_analog.py scripts/helpers/labour_shocks.py
+      - name: Analogue 1997-98
+        working-directory: van
+        run: python scripts/helpers/labour_shocks_analog.py --analog-onset 1997
+      - name: Analogue 2015-16
+        working-directory: van
+        run: python scripts/helpers/labour_shocks_analog.py --analog-onset 2015
+      - name: Analogue 2023-24
+        working-directory: van
+        run: python scripts/helpers/labour_shocks_analog.py --analog-onset 2023
+      - name: Model path, for comparison (same code, no analogue)
+        working-directory: van
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, shutil
+          subprocess.run(["python", "scripts/helpers/labour_shocks.py"], check=True)
+          d = pathlib.Path("outputs/labour/model_path"); d.mkdir(exist_ok=True)
+          for f in ["shocks_quarterly.csv", "shocks_monthly.csv", "shocks_by_draw_quarterly.csv", "wbgt_shift_monthly.csv"]:
+              shutil.copy(pathlib.Path("outputs/labour") / f, d / f)
+          PY
+      - name: Commit the results to labour-analog-data
+        if: always()
+        run: |
+          mkdir -p /tmp/res && cp -r van/outputs/labour/analog_* van/outputs/labour/model_path /tmp/res/ 2>/dev/null || true
+          cd tools
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch --orphan labour-analog-data
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/res/* . 2>/dev/null || true
+          printf 'Labour analogue stress paths (observed WBGT of 1997-98, 2015-16, 2023-24 on the 2026 path) and the model path, from Van'"'"'s code with the working files rebuilt on Azure.\n' > README.md
+          git add -A && git commit -qm "Labour analogue stress paths" && git push -f origin labour-analog-data
