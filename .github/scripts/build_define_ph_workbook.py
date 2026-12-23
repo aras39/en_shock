@@ -59,6 +59,12 @@ NOTE_ADD = {  # explanations appended to notes of the agriculture workbook (once
                              "the drought, not a gain from El Niño; over the episode the net effect is a loss."),
     "Net and gross effects": (" With the supply response on, the model produces the recovery itself, so the net shock "
                               "would count it twice."),
+    "Rice and corn, timing sensitivity": (
+        " The corn loss in 2028Q1 of the central shock, after the El Niño has ended, and the gain in 2027Q3 come from "
+        "the lag structure of the direct model (a four-quarter lag of the climate index), which fits past corn losses "
+        "best: a three-quarter lag and a growing-season window were tested and fit no better (mean absolute error 4.4 "
+        "and 6.2 points, against 4.5). The two-stage path, which has no 2028Q1 loss, shows how far results depend on "
+        "this timing."),
     "90% range": (" The lower ends of the range are statistical, not scenarios: in some draws the strong episodes are "
                   "left out, and for corn (net) some draws give recovery gains far larger than any observed (down to "
                   "a gain of more than 80% of a quarter-average in one quarter). Use the stress paths for stress runs."),
