@@ -59,7 +59,7 @@ for the quarters after the El Niño, through the six-month lag of the WBGT model
 ## Results in brief
 - C3S forecast: agriculture 3.32% (2.28 to 5.18), stress path 5.16%; electricity 0.28% (0.13 to 0.56), stress path 0.56%; other
   0.77% (0.50 to 1.28), stress path 1.29% (total over 2026Q2–2028Q2, % of a year, with 2026Q2 and 2026Q3 set to zero).
-- 1997–98: agriculture 1.77% (0.84 to 2.72), stress path 2.72%; other 0.38% (0.16 to 0.66), stress path 0.67%.
+- 1997–98: agriculture 2.89% (1.95 to 3.92), stress path 3.92%; other 0.69% (0.43 to 0.99), stress path 0.99%.
 
 ## Caveats
 - **Gains in the onset quarters, set to zero.** The model gives a gain in 2026Q2 and 2026Q3 (agriculture

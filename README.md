@@ -13,4 +13,5 @@
 
 ## Changes on 23 December 2026
 - Labour: air-conditioned shares of Table 2a calibrated to the 2025 Jobs and Skills Survey (35.7% of workers with access to air conditioning at work; Jandoc et al., 2026); the March correction now starts from the new member draws; analogue and replayed scenarios recomputed.
+- Rice export ban case: for the forecast, the ban starts in the first quarter after the forecast issue (2027Q1), since no main exporter had a ban in force in December 2026; two ban quarters (2027Q1–Q2) instead of four. Labour: the onset-quarter gains of the replayed episodes and the unit path are set to zero, as for the forecast. New notes in Excel on the corn 2028Q1 loss and on the lower ends of the 90% range (23 Dec 2026).
 - Agriculture: the two-stage timing paths for rice and corn recomputed for the December forecast (inside the 90% range of the direct approach).
