@@ -13,7 +13,8 @@ Cases (Alper, 3 Dec 2026):
   no ban  S = 0: the RONI coefficient is not significant and its sign depends on the timing, so it is set to zero
   ban     S_ban = (1 + S) exp(lambda_b b^S_q) - 1 = exp(lambda_b b^S_q) - 1: only the ban coefficient enters. A
           separate stress scenario that can be combined with the El Nino scenario, not an effect of El Nino (bans
-          are no more frequent in El Nino quarters). The ban lasts for the path quarters with RONI >= 0.5.
+          are no more frequent in El Nino quarters). The ban lasts for the path quarters with RONI >= 0.5; for
+          a forecast, from the first quarter after the forecast issue.
 
 Stress path, as for labour (Alper, 4 Dec 2026): for each path, the mean quarterly path of the draws whose total over
 the delivered quarters lies between the 92.5th and 97.5th percentiles of the totals. Every ban quarter of a draw has
@@ -50,7 +51,7 @@ OUT = W.OUTPUTS / "delivery"
 BASE = "Thai 5% export price, MUV-deflated, Eq. 1 1960Q1-2025Q4"
 NOTE = "price note in methodology v5, updated December 2026"
 STATUS = {"no ban": f"{BASE}; RONI coefficient set to zero, S = 0 ({NOTE})",
-          "ban": f"{BASE}; export ban in the path quarters with RONI >= 0.5, exp(lambda_b) - 1 ({NOTE})"}
+          "ban": f"{BASE}; export ban in the path quarters with RONI >= 0.5 (for a forecast, from the quarter after its issue), exp(lambda_b) - 1 ({NOTE})"}
 CASES = ("no ban", "ban")
 STRESS = (92.5, 97.5)
 TOL = 1e-9                      # a shock outside the delivered quarters must be zero
@@ -65,7 +66,7 @@ def source_name(names, src):
     return c3s[0]
 
 
-def one_path(S, B, name, src, first, n, n_in):
+def one_path(S, B, name, src, first, n, n_in, ban_from=None):
     src = source_name(S["path"].unique(), src)
     grid = [str(p) for p in pd.period_range(pd.Period(first, "Q"), periods=n, freq="Q")]
     s = S[S["path"] == src]
@@ -77,6 +78,12 @@ def one_path(S, B, name, src, first, n, n_in):
     if s["S"].isna().any():
         raise SystemExit(f"{name}: shocks.csv does not cover {grid[0]}-{grid[-1]}")
     draws = b[b["scenario_q"].isin(grid)].pivot(index="rep", columns="scenario_q", values="S_ban")[grid].fillna(0.0)
+    if ban_from:                # a forecast: no ban in quarters already past or under way at the forecast issue
+        past = [q for q in grid if pd.Period(q, "Q") < pd.Period(ban_from, "Q")]
+        s = s.copy()
+        s.loc[past, ["S_ban", "S_ban_p05", "S_ban_p95"]] = 0.0
+        s.loc[past, "ban_quarter"] = False
+        draws[past] = 0.0
     tot = draws.sum(axis=1)
     lo, hi = np.percentile(tot, STRESS)
     keep = tot[(tot >= lo) & (tot <= hi)].index
@@ -277,8 +284,11 @@ def main(argv=None):
     B = pd.read_csv(WR / "shocks_bootstrap.csv")
     rows, tots = [], []
     for p in DL.paths(cfg):
+        # Alper, 23 Dec 2026: for the forecast, the ban starts in the first quarter after the forecast issue (no
+        # export ban by the main exporters by December 2026), so no ban falls in quarters already past
+        bf = str(pd.Period(DL._issue(cfg), "Q") + 1) if p["key"] == "forecast" else None
         r, t = one_path(S, B, p["label"], None if p["key"] == "forecast" else p["label"], p["first"], p["quarters"],
-                        p["in_path"])
+                        p["in_path"], bf)
         rows += r
         tots += t
     D, T = pd.DataFrame(rows), pd.DataFrame(tots)
