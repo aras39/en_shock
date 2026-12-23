@@ -33,6 +33,10 @@ on:
         description: "Test run: also for a month already done; results go to the branch forecast-test/<month>, no pull request"
         type: boolean
         default: false
+      extras:
+        description: "Also rerun the labour scenarios and keep the stage-1 weather of the forecast (for the two-stage check)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -186,7 +190,8 @@ jobs:
           sed -i -E "s/^(\s*forecast_issue:\s*)\"[0-9-]+\"/\1\"$m\"/" config.yaml
           grep -n "forecast_issue" config.yaml
           python scripts/run_all.py --from 1 --to 1
-          python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks --no-scenarios --no-dmi
+          scen="--no-scenarios"; [ "${{ github.event.inputs.extras }}" = "true" ] && scen=""
+          python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks $scen --no-dmi
           python scripts/helpers/labour_march_fix.py
           python scripts/08_prices.py --reps 1000
           python scripts/09_deliver_labour_shocks.py
@@ -199,6 +204,13 @@ jobs:
           out="agri/outputs/forecast/$m"
           mkdir -p "$out/labour_rice"
           cp van/outputs/delivery/labour_shocks_* van/outputs/delivery/world_rice_shocks_* van/outputs/delivery/README_*.md "$out/labour_rice/"
+          if [ "${{ github.event.inputs.extras }}" = "true" ]; then
+            mkdir -p "$out/extras"
+            gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
+            cp van/outputs/shared/path.csv "$out/extras/"
+            (cd van && tar czf - $(ls -d outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
+            ls -la "$out/extras"
+          fi
           python3 tools/.github/scripts/build_define_ph_workbook.py "$out/ElNino_agricultural_shocks_DEFINE-PH_C3S_$m.xlsx" \
             van/outputs/delivery "$out/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx"
           python3 tools/.github/scripts/labour_rice_note.py "$out/labour_rice" > "$RUNNER_TEMP/labour_note.md"
