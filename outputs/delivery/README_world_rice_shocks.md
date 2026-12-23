@@ -50,7 +50,7 @@ own or together with the El Niño scenarios of the other channels.
   p = 0.003), so exp(λ_b) − 1 = 21.9% in each ban quarter: 90% bootstrap range
   2.6 to 39.9%, Newey–West 95% interval 6.9 to
   39.1%. It is the average effect over the 30 ban quarters of 1960–2025. Split by exporter, the effect comes from bans by India alone (34.6%, 12 quarters) and by several exporters at once (29.0%, 9 quarters, 2007–09); short bans by Thailand or Viet Nam alone (9 quarters) show none (3.3%, p = 0.74). The ban case therefore represents a ban by India, or by several large exporters at once.
-- **Duration.** The ban lasts for the quarters of the path with RONI ≥ 0.5: 1997-98: 4 quarters, 1997Q2–1998Q1; 2015-16: 4 quarters, 2015Q2–2016Q1; 2023-24: 3 quarters, 2023Q3–2024Q1; C3S forecast (Nov 2026): 4 quarters, 2026Q3–2027Q2; unit RONI +1 (4 quarters from Q3): 4 quarters, 2001Q3–2002Q2. India's bans lasted
+- **Duration.** The ban lasts for the quarters of the path with RONI ≥ 0.5: 1997-98: 4 quarters, 1997Q2–1998Q1; 2015-16: 4 quarters, 2015Q2–2016Q1; 2023-24: 3 quarters, 2023Q3–2024Q1; C3S forecast (Dec 2026): 2 quarters, 2027Q1–2027Q2; unit RONI +1 (4 quarters from Q3): 4 quarters, 2001Q3–2002Q2. India's bans lasted
   16 quarters from 2007Q4 and 5 quarters from 2023Q3. The shock is the same in every ban quarter, so a longer or shorter ban only changes the number of quarters
   in which it applies.
 
@@ -62,21 +62,21 @@ the quarterly range (`S_p95`). The no-ban case has no stress path (zero).
 
 ## Paths
 The El Niño quarters of 1997–98, 2015–16 and 2023–24, replayed, a unit path (RONI +1 for four quarters from Q3) and
-the **C3S forecast of November 2026**, each continued through the quarters after the El Niño, as in the agricultural
+the **C3S forecast of December 2026**, each continued through the quarters after the El Niño, as in the agricultural
 delivery. In the forecast the quarterly RONI is the observed index where there is one (through 2026Q2), then the
 median of the C3S members (Stage 1's path, `outputs/shared/path.csv`).
 
 ## Results in brief
 - No ban: 0 in every path and quarter.
 - Ban, C3S forecast: 21.9% (2.6 to
-  39.9) in each of the 4 quarters 2026Q3–2027Q2;
-  total 21.9% of a year's rice import bill (2.6 to 39.9), stress path
-  40.3%. The same in 1997–98, 2015–16 and the unit path (4 ban quarters each);
+  39.9) in each of the 2 quarters 2027Q1–2027Q2;
+  total 11.0% of a year's rice import bill (1.3 to 19.9), stress path
+  20.1%. The same in 1997–98, 2015–16 and the unit path (4 ban quarters each);
   2023–24 has 3 ban quarters, total 16.5%.
 
 ## Caveats
 - **The RONI effect is not robust, either way.** With the estimated coefficient the C3S forecast would give
-  -7.3% in 2027Q2 (-19.6 to
+  -7.2% in 2027Q2 (-19.3 to
   2.7); this is a sensitivity only (`S_roni_est` in
   `outputs/prices/world_rice/shocks.csv`). The checks that move the timing to longer lags give positive effects, two
   of them significant at 10%, and in 1997–98 and 2015–16 the price rose while the model predicts a fall, so a small
@@ -84,6 +84,6 @@ median of the C3S members (Stage 1's path, `outputs/shared/path.csv`).
 - **The ban coefficient is an average** of India's bans, the multi-exporter episode of 2007–09 and short bans with no
   effect; the split by exporter rests on few episodes.
 - **The duration of a ban is an assumption** (above).
-- **The forecast's first path quarter has no ban.** 2026Q2 is inside the El Niño path, but its RONI (0.49) is just below 0.5, so the ban starts in 2026Q3. A ban from 2026Q2 would add one more quarter of the same size.
+- **The forecast's first path quarter has no ban.** 2026Q2 is inside the El Niño path, but its RONI (0.49) is just below 0.5, so the ban starts in 2027Q1. A ban from 2026Q2 would add one more quarter of the same size.
 - **The forecast is above the record.** The forecast RONI peak is above anything in 1960–2025; it only sets which
   quarters have a ban.
