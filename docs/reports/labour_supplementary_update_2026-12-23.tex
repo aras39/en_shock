@@ -81,6 +81,30 @@ The agricultural stress path of the forecast is close to a repeat of 1997--98. F
 \subsection{The shocks delivered}
 The central value remains the mean of the median path's draws: agriculture 3.47\,\%, electricity 0.29\,\% and other 0.87\,\% of a year's productivity over 2026Q2--2028Q2, with 2026Q2 and 2026Q3 set to zero (2.41, 0.21 and 0.57\,\% without that). After the March correction, the 90\,\% range and the stress path are those of Table~\ref{tab:march}. For comparison, the mean over all 7,300 member draws is 3.71, 0.33 and 0.96\,\% (median 3.61, 0.31 and 0.92\,\%). The analogue scenarios of Table~\ref{tab:analog} are delivered alongside as stress scenarios.
 
+\subsection{Air conditioning from the Jobs and Skills Survey, and the December forecast}
+Table 2a had no data on air conditioning at work: only information and communication, finance and the call centres and business process management of administrative and support services were air-conditioned, about 5\,\% of all workers. The 2025 Jobs and Skills Survey (JSS) of the PSA and the ADB, a rider to the March 2025 Labor Force Survey, asked workers about the amenities of their workplace: 35.7\,\% of non-platform workers have access to air conditioning at work (Jandoc et al., 2026, UP School of Economics Discussion Paper 2026-02, Table 14). The published tables have no breakdown by industry. I kept the groups with their own evidence (information and communication and finance at 1, administrative and support services at 0.77, education at 0.009 from the Alliance of Concerned Teachers survey of 11,706 public school teachers in March 2023), and gave the indoor workers of the other services groups one share $x$ that makes the air-conditioned workers 35.7\,\% of all employment: $x = 0.91$ with the 2023 employment. Since access to air conditioning is not the same as working in it all day, $x$ is the high case, $x/2 = 0.455$ the central case and 0 the low case. Industry, electricity, agriculture and construction keep no air conditioning. \texttt{scripts/helpers/calibrate\_aircon\_jss.py} writes the columns of \texttt{services\_assumptions.csv}.
+
+The calibration lowers the shock of the other sector by about 7\,\% and leaves agriculture and electricity unchanged. Table~\ref{tab:dec} gives the shocks of the C3S forecast of December 2026 as delivered. In the same run I found that the March correction started from a member file left over from an earlier run, so that the range and the stress path did not follow a new forecast; \texttt{labour\_members.py} now removes that file and the correction starts from the new member draws.
+
+\begin{table}[h]
+\centering
+\caption{Shocks delivered for the C3S forecast of December 2026: total loss over the path (\% of a year's productivity), central value with the 90\,\% range, the stress path and the analogue scenarios (2026Q4--2027Q4, 90\,\% range of the 73 draws), with the air-conditioned shares of the JSS.}
+\label{tab:dec}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Agriculture & Electricity & Other\\
+\midrule
+C3S forecast, central (90\,\% range) & 3.32 (2.28 to 5.18) & 0.28 (0.13 to 0.56) & 0.77 (0.50 to 1.28)\\
+C3S forecast, stress path & 5.16 & 0.56 & 1.29\\
+Observed 1997--98 on the forecast path & 5.20 (4.82 to 5.59) & 0.88 (0.71 to 1.11) & 1.76 (1.57 to 1.93)\\
+Observed 2015--16 on the forecast path & 4.62 (4.16 to 5.04) & 0.41 (0.33 to 0.49) & 1.02 (0.90 to 1.15)\\
+Observed 2023--24 on the forecast path & 3.24 (2.98 to 3.50) & 0.38 (0.30 to 0.46) & 0.83 (0.73 to 0.91)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The other tables of this section use the C3S forecast of November 2026 and the earlier air-conditioned shares.
+
 \subsection{Validation files}
 The validation scripts and their summaries that Sections 3.3 to 3.7 rely on (\texttt{wbgt\_episodes}, \texttt{march\_response}, \texttt{onset\_check}, \texttt{jas2026}, \texttt{dmi\_labour}, \texttt{nonlinear} and the others), removed from the repository in the clean-up of 8 December, are restored in \texttt{scripts/helpers/analysis/} and \texttt{outputs/shared/analysis/}, as the record of those checks.
 
