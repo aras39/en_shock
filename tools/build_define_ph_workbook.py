@@ -44,6 +44,20 @@ wb = openpyxl.load_workbook(AGRI)
 fc_agri = wb["Totals"]["A3"].value
 if fc_agri != FC:
     raise SystemExit(f"the agricultural workbook is for {fc_agri!r}, the labour and rice files for {FC!r}")
+REPLAY_NOTE = ("Replayed episodes and observed losses", "The replayed paths show what each past El Niño would "
+    "cost under today's conditions, not what it cost at the time. Rice has become less sensitive to El Niño since "
+    "2000, with wider irrigation, drought-tolerant varieties and early warning, and the model uses today's "
+    "response. With the sensitivity of 1998, the model gives a loss of about 11% for irrigated palay in 1998, close "
+    "to the El Niño-driven loss of about 14% in the data; with today's sensitivity, the same El Niño gives 5.7% of a "
+    "year's rice production. Part of the observed fall in 1998 came from the typhoons of October 1998 and the La Niña "
+    "rains that followed; typhoon and flood losses are covered by the catastrophe (CAT) shocks, so they are left out "
+    "here to avoid counting them twice. Year-on-year changes in the production data (1998 against 1997) are also not "
+    "the same measure as these shocks, which are losses against the production expected without El Niño.")
+fn = wb["Notes"]
+if not any(r[0] == REPLAY_NOTE[0] for r in fn.iter_rows(min_row=3, values_only=True)):
+    fn.append(list(REPLAY_NOTE))
+    fn.cell(fn.max_row, 2).alignment = Alignment(wrap_text=True, vertical="top")
+    fn.cell(fn.max_row, 1).alignment = Alignment(wrap_text=True, vertical="top")
 for old, new in [("Totals", "Food totals"), ("Quarterly shocks", "Food quarterly shocks"),
                  ("Quarterly ranges", "Food quarterly ranges"), ("Stress paths", "Food stress paths"),
                  ("Sensitivity paths", "Food sensitivity paths"), ("Notes", "Food notes")]:
@@ -190,7 +204,10 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
     ("Upper and lower bounds", "S is the full productivity loss and the upper bound on the extra labour cost. The "
      "lower bound ('Labour lower bounds' sheet) is zero for agriculture, where the heat effect on farm work may "
      "already be in the food production shock, and the 5th percentile of the range for electricity and other "
-     "sectors, where heat enters DEFINE-PH only through this shock. SOAS run both bounds."),
+     "sectors, where heat enters DEFINE-PH only through this shock, so a zero lower bound would leave it out "
+     "altogether. SOAS run both bounds. In the 'Labour lower bounds' sheet, electricity and the other sectors are also "
+     "zero in the quarters set to zero (the onset quarters of the forecast) and outside the El Niño path. The food "
+     "production and rice price shocks have no separate lower bound: they come with their 90% range and stress paths."),
     ("Onset quarters", "For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and "
      "the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by "
      "the observed July to September 2026."),
