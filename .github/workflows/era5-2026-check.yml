@@ -1,0 +1,29 @@
+name: ERA5 2026 monthly download (one-off check)
+on:
+  push:
+    branches: [era5-2026-check]
+    paths: [".github/workflows/era5-2026-check.yml", ".github/scripts/era5_2026_monthly.py"]
+permissions:
+  contents: write
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "cdsapi>=0.7.7" xarray netCDF4 pandas
+      - name: Download
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then echo "::error::CDSAPI_KEY not set"; exit 1; fi
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+          python .github/scripts/era5_2026_monthly.py
+          rm -f ~/.cdsapirc
+      - name: Commit
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git add era5_2026
+          git commit -m "ERA5 monthly means Jan-Nov 2026 (CSV) [skip ci]" && git push
