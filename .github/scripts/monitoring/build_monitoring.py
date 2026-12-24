@@ -88,6 +88,11 @@ food, food_run = latest("food")
 lab, lab_run = latest("labour")
 rice, corn = delivered("Food quarterly shocks", "Rice"), delivered("Food quarterly shocks", "Corn (net)")
 dl = {s: delivered("Labour quarterly shocks", s) for s in ("Agriculture", "Electricity", "Other sectors")}
+path_q = set(rice)  # quarters of the forecast path (from its first quarter): earlier quarters are not shown
+if food is not None:
+    food = food[food.period.isin(path_q)]
+if lab is not None:
+    lab = lab[lab.period.isin(path_q)]
 
 wb = openpyxl.Workbook()
 # ------------------------------------------------------------------ Read me
