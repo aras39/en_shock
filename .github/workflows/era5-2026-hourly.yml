@@ -1,0 +1,30 @@
+name: ERA5 2026 hourly metrics (one-off check)
+on:
+  push:
+    branches: [era5-2026-check]
+    paths: [".github/workflows/era5-2026-hourly.yml", ".github/scripts/era5_2026_hourly.py"]
+permissions:
+  contents: write
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install "cdsapi>=0.7.7" xarray netCDF4 pandas numpy
+      - name: Download and reduce
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then echo "::error::CDSAPI_KEY not set"; exit 1; fi
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+          python .github/scripts/era5_2026_hourly.py
+          rm -f ~/.cdsapirc
+      - name: Commit
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git pull --rebase -q || true
+          git add era5_2026_hourly_metrics
+          git commit -m "ERA5 hourly metrics Dec 2025 - Nov 2026 [skip ci]" && git push
