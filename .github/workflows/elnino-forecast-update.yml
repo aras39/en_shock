@@ -207,10 +207,12 @@ jobs:
           mkdir -p "$out/labour_rice"
           cp van/outputs/delivery/labour_shocks_* van/outputs/delivery/world_rice_shocks_* van/outputs/delivery/README_*.md "$out/labour_rice/"
           cp van/outputs/delivery/food_price_response_* "$out/labour_rice/" 2>/dev/null || true
+          # the stage-1 weather of the forecast and the RONI path are always kept: the monitoring workflow
+          # (elnino-monitoring.yml) reads them from Azure
+          mkdir -p "$out/extras"
+          gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
+          cp van/outputs/shared/path.csv "$out/extras/"
           if [ "${{ github.event.inputs.extras }}" = "true" ]; then
-            mkdir -p "$out/extras"
-            gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
-            cp van/outputs/shared/path.csv "$out/extras/"
             (cd van && tar czf - $(ls -d outputs/shared/scenarios/*/roni/labour outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
             ls -la "$out/extras"
           fi
