@@ -88,6 +88,10 @@ VARIABLES: dict[str, tuple[str, bool]] = {
     "surface_solar_radiation_downwards": ("ssrd", True),
     "runoff": ("ro", True),
 }
+# Name to send to the Climate Data Store (CDS) where it differs from the name above, which is kept for the file names
+# (era5_mean_evaporation_*.nc) and the rest of the code: in December 2026 the CDS renamed "evaporation" to
+# "total_evaporation" (data unchanged) and announced that requests with the old name will fail.
+CDS_NAME = {"evaporation": "total_evaporation"}
 
 log = logging.getLogger("era5.download")
 
@@ -119,7 +123,7 @@ def build_jobs(variables, start, end, chunk, outdir, include_byhour, data_format
                 y1 = min(y0 + chunk - 1, end)
                 request = {
                     "product_type": [stream],
-                    "variable": [var],
+                    "variable": [CDS_NAME.get(var, var)],
                     "year": [str(y) for y in range(y0, y1 + 1)],
                     "month": [f"{m:02d}" for m in range(1, 13)],
                     "time": ["00:00"],
