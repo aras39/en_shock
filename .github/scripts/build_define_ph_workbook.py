@@ -12,6 +12,7 @@ layout (scenario, quarter, quarters from start, in El Nino path; one column per 
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 
@@ -310,11 +311,76 @@ for row in ws.iter_rows(min_row=3):
     for c in row:
         c.alignment = Alignment(wrap_text=True, vertical="top")
 
+# ---------------------------------------------------------------- food price response (benchmark for SOAS)
+FP_FILE, FPE_FILE = f"{DEL}/food_price_response_define_ph.csv", f"{DEL}/food_price_response_estimates.csv"
+HAS_FP = os.path.exists(FP_FILE) and os.path.exists(FPE_FILE)
+if HAS_FP:
+    fp, fpe = pd.read_csv(FP_FILE), pd.read_csv(FPE_FILE)
+    fp["scen"] = fp["path"].map(lambda x: FC if x.startswith("C3S forecast") else NAMES.get(x, x))
+    porder = {p: i for i, p in enumerate([FC] + [NAMES[k] for k in ("1997-98", "2015-16", "2023-24",
+                                                                  "unit RONI +1 (4 quarters from Q3)")])}
+    iorder = {"Fruits": 0, "Vegetables": 1, "Food": 2, "Rice": 3}
+    fp["o1"], fp["o2"] = fp["scen"].map(porder), fp["item"].map(iorder)
+    fp["o3"] = fp["data"].map({"national": 0, "regions": 1})
+    fp = fp.sort_values(["o1", "o2", "o3", "step"])
+    sheet("Food price response", "Total El Niño response of relative food prices (food price index over the all-items "
+          "CPI), from PSA CPI 1994-2025: a benchmark for the food prices of DEFINE-PH, not a shock",
+          ["Scenario", "Food item", "Estimate", "Quarter", "Quarters from start", "Response", "90% range, low",
+           "90% range, high", "Significant at 5%"],
+          [[r.scen, r.item, "National CPI" if r.data == "national" else "17 regions (check)", r.scenario_q, int(r.step),
+            r.E, r.E_p05, r.E_p95, "Yes" if r.significant else "No"] for r in fp.itertuples()],
+          pct_from=6, widths=[12, 18, 10, 10, 12, 12, 12, 12])
+    fpe["o2"] = fpe["item"].map({"Fruits": 0, "Vegetables": 1, "Food": 2, "Rice": 3, "Corn": 4, "Fish": 5, "Meat": 6})
+    fpe = fpe.sort_values(["o2", "data"])
+    ws = sheet("Food price estimates", "Estimates of Eq. (5) of the price note, by food item: effect of El Niño "
+               "(RONI above zero) and La Niña (RONI below zero) on the price relative to the all-items CPI",
+               ["Food item", "Estimate", "After a year of RONI = 1", "t-statistic, El Niño", "La Niña coefficient, "
+                "monthly", "t-statistic, La Niña", "Timing parameter", "Observations"],
+               [[r.item, "National CPI" if r.data == "national" else "17 regions", r.el_nino_year_pct / 100,
+                 round(r.t_pos, 2), r.b_neg, round(r.t_neg, 2), r.theta, int(r.n)] for r in fpe.itertuples()],
+               pct_from=3, widths=[18, 16, 14, 16, 14, 12, 12])
+    for row in ws.iter_rows(min_row=3):
+        for c in row[3:]:
+            c.number_format = "0.000" if c.column != 5 else "0.0000"
+        row[7].number_format = "0"
+    nat = fpe[fpe["data"] == "national"].set_index("item")
+    notes("Food price notes", "Notes on the total El Niño food price response", [
+        ("Purpose", "SOAS asked for the total food price response estimated from past data, for food as a whole and "
+         "for rice, as a quarterly profile, to compare with the food prices that DEFINE-PH produces and to recalibrate "
+         "the model if the two are far apart. It is a benchmark, not a shock: nothing in these sheets is an input."),
+        ("Measure", "Each food price index of the PSA consumer price index (CPI, 2018 = 100, January 1994 onwards) "
+         "relative to the all-items CPI, as the model's retail food prices are relative to its CPI. Items: food, "
+         "rice, corn, vegetables, fruits, fish and meat."),
+        ("Method", "Monthly changes in the relative price are related to RONI with the binomial lag profile of the "
+         "agricultural note (12 months), with separate effects for El Niño (RONI above zero) and La Niña (RONI below "
+         "zero), and controls for oil prices, the exchange rate, export bans by the main rice exporters, the Rice "
+         "Tariffication Law, the rice price ceiling, typhoons and floods (price note, Section 2.5). The national CPI "
+         "gives the delivered profiles; 17 regions with regional typhoon and flood controls are a check. The 90% range "
+         "covers the uncertainty of the El Niño coefficient."),
+        ("Results", f"El Niño raises the relative prices of fruits ({nat.loc['Fruits', 'el_nino_year_pct']:.1f}% after "
+         f"a year of RONI = 1, t = {nat.loc['Fruits', 't_pos']:.1f}) and vegetables "
+         f"({nat.loc['Vegetables', 'el_nino_year_pct']:.1f}%, t = {nat.loc['Vegetables', 't_pos']:.1f}), with a lag of "
+         "one to two years. Food as a whole and rice show no significant response "
+         f"(food {nat.loc['Food', 'el_nino_year_pct']:.1f}%, t = {nat.loc['Food', 't_pos']:.1f}; rice "
+         f"{nat.loc['Rice', 'el_nino_year_pct']:.1f}%, t = {nat.loc['Rice', 't_pos']:.1f})."),
+        ("Interpretation", "Rice is stored, by the National Food Authority, traders and households, and imported, so "
+         "stocks and imports absorb the shortfall and the relative price barely moves. Fruits and vegetables are "
+         "perishable and mostly domestic, so a lower harvest shows in their prices. Their share of the food CPI is "
+         "small, and other items move slightly the other way, so food as a whole shows no response. In DEFINE-PH, "
+         "which has rice stocks and five food types, the comparison is therefore most informative item by item."),
+        ("Reliability", "The fruits result holds for lags of 12 to 24 months, in the regions and with each strong "
+         "episode left out in turn. The vegetables result holds for all lag lengths but depends on 1997-98: without "
+         "that episode the effect is not significant, so it is indicative. For forecasts with RONI above any observed "
+         "value, the responses are extrapolated."),
+    ])
+
 # ---------------------------------------------------------------- contents and order
 order_sheets = ["Contents", "Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
                 "Food stress paths", "Food sensitivity paths", "Food notes", "Labour totals", "Labour quarterly shocks",
                 "Labour lower bounds", "Labour stress paths", "Labour quarterly ranges", "Labour notes",
                 "Rice price totals", "Rice price quarterly shocks", "Rice price notes", "Rice pass-through (F8)"]
+if HAS_FP:
+    order_sheets += ["Food price response", "Food price estimates", "Food price notes"]
 cs = wb.create_sheet("Contents")
 cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
 cs["A1"].font = Font(bold=True, size=13)
@@ -344,6 +410,9 @@ desc = {
     "Rice price quarterly shocks": "World rice price: quarterly shocks, range and stress path, by case",
     "Rice price notes": "World rice price: method, entry into DEFINE-PH, the two cases",
     "Rice pass-through (F8)": "Pass-through of rice import prices to the rice CPI (Eq. F8): values for the calibration",
+    "Food price response": "Total El Niño response of relative food prices, by item: quarterly benchmark for SOAS (not a shock)",
+    "Food price estimates": "Food price response: estimates by item, El Niño and La Niña effects",
+    "Food price notes": "Food price response: purpose, measure, method, results, interpretation, reliability",
 }
 for s in order_sheets[1:]:
     cs.append([s, desc[s]])

@@ -196,6 +196,8 @@ jobs:
           python scripts/08_prices.py --reps 1000
           python scripts/09_deliver_labour_shocks.py
           python scripts/10_deliver_world_rice_shocks.py
+          # total El Nino food price response (benchmark for SOAS): latest PSA CPI if reachable, else the stored copy
+          python scripts/helpers/food_price_response.py --refresh || python scripts/helpers/food_price_response.py
 
       - name: Combined DEFINE-PH workbook
         if: steps.month.outputs.done == 'false'
@@ -204,6 +206,7 @@ jobs:
           out="agri/outputs/forecast/$m"
           mkdir -p "$out/labour_rice"
           cp van/outputs/delivery/labour_shocks_* van/outputs/delivery/world_rice_shocks_* van/outputs/delivery/README_*.md "$out/labour_rice/"
+          cp van/outputs/delivery/food_price_response_* "$out/labour_rice/" 2>/dev/null || true
           if [ "${{ github.event.inputs.extras }}" = "true" ]; then
             mkdir -p "$out/extras"
             gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
