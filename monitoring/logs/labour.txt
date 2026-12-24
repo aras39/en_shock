@@ -1,5 +1,5 @@
 WBGT (liljegren) for 3 months, working hours 7:00-17:00 (UTC+8), 349 cells
-  2026-11  (3/3, 5 s)
+  2026-11  (3/3, 4 s)
      sector period  realised  model_path  model_obs_roni
 agriculture 2026Q1   -0.0466      0.0000         -0.0080
 electricity 2026Q1   -0.0045      0.0000         -0.0003

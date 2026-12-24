@@ -9,15 +9,7 @@ palay  2025  4 6848772.12 2025Q4
 palay  2026  1 4395287.06 2026Q1
 palay  2026  2 4628990.71 2026Q2
 palay  2026  3 3082354.55 2026Q3
-Traceback (most recent call last):
-  File "/home/runner/work/en_shock/en_shock/tools/.github/scripts/monitoring/realised_check.py", line 149, in <module>
-    main()
-  File "/home/runner/work/en_shock/en_shock/tools/.github/scripts/monitoring/realised_check.py", line 101, in main
-    f, used, ybar, _ = CT.fit_variant(s_, "gbm", 2000)
-                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/en_shock/en_shock/agri/scripts/chain_two_stage.py", line 120, in fit_variant
-    r = fit_gbm(d, y, base, feats, train)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/en_shock/en_shock/agri/src/estimation/stage2.py", line 230, in fit_gbm
-    from sklearn.ensemble import HistGradientBoostingRegressor
-ModuleNotFoundError: No module named 'sklearn'
+ crop period  psa_loss_vs_last_year  psa_loss_vs_5yr_avg  weather_total  elnino_part  other_weather weather_through
+palay 2026Q3                 0.1354               0.1220         0.0677      -0.0142         0.0803         2026-11
+ corn 2026Q2                -0.0056              -0.0467         0.0769       0.0003         0.0767         2026-11
+ corn 2026Q3                 0.2029               0.1946         0.1499       0.0097         0.1412         2026-11
