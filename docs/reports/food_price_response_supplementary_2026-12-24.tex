@@ -114,13 +114,4 @@ Rice & 0.1 & 0.5 & 1.0 & 1.4 & 1.5 & 1.6 & 1.6 & 1.6 & 1.6 & 1.6 \\
 \section{Use and limits}
 The responses are for the item's price relative to the CPI and are best compared item by item with the model's food prices. The forecast path has RONI above any value observed since 1994, so its responses are extrapolated and the vegetables response in particular should be read as indicative. The estimates use three strong episodes; they will be re-estimated with each monthly update.
 
-\section{Code}
-Branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock}:
-\begin{itemize}
-\item \texttt{scripts/helpers/food\_price\_response.py}: estimates, checks and profiles; its option \texttt{--refresh} downloads the CPI again;
-\item \texttt{scripts/helpers/food\_price\_report.py}: this report;
-\item outputs: \texttt{outputs/prices/food\_price\_response/};
-\item delivery files: \texttt{outputs/delivery/food\_price\_response\_*.csv}.
-\end{itemize}
-The monthly update runs the first script with each new forecast.
 \end{document}
