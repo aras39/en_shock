@@ -2,11 +2,12 @@
 
 ## For SOAS and BSP
 - `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx`: all shocks for DEFINE-PH, quarterly: agriculture (food), labour productivity and world rice price, with ranges, stress paths, sensitivity paths, analogue scenarios and notes.
-- `documents/ENSO_IOD_Methodology_DEFINE-PH_v5_BSP_v4_23Dec2026.docx`: methodology note v5, clean copy (all changes accepted).
+- `documents/ENSO_IOD_Methodology_DEFINE-PH_v5_BSP_v4_24Dec2026.docx`: methodology note v5, clean copy (all changes accepted).
 - `documents/Labour_Productivity_Supplementary_Report_updated_23Dec2026.pdf`: labour productivity supplementary report (Tran, 2026) with the update of 23 December 2026 (Section 5).
 
 ## Internal
-- `documents/ENSO_IOD_Methodology_DEFINE-PH_v5_BSP_v4_tracked_23Dec2026.docx`: the same note with tracked changes.
+- `documents/ENSO_IOD_Methodology_DEFINE-PH_v5_BSP_v4_tracked_24Dec2026.docx`: the same note with tracked changes.
+- `documents/Food_Price_Response_Supplementary_Report_24Dec2026.pdf`: total El Niño food price response estimated from the PSA CPI (Aras, 2026), a benchmark for the food prices of DEFINE-PH, with `delivery/food_price_response_*.csv` (methodology Section 2.5; code in `scripts/helpers/food_price_response.py`).
 - `presentation/`: narrated video (about 4 minutes) and slide deck.
 - `delivery/`: the labour and world rice delivery files (CSV) behind the workbook.
 - `two_stage/two_stage_shocks_C3S_2026-12.csv`: the two-stage chain for the December forecast (rice and corn timing paths).
