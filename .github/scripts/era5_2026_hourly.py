@@ -71,7 +71,16 @@ def download(t):
 
 
 def read(f):
-    ds = xr.open_dataset(f)
+    import zipfile, tempfile
+    with open(f, "rb") as fh:
+        is_zip = fh.read(2) == b"PK"
+    if is_zip:  # the CDS sends instantaneous and accumulated variables as a zip of two NetCDF files
+        tmp = Path(tempfile.mkdtemp())
+        with zipfile.ZipFile(f) as zf:
+            zf.extractall(tmp)
+        ds = xr.merge([xr.open_dataset(x) for x in sorted(tmp.glob("*.nc"))], compat="override")
+    else:
+        ds = xr.open_dataset(f)
     tn = "valid_time" if "valid_time" in ds.dims else "time"
     out = {v: ds[v].transpose(tn, "latitude", "longitude").values.astype(np.float32) for v in ("t2m", "d2m", "tp")}
     out["time"] = pd.DatetimeIndex(ds[tn].values); out["lat"] = ds.latitude.values; out["lon"] = ds.longitude.values
@@ -83,7 +92,10 @@ for t in MONTHS:
     f = download(t)
     if f is None:
         print(t, "not available"); prev = None; continue
-    cur = read(f)
+    try:
+        cur = read(f)
+    except Exception as e:
+        print(t, 'read failed', repr(e)[:300], flush=True); raise
     m, nd = month_metrics(cur, prev, t.year, t.month, H, False) if prev is not None or t == MONTHS[0] else (None, 0)
     if t == MONTHS[0]:
         m = None  # first month only serves as the previous month of December
