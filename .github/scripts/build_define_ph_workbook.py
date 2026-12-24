@@ -274,13 +274,47 @@ notes("Rice price notes", "Notes on the El Niño world rice price shock for DEFI
      "with the El Niño scenarios of the other channels, as in 2023."),
     ("90% range and stress path", "1,000 moving-block bootstrap draws (blocks of 5 years) of the price equation. The "
      "stress path is the mean path of the draws whose total lies between the 92.5th and 97.5th percentiles."),
+    ("Pass-through (F8)", "The rice price shock enters the food import bill and the importers' margin. Its effect on the "
+     "domestic rice price comes from the model's import elasticity, which can be calibrated to the F8 estimate in the "
+     "'Rice pass-through (F8)' sheet. The shock is a shock to the Thai 5% export price: apply 0.25 to it as it is, or "
+     "scale it by 0.56 and apply 0.44. Applying 0.44 to the unscaled shock would overstate the rice price effect by "
+     "about 1.8 times."),
 ])
+
+# ---------------------------------------------------------------- rice pass-through (F8)
+# Calibration values, not shocks: Van's F8 estimate (outputs/prices/f8_passthrough/summary.txt, branch dev_Van),
+# monthly 1995-01 to 2026-09, after the Rice Tariffication Law (RTL) from March 2019
+F8 = [
+    ["Import price to rice CPI, after the Rice Tariffication Law (RTL), six months", 0.44, "0.30 to 0.58",
+     "Central value if the shock is applied as an import price: scale the world rice price shock by 0.56 first"],
+    ["Thai 5% world price to import price (US$)", 0.56, "s.e. 0.19",
+     "Share of a change in the Thai price that reaches the import price; scales the shock in the first option"],
+    ["Thai 5% world price to rice CPI", 0.25, "0.09 to 0.41",
+     "Central value if the shock is applied as it is, as a world price (0.56 x 0.44)"],
+    ["Lower bound", 0.30, "",
+     "Import price to rice CPI, estimated without India's 2023-24 ban period"],
+    ["Long run", 0.51, "",
+     "Import price to rice CPI, version with lagged rice inflation (short-run sum 0.31)"],
+    ["Before the RTL (to February 2019), for reference", 0.04, "-0.02 to 0.10", "Not significant"],
+    ["Cumulative, quarter 0", 0.08, "0.03 to 0.14", "Import price to rice CPI, after the RTL"],
+    ["Cumulative, quarter 1", 0.28, "0.16 to 0.41", "Import price to rice CPI, after the RTL"],
+    ["Cumulative, quarter 2 and after", 0.44, "0.30 to 0.58", "Import price to rice CPI, after the RTL"],
+    ["If the elasticity acts on the food price", "0.07 to 0.11", "",
+     "Rice is about a quarter of the food CPI"],
+]
+ws = sheet("Rice pass-through (F8)", "Pass-through of the rice import price to the rice consumer price index (CPI) (Eq. F8): values "
+           "proposed for calibrating the import elasticity of DEFINE-PH. These are not shocks.",
+           ["Measure", "Value", "90% range", "Use"], F8, pct_from=99, widths=[10, 16, 95], freeze="B3")
+ws.column_dimensions["A"].width = 52
+for row in ws.iter_rows(min_row=3):
+    for c in row:
+        c.alignment = Alignment(wrap_text=True, vertical="top")
 
 # ---------------------------------------------------------------- contents and order
 order_sheets = ["Contents", "Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
                 "Food stress paths", "Food sensitivity paths", "Food notes", "Labour totals", "Labour quarterly shocks",
                 "Labour lower bounds", "Labour stress paths", "Labour quarterly ranges", "Labour notes",
-                "Rice price totals", "Rice price quarterly shocks", "Rice price notes"]
+                "Rice price totals", "Rice price quarterly shocks", "Rice price notes", "Rice pass-through (F8)"]
 cs = wb.create_sheet("Contents")
 cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
 cs["A1"].font = Font(bold=True, size=13)
@@ -309,6 +343,7 @@ desc = {
     "Rice price totals": "World rice price: totals without and with an export ban",
     "Rice price quarterly shocks": "World rice price: quarterly shocks, range and stress path, by case",
     "Rice price notes": "World rice price: method, entry into DEFINE-PH, the two cases",
+    "Rice pass-through (F8)": "Pass-through of rice import prices to the rice CPI (Eq. F8): values for the calibration",
 }
 for s in order_sheets[1:]:
     cs.append([s, desc[s]])
