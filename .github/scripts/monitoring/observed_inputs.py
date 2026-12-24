@@ -34,6 +34,9 @@ MONTHLY = {"2m_temperature": "t2m", "2m_dewpoint_temperature": "d2m", "total_pre
            "potential_evaporation": "pev", "evaporation": "e",
            "surface_solar_radiation_downwards": "ssrd", "runoff": "ro"}
 REFRESH = 3
+# names on the Climate Data Store (CDS) where they differ from the file names (the CDS renamed "evaporation" to
+# "total_evaporation" in December 2026; the data are unchanged)
+API_NAME = {"evaporation": "total_evaporation"}
 
 
 def sat_vapour_pressure_kpa(t_c):
@@ -157,7 +160,7 @@ def main():
     for var, short in MONTHLY.items():
         parts = []
         for year in sorted({t.year for t in mm}):
-            req = {"product_type": ["monthly_averaged_reanalysis"], "variable": [var], "year": [str(year)],
+            req = {"product_type": ["monthly_averaged_reanalysis"], "variable": [API_NAME.get(var, var)], "year": [str(year)],
                    "month": [f"{t.month:02d}" for t in mm if t.year == year], "time": ["00:00"],
                    "data_format": "netcdf", "download_format": "unarchived", "area": [22, 116, 4, 127.5]}
             nc = Path(f"/tmp/obs_{short}_{year}.nc")
@@ -173,6 +176,9 @@ def main():
             with xr.open_dataset(nc) as ds:
                 parts.append(ds.to_dataframe().reset_index())
         df = pd.concat(parts)
+        if short not in df:  # a renamed variable: its one data column under the usual short name
+            data = [k for k in df.columns if k not in ("valid_time", "time", "latitude", "longitude", "expver", "number")]
+            df = df.rename(columns={data[0]: short})
         tcol = "valid_time" if "valid_time" in df else "time"
         keep = [k for k in df.columns if k in (tcol, "latitude", "longitude", "expver", short)]
         df[keep].to_csv(mo / f"era5_mean_{var}_obs.csv.gz", index=False, float_format="%.6g")

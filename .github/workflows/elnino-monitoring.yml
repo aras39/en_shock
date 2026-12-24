@@ -57,7 +57,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Install packages
-        run: pip install -r agri/scripts/forecast/requirements.txt -r van/requirements.txt openpyxl
+        run: pip install -r agri/scripts/forecast/requirements.txt -r van/requirements.txt openpyxl scikit-learn
 
       - name: Copernicus key
         env:
