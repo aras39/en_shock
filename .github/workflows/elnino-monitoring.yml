@@ -18,8 +18,6 @@ name: El Nino monitoring
 on:
   schedule:
     - cron: "0 6 12 * *"    # the 12th, 13:00 Bangkok: after the forecast update of the 10th-11th
-  push:
-    branches: [monitoring-check]   # TEST ONLY: removed before merging into main
   workflow_dispatch:
     inputs:
       month:
