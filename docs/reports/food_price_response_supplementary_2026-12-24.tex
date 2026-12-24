@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Total El Ni\~no Food Price Response: Supplementary Report}\\[0.6em]
+{\large 24 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+\section{Purpose}
+In its November 2026 responses, the SOAS University of London (SOAS) team asked for the total response of food prices to El Ni\~no estimated from past data, for food as a whole and for rice, as a quarterly profile, so that the food prices produced by DEFINE-PH can be compared with it and the model recalibrated if the two are far apart. This report gives the estimates and checks behind Section 2.5 of the price note and the ``Food price response'' sheets of the workbook. The response is a benchmark, not a shock.
+
+\section{Data and method}
+The prices are the consumer price index (CPI) of the Philippine Statistics Authority (PSA), 2018 = 100, from PSA OpenSTAT (tables 0012M4ACP28 for January 1994 to December 2017, backcast, and 0012M4ACP22 from January 2018), for the Philippines and 17 regions, and for food (01.1), rice, corn, vegetables, fruits, fish and meat. Each price is taken relative to the all-items CPI of the same area, as the retail food prices of DEFINE-PH are relative to its CPI. The sample is March 1994 to December 2025, 372 months nationally and 6,324 region-months.
+
+Equation (5) of the price note relates the monthly change in the relative price of item $i$ to RONI with the binomial lag profile of the agricultural note over $K=12$ months, with separate coefficients for El Ni\~no ($\mathrm{RONI}^{+}=\max(\mathrm{RONI},0)$) and La Ni\~na ($\mathrm{RONI}^{-}=\min(\mathrm{RONI},0)$):
+\begin{equation*}
+\Delta\ln(P^{i}_{t}/P_{t}) = a^{i} + \sum_{j=1}^{K} w_{j}(\theta^{i})\bigl[B^{+,i}\,\mathrm{RONI}^{+}_{t-j} + B^{-,i}\,\mathrm{RONI}^{-}_{t-j}\bigr] + \lambda^{i\top}Z_{t} + s^{i}_{m(t)} + e^{i}_{t}.
+\end{equation*}
+The controls $Z_t$ are the change in the log oil price in pesos and in the log exchange rate (lags 0 to 3), the changes in the export ban indicator of the world rice price note for India, Thailand and Viet Nam (lags 0 to 6), the indicator for the period after the Rice Tariffication Law, the change in the share of the month under a rice price ceiling, and typhoon and flood exposure (lags 0 and 1), national or regional. Rice imports and stock releases are left out, since they are part of the response. $\theta$ is chosen on a grid of 0.05 to 0.95 by least squares. Standard errors are Newey--West (12 lags) nationally and Driscoll--Kraay (12 lags) for the regions, which have region fixed effects. The tables report the El Ni\~no effect as the change in the relative price after a year with RONI of 1, $100[(1+B^{+,i})^{12}-1]$ percent, approximately $1{,}200\,B^{+,i}$.
+
+The analysis was first run with a single RONI term, which gives no robust effect for food or rice: its sign changes with the lag length. Separating El Ni\~no from La Ni\~na and looking item by item, as below, is what shows the effects on fruits and vegetables.
+
+\section{Results}
+\begin{table}[H]\centering\small
+\caption{El Ni\~no effect on relative prices by item: change after a year with RONI of 1 (\%), and t-statistics of the El Ni\~no and La Ni\~na coefficients. 12-month lag profile.}
+\begin{tabular}{lrrrrrr}\toprule
+ & \multicolumn{3}{c}{National CPI} & \multicolumn{3}{c}{17 regions}\\
+Item & El Ni\~no, \% & t & t, La Ni\~na & El Ni\~no, \% & t & t, La Ni\~na\\\midrule
+Fruits & 6.2 & 4.2 & $-$0.7 & 2.8 & 2.3 & 0.7 \\
+Vegetables & 11.8 & 2.0 & $-$1.0 & 11.8 & 2.6 & $-$1.1 \\
+Food & 0.4 & 0.6 & 1.7 & 0.0 & 0.1 & $-$1.3 \\
+Rice & 0.7 & 0.4 & $-$0.9 & 0.3 & 0.2 & $-$0.8 \\
+Corn & $-$5.8 & $-$2.1 & $-$0.4 & $-$0.2 & $-$0.2 & $-$1.2 \\
+Fish & $-$0.6 & $-$0.5 & $-$1.4 & $-$1.1 & $-$1.0 & $-$1.5 \\
+Meat & $-$1.6 & $-$1.4 & 1.9 & $-$1.5 & $-$1.5 & 1.5 \\
+\bottomrule\end{tabular}\end{table}
+
+El Ni\~no raises the relative prices of fruits (6.2\% after a year with RONI of 1, t = 4.2) and vegetables (11.8\%, t = 2.0). Food as a whole and rice show no significant response. Rice is stored and imported, so stocks and imports absorb the shortfall; fruits and vegetables are perishable and mostly grown at home. Their share of the food CPI is small and other items move slightly the other way, so food as a whole does not respond.
+
+\begin{table}[H]\centering\small
+\caption{Lag length: El Ni\~no effect after a year with RONI of 1 (\%), t-statistic in brackets.}
+\begin{tabular}{llrrrr}\toprule
+Item & Data & $K=6$ & $K=12$ & $K=18$ & $K=24$\\\midrule
+Fruits & National & 1.9 (1.4) & 6.2 (4.2) & 6.3 (4.1) & 6.8 (4.3) \\
+Fruits & Regions & 0.5 (0.4) & 2.8 (2.3) & 3.2 (2.6) & 3.6 (2.9) \\
+Vegetables & National & 11.3 (2.2) & 11.8 (2.0) & 11.1 (1.9) & 11.6 (2.1) \\
+Vegetables & Regions & 11.2 (2.6) & 11.8 (2.6) & 11.6 (2.4) & 11.8 (2.5) \\
+Food & National & 0.0 (0.1) & 0.4 (0.6) & 0.4 (0.7) & $-$1.4 ($-$1.6) \\
+Food & Regions & $-$0.1 ($-$0.2) & 0.0 (0.1) & 0.1 (0.2) & 0.2 (0.3) \\
+Rice & National & 0.8 (0.4) & 0.7 (0.4) & 0.7 (0.3) & $-$3.5 ($-$2.0) \\
+Rice & Regions & 0.5 (0.3) & 0.3 (0.2) & $-$1.8 ($-$1.0) & $-$3.3 ($-$1.9) \\
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\small
+\caption{Each strong episode left out in turn (national CPI): t-statistic of the El Ni\~no coefficient without the episode, the El Ni\~no effect it predicts over the episode window, and the observed change in the relative price over the same window (\%). Windows: April 1997--March 1999, April 2015--March 2017, July 2023--March 2025. The observed change also includes all other influences.}
+\begin{tabular}{llrrr}\toprule
+Item & Episode left out & t & Predicted El Ni\~no effect & Observed change\\\midrule
+Fruits & 1997--98 & 2.8 & 9.0 & 7.3 \\
+Fruits & 2015--16 & 3.7 & 12.8 & 6.9 \\
+Fruits & 2023--24 & 4.1 & 4.8 & 11.0 \\
+Vegetables & 1997--98 & $-$0.4 & $-$4.0 & 12.9 \\
+Vegetables & 2015--16 & 1.9 & 27.8 & 16.3 \\
+Vegetables & 2023--24 & 2.3 & 10.0 & 1.3 \\
+Food & 1997--98 & 0.0 & 0.0 & $-$1.2 \\
+Food & 2015--16 & 0.7 & 1.0 & 0.4 \\
+Food & 2023--24 & 0.8 & 0.4 & 2.7 \\
+Rice & 1997--98 & 1.1 & 5.8 & $-$7.5 \\
+Rice & 2015--16 & 0.4 & 2.3 & $-$3.9 \\
+Rice & 2023--24 & $-$0.8 & $-$0.9 & 6.8 \\
+\bottomrule\end{tabular}\end{table}
+
+The fruits result holds for lags of 12 to 24 months (with a 6-month lag it is positive but not significant), in the regions and with each strong episode left out. The vegetables result holds for every lag length and in the regions, but depends on 1997--98: without that episode it is not significant, so it is indicative. Food and rice show no positive response for any lag length; with a 24-month lag the rice coefficient is negative.
+
+\begin{table}[H]\centering\small
+\caption{Local projections: response of the relative price (\%) $h$ months after a month with RONI of 1, t-statistic in brackets (Eq. 7 of the price note).}
+\begin{tabular}{llrrrr}\toprule
+Item & Data & $h=6$ & $h=12$ & $h=18$ & $h=24$\\\midrule
+Fruits & National & 0.1 (0.2) & 1.3 (1.3) & 3.3 (2.9) & 3.5 (3.4) \\
+Fruits & Regions & 0.3 (0.4) & 1.2 (1.4) & 2.5 (2.5) & 2.2 (2.5) \\
+Vegetables & National & $-$1.8 ($-$1.0) & 0.1 (0.1) & 3.9 (1.4) & 1.6 (0.8) \\
+Vegetables & Regions & $-$1.6 ($-$1.1) & $-$0.4 ($-$0.2) & 3.8 (1.8) & 0.9 (0.5) \\
+Food & National & $-$0.6 ($-$1.9) & $-$0.9 ($-$2.1) & $-$0.4 ($-$0.9) & $-$0.4 ($-$0.9) \\
+Food & Regions & $-$0.4 ($-$1.1) & $-$0.7 ($-$1.7) & $-$0.3 ($-$0.8) & $-$0.5 ($-$1.1) \\
+Rice & National & $-$0.1 ($-$0.1) & $-$1.1 ($-$0.5) & $-$0.6 ($-$0.3) & $-$1.5 ($-$1.3) \\
+Rice & Regions & 0.2 (0.1) & $-$0.8 ($-$0.4) & $-$0.3 ($-$0.1) & $-$1.3 ($-$1.2) \\
+\bottomrule\end{tabular}\end{table}
+
+The local projections give the same timing: fruit and vegetable prices rise from about a year after El Ni\~no, while food as a whole and rice do not rise.
+
+\begin{table}[H]\centering\scriptsize\setlength{\tabcolsep}{2pt}
+\caption{Response of relative prices to the C3S forecast Dec 2026 path, national CPI (\%, quarterly mean of the level against the neutral path, with 90\% range in brackets; earlier quarters of the path have no response).}
+\begin{tabular}{lrrrrrrrrrr}\toprule
+Item & 2026Q3 & 2026Q4 & 2027Q1 & 2027Q2 & 2027Q3 & 2027Q4 & 2028Q1 & 2028Q2 & 2028Q3 & 2028Q4\\\midrule
+Fruits & 0.0 & 0.0 & 0.0 & 0.6 & 2.9 & 6.6 & 10.7 & 12.8 & 13.4 & 13.4 \\
+\quad 90\% & [0.0, 0.0] & [0.0, 0.0] & [0.0, 0.0] & [0.4, 0.8] & [1.8, 4.0] & [4.1, 9.3] & [6.6, 15.1] & [7.9, 18.2] & [8.2, 19.0] & [8.2, 19.0] \\
+Vegetables & 0.2 & 2.1 & 7.0 & 14.5 & 21.6 & 25.4 & 26.4 & 26.5 & 26.5 & 26.5 \\
+\quad 90\% & [0.0, 0.4] & [0.5, 3.8] & [1.5, 12.7] & [2.9, 27.1] & [4.3, 41.4] & [5.0, 49.3] & [5.2, 51.3] & [5.2, 51.4] & [5.2, 51.4] & [5.2, 51.4] \\
+Food & 0.0 & 0.0 & 0.0 & 0.1 & 0.2 & 0.5 & 0.6 & 0.7 & 0.7 & 0.7 \\
+\quad 90\% & [0.0, 0.0] & [0.0, 0.0] & [0.0, 0.0] & [$-$0.1, 0.3] & [$-$0.4, 0.9] & [$-$0.8, 1.8] & [$-$1.2, 2.5] & [$-$1.3, 2.8] & [$-$1.3, 2.9] & [$-$1.3, 2.9] \\
+Rice & 0.1 & 0.5 & 1.0 & 1.4 & 1.5 & 1.6 & 1.6 & 1.6 & 1.6 & 1.6 \\
+\quad 90\% & [$-$0.5, 0.8] & [$-$1.6, 2.6] & [$-$3.3, 5.3] & [$-$4.6, 7.6] & [$-$5.2, 8.6] & [$-$5.3, 8.8] & [$-$5.3, 8.8] & [$-$5.3, 8.8] & [$-$5.3, 8.8] & [$-$5.3, 8.8] \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Use and limits}
+The responses are for the item's price relative to the CPI and are best compared item by item with the model's food prices. The forecast path has RONI above any value observed since 1994, so its responses are extrapolated and the vegetables response in particular should be read as indicative. The estimates use three strong episodes; they will be re-estimated with each monthly update.
+
+\section{Code}
+Branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock}:
+\begin{itemize}
+\item \texttt{scripts/helpers/food\_price\_response.py}: estimates, checks and profiles; its option \texttt{--refresh} downloads the CPI again;
+\item \texttt{scripts/helpers/food\_price\_report.py}: this report;
+\item outputs: \texttt{outputs/prices/food\_price\_response/};
+\item delivery files: \texttt{outputs/delivery/food\_price\_response\_*.csv}.
+\end{itemize}
+The monthly update runs the first script with each new forecast.
+\end{document}
