@@ -1,0 +1,14 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+Traceback (most recent call last):
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 168, in <module>
+    main()
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 124, in main
+    row, reg = summarise(acc, dict(episode=f"{Y}-{str(Y + 1)[2:]}", onset_year=Y, var=var, months="MAM",
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 112, in summarise
+    row[f"{k}_{wn}"] = float(reg[k] @ w)
+                             ~~~~~~~^~~
+ValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?) requires 1)
