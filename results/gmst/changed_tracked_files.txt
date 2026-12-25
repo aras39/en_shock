@@ -1,0 +1,17 @@
+ config.yaml                                        |     2 +-
+ outputs/agriculture/hist_fitted_16regions.csv      | 28992 ++++++++---------
+ outputs/electricity/cells_hist_fitted.csv.gz       |   Bin 6746649 -> 6745580 bytes
+ outputs/electricity/hist_fitted_17regions.csv      | 30804 +++++++++----------
+ .../labour/T_coefficients_monthly_17regions.csv    |   816 +-
+ .../labour/T_coefficients_quarterly_17regions.csv  |   272 +-
+ outputs/labour/hist_fitted_17regions.csv           | 30804 +++++++++----------
+ outputs/labour/shocks_by_draw_quarterly.csv        |  8758 +++---
+ outputs/labour/shocks_by_draw_quarterly_boot.csv   |  8760 +++---
+ outputs/labour/shocks_quarterly.csv                |  1200 +-
+ outputs/labour/shocks_quarterly_boot.csv           |  1200 +-
+ outputs/labour/wbgt_skill_17regions.csv            |  9792 +++---
+ outputs/labour/wbgt_skill_summary.csv              |    24 +-
+ outputs/shared/model_configs.csv                   |   236 +-
+ outputs/shared/path.csv                            |    29 +-
+ outputs/shared/skill/skill_summary.csv             |   100 +-
+ 16 files changed, 60895 insertions(+), 60894 deletions(-)
