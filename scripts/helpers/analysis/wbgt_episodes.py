@@ -120,6 +120,8 @@ def main():
         for var in VARS:
             acc = [one(var, Y, Y + 1, m) for m in (3, 4, 5)]
             acc = [a for a in acc if a is not None]
+            if not acc:            # an episode whose peak months are not in the data yet (e.g. the onset of 2026)
+                continue
             checks += [a["chk"] for a in acc]
             row, reg = summarise(acc, dict(episode=f"{Y}-{str(Y + 1)[2:]}", onset_year=Y, var=var, months="MAM",
                                            roni_mam=float(D0.P.loc[f"{Y + 1}-03":f"{Y + 1}-05", "roni"].mean())))
@@ -132,6 +134,8 @@ def main():
                 for var in VARS:
                     acc = [one(var, Y, q.year, m) for m in range(3 * q.quarter - 2, 3 * q.quarter + 1)]
                     acc = [a for a in acc if a is not None]
+                    if not acc:
+                        continue
                     row, _ = summarise(acc, dict(episode=f"{Y}-{str(Y + 1)[2:]}", quarter=str(q), var=var))
                     quarters.append(row)
     P_ = pd.DataFrame(peak)
