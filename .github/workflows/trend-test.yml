@@ -1,0 +1,85 @@
+name: Stage 1 trend test
+
+# Compares the Stage 1 models with the linear trend (as now) and with the global-temperature trend (model.trend.covariate:
+# gmst, Van's code on branch trend-gmst): refit of the weather models (03, nested cross-validation) and of the WBGT
+# models, the labour shocks on the December 2026 forecast path, and the leave-one-episode-out check of the strong El Nino
+# episodes. Nothing on Azure is changed: the working files are downloaded, refitted on the runner and thrown away; the
+# comparison tables are committed to the branch trend-test-results.
+on:
+  push:
+    branches: [trend-test]
+
+permissions:
+  contents: write
+
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        trend: [linear, gmst]
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: trend-gmst, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12/extras fc
+          cp fc/path.csv van/outputs/shared/path.csv
+      - name: Trend setting
+        working-directory: van
+        run: |
+          if [ "${{ matrix.trend }}" = "gmst" ]; then
+            python scripts/helpers/gmst_trend.py
+            sed -i -E 's/^(\s*covariate:\s*)linear/\1gmst/' config.yaml
+          fi
+          grep -n "covariate:" config.yaml
+      - name: Weather models (step 03)
+        working-directory: van
+        run: python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -40
+      - name: WBGT models and labour shocks on the forecast path
+        working-directory: van
+        run: python scripts/06_labour.py --local --from fit --to shocks --no-dmi --no-refresh --no-scenarios 2>&1 | tail -60
+      - name: Strong El Nino episodes left out
+        working-directory: van
+        run: python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tail -60
+      - name: Commit the comparison tables
+        if: always()
+        run: |
+          leg=${{ matrix.trend }}
+          mkdir -p res/$leg
+          cd van
+          for f in outputs/shared/skill/skill_summary.csv outputs/shared/skill/skill_r17_population.csv outputs/shared/skill/skill_r16_cropland.csv \
+                   outputs/labour/hist_fitted_17regions.csv outputs/agriculture/hist_fitted_16regions.csv \
+                   outputs/labour/shocks_quarterly.csv outputs/labour/shocks_totals.csv \
+                   outputs/shared/analysis/wbgt_episodes/summary.txt outputs/shared/analysis/wbgt_episodes/quarters_strong.csv \
+                   outputs/shared/analysis/wbgt_episodes/peak_mam.csv; do
+            [ -f "$f" ] && cp "$f" ../res/$leg/ || echo "missing $f"
+          done
+          ls outputs/labour | head -50 > ../res/$leg/labour_outputs_list.txt
+          ls outputs/shared/skill | head -50 > ../res/$leg/skill_outputs_list.txt
+          cd ../tools
+          git config user.name "elnino-forecast-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin trend-test-results 2>/dev/null && git switch -q -C trend-test-results FETCH_HEAD || git switch -q --orphan trend-test-results
+            git rm -rq --cached . 2>/dev/null || true
+            mkdir -p results && rm -rf results/$leg && cp -r ../res/$leg results/
+            git add results && git commit -qm "Trend test: $leg" && git push -q origin trend-test-results && break
+            sleep 10
+          done
