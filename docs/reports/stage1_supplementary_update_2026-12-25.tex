@@ -55,18 +55,19 @@ Table~\ref{tab:res} compares the full models, refitted with each trend, on the n
 \centering
 \caption{Nested cross-validation, 1950--2025: straight line against global temperature, with the three variants of the global-temperature series.}
 \label{tab:res}
+\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccc}
 \toprule
  & Straight & Global & \multicolumn{3}{c}{Variants of the global series}\\
  & line & (main) & 15 years & 35 years & El Niño kept\\
 \midrule
-Rank correlation, T & 0.274 & 0.314 & 0.321 & 0.314 & 0.309\\
-Rank correlation, max.\ temperature & 0.302 & 0.316 & 0.317 & 0.315 & 0.312\\
-Rank correlation, min.\ temperature & 0.233 & 0.270 & 0.274 & 0.268 & 0.266\\
-Rank correlation, WBGT (mean of six) & 0.131 & 0.139 & 0.140 & 0.139 & 0.136\\
-Mean error of T, 2016--2025, °C & 0.231 & 0.023 & 0.013 & 0.026 & 0.026\\
-Mean error of min.\ temperature, 2016--2025, °C & 0.257 & 0.009 & 0.003 & 0.014 & 0.013\\
-MAE, outdoor WBGT, 12 El Niño onsets, March--May, °C & 0.304 & 0.334 & 0.332 & 0.328 & 0.331\\
+Rank corr., T & 0.274 & 0.314 & 0.321 & 0.314 & 0.309\\
+Rank corr., max.\ temperature & 0.302 & 0.316 & 0.317 & 0.315 & 0.312\\
+Rank corr., min.\ temperature & 0.233 & 0.270 & 0.274 & 0.268 & 0.266\\
+Rank corr., WBGT (mean of six) & 0.131 & 0.139 & 0.140 & 0.139 & 0.136\\
+Mean error, T, 2016--25, °C & 0.231 & 0.023 & 0.013 & 0.026 & 0.026\\
+Mean error, min.\ temp., 2016--25, °C & 0.257 & 0.009 & 0.003 & 0.014 & 0.013\\
+MAE, outdoor WBGT, 12 onsets, MAM, °C & 0.304 & 0.334 & 0.332 & 0.328 & 0.331\\
 \midrule
 Labour, agriculture, \% of a year & 3.26 & 3.73 & 3.81 & 3.69 & 3.64\\
 Two-stage rice, \% of a year & 7.83 & 8.26 & 8.38 & 8.23 & 8.19\\
@@ -80,7 +81,29 @@ The global-temperature trend is better on every skill measure, in every variant.
 \section{Strong El Niños}
 By the RONI, every El Niño with a monthly peak of 2 or more since 1950 is strong: 1957--58, 1965--66, 1972--73, 1982--83, 1991--92, 1997--98 and 2015--16; 2023--24 (1.55) is moderate. Over the five since 1970, the temperature T rose 0.25\,°C above its neutral year on average from Q2 of the onset year to Q4 of the next, against 0.17\,°C predicted by the models estimated without the episode; for the outdoor WBGT, 0.22 against 0.12\,°C (\texttt{outputs/labour/strong\_episodes\_summary.csv}). The models still underpredict the strong El Niños, which is why the labour channel delivers analogue stress scenarios and the food channel 1998 stress paths. 1957--58 and 1965--66, before satellite data, point the other way and are not used for this check. Tests of a stronger response after 2000 and of a response that grows faster than RONI do not support a change to the models (labour update of 25 December 2026, Section 6.3).
 
-%SST%
+\section{Other sea-surface temperature predictors}
+The check of other sea-surface temperature (SST) predictors was run again with the global-temperature trend, for all 22 variables and 12 months (264 variable-months, nested cross-validation, 16 regions with cropland weights). Each menu adds to the RONI the El Niño Modoki index (EMI), the Indian Ocean basin (IOB), the Philippine Sea in the three months before the target month, the Tropical North Atlantic (TNA), the first three together, or the leading EOFs of the tropical Indo-Pacific SST field (with and without the waters around the Philippines). The check was run in four parts, one GitHub job having at most six hours; the tables and the block bootstrap were made once from all parts together, which gives the same numbers as one run (script: \texttt{scripts/helpers/analysis/sst\_predictors.py}).
+
+\begin{table}[h]
+\centering
+\caption{Change of the mean squared error of the nested hindcast against the RONI alone, \% (positive: smaller error); [+] / [$-$]: 90\,\% block-bootstrap interval above / below zero.}
+\label{tab:sst}
+\footnotesize\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+ & EMI & IOB & Phil. & TNA & First & SST & Field,\\
+ & & & Sea & & three & field & masked\\
+\midrule
+All, straight line & $-1.0$ & $-1.1$ & $+0.3$ & $-1.6$ [$-$] & $-0.8$ & $+0.5$ & $-0.5$\\
+All, global trend & $-0.9$ & $-0.2$ & $+1.0$ & $-1.1$ [$-$] & $-0.4$ & $+0.4$ & $-0.1$\\
+T, global trend & $+0.8$ & $+0.8$ & $+1.1$ & $-2.7$ [$-$] & $-1.1$ & $+5.0$ [+] & $+3.8$\\
+Rainfall, global trend & $-1.6$ & $+0.1$ & $+0.9$ & $-0.5$ & $-1.4$ & $-1.3$ & $-1.4$\\
+SPEI-3, global trend & $-0.7$ & $-0.7$ & $+3.8$ [+] & $+0.4$ & $+2.9$ & $+2.7$ & $+1.6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No menu reduces the error over all variables by more than 1\,\%, and none does so with an interval above zero; the TNA makes it larger. Two single gains stand out: the SST field for the temperature T (5.0\,\%, interval above zero) and the Philippine Sea for SPEI-3 (3.8\,\%). The first falls to 3.8\,\%, with an interval that includes zero, once the waters around the Philippines are masked: much of it is the local weather feeding back onto the local SST rather than predictability. With the global-temperature trend the menus come closer to the RONI alone than with the straight line, as expected when part of what the SST added was the warming. The RONI alone remains the Stage 1 predictor; the full tables are in \texttt{outputs/shared/analysis/sst/summary.txt}.
 
 \section{Yearly update}
 The global temperature series is not refreshed by the monthly forecast run: it is fixed with the fitted models, so that the shocks of one year use one trend and the monthly updates differ only through the forecast. At the yearly refit: (1) run \texttt{python scripts/helpers/gmst\_trend.py}, which downloads the NOAA series, takes out the El Niño part and smooths it (without network it keeps the stored copy); (2) refit Stage 1 and the WBGT models (\texttt{scripts/03\_fit\_climate\_model.py}, also with \texttt{--variant roni\_dmi}, and \texttt{scripts/06\_labour.py --from fit --to fit}); (3) upload the new working files to the Azure container, as the one-off workflow \texttt{rebuild-gmst} did; (4) commit \texttt{data/indices/gmst/}. Each new year adds a point at the end of the smoothed series, where a local linear fit is least certain, so the value for the current year can move by a few hundredths of a degree from one refit to the next.
