@@ -1,16 +1,22 @@
- outputs/agriculture/hist_fitted_16regions.csv      | 5156 +++++------
- outputs/electricity/cells_hist_fitted.csv.gz       |  Bin 6746649 -> 6746649 bytes
- outputs/labour/shocks_by_draw_quarterly.csv        | 7720 ++++++++--------
- outputs/labour/shocks_by_draw_quarterly_boot.csv   | 7686 +++++++--------
- outputs/labour/shocks_quarterly.csv                | 1058 +--
- outputs/labour/shocks_quarterly_boot.csv           | 1022 +-
- outputs/labour/wbgt_skill_17regions.csv            | 9742 ++++++++++----------
- outputs/labour/wbgt_skill_summary.csv              |   24 +-
- outputs/shared/analysis/wbgt_episodes/peak_mam.csv |  120 +-
- .../analysis/wbgt_episodes/quarters_strong.csv     |  210 +-
- .../analysis/wbgt_episodes/regions_peak_mam.csv    | 2016 ++--
- outputs/shared/analysis/wbgt_episodes/summary.txt  |    8 +-
- outputs/shared/model_configs.csv                   |   28 +-
- outputs/shared/path.csv                            |   29 +-
- outputs/shared/skill/skill_summary.csv             |   52 +-
- 15 files changed, 17436 insertions(+), 17435 deletions(-)
+ .../deterministic_monthly_16regions.csv            |   602 +-
+ outputs/agriculture/effects_16regions.csv          | 11036 ++---
+ outputs/agriculture/hist_fitted_16regions.csv      |  5156 +--
+ .../agriculture/simulated_monthly_16regions.csv    | 43188 ++++++++++---------
+ outputs/electricity/cells_hist_fitted.csv.gz       |   Bin 6746649 -> 6746649 bytes
+ outputs/electricity/path_response_17regions.csv    |   527 +-
+ outputs/electricity/shift_by_block_17regions.csv   | 38471 +++++++++--------
+ outputs/labour/shocks_by_draw_quarterly.csv        |  7720 ++--
+ outputs/labour/shocks_by_draw_quarterly_boot.csv   |  7686 ++--
+ outputs/labour/shocks_quarterly.csv                |  1058 +-
+ outputs/labour/shocks_quarterly_boot.csv           |  1022 +-
+ outputs/labour/wbgt_skill_17regions.csv            |  9742 ++---
+ outputs/labour/wbgt_skill_summary.csv              |    24 +-
+ outputs/shared/analysis/wbgt_episodes/peak_mam.csv |   120 +-
+ .../analysis/wbgt_episodes/quarters_strong.csv     |   210 +-
+ .../analysis/wbgt_episodes/regions_peak_mam.csv    |  2012 +-
+ outputs/shared/analysis/wbgt_episodes/summary.txt  |     8 +-
+ outputs/shared/blocks.csv                          |   146 +-
+ outputs/shared/model_configs.csv                   |    28 +-
+ outputs/shared/path.csv                            |    29 +-
+ outputs/shared/skill/skill_summary.csv             |    66 +-
+ 21 files changed, 66423 insertions(+), 62428 deletions(-)
