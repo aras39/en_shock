@@ -51,13 +51,20 @@ jobs:
           grep -n "covariate:" config.yaml
       - name: Weather models (step 03)
         working-directory: van
-        run: python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -40
+        run: |
+          set -o pipefail; mkdir -p ../logs
+          python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tee ../logs/03_fit.txt | tail -40
       - name: WBGT models and labour shocks on the forecast path
         working-directory: van
-        run: python scripts/06_labour.py --local --from fit --to shocks --no-dmi --no-refresh --no-scenarios 2>&1 | tail -60
+        run: |
+          set -o pipefail; mkdir -p ../logs
+          python scripts/06_labour.py --local --from fit --to shocks --no-dmi --no-refresh --no-scenarios 2>&1 | tee ../logs/06_labour.txt | tail -60
       - name: Strong El Nino episodes left out
+        if: always()
         working-directory: van
-        run: python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tail -60
+        run: |
+          set -o pipefail; mkdir -p ../logs
+          python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/wbgt_episodes.txt | tail -60
       - name: Commit the comparison tables
         if: always()
         run: |
@@ -72,6 +79,9 @@ jobs:
             [ -f "$f" ] && cp "$f" ../res/$leg/ || echo "missing $f"
           done
           ls outputs/labour | head -50 > ../res/$leg/labour_outputs_list.txt
+          cp outputs/labour/wbgt_skill_summary.csv outputs/labour/shocks_quarterly_boot.csv ../res/$leg/ 2>/dev/null || true
+          mkdir -p ../res/$leg/logs && cp ../logs/*.txt ../res/$leg/logs/ 2>/dev/null || true
+          git diff --stat > ../res/$leg/changed_tracked_files.txt || true
           ls outputs/shared/skill | head -50 > ../res/$leg/skill_outputs_list.txt
           cd ../tools
           git config user.name "elnino-forecast-bot"
