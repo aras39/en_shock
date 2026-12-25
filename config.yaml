@@ -46,7 +46,7 @@ model:
   # ENSO-adjusted global mean temperature, zeta (g(t) - g(2000)) (covariate: gmst; scripts/helpers/gmst_trend.py
   # writes the file), for the predictands listed in variables ('WBGT*' = all WBGT statistics). See the README, "Trend".
   trend:
-    covariate: linear
+    covariate: gmst
     variables: [T, TMAX, TMIN, EDD, EDD30, EDD32, NHOT, NHOT30, NHOT32, "WBGT*"]
     file: data/indices/gmst/gmst_trend.csv
   variables: [T, VPD, P, SM_RZ, SM_DEEP, PET, E, SPEI3, RS, RO]   # monthly Table 2 predictands
