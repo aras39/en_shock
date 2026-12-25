@@ -169,6 +169,7 @@ Code: `src/estimation/direct.py` (`Spec`), `RECOMMENDED_BY_CROP` in `scripts/est
 - Specification tests and leave-one-episode-out validation: `scripts/compare_direct_v5_rice.py --crop … --set … [--no-dmi]`.
 - Stricter validation (episode + 4 quarters held out, choices made inside each fold): `scripts/validate_strict.py`.
 - DMI tests (blocked nested CV, typhoon channel): `scripts/test_dmi.py`; RONI/DMI parts of the shocks: `scripts/shocks_decompose.py`.
+- 25 Dec 2026 (Alper): `scripts/check_faostat_strong_episodes.py` (the strong El Niños since 1965 replayed through the direct model against FAOSTAT national annual rice and maize: the model is below the observed loss in all but rice 1982–83); `scripts/check_1998_stress_rice_corn.py` (rice and corn 1998 stress factors from the PSA quarterly data, 1998Q1–Q3: 3.05 and 1.21; read by `scripts/forecast/excel.py`, new columns and rows in the template); `scripts/validate_two_stage.py` adds 1991–92 and takes the Stage 1 hindcast of the global-temperature trend (`VAN_HIST`). Strong El Niños are those with a monthly RONI peak of 2 or more (1991–92, 1997–98, 2015–16 in the data); 2023–24 is moderate.
 - Checks: `scripts/check_faostat_vrpf.py` (1997–98 vs FAOSTAT, and FAOSTAT = PSA in 2010–2024),
   `scripts/check_luzon_2015.py` (rice change in 2000 vs the Luzon typhoon rain of late 2015).
 

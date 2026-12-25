@@ -1,0 +1,100 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries El Niño Agricultural Production Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 25 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update records four changes to the agricultural results of December 2026. First, Stage 1 of the two-stage approach now uses a trend in the global mean temperature for the temperature variables; the two-stage timing paths and the two-stage validation are recomputed with it. Second, the strong El Niños are defined by the RONI, the index of the models: 1991--92 is a strong El Niño and 2023--24 a moderate one. Third, the strong El Niños before the production data (1965--66, 1972--73, 1982--83) are checked against the national annual data of the Food and Agriculture Organization (FAOSTAT). Fourth, 1998-type stress paths are added for rice and corn, as for vegetables and fruits. The central food shocks of the direct approach and their 90\,\% ranges do not change: they do not use Stage 1. The code and outputs are on the branch \texttt{forecast-auto} of \texttt{aras39/en\_shock}.
+
+\section{Stage 1 with the global-temperature trend}
+Stage 1 removes a trend from each weather variable before it estimates the El Niño effect. For the temperature variables (mean, maximum and minimum temperature, extreme-degree days and hot-day counts) the trend is now proportional to the smoothed global mean temperature instead of a straight line in time; rainfall, soil moisture, runoff and the other water variables keep the straight line. The reasons and the tests are in the Stage 1 supplementary report of 25 December 2026. In short, the straight line placed today's temperatures too low (mean error of 2016--2025 $+0.23$\,°C, against $+0.02$\,°C with the new trend) and the new trend predicts the temperatures better out of sample.
+
+\textbf{Two-stage timing paths.} With the stage-1 weather of the C3S forecast of December 2026 simulated by the refitted models, the two-stage totals are rice 8.3\,\% (7.8\,\% before) and corn 11.6\,\% (11.2\,\%) of a year's production. Both stay inside the 90\,\% range of the direct approach (rice $-1.8$ to 17.7\,\%, corn $-17.3$ to 20.0\,\%), so by the rule of Section 3.5 of the methodology only the direct shocks are delivered, and the two-stage paths remain timing sensitivities. From January 2027 the monthly forecast update recomputes the two-stage paths with each new forecast.
+
+\textbf{Rainfall check.} In 10 region-months Stage 1 gives a drying effect where observed rainfall is higher under El Niño (June in Region XII and BARMM, July from Region VII to BARMM). Rainfall keeps its straight-line trend, so these region-months do not change. Giving the scenario the neutral run's values in them changes the two-stage totals of the December forecast by at most 0.11 percentage points (rice 8.26 to 8.25\,\% with rainfall neutralised and 8.15\,\% with all water variables; corn 11.56 to 11.55 and 11.50\,\%), and every total stays inside the direct 90\,\% range.
+
+\section{Validation of the two-stage chain}
+Each episode is left out of Stage 2 with the four quarters after it, and Stage 1 enters through its nested hindcast, estimated without the episode (\texttt{scripts/validate\_two\_stage.py}). The hindcast is now that of the global-temperature trend, and 1991--92 is added. Table~\ref{tab:v2s} gives the loss over the episode window.
+
+\begin{table}[h]
+\centering
+\caption{Two-stage chain on past El Niños: loss over the episode window, \% of production at average weather; error of the chain, percentage points.}
+\label{tab:v2s}
+\begin{tabular}{llcccc}
+\toprule
+Series & Episode & Observed & Chain & Error & Error, straight-line trend\\
+\midrule
+Palay & 1991--92 & 6.2 & 6.9 & 0.7 & 2.4\\
+ & 1997--98 & 14.0 & 9.0 & $-4.9$ & $-3.0$\\
+ & 2015--16 & 4.6 & 1.6 & $-3.0$ & $-3.5$\\
+ & 2023--24 & 3.8 & 1.6 & $-2.2$ & $-4.2$\\
+Corn & 1991--92 & $-6.8$ & 3.9 & 10.6 & 11.6\\
+ & 1997--98 & 4.4 & 0.3 & $-4.1$ & $-3.6$\\
+ & 2015--16 & 10.3 & 5.8 & $-4.5$ & $-5.3$\\
+ & 2023--24 & 7.7 & 4.3 & $-3.4$ & $-6.5$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Over 1997--98, 2015--16 and 2023--24 the mean absolute error of the chain falls with the new trend for every series: palay 3.4 points (3.6 with the straight line), irrigated palay 2.2 (2.4), rainfed palay 6.9 (7.0), corn 4.0 (5.1). The direct approach gives 1.5 (irrigated), 6.8 (rainfed) and 4.5 (corn) on the same episodes. The chain still underpredicts 1997--98, the strongest drought in the data, most of all for rainfed palay ($-14.5$ points).
+
+\section{Strong El Niños by the RONI}
+The validation of Section 3.6 of the methodology used three strong episodes (1997--98, 2015--16, 2023--24) and five moderate ones. By the RONI, the index of the models, an El Niño with a monthly peak of 2 or more is strong: inside the production data (from 1987) these are 1991--92 (2.26), 1997--98 (2.29) and 2015--16 (2.27). 2023--24 peaked at 1.55 and is moderate. The leave-one-out validation of the direct approach already covers both (Section 8.4 of the report): for 1991--92 the direct model predicts a larger loss than observed (irrigated palay 13.5\,\% against 10.1\,\%, rainfed palay 22.0 against 16.2\,\%, corn 5.7\,\% against a gain of 4.4\,\%), for 1997--98 a smaller one. The results do not change; only their grouping does. 1991--92 overlaps the eruption of Pinatubo (June 1991), which the models control for.
+
+\section{Strong El Niños before the production data}
+The regional quarterly data start in 1987, so 1965--66, 1972--73 and 1982--83 (RONI peaks 2.11, 2.02 and 2.50) cannot enter the estimation or the validation. FAOSTAT has national annual rice and maize production from 1961. Table~\ref{tab:fao} compares the observed loss, against a log-linear trend over the onset year $-7$ to $+8$ without the El Niño years, with the loss of each episode's RONI path replayed through the direct model under today's conditions, by calendar year (\texttt{scripts/check\_faostat\_strong\_episodes.py}).
+
+\begin{table}[h]
+\centering
+\caption{Strong El Niños: national loss over the onset year and the next, \% of a year's production; FAOSTAT against the direct model.}
+\label{tab:fao}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Rice} & \multicolumn{2}{c}{Corn}\\
+Episode & FAOSTAT & Model & FAOSTAT & Model\\
+\midrule
+1965--66 & 13.4 & 4.7 & 14.0 & 7.3\\
+1972--73 & 24.1 & 4.6 & 15.9 & 7.2\\
+1982--83 & 3.8 & 5.3 & 18.8 & 4.4\\
+1991--92 & 13.9 & 4.7 & 25.2 & 2.2\\
+1997--98 & 33.5 & 5.6 & 34.4 & 7.8\\
+2015--16 & 8.5 & 5.3 & 8.6 & 7.1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In every strong El Niño but one (rice in 1982--83) the national loss in FAOSTAT is larger than the model's, often by more than half. This is a rough check: the annual data mix El Niño with typhoons, floods, the 1990 earthquake and Pinatubo, prices and policy; the trend is crude; and the model replays today's response, not that of the 1960s to 1980s, when irrigation and varieties were different. It supports the warning of the methodology that the direct shocks are lower bounds in a severe drought, and the stress paths of the next section.
+
+\section{Rice and corn, 1998 stress paths}
+As for vegetables and fruits, a 1998-type stress path scales the central path so that the model's 1998 loss matches the observed one (\texttt{scripts/check\_1998\_stress\_rice\_corn.py}). For rice and corn the quarterly national data of the PSA are used: the loss of 1998Q1--Q3 against a log-linear trend of each quarter over 1990--2005 without 1997--1999, as a share of the year's trend production, divided by the model's loss in the same quarters of the replayed 1997--98 path. 1998Q4 is left out: the typhoons of October and November 1998 hit the wet-season harvest, and a weather shock outside El Niño should not enter an El Niño stress factor.
+
+\begin{table}[h]
+\centering
+\caption{1998 stress factors, \% of a year's production.}
+\label{tab:k}
+\begin{tabular}{llccc}
+\toprule
+Crop & Quarters & Observed & Model & Factor\\
+\midrule
+Rice & 1998Q1--Q3 (used) & 15.8 & 5.2 & 3.05\\
+ & 1998, full year & 26.2 & 5.2 & 5.04\\
+Corn & 1998Q1--Q3 (used) & 12.7 & 10.5 & 1.21\\
+ & 1998, full year & 16.0 & 9.2 & 1.74\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the C3S forecast of December 2026 the 1998 stress paths give rice 20.5\,\% of a year's production (central 6.7\,\%) and corn 12.3\,\% (central 10.1\,\%). They are delivered in the `Food sensitivity paths' sheet of the DEFINE-PH workbook, for the C3S forecast and 1997--98, and their totals in `Food totals'. Like the vegetable and fruit stress paths, they describe a 1998-type outcome for stress runs, not the expected one: in 1998 other shocks also lowered production, and 2015--16 shows no such loss.
+
+\end{document}
