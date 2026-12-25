@@ -17,10 +17,12 @@ zeta (g(t) - g(2000)), g the global mean surface temperature, smoothed and with 
 Writes data/indices/gmst/gmst_trend.csv (year, gmst_trend) and the downloaded series as gmst_noaa_monthly.csv. If the
 download fails, the stored copy is used (said in the output).
 
-  python scripts/helpers/gmst_trend.py
+  python scripts/helpers/gmst_trend.py                       # the settings above
+  python scripts/helpers/gmst_trend.py --frac 0.15 --no-enso   # sensitivity: shorter window, no El Nino step
 """
 from __future__ import annotations
 
+import argparse
 import io
 import pathlib
 import sys
@@ -53,10 +55,14 @@ def local_linear(x: np.ndarray, y: np.ndarray, frac: float) -> np.ndarray:
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--frac", type=float, default=FRAC, help="share of the months in each smoothing window")
+    ap.add_argument("--no-enso", action="store_true", help="do not remove the El Nino part (sensitivity)")
+    a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     raw_f = OUT / "gmst_noaa_monthly.csv"
     try:
-        req = urllib.request.Request(URL.format(end=pd.Timestamp.utcnow().year))
+        req = urllib.request.Request(URL.format(end=pd.Timestamp.now("UTC").year))
         txt = urllib.request.urlopen(req, timeout=120).read().decode()
         raw_f.write_text(txt)
         print("NOAA global temperature: downloaded")
@@ -77,15 +83,15 @@ def main():
     x = roni.shift(LAG).reindex(g.index).to_numpy()
 
     t = (g.index.year + (g.index.month - 0.5) / 12).to_numpy(float)
-    res = g.to_numpy() - local_linear(t, g.to_numpy(), FRAC)
+    res = g.to_numpy() - local_linear(t, g.to_numpy(), a.frac)
     ok = np.isfinite(x)
-    c = float(np.polyfit(x[ok], res[ok], 1)[0])
+    c = 0.0 if a.no_enso else float(np.polyfit(x[ok], res[ok], 1)[0])
     adj = g.to_numpy() - c * np.nan_to_num(x)
-    sm = pd.Series(local_linear(t, adj, FRAC), index=g.index)
+    sm = pd.Series(local_linear(t, adj, a.frac), index=g.index)
     ann = sm.groupby(sm.index.year).mean()
     out = pd.DataFrame({"year": ann.index, "gmst_trend": ann.round(4).to_numpy()})
     out.to_csv(OUT / "gmst_trend.csv", index=False)
-    print(f"El Nino part removed: {c:.3f} deg C per RONI unit, {LAG} months later; smoothed with {FRAC:.0%} windows")
+    print(f"El Nino part removed: {c:.3f} deg C per RONI unit, {LAG} months later; smoothed with {a.frac:.0%} windows")
     print(f"gmst_trend.csv: {out.year.min()}-{out.year.max()} (last month {g.index[-1]:%Y-%m}); "
           + ", ".join(f"{y}: {v:.2f}" for y, v in zip(out.year, out.gmst_trend) if y in (1950, 1980, 2000, 2010, 2020)
                       or y == out.year.max()))
