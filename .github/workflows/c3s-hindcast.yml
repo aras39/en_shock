@@ -1,0 +1,106 @@
+name: C3S hindcasts of temperature and dew point (one-off test)
+
+# Downloads the C3S seasonal hindcasts (1993-2016, all start months, leads 1-6) of 2 m temperature and dew point
+# over the Philippines for the ten systems of the forecast path, keeps the raw files on Azure (c3s_hindcast/) and
+# writes national monthly means per member (labour weights) to the branch c3s-hindcast-results.
+on:
+  push:
+    branches: [c3s-hindcast]
+
+permissions:
+  contents: write
+
+jobs:
+  system:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        s: ["ecmwf 51", "ukmo 610", "meteo_france 9", "dwd 22", "cmcc 4", "ncep 2", "jma 4", "eccc 4", "eccc 5", "bom 2"]
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -q cdsapi xarray netCDF4 h5netcdf pandas openpyxl -r van/requirements.txt
+      - name: Copernicus key
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          if [ -z "$CDSAPI_KEY" ]; then echo "::error::CDSAPI_KEY is not set"; exit 1; fi
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+      - name: Download (12 start months, 1993-2016, leads 1-6)
+        run: |
+          set -- ${{ matrix.s }}; centre=$1; system=$2
+          mkdir -p nc
+          python3 - "$centre" "$system" <<'PY'
+          import sys, pathlib, cdsapi, zipfile, shutil
+          centre, system = sys.argv[1:3]
+          c = cdsapi.Client(quiet=True)
+          for m in range(1, 13):
+              out = pathlib.Path(f"nc/{centre}_{system}_m{m:02d}.nc")
+              if out.exists():
+                  continue
+              req = {"originating_centre": centre, "system": system,
+                     "variable": ["2m_temperature", "2m_dewpoint_temperature"], "product_type": ["monthly_mean"],
+                     "year": [str(y) for y in range(1993, 2017)], "month": [f"{m:02d}"],
+                     "leadtime_month": [str(i) for i in range(1, 7)], "area": [21, 116, 4, 127],
+                     "data_format": "netcdf", "download_format": "unarchived"}
+              try:
+                  tmp = pathlib.Path(f"nc/tmp_{m:02d}")
+                  c.retrieve("seasonal-monthly-single-levels", req, str(tmp))
+                  if zipfile.is_zipfile(tmp):
+                      with zipfile.ZipFile(tmp) as z:
+                          names = [n for n in z.namelist() if n.endswith(".nc")]
+                          with z.open(names[0]) as a, open(out, "wb") as b:
+                              shutil.copyfileobj(a, b)
+                      tmp.unlink()
+                  else:
+                      tmp.rename(out)
+                  print(out, out.stat().st_size, flush=True)
+              except Exception as e:
+                  print(f"start month {m}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+          PY
+          ls -la nc
+      - name: National means
+        run: |
+          set -- ${{ matrix.s }}; centre=$1; system=$2
+          mkdir -p res
+          python3 tools/.github/scripts/c3s/hindcast_national.py van nc "$centre" "$system" "res/${centre}_${system}.csv"
+      - name: Raw files to Azure
+        if: always()
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: python3 tools/.github/scripts/azure_blob.py upload nc c3s_hindcast || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: res-${{ strategy.job-index }}
+          path: res/
+          if-no-files-found: ignore
+
+  collect:
+    needs: system
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 1}
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: Commit to c3s-hindcast-results
+        run: |
+          mkdir -p /tmp/res && find art -name "*.csv" -exec cp {} /tmp/res/ \;
+          ls -la /tmp/res
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch --orphan c3s-hindcast-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name art -exec rm -rf {} +
+          rm -rf art; cp /tmp/res/* . 2>/dev/null || true
+          printf 'C3S hindcasts 1993-2016: national monthly 2 m temperature and dew point per member (labour weights).\n' > README.md
+          git add -A && git commit -qm "C3S hindcasts, national means" && git push -f origin c3s-hindcast-results
