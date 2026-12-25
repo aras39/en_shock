@@ -1,0 +1,64 @@
+name: Labour tests with the global-temperature trend (one-off)
+
+# Refits the WBGT models with the global-temperature trend (same code and data as Azure work/, nothing uploaded)
+# to get the nested hindcast of WBGT, and runs the labour checks on it. Results: branch tests-gmst-results.
+on:
+  push:
+    branches: [tests-gmst]
+
+permissions:
+  contents: write
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files and monthly ERA5 from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: WBGT fit (nested hindcast)
+        working-directory: van
+        run: |
+          set -o pipefail
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' config.yaml
+          grep -n "covariate:" config.yaml
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh 2>&1 | tail -25
+      - name: Labour checks
+        working-directory: van
+        run: |
+          mkdir -p ../logs
+          for s in wbgt_episodes march_response onset_check; do
+            python scripts/helpers/analysis/$s.py > ../logs/$s.txt 2>&1 || echo "$s failed" >> ../logs/failed.txt
+            tail -40 ../logs/$s.txt
+          done
+      - name: Commit the results to tests-gmst-results
+        if: always()
+        run: |
+          mkdir -p /tmp/res/labour /tmp/res/analysis
+          cp van/outputs/labour/*hist_fitted* van/outputs/labour/wbgt_skill* van/outputs/labour/T_* /tmp/res/labour/ 2>/dev/null || true
+          cp -r van/outputs/shared/analysis/* /tmp/res/analysis/ 2>/dev/null || true
+          cp -r logs /tmp/res/ 2>/dev/null || true
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch --orphan tests-gmst-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/res/* . 2>/dev/null || true
+          printf 'Labour nested hindcast and checks with the global-temperature trend.\n' > README.md
+          git add -A && git commit -qm "Labour tests, global-temperature trend" && git push -f origin tests-gmst-results
