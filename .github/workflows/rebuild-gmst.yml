@@ -1,0 +1,73 @@
+name: Refit the Stage 1 and WBGT models with the global-temperature trend
+
+# One-off (25 Dec 2026): refits the fitted models in the Azure working files (work/) with the global-temperature trend
+# that is now the default in Van's code (branch alper-labour-fixes, config.yaml model.trend.covariate: gmst): the Stage 1
+# weather models (RONI, and the RONI + DMI variant) and the WBGT models. The models with the linear trend were saved
+# first under backup/work_linear_trend_2026-12/. Only the refitted files are uploaded; the rest of work/ is unchanged.
+on:
+  push:
+    branches: [rebuild-gmst]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-work
+  cancel-in-progress: false
+
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          n=$(python3 tools/.github/scripts/azure_blob.py count backup/work_linear_trend_2026-12)
+          echo "backup blobs: $n"; [ "${n:-0}" -gt 0 ] || { echo "::error::no backup of the linear-trend models"; exit 1; }
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          find /mnt/work -maxdepth 3 -name "*.pkl" -newer van/config.yaml | head; date > /tmp/start_stamp
+      - name: Stage 1 models (RONI, and RONI + DMI)
+        working-directory: van
+        run: |
+          grep -n "covariate:" config.yaml
+          python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -20
+          python scripts/03_fit_climate_model.py --variant roni_dmi --no-refresh 2>&1 | tail -10
+      - name: WBGT models
+        working-directory: van
+        run: python scripts/06_labour.py --local --from fit --to fit --no-refresh 2>&1 | tail -20
+      - name: Check the refitted models use the global-temperature trend
+        working-directory: van
+        run: |
+          python - <<'PY'
+          import pickle, pathlib, sys
+          sys.path.insert(0, "src")
+          for f in ["outputs/shared/work/models.pkl", "outputs/shared/work/models_wbgt.pkl"]:
+              M = pickle.load(open(f, "rb"))
+              g = {v: getattr(m.prep, "g", False) for (v, mo), m in M.items() if mo == 1}
+              print(f, {k: g[k] for k in list(g)[:12]})
+              assert g.get("T", g.get("WBGTSUN_P50")) is True, "global-temperature trend not in use"
+          PY
+      - name: Upload the refitted files to Azure (work/)
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p up
+          cd /mnt/work && find . -type f -newer /tmp/start_stamp | tee /tmp/changed.txt | head -50
+          cd - && while read f; do mkdir -p "up/$(dirname "$f")"; cp "/mnt/work/$f" "up/$f"; done < /tmp/changed.txt
+          echo "files to upload: $(wc -l < /tmp/changed.txt)"
+          python3 tools/.github/scripts/azure_blob.py upload up work
