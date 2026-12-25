@@ -215,10 +215,15 @@ header(ws, r, ["Episode", "Observed warming, °C", "Predicted warming, °C", "Pr
 ep = pd.read_csv(ep_csv)
 ep = ep[ep["var"] == "WBGTSUN_P50"]
 g = ep.groupby("episode")[["obs_agri_employment", "pred_agri_employment"]].mean()
-g.loc["All three"] = ep[["obs_agri_employment", "pred_agri_employment"]].mean()
+# strong El Ninos by the RONI (monthly peak >= 2) since 1970; 1957-58 and 1965-66 come before satellite data and
+# 2023-24 is moderate (peak 1.55): shown, not in the summary row
+STRONG = [e for e in ("1972-73", "1982-83", "1991-92", "1997-98", "2015-16") if e in g.index]
+SUMMARY = "Five strong El Niños since 1970" if len(STRONG) == 5 else "All episodes"
+g.loc[SUMMARY] = g.loc[STRONG].mean() if STRONG else g.mean()
 for e, x in g.iterrows():
     r += 1
-    put(ws, r, 1, e.replace("-", "–"), B if e == "All three" else N)
+    lab = e.replace("-", "–") + (" (moderate)" if e == "2023-24" else " (before satellite data)" if e in ("1957-58", "1965-66") else "")
+    put(ws, r, 1, lab, B if e == SUMMARY else N)
     put(ws, r, 2, float(x.obs_agri_employment), fmt="0.00")
     put(ws, r, 3, float(x.pred_agri_employment), fmt="0.00")
     put(ws, r, 4, float(x.pred_agri_employment / x.obs_agri_employment), fmt="0%")
@@ -233,8 +238,8 @@ notes(ws, r + 1, [
     ("Model with the observed RONI", "The model's shock with the RONI that was observed. In the onset quarters the "
      "model shows a cooling (a gain) that recent onsets do not support; the delivered shocks set the onset quarters "
      "(2026Q2 and 2026Q3) to zero for this reason ('Labour notes' of the DEFINE-PH workbook)."),
-    ("Reading", "The heat model predicts the direction of the warming of strong El Niño episodes but less than half of "
-     "its size (part 2). Its El Niño part is therefore likely to be understated, and the central labour shocks are on "
+    ("Reading", "The heat model predicts the direction of the warming of the strong El Niños since 1970 but only about "
+     "half of its size (part 2). Its El Niño part is therefore likely to be understated, and the central labour shocks are on "
      "the low side for a strong El Niño; the analogue scenarios of the DEFINE-PH workbook are the upper stress cases."),
     ("Sources", "Hourly ERA5 and ERA5T (C3S), hourly WBGT and work capacity as in the labour shocks (stage-1 code); "
      "leave-one-episode-out check of the WBGT model (labour analysis, wbgt_episodes)."),
