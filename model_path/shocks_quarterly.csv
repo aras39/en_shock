@@ -1,0 +1,601 @@
+sector,quarter,case,shock_mean,capacity_neutral,capacity_scenario,shock_q05,shock_q50,shock_q90,shock_q95,n_draws,use
+agriculture,2026Q1,central,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,central,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,central,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,central,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,central,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,central,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,central,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,central,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,central,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,central,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,central,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,central,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,central,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,central,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,central,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,central,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,central,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,central,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,central,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,central,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,central,0,0.948825,0.948825,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,central,-0.000535482,0.883136,0.883609,-0.000611134,-0.000535417,-0.000475059,-0.000451918,73,input to DEFINE-PH
+other,2026Q3,central,-0.01036,0.914567,0.924035,-0.01151,-0.0103988,-0.0092247,-0.00909386,73,input to DEFINE-PH
+other,2026Q4,central,0.00483023,0.932132,0.927633,0.00386144,0.00491492,0.00549602,0.0056734,73,input to DEFINE-PH
+other,2027Q1,central,0.00486654,0.948995,0.944385,0.00328668,0.00488962,0.0064012,0.00651681,73,input to DEFINE-PH
+other,2027Q2,central,0.0139355,0.883227,0.87093,0.0118844,0.014046,0.0150571,0.0153101,73,input to DEFINE-PH
+other,2027Q3,central,0.010171,0.914846,0.905547,0.00903449,0.0101574,0.0110426,0.0111035,73,input to DEFINE-PH
+other,2027Q4,central,0.00216364,0.932285,0.930269,0.00181045,0.00218805,0.00236705,0.00241832,73,input to DEFINE-PH
+other,2028Q1,central,0.000624433,0.949105,0.948513,0.000401109,0.000616462,0.000814453,0.000848031,73,input to DEFINE-PH
+other,2028Q2,central,0,0.883439,0.883439,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,central,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,central,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,central,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,central,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,central,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,central,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,central,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,central,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,central,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,central,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,central,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,central,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,central,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,central,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,central,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,central,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,central,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,central,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,central,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,central,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,central,0,0.969753,0.969753,0,0,0,0,73,part of other
+services,2026Q2,central,-0.000410927,0.923015,0.923394,-0.000484944,-0.00041496,-0.000348618,-0.00032312,73,part of other
+services,2026Q3,central,-0.00724595,0.946279,0.953132,-0.00824363,-0.00724451,-0.00630668,-0.00608706,73,part of other
+services,2026Q4,central,0.00269974,0.958516,0.95593,0.00204887,0.00275336,0.00318759,0.00327348,73,part of other
+services,2027Q1,central,0.00247141,0.969862,0.967468,0.00151837,0.00249934,0.0034282,0.00351438,73,part of other
+services,2027Q2,central,0.010179,0.923092,0.913703,0.00828426,0.0102881,0.0111622,0.0114481,73,part of other
+services,2027Q3,central,0.00745197,0.946489,0.93944,0.00635741,0.0074615,0.00823286,0.00834132,73,part of other
+services,2027Q4,central,0.00163035,0.958632,0.95707,0.00130421,0.00164638,0.00181207,0.00188147,73,part of other
+services,2028Q1,central,0.000402867,0.96994,0.96955,0.000239081,0.000394879,0.000548344,0.000579715,73,part of other
+services,2028Q2,central,0,0.923264,0.923264,0,0,0,0,73,part of other
+agriculture,2026Q1,outdoor_low,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,outdoor_low,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,outdoor_low,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,outdoor_low,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,outdoor_low,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,outdoor_low,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,outdoor_low,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,outdoor_low,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,outdoor_low,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,outdoor_low,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,outdoor_low,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,outdoor_low,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,outdoor_low,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,outdoor_low,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,outdoor_low,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,outdoor_low,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,outdoor_low,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,outdoor_low,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,outdoor_low,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,outdoor_low,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,outdoor_low,0,0.955951,0.955951,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,outdoor_low,-0.000396849,0.900238,0.900595,-0.000446984,-0.000397743,-0.000359342,-0.000338209,73,input to DEFINE-PH
+other,2026Q3,outdoor_low,-0.00845761,0.926631,0.934464,-0.0093406,-0.00847251,-0.00758838,-0.00749959,73,input to DEFINE-PH
+other,2026Q4,outdoor_low,0.00391632,0.94144,0.937755,0.0031401,0.00398455,0.00443431,0.00454419,73,input to DEFINE-PH
+other,2027Q1,outdoor_low,0.00407834,0.956097,0.952203,0.00277781,0.00410274,0.00533928,0.00541936,73,input to DEFINE-PH
+other,2027Q2,outdoor_low,0.0117245,0.900313,0.889765,0.0100648,0.0117909,0.0126688,0.0128777,73,input to DEFINE-PH
+other,2027Q3,outdoor_low,0.0085373,0.926867,0.918958,0.00764525,0.00852115,0.00923799,0.00930281,73,input to DEFINE-PH
+other,2027Q4,outdoor_low,0.00190016,0.941576,0.939788,0.00157417,0.00192642,0.00208251,0.00213153,73,input to DEFINE-PH
+other,2028Q1,outdoor_low,0.00054022,0.956192,0.955676,0.000346244,0.000531885,0.000701071,0.000730694,73,input to DEFINE-PH
+other,2028Q2,outdoor_low,0,0.900489,0.900489,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,outdoor_low,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,outdoor_low,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,outdoor_low,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,outdoor_low,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,outdoor_low,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,outdoor_low,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,outdoor_low,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,outdoor_low,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,outdoor_low,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,outdoor_low,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,outdoor_low,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,outdoor_low,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,outdoor_low,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,outdoor_low,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,outdoor_low,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,outdoor_low,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,outdoor_low,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,outdoor_low,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,outdoor_low,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,outdoor_low,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,outdoor_low,0,0.97896,0.97896,0,0,0,0,73,part of other
+services,2026Q2,outdoor_low,-0.00024325,0.945109,0.945339,-0.000286128,-0.000243265,-0.000207399,-0.000191093,73,part of other
+services,2026Q3,outdoor_low,-0.00492954,0.961866,0.966605,-0.00561977,-0.0049041,-0.00428403,-0.0041343,73,part of other
+services,2026Q4,outdoor_low,0.00158143,0.970542,0.969008,0.00116135,0.00159716,0.00188374,0.00193485,73,part of other
+services,2027Q1,outdoor_low,0.00150091,0.979037,0.977569,0.000890949,0.0015155,0.00209118,0.00216719,73,part of other
+services,2027Q2,outdoor_low,0.00754688,0.945166,0.938038,0.00613175,0.00760211,0.00832133,0.00853657,73,part of other
+services,2027Q3,outdoor_low,0.00546285,0.962019,0.956766,0.00465807,0.00545007,0.00608018,0.00616988,73,part of other
+services,2027Q4,outdoor_low,0.00130679,0.970636,0.969369,0.00102176,0.00131299,0.00146158,0.00153459,73,part of other
+services,2028Q1,outdoor_low,0.000298795,0.979096,0.978804,0.000170525,0.000289066,0.000408535,0.000439089,73,part of other
+services,2028Q2,outdoor_low,0,0.945292,0.945292,0,0,0,0,73,part of other
+agriculture,2026Q1,outdoor_high,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,outdoor_high,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,outdoor_high,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,outdoor_high,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,outdoor_high,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,outdoor_high,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,outdoor_high,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,outdoor_high,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,outdoor_high,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,outdoor_high,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,outdoor_high,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,outdoor_high,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,outdoor_high,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,outdoor_high,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,outdoor_high,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,outdoor_high,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,outdoor_high,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,outdoor_high,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,outdoor_high,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,outdoor_high,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,outdoor_high,0,0.94396,0.94396,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,outdoor_high,-0.000632077,0.871538,0.872088,-0.000719195,-0.00063204,-0.000555186,-0.000528822,73,input to DEFINE-PH
+other,2026Q3,outdoor_high,-0.0116752,0.906355,0.916928,-0.0130252,-0.0117374,-0.0103539,-0.0101928,73,input to DEFINE-PH
+other,2026Q4,outdoor_high,0.00546451,0.925779,0.920724,0.00435269,0.00556478,0.0062363,0.00645915,73,input to DEFINE-PH
+other,2027Q1,outdoor_high,0.00540399,0.944146,0.939055,0.00363075,0.00542392,0.00712933,0.00726899,73,input to DEFINE-PH
+other,2027Q2,outdoor_high,0.0154808,0.871639,0.858158,0.0131495,0.0155888,0.0167579,0.0170124,73,input to DEFINE-PH
+other,2027Q3,outdoor_high,0.011298,0.906663,0.896427,0.0099903,0.0112797,0.0122951,0.0123578,73,input to DEFINE-PH
+other,2027Q4,outdoor_high,0.00234567,0.925943,0.923772,0.00197477,0.00237272,0.00256404,0.00262086,73,input to DEFINE-PH
+other,2028Q1,outdoor_high,0.000682364,0.944267,0.943623,0.000438592,0.000674741,0.000892536,0.000928794,73,input to DEFINE-PH
+other,2028Q2,outdoor_high,0,0.871875,0.871875,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,outdoor_high,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,outdoor_high,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,outdoor_high,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,outdoor_high,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,outdoor_high,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,outdoor_high,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,outdoor_high,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,outdoor_high,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,outdoor_high,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,outdoor_high,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,outdoor_high,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,outdoor_high,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,outdoor_high,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,outdoor_high,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,outdoor_high,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,outdoor_high,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,outdoor_high,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,outdoor_high,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,outdoor_high,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,outdoor_high,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,outdoor_high,0,0.963468,0.963468,0,0,0,0,73,part of other
+services,2026Q2,outdoor_high,-0.000528641,0.90803,0.90851,-0.00062583,-0.000533454,-0.000451488,-0.000416267,73,part of other
+services,2026Q3,outdoor_high,-0.00885602,0.93567,0.94395,-0.0100777,-0.00888162,-0.00770513,-0.00743903,73,part of other
+services,2026Q4,outdoor_high,0.00347924,0.950308,0.947004,0.00265636,0.00354735,0.00408621,0.00421423,73,part of other
+services,2027Q1,outdoor_high,0.00313521,0.963598,0.960582,0.00193325,0.00316525,0.00432449,0.00443119,73,part of other
+services,2027Q2,outdoor_high,0.0120325,0.908121,0.897204,0.00979317,0.0121106,0.0131833,0.0135507,73,part of other
+services,2027Q3,outdoor_high,0.00883136,0.935918,0.927658,0.00753377,0.00879967,0.00975358,0.00985932,73,part of other
+services,2027Q4,outdoor_high,0.00185481,0.950438,0.948677,0.00150645,0.00187419,0.00205578,0.00212454,73,part of other
+services,2028Q1,outdoor_high,0.000474694,0.963689,0.963233,0.000286022,0.00046786,0.00064497,0.000676559,73,part of other
+services,2028Q2,outdoor_high,0,0.908324,0.908324,0,0,0,0,73,part of other
+agriculture,2026Q1,aircon_low,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_low,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_low,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_low,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_low,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_low,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_low,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_low,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_low,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_low,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,aircon_low,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,aircon_low,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,aircon_low,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,aircon_low,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,aircon_low,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,aircon_low,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,aircon_low,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,aircon_low,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,aircon_low,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,aircon_low,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,aircon_low,0,0.946009,0.946009,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,aircon_low,-0.000526369,0.875194,0.875655,-0.00059875,-0.000525659,-0.000470618,-0.000446317,73,input to DEFINE-PH
+other,2026Q3,aircon_low,-0.0109814,0.909066,0.91904,-0.012236,-0.0109789,-0.00976998,-0.00960331,73,input to DEFINE-PH
+other,2026Q4,aircon_low,0.00480997,0.927709,0.923251,0.00381619,0.00489387,0.00550061,0.00563663,73,input to DEFINE-PH
+other,2027Q1,aircon_low,0.00488391,0.94619,0.941578,0.003259,0.00490825,0.00647752,0.00657902,73,input to DEFINE-PH
+other,2027Q2,aircon_low,0.0156671,0.875294,0.861595,0.0132538,0.0157436,0.0170179,0.0173563,73,input to DEFINE-PH
+other,2027Q3,aircon_low,0.0112499,0.909369,0.899146,0.0099395,0.0112247,0.012251,0.012373,73,input to DEFINE-PH
+other,2027Q4,aircon_low,0.00252309,0.927886,0.925547,0.00205585,0.00255165,0.00277973,0.00286559,73,input to DEFINE-PH
+other,2028Q1,aircon_low,0.000686583,0.946312,0.945663,0.000429537,0.000675028,0.000900887,0.000941661,73,input to DEFINE-PH
+other,2028Q2,aircon_low,0,0.875525,0.875525,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,aircon_low,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,aircon_low,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,aircon_low,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,aircon_low,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,aircon_low,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,aircon_low,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,aircon_low,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,aircon_low,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,aircon_low,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,aircon_low,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,aircon_low,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,aircon_low,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,aircon_low,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,aircon_low,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,aircon_low,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,aircon_low,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,aircon_low,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,aircon_low,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,aircon_low,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,aircon_low,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,aircon_low,0,0.966115,0.966115,0,0,0,0,73,part of other
+services,2026Q2,aircon_low,-0.000398249,0.912754,0.913118,-0.000467531,-0.000398439,-0.000340161,-0.000314716,73,part of other
+services,2026Q3,aircon_low,-0.00799913,0.939172,0.946679,-0.00914073,-0.00795472,-0.00694214,-0.00670699,73,part of other
+services,2026Q4,aircon_low,0.00266132,0.952803,0.950269,0.00197443,0.00269049,0.00317682,0.00324263,73,part of other
+services,2027Q1,aircon_low,0.00248401,0.966238,0.963842,0.0014778,0.00250808,0.00345996,0.00357638,73,part of other
+services,2027Q2,aircon_low,0.0122807,0.912843,0.901644,0.00997058,0.0123537,0.013543,0.0139008,73,part of other
+services,2027Q3,aircon_low,0.00878021,0.939413,0.931171,0.0074838,0.00875885,0.0097622,0.00992343,73,part of other
+services,2027Q4,aircon_low,0.00207917,0.952949,0.950969,0.00162537,0.00209135,0.00232647,0.00244275,73,part of other
+services,2028Q1,aircon_low,0.000480587,0.966332,0.965868,0.000274859,0.000465331,0.000656229,0.000703582,73,part of other
+services,2028Q2,aircon_low,0,0.91304,0.91304,0,0,0,0,73,part of other
+agriculture,2026Q1,aircon_high,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_high,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_high,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_high,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_high,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_high,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_high,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_high,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_high,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_high,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,aircon_high,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,aircon_high,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,aircon_high,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,aircon_high,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,aircon_high,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,aircon_high,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,aircon_high,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,aircon_high,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,aircon_high,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,aircon_high,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,aircon_high,0,0.951656,0.951656,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,aircon_high,-0.000544487,0.891127,0.891612,-0.000621759,-0.000542893,-0.000478152,-0.00045745,73,input to DEFINE-PH
+other,2026Q3,aircon_high,-0.00974238,0.9201,0.929059,-0.0108264,-0.00982162,-0.00869059,-0.00858652,73,input to DEFINE-PH
+other,2026Q4,aircon_high,0.00485042,0.93658,0.93204,0.00389571,0.00494799,0.00548952,0.00570059,73,input to DEFINE-PH
+other,2027Q1,aircon_high,0.00484902,0.951815,0.947208,0.00330317,0.00487431,0.00632286,0.00645751,73,input to DEFINE-PH
+other,2027Q2,aircon_high,0.012225,0.891209,0.880321,0.0105255,0.01233,0.0131095,0.013312,73,input to DEFINE-PH
+other,2027Q3,aircon_high,0.00909858,0.920356,0.911986,0.00819074,0.00905204,0.00981746,0.00987836,73,input to DEFINE-PH
+other,2027Q4,aircon_high,0.00180558,0.936709,0.935018,0.00157722,0.00182922,0.00194947,0.00198538,73,input to DEFINE-PH
+other,2028Q1,aircon_high,0.000562311,0.951914,0.951379,0.000372623,0.000557268,0.000728116,0.000754551,73,input to DEFINE-PH
+other,2028Q2,aircon_high,0,0.891401,0.891401,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,aircon_high,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,aircon_high,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,aircon_high,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,aircon_high,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,aircon_high,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,aircon_high,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,aircon_high,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,aircon_high,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,aircon_high,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,aircon_high,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,aircon_high,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,aircon_high,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,aircon_high,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,aircon_high,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,aircon_high,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,aircon_high,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,aircon_high,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,aircon_high,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,aircon_high,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,aircon_high,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,aircon_high,0,0.973411,0.973411,0,0,0,0,73,part of other
+services,2026Q2,aircon_high,-0.000423399,0.933338,0.933733,-0.000503875,-0.000427427,-0.000361366,-0.000331383,73,part of other
+services,2026Q3,aircon_high,-0.00649968,0.953429,0.959622,-0.00740016,-0.00653641,-0.00565483,-0.00547129,73,part of other
+services,2026Q4,aircon_high,0.00273792,0.964263,0.961624,0.00210177,0.00279622,0.00318589,0.0032876,73,part of other
+services,2027Q1,aircon_high,0.00245864,0.973506,0.971115,0.00153024,0.00247208,0.00334329,0.00344562,73,part of other
+services,2027Q2,aircon_high,0.00811177,0.933405,0.925837,0.00662172,0.0081465,0.00888131,0.00904935,73,part of other
+services,2027Q3,aircon_high,0.0061356,0.953608,0.947759,0.00529753,0.00608752,0.00674768,0.00682638,73,part of other
+services,2027Q4,aircon_high,0.00118436,0.964348,0.963206,0.00100277,0.00120623,0.00130403,0.00133353,73,part of other
+services,2028Q1,aircon_high,0.000325307,0.973569,0.973253,0.000203263,0.000320114,0.000437533,0.000457664,73,part of other
+services,2028Q2,aircon_high,0,0.933551,0.933551,0,0,0,0,73,part of other
+agriculture,2026Q1,aircon_all_indoor,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_all_indoor,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_all_indoor,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_all_indoor,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_all_indoor,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_all_indoor,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_all_indoor,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_all_indoor,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_all_indoor,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_all_indoor,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,aircon_all_indoor,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,aircon_all_indoor,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,aircon_all_indoor,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,aircon_all_indoor,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,aircon_all_indoor,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,aircon_all_indoor,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,aircon_all_indoor,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,aircon_all_indoor,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,aircon_all_indoor,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,aircon_all_indoor,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,aircon_all_indoor,0,0.952264,0.952264,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,aircon_all_indoor,-0.000546352,0.89289,0.893377,-0.000623682,-0.000544485,-0.000478558,-0.000458213,73,input to DEFINE-PH
+other,2026Q3,aircon_all_indoor,-0.0096039,0.921307,0.93015,-0.0106736,-0.00968632,-0.0085754,-0.00847386,73,input to DEFINE-PH
+other,2026Q4,aircon_all_indoor,0.00485655,0.937545,0.932995,0.00390466,0.00495714,0.00548415,0.00570194,73,input to DEFINE-PH
+other,2027Q1,aircon_all_indoor,0.00484856,0.952421,0.94781,0.00330629,0.00487696,0.00630932,0.00644904,73,input to DEFINE-PH
+other,2027Q2,aircon_all_indoor,0.0118358,0.89297,0.882407,0.0102164,0.0119477,0.0126663,0.012863,73,input to DEFINE-PH
+other,2027Q3,aircon_all_indoor,0.00885759,0.921557,0.913398,0.00802137,0.0088098,0.00952826,0.00960418,73,input to DEFINE-PH
+other,2027Q4,aircon_all_indoor,0.00172529,0.937669,0.936051,0.00152172,0.00174974,0.00186463,0.0018825,73,input to DEFINE-PH
+other,2028Q1,aircon_all_indoor,0.000548804,0.952517,0.951995,0.000366578,0.00054509,0.000707606,0.00073349,73,input to DEFINE-PH
+other,2028Q2,aircon_all_indoor,0,0.893157,0.893157,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,aircon_all_indoor,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,aircon_all_indoor,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,aircon_all_indoor,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,aircon_all_indoor,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,aircon_all_indoor,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,aircon_all_indoor,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,aircon_all_indoor,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,aircon_all_indoor,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,aircon_all_indoor,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,aircon_all_indoor,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,aircon_all_indoor,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,aircon_all_indoor,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,aircon_all_indoor,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,aircon_all_indoor,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,aircon_all_indoor,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,aircon_all_indoor,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,aircon_all_indoor,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,aircon_all_indoor,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,aircon_all_indoor,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,aircon_all_indoor,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,aircon_all_indoor,0,0.974197,0.974197,0,0,0,0,73,part of other
+services,2026Q2,aircon_all_indoor,-0.00042599,0.935615,0.936014,-0.000508035,-0.00042887,-0.000363886,-0.000332424,73,part of other
+services,2026Q3,aircon_all_indoor,-0.00633248,0.954987,0.961032,-0.00721128,-0.0063623,-0.0055072,-0.00534063,73,part of other
+services,2026Q4,aircon_all_indoor,0.00274836,0.96551,0.962858,0.00211513,0.00280302,0.00318398,0.0032909,73,part of other
+services,2027Q1,aircon_all_indoor,0.00246007,0.974288,0.971894,0.00153513,0.00247042,0.0033292,0.00343703,73,part of other
+services,2027Q2,aircon_all_indoor,0.00764225,0.935679,0.928532,0.00628425,0.00768762,0.0083721,0.00847561,73,part of other
+services,2027Q3,aircon_all_indoor,0.00584016,0.955159,0.949583,0.00508159,0.00579549,0.00639533,0.00650027,73,part of other
+services,2027Q4,aircon_all_indoor,0.00108449,0.965588,0.964541,0.000931272,0.00110598,0.00119173,0.00120442,73,part of other
+services,2028Q1,aircon_all_indoor,0.000308458,0.974348,0.974048,0.000195666,0.000303009,0.000413353,0.000431723,73,part of other
+services,2028Q2,aircon_all_indoor,0,0.935819,0.935819,0,0,0,0,73,part of other
+agriculture,2026Q1,aircon_none,0,0.766187,0.766187,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,aircon_none,-0.00209523,0.597477,0.598728,-0.00226749,-0.00208343,-0.00197092,-0.00194536,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,aircon_none,-0.0401289,0.676533,0.703627,-0.0435016,-0.0401136,-0.0369191,-0.0359619,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,aircon_none,0.0324409,0.716344,0.693174,0.0276672,0.0327629,0.035943,0.0374616,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,aircon_none,0.0258417,0.76671,0.747041,0.0178358,0.0260453,0.0333363,0.0338988,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,aircon_none,0.0532015,0.597594,0.565884,0.0467441,0.0536475,0.05647,0.0574085,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,aircon_none,0.0318227,0.677141,0.655627,0.0290638,0.0317455,0.0335391,0.0341489,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,aircon_none,0.00601025,0.716543,0.712241,0.00551598,0.00599284,0.0063651,0.0064493,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,aircon_none,0.00257897,0.766994,0.765026,0.0017941,0.00255147,0.00314412,0.00325172,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,aircon_none,0,0.598122,0.598122,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,aircon_none,0,0.984656,0.984656,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,aircon_none,7.53317e-05,0.956191,0.956119,3.80042e-05,7.33155e-05,0.00010476,0.000110821,73,input to DEFINE-PH
+electricity,2026Q3,aircon_none,-0.00288888,0.96949,0.972289,-0.00345228,-0.00290786,-0.00248274,-0.00240805,73,input to DEFINE-PH
+electricity,2026Q4,aircon_none,-0.000221088,0.975716,0.975932,-0.000497277,-0.00020453,-1.89296e-05,2.74376e-05,73,input to DEFINE-PH
+electricity,2027Q1,aircon_none,-2.07997e-05,0.984717,0.984738,-0.000234763,-2.24499e-05,0.000138206,0.000197565,73,input to DEFINE-PH
+electricity,2027Q2,aircon_none,0.00794867,0.956235,0.948642,0.00631747,0.00797875,0.00912826,0.00934268,73,input to DEFINE-PH
+electricity,2027Q3,aircon_none,0.00527403,0.969619,0.964508,0.00443283,0.0053218,0.00610808,0.00628857,73,input to DEFINE-PH
+electricity,2027Q4,aircon_none,0.00182743,0.975846,0.974064,0.00125919,0.00185101,0.00215373,0.00226188,73,input to DEFINE-PH
+electricity,2028Q1,aircon_none,0.000319735,0.984779,0.984464,0.000166404,0.000301522,0.000443113,0.000506071,73,input to DEFINE-PH
+electricity,2028Q2,aircon_none,0,0.95634,0.95634,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,aircon_none,0,0.945506,0.945506,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,aircon_none,-0.000524607,0.873608,0.874066,-0.000596197,-0.000523874,-0.000469216,-0.000445548,73,input to DEFINE-PH
+other,2026Q3,aircon_none,-0.0111104,0.90802,0.9181,-0.0123862,-0.011099,-0.00988009,-0.00970631,73,input to DEFINE-PH
+other,2026Q4,aircon_none,0.00480416,0.926896,0.922446,0.0038039,0.0048852,0.00550049,0.00562612,73,input to DEFINE-PH
+other,2027Q1,aircon_none,0.00489104,0.94569,0.941074,0.00325645,0.0049153,0.00648943,0.00659549,73,input to DEFINE-PH
+other,2027Q2,aircon_none,0.016041,0.873708,0.859709,0.0135404,0.0161168,0.017459,0.0178066,73,input to DEFINE-PH
+other,2027Q3,aircon_none,0.0114815,0.908328,0.897907,0.0101267,0.0114542,0.0125202,0.0126542,73,input to DEFINE-PH
+other,2027Q4,aircon_none,0.00259341,0.927077,0.924675,0.00210603,0.00262422,0.0028596,0.00295588,73,input to DEFINE-PH
+other,2028Q1,aircon_none,0.000698202,0.945813,0.945154,0.00043456,0.000684319,0.000917295,0.000960218,73,input to DEFINE-PH
+other,2028Q2,aircon_none,0,0.873944,0.873944,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,aircon_none,0,0.787519,0.787519,0,0,0,0,73,part of other
+construction,2026Q2,aircon_none,-0.00265167,0.572374,0.57389,-0.00292359,-0.0026785,-0.00237203,-0.00232482,73,part of other
+construction,2026Q3,aircon_none,-0.0470332,0.669803,0.70122,-0.0521873,-0.0471827,-0.0423782,-0.0417831,73,part of other
+construction,2026Q4,aircon_none,0.0281425,0.730176,0.709696,0.0226177,0.0285482,0.0315621,0.0332495,73,part of other
+construction,2027Q1,aircon_none,0.0286071,0.788165,0.765796,0.0198308,0.0285873,0.0368275,0.0379211,73,part of other
+construction,2027Q2,aircon_none,0.0600956,0.572583,0.538287,0.051177,0.0608767,0.0644298,0.0650516,73,part of other
+construction,2027Q3,aircon_none,0.0400418,0.670638,0.643839,0.0367893,0.0401165,0.0429178,0.0436875,73,part of other
+construction,2027Q4,aircon_none,0.00691041,0.730578,0.725536,0.00635406,0.00695914,0.00732987,0.0074138,73,part of other
+construction,2028Q1,aircon_none,0.00266457,0.788513,0.786424,0.00183662,0.0026627,0.0033155,0.00344086,73,part of other
+construction,2028Q2,aircon_none,0,0.573132,0.573132,0,0,0,0,73,part of other
+industry,2026Q1,aircon_none,0,0.984517,0.984517,0,0,0,0,73,part of other
+industry,2026Q2,aircon_none,7.52466e-05,0.955218,0.955147,3.6474e-05,7.30143e-05,0.000105888,0.000111972,73,part of other
+industry,2026Q3,aircon_none,-0.00296048,0.969056,0.971923,-0.00353195,-0.00297757,-0.002531,-0.00245608,73,part of other
+industry,2026Q4,aircon_none,-0.000251872,0.975446,0.975691,-0.000538653,-0.000238928,-4.58799e-05,3.15175e-06,73,part of other
+industry,2027Q1,aircon_none,1.92243e-05,0.98458,0.984561,-0.000195807,1.94657e-05,0.000190954,0.000249467,73,part of other
+industry,2027Q2,aircon_none,0.00821517,0.955266,0.947426,0.0064873,0.00824298,0.00939604,0.00966007,73,part of other
+industry,2027Q3,aircon_none,0.00544297,0.969191,0.963919,0.00455511,0.0054757,0.00632835,0.00651483,73,part of other
+industry,2027Q4,aircon_none,0.00185291,0.97558,0.973774,0.00127166,0.00188143,0.00217451,0.00229967,73,part of other
+industry,2028Q1,aircon_none,0.000320194,0.984642,0.984327,0.000166791,0.000298649,0.000444173,0.000507704,73,part of other
+industry,2028Q2,aircon_none,0,0.955374,0.955374,0,0,0,0,73,part of other
+services,2026Q1,aircon_none,0,0.965465,0.965465,0,0,0,0,73,part of other
+services,2026Q2,aircon_none,-0.000395779,0.910704,0.911064,-0.000464273,-0.000396135,-0.000339461,-0.000313469,73,part of other
+services,2026Q3,aircon_none,-0.00815613,0.937821,0.945463,-0.00933572,-0.00810221,-0.00707258,-0.00683279,73,part of other
+services,2026Q4,aircon_none,0.00265161,0.951751,0.94923,0.00194914,0.0026743,0.00315744,0.00323917,73,part of other
+services,2027Q1,aircon_none,0.00249134,0.965591,0.96319,0.00147361,0.00251653,0.00347217,0.00359458,73,part of other
+services,2027Q2,aircon_none,0.0127362,0.910795,0.899207,0.0103207,0.0128341,0.0140456,0.0144483,73,part of other
+services,2027Q3,aircon_none,0.00906632,0.938068,0.92957,0.00771499,0.00904425,0.0101044,0.01027,73,part of other
+services,2027Q4,aircon_none,0.00216713,0.951904,0.949843,0.0016884,0.00217814,0.00242904,0.00255965,73,part of other
+services,2028Q1,aircon_none,0.000495136,0.965688,0.96521,0.000281185,0.000478743,0.000676746,0.000727559,73,part of other
+services,2028Q2,aircon_none,0,0.910997,0.910997,0,0,0,0,73,part of other
+agriculture,2026Q1,data_2021,0,0.766527,0.766527,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,data_2021,-0.00210859,0.596578,0.597835,-0.00228042,-0.00209873,-0.00198897,-0.001957,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,data_2021,-0.0404992,0.675988,0.703309,-0.0439006,-0.0404414,-0.0372723,-0.036326,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,data_2021,0.0323967,0.716249,0.693114,0.0275868,0.0327583,0.0359187,0.0374387,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,data_2021,0.0260662,0.767057,0.74721,0.017957,0.026222,0.0337079,0.034202,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,data_2021,0.053368,0.596704,0.564942,0.0468443,0.0538206,0.0566792,0.0575744,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,data_2021,0.0319912,0.676598,0.654987,0.0292176,0.031886,0.0337354,0.0342999,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,data_2021,0.00607566,0.716444,0.712096,0.00558165,0.00605981,0.00643268,0.00651839,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,data_2021,0.0025963,0.767347,0.765366,0.00179667,0.00256114,0.00318079,0.00328059,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,data_2021,0,0.597234,0.597234,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,data_2021,0,0.984136,0.984136,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,data_2021,7.68846e-05,0.956815,0.956741,4.24274e-05,7.63599e-05,0.000105187,0.000110725,73,input to DEFINE-PH
+electricity,2026Q3,data_2021,-0.00280961,0.969407,0.972129,-0.00335115,-0.00282877,-0.00243135,-0.00237195,73,input to DEFINE-PH
+electricity,2026Q4,data_2021,-0.000189073,0.975124,0.975308,-0.000446646,-0.000180566,9.29935e-06,4.5921e-05,73,input to DEFINE-PH
+electricity,2027Q1,data_2021,-0.000144815,0.9842,0.984342,-0.000362814,-0.000146763,1.63469e-05,6.61581e-05,73,input to DEFINE-PH
+electricity,2027Q2,data_2021,0.00754395,0.956864,0.949652,0.00608129,0.00755724,0.00866093,0.00882967,73,input to DEFINE-PH
+electricity,2027Q3,data_2021,0.00504849,0.969529,0.964637,0.004283,0.00511985,0.00579556,0.00597171,73,input to DEFINE-PH
+electricity,2027Q4,data_2021,0.00185755,0.975251,0.973441,0.00130113,0.00187253,0.00218007,0.00228271,73,input to DEFINE-PH
+electricity,2028Q1,data_2021,0.000329152,0.984266,0.983942,0.000171859,0.000314481,0.000453724,0.000514954,73,input to DEFINE-PH
+electricity,2028Q2,data_2021,0,0.956971,0.956971,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,data_2021,0,0.949029,0.949029,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,data_2021,-0.000517172,0.883947,0.884404,-0.000587545,-0.000517581,-0.000461461,-0.00043939,73,input to DEFINE-PH
+other,2026Q3,data_2021,-0.0101872,0.914886,0.9242,-0.0112913,-0.0102222,-0.00908716,-0.00897394,73,input to DEFINE-PH
+other,2026Q4,data_2021,0.00476813,0.932392,0.92795,0.00381789,0.00485858,0.00541864,0.00558571,73,input to DEFINE-PH
+other,2027Q1,data_2021,0.00481389,0.949198,0.944637,0.00325217,0.00483551,0.00632443,0.00644051,73,input to DEFINE-PH
+other,2027Q2,data_2021,0.0137207,0.884036,0.871916,0.0117269,0.0138292,0.0147863,0.0150631,73,input to DEFINE-PH
+other,2027Q3,data_2021,0.0100287,0.915162,0.905989,0.00893703,0.0100086,0.0108732,0.010934,73,input to DEFINE-PH
+other,2027Q4,data_2021,0.00214298,0.932544,0.930547,0.00179512,0.00216932,0.00234279,0.00239204,73,input to DEFINE-PH
+other,2028Q1,data_2021,0.000618275,0.949308,0.948722,0.000398317,0.00061021,0.000804742,0.000838642,73,input to DEFINE-PH
+other,2028Q2,data_2021,0,0.884244,0.884244,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,data_2021,0,0.787709,0.787709,0,0,0,0,73,part of other
+construction,2026Q2,data_2021,-0.0026523,0.572001,0.573516,-0.00292289,-0.00268049,-0.0023695,-0.0023258,73,part of other
+construction,2026Q3,data_2021,-0.0470958,0.669535,0.700981,-0.052246,-0.0472463,-0.0424064,-0.0418401,73,part of other
+construction,2026Q4,data_2021,0.0280377,0.730352,0.709943,0.0225199,0.0284321,0.0314546,0.033109,73,part of other
+construction,2027Q1,data_2021,0.0284906,0.788355,0.766071,0.0197225,0.0284611,0.0366557,0.0377572,73,part of other
+construction,2027Q2,data_2021,0.0601218,0.572213,0.537924,0.0512093,0.0609284,0.0644699,0.0650849,73,part of other
+construction,2027Q3,data_2021,0.0401102,0.670372,0.643537,0.0368555,0.0401914,0.0429858,0.0437537,73,part of other
+construction,2027Q4,data_2021,0.00691322,0.730757,0.725711,0.00635481,0.00696507,0.00732809,0.00741523,73,part of other
+construction,2028Q1,data_2021,0.00265312,0.788705,0.786624,0.0018308,0.0026514,0.00330052,0.00342719,73,part of other
+construction,2028Q2,data_2021,0,0.572765,0.572765,0,0,0,0,73,part of other
+industry,2026Q1,data_2021,0,0.984698,0.984698,0,0,0,0,73,part of other
+industry,2026Q2,data_2021,7.41519e-05,0.955337,0.955266,3.52982e-05,7.14571e-05,0.000104918,0.000110802,73,part of other
+industry,2026Q3,data_2021,-0.00295368,0.96913,0.971991,-0.00351951,-0.00296641,-0.00252498,-0.00244779,73,part of other
+industry,2026Q4,data_2021,-0.000258335,0.975677,0.975929,-0.000543731,-0.000245368,-5.42822e-05,-2.03004e-06,73,part of other
+industry,2027Q1,data_2021,4.50878e-05,0.98476,0.984716,-0.000168582,3.69264e-05,0.000221989,0.000276573,73,part of other
+industry,2027Q2,data_2021,0.0082435,0.955383,0.947515,0.00650344,0.00827631,0.00942291,0.00969858,73,part of other
+industry,2027Q3,data_2021,0.00544202,0.969266,0.963994,0.00455033,0.00547516,0.00634138,0.00651844,73,part of other
+industry,2027Q4,data_2021,0.00183437,0.97581,0.974022,0.00125681,0.00186311,0.0021542,0.00227798,73,part of other
+industry,2028Q1,data_2021,0.000316333,0.984822,0.98451,0.000164841,0.000293546,0.000439202,0.000502969,73,part of other
+industry,2028Q2,data_2021,0,0.955491,0.955491,0,0,0,0,73,part of other
+services,2026Q1,data_2021,0,0.971409,0.971409,0,0,0,0,73,part of other
+services,2026Q2,data_2021,-0.000381327,0.926869,0.927222,-0.000449456,-0.000384356,-0.000323138,-0.000300163,73,part of other
+services,2026Q3,data_2021,-0.00682444,0.948925,0.955396,-0.0077601,-0.00681808,-0.00594132,-0.00573568,73,part of other
+services,2026Q4,data_2021,0.00249787,0.960624,0.958226,0.0018892,0.00254516,0.00295433,0.00302676,73,part of other
+services,2027Q1,data_2021,0.00225738,0.971512,0.969322,0.00136612,0.00228698,0.00315065,0.00323318,73,part of other
+services,2027Q2,data_2021,0.00966082,0.926943,0.917994,0.00786035,0.00976608,0.0105941,0.0108534,73,part of other
+services,2027Q3,data_2021,0.00708556,0.949124,0.942403,0.00604707,0.00710586,0.00782451,0.0079387,73,part of other
+services,2027Q4,data_2021,0.00156843,0.960736,0.95923,0.00125065,0.00158296,0.00174424,0.00181391,73,part of other
+services,2028Q1,data_2021,0.000381893,0.971588,0.971217,0.000225581,0.000373897,0.000520348,0.000551448,73,part of other
+services,2028Q2,data_2021,0,0.927107,0.927107,0,0,0,0,73,part of other
+agriculture,2026Q1,area_weights_in_regions,0,0.784016,0.784016,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,area_weights_in_regions,-0.00200789,0.620145,0.62139,-0.00219192,-0.00199322,-0.00188556,-0.00184533,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,area_weights_in_regions,-0.0374911,0.694709,0.720703,-0.0407209,-0.0375053,-0.0344254,-0.0334093,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,area_weights_in_regions,0.0292432,0.736405,0.714932,0.0249835,0.0295081,0.032534,0.0338707,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,area_weights_in_regions,0.0223712,0.784513,0.767084,0.0151989,0.0225725,0.0290568,0.0296096,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,area_weights_in_regions,0.0497958,0.620263,0.589456,0.0436483,0.0503961,0.0529829,0.0539874,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,area_weights_in_regions,0.0300288,0.695279,0.674434,0.0274078,0.0300311,0.0317129,0.0323246,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,area_weights_in_regions,0.00569669,0.736604,0.732413,0.00518472,0.00567833,0.0060681,0.00614597,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,area_weights_in_regions,0.00231505,0.78479,0.782982,0.00158504,0.00228552,0.00285118,0.00294592,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,area_weights_in_regions,0,0.620783,0.620783,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,area_weights_in_regions,0,0.986566,0.986566,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,area_weights_in_regions,6.7219e-05,0.961404,0.961339,3.42247e-05,6.43707e-05,9.3491e-05,9.90364e-05,73,input to DEFINE-PH
+electricity,2026Q3,area_weights_in_regions,-0.00253744,0.97245,0.974916,-0.0030284,-0.00255029,-0.00218058,-0.00213047,73,input to DEFINE-PH
+electricity,2026Q4,area_weights_in_regions,-0.000220866,0.978492,0.978708,-0.000464612,-0.000208433,-3.88329e-05,-1.14741e-06,73,input to DEFINE-PH
+electricity,2027Q1,area_weights_in_regions,-3.64941e-05,0.98662,0.986656,-0.000219619,-4.42327e-05,0.000105962,0.000154884,73,input to DEFINE-PH
+electricity,2027Q2,area_weights_in_regions,0.0069721,0.961444,0.954746,0.00556431,0.00699303,0.00800629,0.00814026,73,input to DEFINE-PH
+electricity,2027Q3,area_weights_in_regions,0.00461878,0.97256,0.968071,0.00391093,0.00467983,0.00534594,0.00549794,73,input to DEFINE-PH
+electricity,2027Q4,area_weights_in_regions,0.0016192,0.978608,0.977024,0.00112137,0.00163923,0.00191645,0.00200398,73,input to DEFINE-PH
+electricity,2028Q1,area_weights_in_regions,0.0002813,0.986674,0.986397,0.000145937,0.00026719,0.000390594,0.000446449,73,input to DEFINE-PH
+electricity,2028Q2,area_weights_in_regions,0,0.961535,0.961535,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,area_weights_in_regions,0,0.953261,0.953261,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,area_weights_in_regions,-0.000513771,0.890779,0.891236,-0.000581054,-0.000513446,-0.000454138,-0.000436056,73,input to DEFINE-PH
+other,2026Q3,area_weights_in_regions,-0.00955466,0.919386,0.928164,-0.0106184,-0.00957249,-0.00852939,-0.00838443,73,input to DEFINE-PH
+other,2026Q4,area_weights_in_regions,0.0043661,0.937623,0.933532,0.00346695,0.00446003,0.00498998,0.00514905,73,input to DEFINE-PH
+other,2027Q1,area_weights_in_regions,0.00440766,0.953418,0.949223,0.00294687,0.00443665,0.00582054,0.00596054,73,input to DEFINE-PH
+other,2027Q2,area_weights_in_regions,0.013072,0.890866,0.87923,0.0111467,0.013143,0.0141503,0.0143544,73,input to DEFINE-PH
+other,2027Q3,area_weights_in_regions,0.00947464,0.91964,0.910932,0.00843231,0.00945771,0.0102955,0.0103631,73,input to DEFINE-PH
+other,2027Q4,area_weights_in_regions,0.0020235,0.937769,0.935873,0.0016846,0.00204693,0.00222305,0.00226709,73,input to DEFINE-PH
+other,2028Q1,area_weights_in_regions,0.000567675,0.95352,0.95298,0.000360019,0.000560295,0.000746168,0.000777106,73,input to DEFINE-PH
+other,2028Q2,area_weights_in_regions,0,0.891063,0.891063,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,area_weights_in_regions,0,0.804555,0.804555,0,0,0,0,73,part of other
+construction,2026Q2,area_weights_in_regions,-0.00249623,0.59487,0.596354,-0.00277092,-0.00251288,-0.00224238,-0.00220616,73,part of other
+construction,2026Q3,area_weights_in_regions,-0.0430769,0.68517,0.714609,-0.0477594,-0.0433046,-0.039015,-0.0381564,73,part of other
+construction,2026Q4,area_weights_in_regions,0.025213,0.750149,0.731296,0.020179,0.0255427,0.0285313,0.0300446,73,part of other
+construction,2027Q1,area_weights_in_regions,0.0255849,0.805156,0.784708,0.0175761,0.0256533,0.033165,0.0340488,73,part of other
+construction,2027Q2,area_weights_in_regions,0.0564753,0.595081,0.561582,0.0477928,0.0571781,0.0606071,0.0612718,73,part of other
+construction,2027Q3,area_weights_in_regions,0.0374495,0.685941,0.660303,0.0341779,0.0374674,0.040186,0.0408684,73,part of other
+construction,2027Q4,area_weights_in_regions,0.00655534,0.750546,0.745632,0.00597017,0.00660035,0.00697355,0.00705103,73,part of other
+construction,2028Q1,area_weights_in_regions,0.00241775,0.805485,0.803548,0.00163804,0.00241218,0.00305527,0.00316793,73,part of other
+construction,2028Q2,area_weights_in_regions,0,0.595606,0.595606,0,0,0,0,73,part of other
+industry,2026Q1,area_weights_in_regions,0,0.986523,0.986523,0,0,0,0,73,part of other
+industry,2026Q2,area_weights_in_regions,6.76187e-05,0.960592,0.960527,3.32473e-05,6.46937e-05,9.48902e-05,9.99443e-05,73,part of other
+industry,2026Q3,area_weights_in_regions,-0.00259881,0.972045,0.97457,-0.00309615,-0.00261391,-0.00223242,-0.00217277,73,part of other
+industry,2026Q4,area_weights_in_regions,-0.00025135,0.978333,0.978578,-0.000509331,-0.000231473,-5.94221e-05,-2.57756e-05,73,part of other
+industry,2027Q1,area_weights_in_regions,-7.47933e-06,0.986578,0.986586,-0.000191211,-1.26699e-05,0.000144482,0.000191238,73,part of other
+industry,2027Q2,area_weights_in_regions,0.00718209,0.960636,0.953742,0.0057049,0.00718612,0.00824238,0.00840903,73,part of other
+industry,2027Q3,area_weights_in_regions,0.00476942,0.972162,0.967528,0.00402413,0.00483281,0.00553084,0.00568913,73,part of other
+industry,2027Q4,area_weights_in_regions,0.00163773,0.978453,0.976851,0.0011281,0.00166121,0.00193085,0.00203345,73,part of other
+industry,2028Q1,area_weights_in_regions,0.000280373,0.986633,0.986356,0.000145606,0.000263013,0.000390087,0.000446998,73,part of other
+industry,2028Q2,area_weights_in_regions,0,0.96073,0.96073,0,0,0,0,73,part of other
+services,2026Q1,area_weights_in_regions,0,0.972507,0.972507,0,0,0,0,73,part of other
+services,2026Q2,area_weights_in_regions,-0.000391841,0.928594,0.928958,-0.000461797,-0.000395269,-0.000335642,-0.000311817,73,part of other
+services,2026Q3,area_weights_in_regions,-0.00666055,0.949663,0.955984,-0.00755838,-0.00665566,-0.00580788,-0.00560399,73,part of other
+services,2026Q4,area_weights_in_regions,0.00241048,0.962049,0.959731,0.00182027,0.00246961,0.00286161,0.00293221,73,part of other
+services,2027Q1,area_weights_in_regions,0.00223087,0.972607,0.970441,0.00135861,0.00224918,0.0030908,0.00319121,73,part of other
+services,2027Q2,area_weights_in_regions,0.00946828,0.928668,0.919882,0.00771067,0.00954227,0.0104419,0.010644,73,part of other
+services,2027Q3,area_weights_in_regions,0.00690487,0.949853,0.943298,0.0059155,0.00691942,0.00763058,0.00775041,73,part of other
+services,2027Q4,area_weights_in_regions,0.00151346,0.962159,0.960703,0.001203,0.00152274,0.00169113,0.00174595,73,part of other
+services,2028Q1,area_weights_in_regions,0.000363751,0.97268,0.972326,0.00021375,0.000356978,0.000498204,0.000526076,73,part of other
+services,2028Q2,area_weights_in_regions,0,0.928826,0.928826,0,0,0,0,73,part of other
+agriculture,2026Q1,national_area_average,0,0.800176,0.800176,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q2,national_area_average,-0.00199508,0.621899,0.623139,-0.00219159,-0.00199732,-0.00186967,-0.00181177,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q3,national_area_average,-0.0355323,0.693069,0.717646,-0.0386735,-0.0357043,-0.0327254,-0.0316369,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2026Q4,national_area_average,0.0263197,0.751045,0.731333,0.0219613,0.0266856,0.029499,0.0309914,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q1,national_area_average,0.0201232,0.80067,0.784672,0.0132946,0.020207,0.0265426,0.0272941,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q2,national_area_average,0.048311,0.62204,0.592069,0.0419375,0.048806,0.0515823,0.0521072,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q3,national_area_average,0.0303576,0.693628,0.672605,0.0277418,0.0304049,0.0322592,0.0328714,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2027Q4,national_area_average,0.00572709,0.751289,0.746991,0.00517115,0.0057173,0.00611344,0.00621247,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q1,national_area_average,0.00217558,0.80097,0.799236,0.00144301,0.0021322,0.00275316,0.00283092,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+agriculture,2028Q2,national_area_average,0,0.622557,0.622557,0,0,0,0,73,"input to DEFINE-PH: the full shock is the upper bound, zero the lower bound (Section 9)"
+electricity,2026Q1,national_area_average,0,0.987067,0.987067,0,0,0,0,73,input to DEFINE-PH
+electricity,2026Q2,national_area_average,5.06993e-05,0.967734,0.967684,2.9521e-05,5.13462e-05,6.83838e-05,7.3881e-05,73,input to DEFINE-PH
+electricity,2026Q3,national_area_average,-0.00201055,0.975506,0.977466,-0.00236674,-0.00204013,-0.00175911,-0.00172543,73,input to DEFINE-PH
+electricity,2026Q4,national_area_average,-0.000185643,0.98023,0.980412,-0.000366523,-0.000174659,-5.07005e-05,-2.16963e-05,73,input to DEFINE-PH
+electricity,2027Q1,national_area_average,-0.000213283,0.987109,0.98732,-0.000374583,-0.000211919,-8.29022e-05,-3.94752e-05,73,input to DEFINE-PH
+electricity,2027Q2,national_area_average,0.00546332,0.967767,0.962483,0.00446899,0.00556639,0.00621261,0.00642529,73,input to DEFINE-PH
+electricity,2027Q3,national_area_average,0.00344193,0.975586,0.97223,0.00297281,0.00349907,0.00392323,0.00404905,73,input to DEFINE-PH
+electricity,2027Q4,national_area_average,0.00139399,0.980319,0.978953,0.00101837,0.00137873,0.00164952,0.00169063,73,input to DEFINE-PH
+electricity,2028Q1,national_area_average,0.000250443,0.987165,0.986918,0.000141761,0.000244475,0.000336531,0.000367235,73,input to DEFINE-PH
+electricity,2028Q2,national_area_average,0,0.967858,0.967858,0,0,0,0,73,input to DEFINE-PH
+other,2026Q1,national_area_average,0,0.952986,0.952986,0,0,0,0,73,input to DEFINE-PH
+other,2026Q2,national_area_average,-0.000416207,0.90093,0.901305,-0.000465907,-0.000415496,-0.000374617,-0.000366568,73,input to DEFINE-PH
+other,2026Q3,national_area_average,-0.0077347,0.922373,0.929503,-0.0084855,-0.00781092,-0.00708501,-0.00685955,73,input to DEFINE-PH
+other,2026Q4,national_area_average,0.00453123,0.938759,0.934508,0.00376233,0.00456851,0.00515346,0.00529697,73,input to DEFINE-PH
+other,2027Q1,national_area_average,0.00315575,0.953115,0.950112,0.00191717,0.00315931,0.00420383,0.00444506,73,input to DEFINE-PH
+other,2027Q2,national_area_average,0.01096,0.90099,0.891122,0.00957307,0.0110944,0.0117963,0.0120992,73,input to DEFINE-PH
+other,2027Q3,national_area_average,0.00747152,0.922549,0.91566,0.00677321,0.00752707,0.00799803,0.00825344,73,input to DEFINE-PH
+other,2027Q4,national_area_average,0.00176472,0.938854,0.937198,0.00147207,0.00178285,0.00193891,0.00199215,73,input to DEFINE-PH
+other,2028Q1,national_area_average,0.000506498,0.953213,0.952731,0.00031458,0.00049176,0.000653422,0.000681674,73,input to DEFINE-PH
+other,2028Q2,national_area_average,0,0.901175,0.901175,0,0,0,0,73,input to DEFINE-PH
+construction,2026Q1,national_area_average,0,0.800176,0.800176,0,0,0,0,73,part of other
+construction,2026Q2,national_area_average,-0.00199508,0.621899,0.623139,-0.00219159,-0.00199732,-0.00186967,-0.00181177,73,part of other
+construction,2026Q3,national_area_average,-0.0355323,0.693069,0.717646,-0.0386735,-0.0357043,-0.0327254,-0.0316369,73,part of other
+construction,2026Q4,national_area_average,0.0263197,0.751045,0.731333,0.0219613,0.0266856,0.029499,0.0309914,73,part of other
+construction,2027Q1,national_area_average,0.0201232,0.80067,0.784672,0.0132946,0.020207,0.0265426,0.0272941,73,part of other
+construction,2027Q2,national_area_average,0.048311,0.62204,0.592069,0.0419375,0.048806,0.0515823,0.0521072,73,part of other
+construction,2027Q3,national_area_average,0.0303576,0.693628,0.672605,0.0277418,0.0304049,0.0322592,0.0328714,73,part of other
+construction,2027Q4,national_area_average,0.00572709,0.751289,0.746991,0.00517115,0.0057173,0.00611344,0.00621247,73,part of other
+construction,2028Q1,national_area_average,0.00217558,0.80097,0.799236,0.00144301,0.0021322,0.00275316,0.00283092,73,part of other
+construction,2028Q2,national_area_average,0,0.622557,0.622557,0,0,0,0,73,part of other
+industry,2026Q1,national_area_average,0,0.987067,0.987067,0,0,0,0,73,part of other
+industry,2026Q2,national_area_average,5.06993e-05,0.967734,0.967684,2.9521e-05,5.13462e-05,6.83838e-05,7.3881e-05,73,part of other
+industry,2026Q3,national_area_average,-0.00201055,0.975506,0.977466,-0.00236674,-0.00204013,-0.00175911,-0.00172543,73,part of other
+industry,2026Q4,national_area_average,-0.000185643,0.98023,0.980412,-0.000366523,-0.000174659,-5.07005e-05,-2.16963e-05,73,part of other
+industry,2027Q1,national_area_average,-0.000213283,0.987109,0.98732,-0.000374583,-0.000211919,-8.29022e-05,-3.94752e-05,73,part of other
+industry,2027Q2,national_area_average,0.00546332,0.967767,0.962483,0.00446899,0.00556639,0.00621261,0.00642529,73,part of other
+industry,2027Q3,national_area_average,0.00344193,0.975586,0.97223,0.00297281,0.00349907,0.00392323,0.00404905,73,part of other
+industry,2027Q4,national_area_average,0.00139399,0.980319,0.978953,0.00101837,0.00137873,0.00164952,0.00169063,73,part of other
+industry,2028Q1,national_area_average,0.000250443,0.987165,0.986918,0.000141761,0.000244475,0.000336531,0.000367235,73,part of other
+industry,2028Q2,national_area_average,0,0.967858,0.967858,0,0,0,0,73,part of other
+services,2026Q1,national_area_average,0,0.972776,0.972776,0,0,0,0,73,part of other
+services,2026Q2,national_area_average,-0.000313594,0.93646,0.936753,-0.000357542,-0.000312116,-0.000274953,-0.000265139,73,part of other
+services,2026Q3,national_area_average,-0.00529867,0.951805,0.956846,-0.00594694,-0.00535665,-0.00471657,-0.00458495,73,part of other
+services,2026Q4,national_area_average,0.00247189,0.963122,0.960742,0.00195717,0.00249821,0.00290788,0.00298289,73,part of other
+services,2027Q1,national_area_average,0.00140137,0.972858,0.971497,0.000667702,0.00140147,0.0020082,0.00216827,73,part of other
+services,2027Q2,national_area_average,0.00777597,0.936511,0.929233,0.00659303,0.00785328,0.00851851,0.00877281,73,part of other
+services,2027Q3,national_area_average,0.00537001,0.951934,0.946824,0.004747,0.00540852,0.00583716,0.00606119,73,part of other
+services,2027Q4,national_area_average,0.00132333,0.963195,0.961921,0.0010504,0.00133119,0.00148629,0.00152616,73,part of other
+services,2028Q1,national_area_average,0.00032327,0.97293,0.972616,0.000186967,0.000314713,0.000431492,0.000451036,73,part of other
+services,2028Q2,national_area_average,0,0.936655,0.936655,0,0,0,0,73,part of other

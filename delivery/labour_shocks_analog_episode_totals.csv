@@ -1,0 +1,10 @@
+sector,path,total_loss_pct_of_annual,p05,p95,stress_total_pct_of_annual,lower_bound,peak_quarter,n_draws,status
+agriculture,observed 1997-98 on the forecast path,6.887,6.457,7.306,7.311,0,2027Q3,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+electricity,observed 1997-98 on the forecast path,1.301,1.088,1.493,1.493,1.088,2027Q3,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+other,observed 1997-98 on the forecast path,2.282,2.066,2.454,2.455,2.066,2027Q3,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+agriculture,observed 2015-16 on the forecast path,4.568,4.131,4.95,4.954,0,2027Q2,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+electricity,observed 2015-16 on the forecast path,0.4242,0.3302,0.4921,0.4934,0.3302,2027Q2,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+other,observed 2015-16 on the forecast path,0.9876,0.8705,1.105,1.104,0.8705,2027Q2,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+agriculture,observed 2023-24 on the forecast path,0.1661,0.01861,0.3162,0.3269,0,2026Q4,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+electricity,observed 2023-24 on the forecast path,-0.0921,-0.1309,-0.03842,-0.03921,-0.1309,2027Q3,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
+other,observed 2023-24 on the forecast path,0.006882,-0.05149,0.06258,0.06289,-0.05149,2026Q4,73,"Analogue stress path: observed WBGT of the episode on the forecast path (Alper, 23 Dec 2026)"
