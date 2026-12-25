@@ -13,6 +13,7 @@ layout (scenario, quarter, quarters from start, in El Nino path; one column per 
 from __future__ import annotations
 
 import os
+import pathlib
 import re
 import sys
 
@@ -196,7 +197,7 @@ for row in ws.iter_rows(min_row=3, min_col=7):
 
 # ---------------------------------------------------------------- scenarios: add the analogues
 sc = wb["Scenarios"]
-for y in ("1997-98", "2015-16", "2023-24"):
+for y in [p.split(" ")[1] for p in ana["path"].unique()]:
     name = NAMES[f"observed {y} on the forecast path"]
     sc.append([name, "", f"Labour only. The observed heat (WBGT) of {y.replace('-', '–')}, month by month, as its "
                f"departure from that year's neutral weather, added to today's neutral weather on the quarters of the "
@@ -208,10 +209,15 @@ for row in sc.iter_rows(min_row=3):
 
 ag, el, ot = (T[(T["scen"] == FC) & (T["sector"] == s)].iloc[0] for s in sect)
 a97 = T[(T["scen"] == NAMES["observed 1997-98 on the forecast path"])].set_index("sector")
+a15 = T[(T["scen"] == NAMES["observed 2015-16 on the forecast path"])].set_index("sector")
+# strong-episode check of the WBGT model (Van's repository, outputs/labour/strong_episodes_summary.csv)
+_se = pd.read_csv(pathlib.Path(DEL).resolve().parents[1] / "outputs/labour/strong_episodes_summary.csv")
+SE = _se[(_se["variable"] == "WBGTSUN_P50") & _se["episodes"].str.startswith("strong since 1970")].iloc[0]
 ban = RT[(RT["scen"] == FC) & (RT["case"] == "ban")].iloc[0]
 notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFINE-PH", [
     ("Method", "Hourly wet-bulb globe temperature (WBGT) from ERA5, shifted by the El Niño effect estimated with an "
-     "EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, passed through the Hothaps "
+     "EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, with a trend that follows the "
+     "smoothed global mean temperature (El Niño part removed), passed through the Hothaps "
      "work capacity functions and aggregated to regions, sectors and quarters with 2023 employment weights "
      "(labour note in methodology v5, Sections 9 to 12). National, quarterly, against the neutral path (RONI = 0), "
      "under today's climate."),
@@ -242,14 +248,20 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      f"{el.total_loss_pct_of_annual:.2f}% ({el.p05:.2f} to {el.p95:.2f}, stress {el.stress_total_pct_of_annual:.2f}%), "
      f"other sectors {ot.total_loss_pct_of_annual:.2f}% ({ot.p05:.2f} to {ot.p95:.2f}, stress "
      f"{ot.stress_total_pct_of_annual:.2f}%)."),
-    ("Analogue stress scenarios", "The WBGT model captures the average El Niño but underpredicts the strong episodes "
-     "(0.09 °C against 0.21 °C observed over 1997–98, 2015–16 and 2023–24). Tests of a stronger response after 2000 "
-     "and of a response that grows faster than RONI did not support a change to the model. The analogue scenarios "
-     "replay the observed heat of the three episodes on the forecast path in today's climate. A repeat of 1997–98 "
-     f"gives agriculture {a97.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, electricity "
+    ("Analogue stress scenarios", f"The WBGT model captures the average El Niño but underpredicts the strong ones: over "
+     f"the five strong El Niños since 1970 (RONI peak of 2 or more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) "
+     f"the observed heat (outdoor WBGT, national) rose {SE.observed_degC:.2f} °C above that year's neutral weather "
+     f"against {SE.predicted_degC:.2f} °C predicted by the model estimated without the episode. Tests of a stronger "
+     "response after 2000 and of a response that grows faster than RONI did not support a change to the model. The "
+     "analogue scenarios replay the observed heat of 1997–98 and 2015–16 on the forecast path in today's climate. A "
+     f"repeat of 1997–98 gives agriculture {a97.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, electricity "
      f"{a97.loc['electricity', 'total_loss_pct_of_annual']:.2f}% and other sectors "
-     f"{a97.loc['other', 'total_loss_pct_of_annual']:.2f}%. Proposed use: the 1997–98 analogue as the upper stress "
-     "scenario and 2015–16 as a middle one. They are stress scenarios, not forecasts."),
+     f"{a97.loc['other', 'total_loss_pct_of_annual']:.2f}%; a repeat of 2015–16 gives "
+     f"{a15.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, {a15.loc['electricity', 'total_loss_pct_of_annual']:.2f}% "
+     f"and {a15.loc['other', 'total_loss_pct_of_annual']:.2f}%. Use: 1997–98 as the upper stress scenario and "
+     "2015–16 as a middle one; 1972–73 and 1982–83 give almost the same losses. 2023–24, a moderate El Niño by RONI "
+     "(peak 1.55), is no longer used: measured against today's warmer neutral weather, most of its heat is warming, "
+     "not El Niño. They are stress scenarios, not forecasts."),
     ("Caveats", "The Hothaps functions allow no adaptation (shifting work to cooler hours, longer breaks), one reason S "
      "is an upper end. The outdoor shares of the services groups (Table 2a) are documented assumptions. The air-conditioned "
      "shares are calibrated to the 2025 Jobs and Skills Survey (PSA and ADB; Jandoc et al. 2026, Table 14: 35.7% of "

@@ -221,6 +221,18 @@ jobs:
           python3 tools/.github/scripts/labour_rice_note.py "$out/labour_rice" > "$RUNNER_TEMP/labour_note.md"
           cat "$RUNNER_TEMP/labour_note.md"
 
+      - name: Two-stage timing paths of the current forecast (rice, corn)
+        if: steps.month.outputs.done == 'false'
+        continue-on-error: true
+        run: |
+          m="${{ steps.month.outputs.issue }}"
+          out="agri/outputs/forecast/$m"
+          pip install -q scikit-learn
+          label=$(python3 -c "import datetime as d;print('C3S forecast, '+d.date.fromisoformat('$m-01').strftime('%b %Y'))")
+          python3 tools/.github/scripts/two_stage_forecast.py agri "$out/extras/simulated_monthly_16regions.csv.gz" "$RUNNER_TEMP/two_stage"
+          python3 tools/.github/scripts/add_two_stage_paths.py "$out/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx" \
+            "$RUNNER_TEMP/two_stage/two_stage_shocks.csv" "$label"
+
       - name: Copy the outputs to Azure
         if: steps.month.outputs.done == 'false'
         env:
