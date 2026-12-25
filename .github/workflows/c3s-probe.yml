@@ -1,0 +1,48 @@
+name: C3S request status (one-off check)
+
+# Lists the state of this account's recent CDS requests (queued, running, failed, successful) and times one small
+# hindcast request (ECMWF, start month 1, year 1993, temperature), to see why the hindcast downloads do not finish.
+on:
+  push:
+    branches: [c3s-probe]
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q cdsapi requests pyyaml
+      - name: Copernicus key
+        env:
+          CDSAPI_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: |
+          printf 'url: https://cds.climate.copernicus.eu/api\nkey: %s\n' "$CDSAPI_KEY" > ~/.cdsapirc
+      - name: State of recent requests
+        run: |
+          python3 - <<'PY'
+          import os, yaml, requests, collections
+          cfg = yaml.safe_load(open(os.path.expanduser("~/.cdsapirc")))
+          h = {"PRIVATE-TOKEN": cfg["key"]}
+          url = "https://cds.climate.copernicus.eu/api/retrieve/v1/jobs?limit=100&sortby=-created"
+          r = requests.get(url, headers=h, timeout=60)
+          print("HTTP", r.status_code)
+          jobs = r.json().get("jobs", [])
+          print(collections.Counter(j.get("status") for j in jobs))
+          for j in jobs[:60]:
+              print(j.get("status"), j.get("processID"), j.get("created"), j.get("started"), j.get("finished"))
+          PY
+      - name: One small hindcast request, with progress messages
+        run: |
+          timeout 3000 python3 - <<'PY'
+          import cdsapi, time
+          t = time.time()
+          c = cdsapi.Client(quiet=False, debug=False)
+          c.retrieve("seasonal-monthly-single-levels",
+                     {"originating_centre": "ecmwf", "system": "51", "variable": ["2m_temperature"],
+                      "product_type": ["monthly_mean"], "year": ["1993"], "month": ["01"],
+                      "leadtime_month": ["1"], "area": [21, 116, 4, 127],
+                      "data_format": "netcdf", "download_format": "unarchived"}, "probe.nc")
+          print(f"done in {time.time() - t:.0f} s")
+          PY
