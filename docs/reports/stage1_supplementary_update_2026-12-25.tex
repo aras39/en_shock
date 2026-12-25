@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\sloppy
+\begin{center}
+{\Large\bfseries Stage 1: Climate Modes to Regional Weather. Supplementary Report}\\[0.6em]
+{\large Update of 25 December 2026: the global-temperature trend}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update to the Stage 1 Supplementary Report (Tran, 2026) records a change of the trend of the Stage 1 models. For the temperature variables and the WBGT models of the labour channel, the trend is now proportional to the smoothed global mean temperature instead of a straight line in time. The change affects the two-stage timing paths of rice and corn and the labour productivity shocks; the direct food shocks, the world rice price and the food price response do not use Stage 1 and do not change. The code is on the branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock} (\texttt{src/stage1/engine.py}, \texttt{src/stage1/config.py}, \texttt{scripts/helpers/gmst\_trend.py}); the tests ran on the branches \texttt{trend-test}, \texttt{rebuild-gmst}, \texttt{tests-gmst}, \texttt{strong-gmst} and \texttt{sst-gmst} of the same repository.
+
+\section{Why the trend was changed}
+Each Stage 1 model removes a trend from its predictand before it estimates the El Niño effect, and evaluates the trend at $t^* = 2026$, so that every scenario starts from today's climate (methodology, Equation (10)). Until now the trend was linear in time. The Philippines did not warm along a straight line: like the globe, it warmed slowly before the 1970s and fast after 2000. With the straight line, the errors of the temperature hindcasts are U-shaped over 1950--2025 (the curvature of the errors of T in time has $t = 4.9$), and the trend at $t^*$ is too low: the mean error of T over 2016--2025 is $+0.23$\,°C, of the minimum temperature $+0.26$\,°C. Today's climate was therefore placed too cool, and the strong El Niños of the 2010s and 2020s looked hotter, relative to their neutral year, than they were. The earlier check of the errors for a trend could not show this, since a straight line had already been taken out of them.
+
+\section{The three candidates}
+Three replacements were compared with the straight line on the same folds (nested cross-validation, five-year July--June blocks held out): a quadratic in time, a straight line with a break in slope in 1980, and the smoothed global mean temperature. Table~\ref{tab:cand} gives the change of the cross-validated error. The global mean temperature is best for T and the minimum temperature and close to the best for the maximum temperature; it also has a physical meaning, extrapolates to 2026 with an observed value rather than a fitted curve, and needs no choice of break year. It was chosen.
+
+\begin{table}[h]
+\centering
+\caption{Change of the cross-validated root mean squared error against the straight line, \%.}
+\label{tab:cand}
+\begin{tabular}{lccc}
+\toprule
+Variable & Quadratic & Break in 1980 & Global temperature\\
+\midrule
+T & $-2.9$ & $-1.6$ & $-3.4$\\
+Maximum temperature & $-1.2$ & $-0.5$ & $-1.1$\\
+Minimum temperature & $-6.3$ & $-4.5$ & $-6.8$\\
+EDD30 & $-2.8$ & $-2.4$ & $-2.2$\\
+VPD & $+0.8$ & $+0.8$ & $0.0$\\
+Rainfall & $-0.1$ & $+0.2$ & $-0.4$\\
+Root-zone soil moisture & $+0.8$ & $+1.1$ & $+0.6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The global-temperature trend}
+The covariate is $g(t) - g(2000)$, where $g$ is the global mean surface temperature of NOAA (NOAAGlobalTemp, monthly land and ocean anomalies against 1901--2000, from NCEI Climate at a Glance), prepared in three steps (\texttt{scripts/helpers/gmst\_trend.py}). First, the El Niño part is taken out: the global temperature rises by 0.072\,°C per unit of RONI three months earlier (regression on the residual from a smooth curve), and this part is removed so that an El Niño does not enter both the trend and the shock. Second, the series is smoothed with a local linear fit with a tricube kernel over 25\,\% of the record, about 19 years. Third, it is averaged by year. The result is $-0.04$\,°C in 1950, 0.17 in 1980, 0.50 in 2000, 0.69 in 2010, 1.01 in 2020 and 1.24 in 2026 (\texttt{data/indices/gmst/gmst\_trend.csv}). In Equation (10) the trend term $\zeta_\iota t^*$ becomes $\zeta_\iota \tau_\iota(t^*)$, with $\tau_\iota(t) = g(t) - g(2000)$ for the temperature variables and $t - 2000$ for the others.
+
+The new trend applies to T, the maximum and minimum temperature, the extreme-degree days (EDD, EDD30, EDD32), the hot-day counts (NHOT, NHOT30, NHOT32) and every WBGT variable of the labour channel. Rainfall, soil moisture, runoff, evaporation, radiation, VPD and the indices built on them keep the straight line: their trends are weak, and Table~\ref{tab:cand} shows no gain for them. The setting is \texttt{model.trend} in \texttt{config.yaml} (\texttt{covariate: gmst} or \texttt{linear}); \texttt{linear} gives back the earlier models exactly.
+
+\section{Results}
+Table~\ref{tab:res} compares the full models, refitted with each trend, on the nested cross-validation used throughout the report.
+
+\begin{table}[h]
+\centering
+\caption{Nested cross-validation, 1950--2025: straight line against global temperature, with the three variants of the global-temperature series.}
+\label{tab:res}
+\begin{tabular}{lccccc}
+\toprule
+ & Straight & Global & \multicolumn{3}{c}{Variants of the global series}\\
+ & line & (main) & 15 years & 35 years & El Niño kept\\
+\midrule
+Rank correlation, T & 0.274 & 0.314 & 0.321 & 0.314 & 0.309\\
+Rank correlation, max.\ temperature & 0.302 & 0.316 & 0.317 & 0.315 & 0.312\\
+Rank correlation, min.\ temperature & 0.233 & 0.270 & 0.274 & 0.268 & 0.266\\
+Rank correlation, WBGT (mean of six) & 0.131 & 0.139 & 0.140 & 0.139 & 0.136\\
+Mean error of T, 2016--2025, °C & 0.231 & 0.023 & 0.013 & 0.026 & 0.026\\
+Mean error of min.\ temperature, 2016--2025, °C & 0.257 & 0.009 & 0.003 & 0.014 & 0.013\\
+MAE, outdoor WBGT, 12 El Niño onsets, March--May, °C & 0.304 & 0.334 & 0.332 & 0.328 & 0.331\\
+\midrule
+Labour, agriculture, \% of a year & 3.26 & 3.73 & 3.81 & 3.69 & 3.64\\
+Two-stage rice, \% of a year & 7.83 & 8.26 & 8.38 & 8.23 & 8.19\\
+Two-stage corn, \% of a year & 11.15 & 11.56 & 11.74 & 11.45 & 11.45\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The global-temperature trend is better on every skill measure, in every variant. The one measure that worsens, the error of the outdoor WBGT in the March--May peak of the 12 El Niño onsets, does so through the neutral year of the episodes at the two ends of the record (1957--58 and 2023--24), not through the predictions, which change by about 0.01\,°C. The labour and two-stage rows are the forecast of December 2026 before the March correction and the delivery quarters; they vary little between the variants. The main version, the 19-year window with the El Niño part removed, was chosen before the results were seen. The models were refitted with it on 25 December 2026 and are those used from the forecast of January 2027 on.
+
+\section{Strong El Niños}
+By the RONI, every El Niño with a monthly peak of 2 or more since 1950 is strong: 1957--58, 1965--66, 1972--73, 1982--83, 1991--92, 1997--98 and 2015--16; 2023--24 (1.55) is moderate. Over the five since 1970, the temperature T rose 0.25\,°C above its neutral year on average from Q2 of the onset year to Q4 of the next, against 0.17\,°C predicted by the models estimated without the episode; for the outdoor WBGT, 0.22 against 0.12\,°C (\texttt{outputs/labour/strong\_episodes\_summary.csv}). The models still underpredict the strong El Niños, which is why the labour channel delivers analogue stress scenarios and the food channel 1998 stress paths. 1957--58 and 1965--66, before satellite data, point the other way and are not used for this check. Tests of a stronger response after 2000 and of a response that grows faster than RONI do not support a change to the models (labour update of 25 December 2026, Section 6.3).
+
+%SST%
+
+\section{Yearly update}
+The global temperature series is not refreshed by the monthly forecast run: it is fixed with the fitted models, so that the shocks of one year use one trend and the monthly updates differ only through the forecast. At the yearly refit: (1) run \texttt{python scripts/helpers/gmst\_trend.py}, which downloads the NOAA series, takes out the El Niño part and smooths it (without network it keeps the stored copy); (2) refit Stage 1 and the WBGT models (\texttt{scripts/03\_fit\_climate\_model.py}, also with \texttt{--variant roni\_dmi}, and \texttt{scripts/06\_labour.py --from fit --to fit}); (3) upload the new working files to the Azure container, as the one-off workflow \texttt{rebuild-gmst} did; (4) commit \texttt{data/indices/gmst/}. Each new year adds a point at the end of the smoothed series, where a local linear fit is least certain, so the value for the current year can move by a few hundredths of a degree from one refit to the next.
+
+\end{document}
