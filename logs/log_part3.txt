@@ -1,0 +1,66 @@
+SST indices and fields …
+SST indices and fields: done in 1 s
+ERSSTv5 to 2026-11; RONI to 2026-10; field 3253 ocean points (3099 with the Philippine waters masked)
+60 variable-months, 8 menus (roni, roni_emi, roni_iob, roni_psea, roni_tna, roni_emi_iob_psea, field, field_masked), Mx [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 4 workers
+  EDD     month  2:  381.8 s
+  EDD     month  1:  388.7 s
+  EDD     month  3:  405.4 s
+  EDD     month  4:  416.5 s
+  EDD     month  6:  411.7 s
+  EDD     month  5:  419.4 s
+  EDD     month  7:  427.0 s
+  EDD     month  8:  430.1 s
+  EDD     month 10:  409.3 s
+  EDD     month  9:  431.0 s
+  EDD     month 11:  400.0 s
+  EDD     month 12:  404.9 s
+  NHOT    month  1:  384.3 s
+  NHOT    month  2:  379.3 s
+  NHOT    month  3:  404.0 s
+  NHOT    month  4:  415.0 s
+  NHOT    month  5:  422.2 s
+  NHOT    month  6:  413.8 s
+  NHOT    month  7:  435.8 s
+  NHOT    month  8:  437.9 s
+  NHOT    month 10:  422.0 s
+  NHOT    month  9:  448.3 s
+  NHOT    month 11:  399.9 s
+  NHOT    month 12:  407.5 s
+  NDRY    month  1:  406.3 s
+  NDRY    month  2:  414.5 s
+  NDRY    month  3:  422.5 s
+  NDRY    month  4:  415.9 s
+  NDRY    month  5:  402.6 s
+  NDRY    month  6:  421.7 s
+  NDRY    month  7:  439.0 s
+  NDRY    month  8:  441.9 s
+  NDRY    month  9:  442.6 s
+  NDRY    month 10:  445.8 s
+  NDRY    month 11:  444.7 s
+  NDRY    month 12:  442.8 s
+  LDRY    month  1:  427.4 s
+  LDRY    month  2:  423.7 s
+  LDRY    month  3:  419.6 s
+  LDRY    month  4:  413.3 s
+  LDRY    month  5:  415.2 s
+  LDRY    month  6:  426.7 s
+  LDRY    month  7:  443.7 s
+  LDRY    month  8:  447.0 s
+  LDRY    month  9:  447.0 s
+  LDRY    month 10:  436.6 s
+  LDRY    month 11:  447.1 s
+  LDRY    month 12:  445.7 s
+  N50     month  1:  423.8 s
+  N50     month  2:  419.9 s
+  N50     month  3:  435.3 s
+  N50     month  4:  418.8 s
+  N50     month  5:  428.1 s
+  N50     month  6:  411.2 s
+  N50     month  7:  441.3 s
+  N50     month  8:  444.1 s
+  N50     month  9:  439.3 s
+  N50     month 10:  429.1 s
+  N50     month 11:  362.6 s
+  N50     month 12:  347.7 s
+cross-validation in 105.5 min
+saved 60 variable-months to ../parts/part3.pkl

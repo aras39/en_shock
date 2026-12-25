@@ -1,0 +1,66 @@
+SST indices and fields …
+SST indices and fields: done in 2 s
+ERSSTv5 to 2026-11; RONI to 2026-10; field 3253 ocean points (3099 with the Philippine waters masked)
+60 variable-months, 8 menus (roni, roni_emi, roni_iob, roni_psea, roni_tna, roni_emi_iob_psea, field, field_masked), Mx [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 4 workers
+  VPDMAX  month  4:  478.2 s
+  VPDMAX  month  3:  479.0 s
+  VPDMAX  month  2:  490.7 s
+  VPDMAX  month  1:  492.5 s
+  VPDMAX  month  6:  473.8 s
+  VPDMAX  month  5:  483.7 s
+  VPDMAX  month  7:  513.8 s
+  VPDMAX  month  8:  514.4 s
+  VPDMAX  month  9:  510.9 s
+  VPDMAX  month 10:  513.2 s
+  VPDMAX  month 11:  509.1 s
+  VPDMAX  month 12:  523.0 s
+  EDD30   month  1:  515.2 s
+  EDD30   month  2:  509.1 s
+  EDD30   month  3:  510.1 s
+  EDD30   month  4:  512.2 s
+  EDD30   month  5:  509.2 s
+  EDD30   month  6:  505.7 s
+  EDD30   month  7:  554.9 s
+  EDD30   month  8:  549.3 s
+  EDD30   month  9:  544.5 s
+  EDD30   month 10:  550.0 s
+  EDD30   month 11:  553.1 s
+  EDD30   month 12:  549.8 s
+  EDD32   month  1:  521.1 s
+  EDD32   month  2:  518.8 s
+  EDD32   month  3:  509.7 s
+  EDD32   month  4:  514.7 s
+  EDD32   month  5:  502.3 s
+  EDD32   month  6:  510.5 s
+  EDD32   month  7:  548.2 s
+  EDD32   month  8:  540.5 s
+  EDD32   month  9:  552.0 s
+  EDD32   month 10:  549.9 s
+  EDD32   month 12:  538.6 s
+  EDD32   month 11:  550.3 s
+  NHOT30  month  1:  509.2 s
+  NHOT30  month  2:  524.1 s
+  NHOT30  month  3:  510.3 s
+  NHOT30  month  4:  510.7 s
+  NHOT30  month  5:  506.5 s
+  NHOT30  month  6:  512.6 s
+  NHOT30  month  7:  547.8 s
+  NHOT30  month  8:  550.9 s
+  NHOT30  month  9:  559.9 s
+  NHOT30  month 10:  556.7 s
+  NHOT30  month 11:  554.8 s
+  NHOT30  month 12:  562.2 s
+  NHOT32  month  1:  504.6 s
+  NHOT32  month  2:  508.9 s
+  NHOT32  month  3:  509.0 s
+  NHOT32  month  4:  514.7 s
+  NHOT32  month  5:  508.5 s
+  NHOT32  month  6:  526.1 s
+  NHOT32  month  7:  544.2 s
+  NHOT32  month  8:  538.0 s
+  NHOT32  month  9:  532.9 s
+  NHOT32  month 10:  530.6 s
+  NHOT32  month 11:  431.1 s
+  NHOT32  month 12:  416.3 s
+cross-validation in 130.6 min
+saved 60 variable-months to ../parts/part4.pkl

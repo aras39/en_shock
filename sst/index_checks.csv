@@ -1,0 +1,3 @@
+check,n_months,r
+RONI rebuilt from ERSSTv5 vs CPC RONI (both centred 3-month means),912,0.9921775721815767
+DMI rebuilt from ERSSTv5 vs PSL DMI from HadISST (both centred 3-month means),912,0.8351143569983573

@@ -1,0 +1,101 @@
+SST indices and fields …
+SST indices and fields: done in 2 s
+ERSSTv5 to 2026-11; RONI to 2026-10; field 3253 ocean points (3099 with the Philippine waters masked)
+264 variable-months, 8 menus (roni, roni_emi, roni_iob, roni_psea, roni_tna, roni_emi_iob_psea, field, field_masked), Mx [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], 4 workers
+264 variable-months from 4 parts
+cross-validation in 0.0 min
+
+SST predictors beyond the RONI (ERSSTv5 to 2026-11; nested CV, July-June 5-year blocks)
+
+Checks of the index construction
+                                                                        check  n_months     r
+           RONI rebuilt from ERSSTv5 vs CPC RONI (both centred 3-month means)       912 0.992
+DMI rebuilt from ERSSTv5 vs PSL DMI from HadISST (both centred 3-month means)       912 0.835
+
+Correlation of each index with the RONI (quarterly means, 1950-2025)
+index        emi   iob  psea   tna
+months                            
+JFM         0.68 -0.23 -0.87 -0.21
+AMJ         0.32 -0.27 -0.59 -0.14
+JAS         0.45 -0.32 -0.66 -0.43
+OND         0.66 -0.46 -0.88 -0.60
+all months  0.55 -0.32 -0.74 -0.35
+
+Variance of the SST field explained by its leading EOFs (sync, mean over target months, 1950-2025)
+                                  eof1  eof2   eof3   eof4   eof5
+field                            0.337  0.12  0.076  0.044  0.037
+field, Philippine waters masked  0.339  0.12  0.078  0.045  0.038
+
+MSE reduction against the RONI alone (%, nested CV, all months, r16_cropland; > 0 = smaller error; [+] / [-] = 90 % interval above / below 0)
+menu     roni_emi  roni_iob roni_psea  roni_tna roni_emi_iob_psea     field field_masked
+var                                                                                     
+E        -2.2 [-]      +0.1      +1.0      -0.3              -1.5  -2.2 [-]     -2.3 [-]
+EDD      -1.3 [-]      +0.5      -0.3  -1.8 [-]              -0.4      +0.1         -0.7
+EDD30        -1.0      -0.1      +1.5      -1.5              -1.1      +0.7         -0.8
+EDD32    -1.6 [-]      -0.3      +1.2      -0.9              -1.1      -0.4         -0.8
+LDRY         +0.2      -1.0      +1.1      -0.5              +0.6      +0.8         +0.2
+N50          +0.1  -0.6 [-]      -0.5      -0.1              -0.6      -0.6         -0.5
+NDRY         -0.7      -0.9      +1.0      -0.5              -0.6      -1.4     -2.7 [-]
+NHOT     -1.7 [-]      +0.4      +0.0  -1.3 [-]              -0.0      +0.2         +0.1
+NHOT30       -0.1      +1.2      +1.5  -2.0 [-]              +1.8      +2.0         +0.6
+NHOT32   -1.5 [-]      -0.1      +0.6      -1.6              -0.7      +0.2         -0.2
+P            -1.6      +0.1      +0.9      -0.5              -1.4      -1.3         -1.4
+PET          -2.4      -0.6      +0.7  -1.6 [-]              -1.4      -1.4         -1.3
+RO           -0.2      -0.9      +2.4      +0.0              +0.6      -0.2         -0.5
+RS       -3.4 [-]      -0.2      -0.1      -0.7          -3.4 [-]      -2.5         -2.5
+SM_DEEP      +0.7      -2.8      +3.1      +0.5              +2.9      -1.0         -0.7
+SM_RZ        +0.0      +0.6      +2.2      -0.1              +1.1      +2.3         +2.1
+SPEI3        -0.7      -0.7  +3.8 [+]      +0.4              +2.9      +2.7         +1.6
+T            +0.8      +0.8      +1.1  -2.7 [-]              -1.1  +5.0 [+]         +3.8
+TMAX         -0.2      +1.3      +0.8  -2.5 [-]              +0.3      +2.8         +1.1
+TMIN         -0.6  -1.6 [-]      -0.1  -2.2 [-]              -3.5      +1.1         +1.3
+VPD          -0.4      -0.1      +0.5      -1.9              -0.7      +1.1         +1.4
+VPDMAX   -2.2 [-]      +0.1      -0.0  -2.0 [-]          -1.6 [-]      +1.0         +0.3
+all          -0.9      -0.2      +1.0  -1.1 [-]              -0.4      +0.4         -0.1
+
+Rainfall by quarter, MSE reduction against the RONI alone (%)
+quarter              Q1        Q2        Q3        Q4
+menu                                                 
+roni_emi           -2.9      +0.5      -2.2      -2.0
+roni_iob           -0.2      -0.5      +0.6      +0.2
+roni_psea          +3.4      +0.8      -0.1      +0.1
+roni_tna           +0.5      -1.5      +1.4  -3.0 [-]
+roni_emi_iob_psea  +1.0  -4.1 [-]      -0.1      -2.5
+field              +3.1      -0.5  -3.7 [-]      -3.3
+field_masked       +1.4      +1.8  -4.8 [-]      -3.3
+
+Mean nested Spearman rho over regions and months
+menu      roni  field  field_masked  roni_emi  roni_emi_iob_psea  roni_iob  roni_psea  roni_tna
+var                                                                                            
+E        0.187  0.199         0.197     0.176              0.195     0.195      0.211     0.199
+EDD      0.573  0.573         0.566     0.556              0.560     0.569      0.570     0.558
+EDD30    0.286  0.318         0.303     0.282              0.286     0.277      0.301     0.274
+EDD32    0.303  0.329         0.325     0.290              0.296     0.296      0.317     0.303
+LDRY     0.327  0.352         0.340     0.342              0.344     0.308      0.334     0.325
+N50      0.233  0.223         0.224     0.231              0.228     0.236      0.232     0.226
+NDRY     0.370  0.377         0.361     0.386              0.379     0.355      0.383     0.367
+NHOT     0.581  0.578         0.577     0.557              0.570     0.573      0.574     0.571
+NHOT30   0.269  0.315         0.302     0.282              0.302     0.286      0.287     0.250
+NHOT32   0.300  0.332         0.325     0.291              0.301     0.297      0.310     0.295
+P        0.344  0.348         0.347     0.348              0.349     0.352      0.361     0.348
+PET      0.370  0.389         0.388     0.379              0.389     0.359      0.392     0.369
+RO       0.436  0.443         0.440     0.441              0.457     0.430      0.458     0.435
+RS       0.330  0.340         0.334     0.308              0.327     0.333      0.349     0.338
+SM_DEEP  0.443  0.451         0.447     0.464              0.484     0.414      0.480     0.438
+SM_RZ    0.426  0.464         0.464     0.440              0.448     0.433      0.452     0.429
+SPEI3    0.498  0.525         0.516     0.505              0.527     0.492      0.523     0.495
+T        0.314  0.396         0.378     0.324              0.307     0.318      0.313     0.289
+TMAX     0.316  0.350         0.333     0.315              0.316     0.328      0.317     0.292
+TMIN     0.270  0.343         0.335     0.289              0.298     0.240      0.280     0.262
+VPD      0.315  0.346         0.352     0.322              0.313     0.309      0.337     0.302
+VPDMAX   0.333  0.366         0.355     0.317              0.326     0.320      0.342     0.310
+all      0.350  0.375         0.369     0.352              0.359     0.346      0.364     0.344
+
+Number of SST EOFs chosen in the outer folds (share of folds, %)
+Mx            2.0   3.0   4.0   5.0   6.0   7.0   8.0   9.0   10.0  11.0  12.0  13.0  14.0  15.0
+menu                                                                                            
+field          3.0   3.0   4.0   5.0  10.0   5.0   4.0   5.0   4.0   5.0   9.0   9.0  11.0  23.0
+field_masked   3.0   3.0   5.0   6.0  10.0   6.0   4.0   4.0   5.0   6.0   7.0   7.0  10.0  22.0
+
+wrote /home/runner/work/en_shock/en_shock/van/outputs/shared/analysis/sst
+wrote /home/runner/work/en_shock/en_shock/van/outputs/shared/analysis/sst/sst_summary.png
