@@ -226,7 +226,8 @@ for e, x in g.iterrows():
     put(ws, r, 1, lab, B if e == SUMMARY else N)
     put(ws, r, 2, float(x.obs_agri_employment), fmt="0.00")
     put(ws, r, 3, float(x.pred_agri_employment), fmt="0.00")
-    put(ws, r, 4, float(x.pred_agri_employment / x.obs_agri_employment), fmt="0%")
+    if (e in STRONG or e == SUMMARY) and x.obs_agri_employment > 0:   # a share means nothing for a cooling
+        put(ws, r, 4, float(x.pred_agri_employment / x.obs_agri_employment), fmt="0%")
 r += 2
 put(ws, r, 1, "Notes", B)
 notes(ws, r + 1, [
