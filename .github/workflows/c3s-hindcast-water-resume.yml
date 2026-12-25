@@ -4,19 +4,23 @@ name: C3S hindcasts of rainfall, resume
 # 1993-2016, all start months, leads 1-6, over the Philippines, ten systems; raw files on Azure (c3s_hindcast/),
 # regional means (16 regions, cropland weights) to the branch c3s-hindcast-water-results.
 # Starts by itself when a download run ends with any system unfinished (the six-hour limit of a GitHub job), and
-# again after each of its own runs, until every system has all twelve start months; months already on Azure are skipped.
+# then restarts itself (workflow_dispatch) after each of its own runs, up to five times, until every system has all twelve start months; months already on Azure are skipped.
 on:
   workflow_run:
-    workflows: ["C3S hindcasts of rainfall (one-off test)", "C3S hindcasts of rainfall, resume"]
+    workflows: ["C3S hindcasts of rainfall (one-off test)"]
     types: [completed]
   workflow_dispatch:
+    inputs:
+      round:
+        description: 'Resume round (set by the workflow itself)'
+        default: '1'
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   system:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.name == 'C3S hindcasts of rainfall (one-off test)' || github.event.workflow_run.conclusion != 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
@@ -130,3 +134,11 @@ jobs:
           rm -rf art; cp /tmp/res/* . 2>/dev/null || true
           printf 'C3S hindcasts 1993-2016: regional monthly rainfall (and evaporation, radiation where available) per member.\n' > README.md
           git add -A && git commit -qm "C3S hindcasts, rainfall by region" && git push -f origin c3s-hindcast-water-results
+      - name: Start the next round if any system is unfinished
+        if: always() && needs.system.result == 'failure' && (inputs.round || '1') < 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          next=$(( ${{ inputs.round || '1' }} + 1 ))
+          gh workflow run "c3s-hindcast-water-resume.yml" --repo "${{ github.repository }}" --ref main -f round=$next
+          echo "Round $next started"
