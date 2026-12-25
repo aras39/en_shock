@@ -11,7 +11,11 @@
  outputs/labour/shocks_quarterly_boot.csv           |  1200 +-
  outputs/labour/wbgt_skill_17regions.csv            |  9792 +++---
  outputs/labour/wbgt_skill_summary.csv              |    24 +-
+ outputs/shared/analysis/wbgt_episodes/peak_mam.csv |   120 +-
+ .../analysis/wbgt_episodes/quarters_strong.csv     |   210 +-
+ .../analysis/wbgt_episodes/regions_peak_mam.csv    |  2040 +-
+ outputs/shared/analysis/wbgt_episodes/summary.txt  |   214 +-
  outputs/shared/model_configs.csv                   |   236 +-
  outputs/shared/path.csv                            |    29 +-
- outputs/shared/skill/skill_summary.csv             |   100 +-
- 16 files changed, 60895 insertions(+), 60894 deletions(-)
+ outputs/shared/skill/skill_summary.csv             |   102 +-
+ 20 files changed, 62188 insertions(+), 62187 deletions(-)
