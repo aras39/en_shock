@@ -253,4 +253,5 @@ def stress_text(i, tabs):
             "quarters are unlikely to be at the upper end of their range at the same time, and such a path gives a "
             f"total loss well above the 95th percentile (for the C3S forecast, {comb('Rice'):.1f}% against "
             f"{p95('Rice'):.1f}% of a year's production for rice, and {comb('Corn (net)'):.1f}% against "
-            f"{p95('Corn (net)'):.1f}% for corn).")
+            f"{p95('Corn (net)'):.1f}% for corn). For a 1998-type drought, use the 1998 stress paths of the "
+            "'Sensitivity paths' sheet: past strong El Niños cost more than the direct model gives.")
