@@ -1,0 +1,136 @@
+El Nino episodes (onset year, RONI peak >= 1.2): [1957, 1965, 1972, 1982, 1986, 1991, 1994, 1997, 2002, 2009, 2015, 2023, 2026]
+check: the full models reproduce the hist_fitted tables to 5.00e-05 (in-sample values)
+Each episode's onset year and the following year are left out of the fit; °C; national = agricultural employment weights (2023). obs = observed minus the held-out model's neutral year; pred = the held-out model's El Nino effect; err = observed minus held-out prediction.
+
+WBGTSUN_P50, March-May after the onset
+episode  roni_mam  obs_agri_employment  pred_agri_employment  insample_agri_employment  err_agri_employment  regions_same_sign  corr_regions  rmse_regions
+1957-58     0.973               -0.304                 0.122                     0.112               -0.426                  1         0.351         0.419
+1965-66     0.647               -0.739                 0.259                     0.231               -0.998                  0        -0.194         1.061
+1972-73    -0.107                0.190                 0.235                     0.240               -0.046                 11         0.595         0.201
+1982-83     1.280                0.190                 0.193                     0.193               -0.004                 15         0.650         0.118
+1986-87     0.973                0.517                 0.065                     0.078                0.452                 14         0.621         0.479
+1991-92     1.700                0.335                 0.039                     0.069                0.296                 12         0.423         0.324
+1994-95     0.227               -0.273                 0.117                     0.112               -0.390                  0         0.588         0.396
+1997-98     0.700                0.019                 0.281                     0.267               -0.262                  9         0.528         0.303
+2002-03    -0.100                0.161                 0.165                     0.161               -0.005                 15         0.040         0.138
+2009-10     0.097                0.522                 0.059                     0.070                0.464                 16         0.839         0.479
+2015-16     0.677                0.472                 0.209                     0.225                0.263                 17         0.381         0.284
+2023-24     0.060               -0.167                 0.163                     0.161               -0.330                  2         0.345         0.387
+  across episodes: mean observed +0.077, mean predicted +0.159, mean error -0.082, mean absolute error 0.328, correlation -0.43, same sign in 8 of 12
+
+WBGTSUN_P90, March-May after the onset
+episode  roni_mam  obs_agri_employment  pred_agri_employment  insample_agri_employment  err_agri_employment  regions_same_sign  corr_regions  rmse_regions
+1957-58     0.973               -0.394                -0.050                    -0.054               -0.344                 13         0.303         0.361
+1965-66     0.647               -0.792                 0.032                     0.018               -0.824                  5        -0.442         0.856
+1972-73    -0.107               -0.081                 0.077                     0.069               -0.158                 10         0.736         0.295
+1982-83     1.280               -0.066                -0.062                    -0.056               -0.004                 11         0.737         0.124
+1986-87     0.973                0.257                -0.068                    -0.064                0.325                  1         0.494         0.348
+1991-92     1.700                0.173                -0.144                    -0.130                0.318                  3         0.068         0.358
+1994-95     0.227               -0.285                 0.010                     0.007               -0.295                  6         0.618         0.315
+1997-98     0.700                0.125                 0.011                     0.024                0.114                 10         0.475         0.187
+2002-03    -0.100                0.254                 0.046                     0.052                0.208                 11        -0.061         0.307
+2009-10     0.097                0.292                -0.021                    -0.015                0.313                  7         0.804         0.366
+2015-16     0.677                0.239                -0.013                    -0.001                0.252                 10         0.473         0.299
+2023-24     0.060               -0.503                 0.048                     0.038               -0.551                  4         0.802         0.576
+  across episodes: mean observed -0.065, mean predicted -0.011, mean error -0.054, mean absolute error 0.309, correlation -0.34, same sign in 4 of 12
+
+WBGTSHD_P50, March-May after the onset
+episode  roni_mam  obs_agri_employment  pred_agri_employment  insample_agri_employment  err_agri_employment  regions_same_sign  corr_regions  rmse_regions
+1957-58     0.973               -0.291                 0.049                     0.042               -0.339                  2         0.381         0.344
+1965-66     0.647               -0.839                 0.218                     0.190               -1.057                  0        -0.327         1.087
+1972-73    -0.107                0.300                 0.248                     0.257                0.052                 15         0.372         0.201
+1982-83     1.280                0.108                 0.103                     0.105                0.004                 14         0.886         0.082
+1986-87     0.973                0.341                 0.003                     0.010                0.338                  7         0.384         0.354
+1991-92     1.700                0.213                -0.097                    -0.056                0.310                  2         0.398         0.335
+1994-95     0.227               -0.311                 0.105                     0.101               -0.416                  0         0.182         0.412
+1997-98     0.700                0.128                 0.222                     0.219               -0.094                 16         0.495         0.124
+2002-03    -0.100                0.306                 0.172                     0.177                0.134                 17        -0.254         0.183
+2009-10     0.097                0.570                 0.060                     0.069                0.510                 17         0.831         0.511
+2015-16     0.677                0.371                 0.172                     0.183                0.199                 17         0.601         0.209
+2023-24     0.060               -0.293                 0.165                     0.164               -0.458                  0         0.372         0.469
+  across episodes: mean observed +0.050, mean predicted +0.118, mean error -0.068, mean absolute error 0.326, correlation -0.23, same sign in 7 of 12
+
+WBGTSHD_P90, March-May after the onset
+episode  roni_mam  obs_agri_employment  pred_agri_employment  insample_agri_employment  err_agri_employment  regions_same_sign  corr_regions  rmse_regions
+1957-58     0.973               -0.245                -0.014                    -0.017               -0.232                 10         0.379         0.262
+1965-66     0.647               -1.049                 0.118                     0.093               -1.168                  2         0.291         1.158
+1972-73    -0.107                0.164                 0.163                     0.167                0.001                 13         0.571         0.168
+1982-83     1.280               -0.044                 0.015                     0.011               -0.059                 12         0.834         0.096
+1986-87     0.973                0.158                -0.041                    -0.037                0.199                  3         0.180         0.223
+1991-92     1.700                0.047                -0.135                    -0.111                0.182                  5         0.688         0.194
+1994-95     0.227               -0.170                 0.056                     0.054               -0.226                  4         0.256         0.237
+1997-98     0.700                0.446                 0.082                     0.111                0.365                 14        -0.128         0.396
+2002-03    -0.100                0.291                 0.111                     0.117                0.180                 17        -0.559         0.233
+2009-10     0.097                0.410                 0.028                     0.036                0.382                 13         0.696         0.386
+2015-16     0.677                0.211                 0.079                     0.085                0.132                 15         0.488         0.158
+2023-24     0.060               -0.270                 0.106                     0.102               -0.377                  0         0.712         0.381
+  across episodes: mean observed -0.004, mean predicted +0.047, mean error -0.052, mean absolute error 0.292, correlation -0.13, same sign in 6 of 12
+
+T, March-May after the onset
+episode  roni_mam  obs_agri_employment  pred_agri_employment  insample_agri_employment  err_agri_employment  regions_same_sign  corr_regions  rmse_regions
+1957-58     0.973                0.280                 0.353                     0.348               -0.073                 15        -0.154         0.267
+1965-66     0.647               -0.362                 0.597                     0.571               -0.959                  1        -0.080         0.966
+1972-73    -0.107                0.790                 0.535                     0.572                0.255                 17         0.663         0.293
+1982-83     1.280                0.722                 0.560                     0.566                0.162                 15         0.653         0.411
+1986-87     0.973                0.658                 0.261                     0.273                0.397                 17         0.665         0.438
+1991-92     1.700                0.455                 0.303                     0.323                0.153                 14         0.728         0.307
+1994-95     0.227               -0.154                 0.307                     0.299               -0.461                  3         0.291         0.464
+1997-98     0.700                0.854                 0.643                     0.662                0.211                 17         0.631         0.364
+2002-03    -0.100                0.150                 0.380                     0.373               -0.230                 15        -0.019         0.268
+2009-10     0.097                0.619                 0.240                     0.252                0.379                 17         0.622         0.390
+2015-16     0.677                0.794                 0.585                     0.600                0.210                 17         0.594         0.308
+2023-24     0.060                0.566                 0.386                     0.393                0.180                 17         0.340         0.300
+  across episodes: mean observed +0.448, mean predicted +0.429, mean error +0.019, mean absolute error 0.306, correlation 0.16, same sign in 10 of 12
+
+WBGTSUN_P50, strong episodes by quarter (obs | pred, °C)
+        obs_agri_employment                 pred_agri_employment                
+episode             1997-98 2015-16 2023-24              1997-98 2015-16 2023-24
+quarter                                                                         
+1997Q2               -0.126     NaN     NaN               -0.048     NaN     NaN
+1997Q3               -0.118     NaN     NaN               -0.323     NaN     NaN
+1997Q4                0.174     NaN     NaN                0.338     NaN     NaN
+1998Q1                0.588     NaN     NaN                0.411     NaN     NaN
+1998Q2                0.172     NaN     NaN                0.305     NaN     NaN
+1998Q3                0.940     NaN     NaN                0.375     NaN     NaN
+1998Q4                0.295     NaN     NaN               -0.192     NaN     NaN
+2015Q2                  NaN   0.121     NaN                  NaN   0.047     NaN
+2015Q3                  NaN   0.071     NaN                  NaN  -0.247     NaN
+2015Q4                  NaN   0.281     NaN                  NaN   0.297     NaN
+2016Q1                  NaN   0.552     NaN                  NaN   0.355     NaN
+2016Q2                  NaN   0.407     NaN                  NaN   0.277     NaN
+2016Q3                  NaN   0.308     NaN                  NaN   0.365     NaN
+2016Q4                  NaN  -0.051     NaN                  NaN  -0.105     NaN
+2023Q2                  NaN     NaN  -0.318                  NaN     NaN  -0.139
+2023Q3                  NaN     NaN   0.064                  NaN     NaN  -0.235
+2023Q4                  NaN     NaN   0.367                  NaN     NaN   0.159
+2024Q1                  NaN     NaN  -0.271                  NaN     NaN   0.215
+2024Q2                  NaN     NaN   0.030                  NaN     NaN   0.182
+2024Q3                  NaN     NaN  -0.032                  NaN     NaN   0.214
+2024Q4                  NaN     NaN  -0.065                  NaN     NaN  -0.113
+
+WBGTSHD_P50, strong episodes by quarter (obs | pred, °C)
+        obs_agri_employment                 pred_agri_employment                
+episode             1997-98 2015-16 2023-24              1997-98 2015-16 2023-24
+quarter                                                                         
+1997Q2               -0.244     NaN     NaN               -0.048     NaN     NaN
+1997Q3               -0.162     NaN     NaN               -0.143     NaN     NaN
+1997Q4               -0.210     NaN     NaN                0.113     NaN     NaN
+1998Q1                0.312     NaN     NaN                0.237     NaN     NaN
+1998Q2                0.222     NaN     NaN                0.244     NaN     NaN
+1998Q3                0.464     NaN     NaN                0.224     NaN     NaN
+1998Q4                0.361     NaN     NaN               -0.019     NaN     NaN
+2015Q2                  NaN  -0.047     NaN                  NaN   0.040     NaN
+2015Q3                  NaN   0.041     NaN                  NaN  -0.057     NaN
+2015Q4                  NaN   0.142     NaN                  NaN   0.066     NaN
+2016Q1                  NaN   0.353     NaN                  NaN   0.154     NaN
+2016Q2                  NaN   0.342     NaN                  NaN   0.230     NaN
+2016Q3                  NaN   0.263     NaN                  NaN   0.218     NaN
+2016Q4                  NaN   0.040     NaN                  NaN   0.006     NaN
+2023Q2                  NaN     NaN  -0.384                  NaN     NaN  -0.118
+2023Q3                  NaN     NaN   0.010                  NaN     NaN  -0.131
+2023Q4                  NaN     NaN   0.090                  NaN     NaN  -0.018
+2024Q1                  NaN     NaN  -0.394                  NaN     NaN   0.119
+2024Q2                  NaN     NaN  -0.095                  NaN     NaN   0.171
+2024Q3                  NaN     NaN  -0.009                  NaN     NaN   0.123
+2024Q4                  NaN     NaN  -0.050                  NaN     NaN  -0.017
+

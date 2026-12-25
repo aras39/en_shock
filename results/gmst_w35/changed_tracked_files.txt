@@ -1,0 +1,28 @@
+ config.yaml                                        |      2 +-
+ data/indices/gmst/gmst_trend.csv                   |    152 +-
+ .../deterministic_monthly_16regions.csv            |   1952 +-
+ outputs/agriculture/effects_16regions.csv          |  15152 +-
+ outputs/agriculture/hist_fitted_16regions.csv      |  28992 ++--
+ .../agriculture/simulated_monthly_16regions.csv    | 142496 +++++++++---------
+ outputs/electricity/cells_hist_fitted.csv.gz       |    Bin 6746649 -> 6746260 bytes
+ outputs/electricity/hist_fitted_17regions.csv      |  30804 ++--
+ outputs/electricity/path_response_17regions.csv    |   1037 +-
+ outputs/electricity/shift_by_block_17regions.csv   |  75701 +++++-----
+ .../labour/T_coefficients_monthly_17regions.csv    |    816 +-
+ .../labour/T_coefficients_quarterly_17regions.csv  |    272 +-
+ outputs/labour/hist_fitted_17regions.csv           |  30804 ++--
+ outputs/labour/shocks_by_draw_quarterly.csv        |   8760 +-
+ outputs/labour/shocks_by_draw_quarterly_boot.csv   |   8760 +-
+ outputs/labour/shocks_quarterly.csv                |   1200 +-
+ outputs/labour/shocks_quarterly_boot.csv           |   1200 +-
+ outputs/labour/wbgt_skill_17regions.csv            |   9792 +-
+ outputs/labour/wbgt_skill_summary.csv              |     24 +-
+ outputs/shared/analysis/wbgt_episodes/peak_mam.csv |    120 +-
+ .../analysis/wbgt_episodes/quarters_strong.csv     |    210 +-
+ .../analysis/wbgt_episodes/regions_peak_mam.csv    |   2040 +-
+ outputs/shared/analysis/wbgt_episodes/summary.txt  |    216 +-
+ outputs/shared/blocks.csv                          |    146 +-
+ outputs/shared/model_configs.csv                   |    236 +-
+ outputs/shared/path.csv                            |     29 +-
+ outputs/shared/skill/skill_summary.csv             |    100 +-
+ 27 files changed, 182504 insertions(+), 178509 deletions(-)
