@@ -37,6 +37,10 @@ The SST file (about 160 MB, not in the repository):
   python scripts/helpers/analysis/sst_predictors.py --steps 1           # indices only
   python scripts/helpers/analysis/sst_predictors.py --vars P --months 1 2 3
   python scripts/helpers/analysis/sst_predictors.py --figure-only       # redraw the figure from the saved tables
+  # in parts, e.g. on machines with a time limit: each part saves its per-variable-month results, and the
+  # tables and the bootstrap are made once from all parts together (the same numbers as one run)
+  python scripts/helpers/analysis/sst_predictors.py --vars T P --save-part part1.pkl
+  python scripts/helpers/analysis/sst_predictors.py --from-parts part1.pkl part2.pkl ...
 Writes outputs/shared/analysis/sst/*.csv, summary.txt and sst_summary.png.
 """
 from __future__ import annotations
@@ -591,6 +595,8 @@ def main():
     ap.add_argument("--workers", type=int, default=max(1, mp.cpu_count()))
     ap.add_argument("--boot", type=int, default=2000)
     ap.add_argument("--figure-only", action="store_true")
+    ap.add_argument("--save-part", help="save the cross-validation results of these variable-months and stop")
+    ap.add_argument("--from-parts", nargs="*", help="make the tables from saved parts instead of running the CV")
     a = ap.parse_args()
     cfg = C.load(a.config)
     cfg["model"]["predictors"] = ["roni"]          # the baseline is the main run, whatever the config says
@@ -637,12 +643,22 @@ def main():
     menus = [m for m in INDEX_MENUS if m == BASE or 1 in STEPS] + (list(FIELD_MENUS) if 2 in STEPS else [])
     print(f"{len(tasks)} variable-months, {len(menus)} menus ({', '.join(menus)}), Mx {MX_GRID}, {a.workers} workers")
     t0 = time.time()
-    if a.workers > 1:
+    if a.from_parts:
+        import pickle
+        res = [r for f in a.from_parts for r in pickle.loads(pathlib.Path(f).read_bytes())]
+        res.sort(key=lambda r: (variables.index(r["var"]), r["month"]))
+        print(f"{len(res)} variable-months from {len(a.from_parts)} parts")
+    elif a.workers > 1:
         with mp.get_context("fork").Pool(a.workers) as pool:
             res = pool.map(run_one, tasks, chunksize=1)
     else:
         res = [run_one(t) for t in tasks]
     print(f"cross-validation in {(time.time() - t0) / 60:.1f} min")
+    if a.save_part:
+        import pickle
+        pathlib.Path(a.save_part).write_bytes(pickle.dumps(res))
+        print(f"saved {len(res)} variable-months to {a.save_part}")
+        return
     R, SUM, RQ = skill_tables(res, menus, a.boot, cfg["model"].get("seed", 42))
     R.to_csv(out / "skill_regions.csv", index=False)
     SUM.to_csv(out / "skill_summary.csv", index=False)
