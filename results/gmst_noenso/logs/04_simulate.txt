@@ -1,0 +1,58 @@
+
+=== simulation
+simulation, main run (RONI)
+path: /home/runner/work/en_shock/en_shock/van/outputs/shared/path.csv
+path 2026-01 to 2028-07 (31 months); 73 historical blocks (1951-2023); t* = 2026
+simulating …
+simulating: done in 4 s
+  wrote outputs/shared/blocks.csv (73 rows)
+  wrote outputs/agriculture/simulated_monthly_16regions.csv (72,416 rows)
+  wrote outputs/agriculture/deterministic_monthly_16regions.csv (992 rows)
+  wrote outputs/agriculture/effects_16regions.csv (11,408 rows)
+  wrote outputs/electricity/path_response_17regions.csv (527 rows)
+  wrote outputs/electricity/shift_by_block_17regions.csv (38,471 rows)
+  wrote outputs/electricity/cells_path_response.csv.gz (10,819 rows)
+  wrote outputs/labour/T_response_monthly_17regions.csv (527 rows)
+  wrote outputs/labour/T_response_quarterly_17regions.csv (187 rows)
+
+T effect (scenario - neutral, deg C) by quarter: NCR vs the mean of Central Luzon and CALABARZON
+           NCR  mean of R03 and R04A
+quarter                             
+2026Q1   0.000                 0.000
+2026Q2   0.019                 0.019
+2026Q3  -0.094                -0.090
+2026Q4   0.176                 0.142
+2027Q1   0.387                 0.334
+2027Q2   0.720                 0.704
+2027Q3   0.224                 0.219
+2027Q4   0.147                 0.142
+2028Q1   0.041                 0.039
+2028Q2   0.000                 0.000
+2028Q3   0.000                 0.000
+
+Scenario minus neutral, mean over draws and regions (agricultural weights):
+q        2026Q1  2026Q2  2026Q3  2026Q4  2027Q1  2027Q2  2027Q3  2027Q4  2028Q1  2028Q2  2028Q3
+var                                                                                            
+CWB3        0.0  -33.65   -5.45 -243.16 -371.51 -321.05  -24.71  -23.01   -9.50     0.0     0.0
+E           0.0   -0.67   -1.22    3.31   -7.95  -10.42   -0.23   -0.88   -0.11     0.0     0.0
+EDD         0.0   -0.00   -0.01    0.00    0.07    0.24    0.01    0.00    0.00     0.0     0.0
+EDD30       0.0    0.14   -0.81    0.43    2.74    5.18    0.60   -0.02    0.06     0.0     0.0
+EDD32       0.0    0.05   -0.16    0.07    0.86    2.48    0.17    0.01    0.01     0.0     0.0
+LDRY        0.0    0.20    0.49    1.80    3.98    2.29   -0.22   -0.19    0.07     0.0     0.0
+N50         0.0    0.00    0.11   -0.13   -0.07   -0.03   -0.00    0.02   -0.01     0.0     0.0
+NDRY        0.0    0.39    0.80    3.74    6.90    4.15   -0.42   -0.18    0.16     0.0     0.0
+NHOT        0.0   -0.01   -0.05    0.05    0.30    1.06    0.06   -0.00    0.00     0.0     0.0
+NHOT30      0.0    0.04   -1.52    0.97    2.67    2.41    0.85    0.00    0.24     0.0     0.0
+NHOT32      0.0    0.12   -0.67    0.33    1.87    3.88    0.69    0.04    0.05     0.0     0.0
+P           0.0  -10.52   -0.96 -101.89  -88.26  -62.15    6.37    7.06   -4.80     0.0     0.0
+PET         0.0    1.05   -1.51   12.24   21.23   16.56   -0.00   -0.54    0.51     0.0     0.0
+RO          0.0   -8.17    4.26  -70.81  -54.72  -42.45  -23.82   -0.63   -3.54     0.0     0.0
+RS          0.0    0.08   -0.23    1.77    2.36    1.30   -0.04   -0.13    0.07     0.0     0.0
+SM_DEEP     0.0   -0.00    0.00   -0.01   -0.02   -0.03   -0.03   -0.01   -0.00     0.0     0.0
+SM_RZ       0.0   -0.01   -0.00   -0.03   -0.06   -0.06   -0.01   -0.00   -0.00     0.0     0.0
+SPEI3       0.0   -0.18   -0.13   -1.25   -1.56   -1.57   -0.12   -0.12   -0.04     0.0     0.0
+T           0.0    0.02   -0.09    0.12    0.41    0.67    0.20    0.11    0.04     0.0     0.0
+TMAX        0.0   -0.00   -0.30    0.37    0.83    0.85    0.17    0.00    0.06     0.0     0.0
+TMIN        0.0    0.01    0.05   -0.13   -0.08    0.44    0.25    0.17    0.03     0.0     0.0
+VPD         0.0    0.01   -0.01    0.07    0.16    0.16    0.00   -0.01    0.00     0.0     0.0
+VPDMAX      0.0    0.01   -0.06    0.14    0.33    0.31    0.01   -0.02    0.01     0.0     0.0

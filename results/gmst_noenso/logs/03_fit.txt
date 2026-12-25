@@ -1,0 +1,83 @@
+Stage 1 fit, main run (RONI)
+indices: RONI to 2026-10, DMI to 2026-07
+22 variables x 12 months on 349 cells; weight sets ['r16_cropland', 'r16_area', 'r17_population', 'r17_area']; nested CV on
+  T       mean CV rho: cells 0.283; r16_area 0.313, r16_cropland 0.321, r17_area 0.314, r17_population 0.319  [36 s]
+  VPD     mean CV rho: cells 0.282; r16_area 0.320, r16_cropland 0.327, r17_area 0.319, r17_population 0.320  [36 s]
+  P       mean CV rho: cells 0.317; r16_area 0.348, r16_cropland 0.348, r17_area 0.341, r17_population 0.345  [137 s]
+  SM_RZ   mean CV rho: cells 0.378; r16_area 0.436, r16_cropland 0.429, r17_area 0.427, r17_population 0.417  [36 s]
+  SM_DEEP mean CV rho: cells 0.411; r16_area 0.459, r16_cropland 0.444, r17_area 0.443, r17_population 0.419  [35 s]
+  PET     mean CV rho: cells 0.351; r16_area 0.370, r16_cropland 0.373, r17_area 0.367, r17_population 0.372  [34 s]
+  E       mean CV rho: cells 0.201; r16_area 0.212, r16_cropland 0.214, r17_area 0.213, r17_population 0.212  [36 s]
+  SPEI3   mean CV rho: cells 0.451; r16_area 0.495, r16_cropland 0.494, r17_area 0.490, r17_population 0.494  [34 s]
+  RS      mean CV rho: cells 0.322; r16_area 0.333, r16_cropland 0.334, r17_area 0.329, r17_population 0.331  [36 s]
+  RO      mean CV rho: cells 0.385; r16_area 0.428, r16_cropland 0.431, r17_area 0.421, r17_population 0.427  [144 s]
+  TMAX    mean CV rho: cells 0.275; r16_area 0.313, r16_cropland 0.323, r17_area 0.313, r17_population 0.319  [37 s]
+  TMIN    mean CV rho: cells 0.271; r16_area 0.282, r16_cropland 0.281, r17_area 0.282, r17_population 0.283  [36 s]
+  EDD     mean CV rho: cells 0.144; r16_area 0.567, r16_cropland 0.568, r17_area 0.570, r17_population 0.569  [119 s]
+  NHOT    mean CV rho: cells 0.143; r16_area 0.571, r16_cropland 0.571, r17_area 0.574, r17_population 0.573  [118 s]
+  NDRY    mean CV rho: cells 0.293; r16_area 0.372, r16_cropland 0.374, r17_area 0.367, r17_population 0.371  [128 s]
+  LDRY    mean CV rho: cells 0.232; r16_area 0.337, r16_cropland 0.335, r17_area 0.330, r17_population 0.323  [127 s]
+  N50     mean CV rho: cells 0.032; r16_area 0.235, r16_cropland 0.233, r17_area 0.245, r17_population 0.243  [124 s]
+  VPDMAX  mean CV rho: cells 0.286; r16_area 0.332, r16_cropland 0.338, r17_area 0.330, r17_population 0.330  [35 s]
+  EDD30   mean CV rho: cells 0.202; r16_area 0.282, r16_cropland 0.288, r17_area 0.282, r17_population 0.280  [127 s]
+  EDD32   mean CV rho: cells 0.179; r16_area 0.287, r16_cropland 0.294, r17_area 0.290, r17_population 0.286  [125 s]
+  NHOT30  mean CV rho: cells 0.193; r16_area 0.273, r16_cropland 0.274, r17_area 0.273, r17_population 0.274  [127 s]
+  NHOT32  mean CV rho: cells 0.177; r16_area 0.283, r16_cropland 0.286, r17_area 0.285, r17_population 0.280  [124 s]
+fitted in 1788 s
+  wrote shared/skill/skill_r16_cropland.csv (8,448 rows)
+  wrote shared/skill/skill_r16_area.csv (8,448 rows)
+  wrote shared/skill/skill_r17_population.csv (8,976 rows)
+  wrote shared/skill/skill_r17_area.csv (8,976 rows)
+  wrote shared/skill/skill_cells.csv (92,136 rows)
+  wrote shared/skill/hindcasts.csv (657,756 rows)
+  wrote shared/skill/probabilistic.csv (8,712 rows)
+  wrote shared/skill/skill_summary.csv (88 rows)
+
+Skill (mean over regions and months; nested CV where run):
+weights  r16_area  r16_cropland  r17_area  r17_population  cells
+var                                                             
+T           0.300         0.309     0.301           0.306  0.267
+VPD         0.306         0.315     0.306           0.307  0.272
+P           0.344         0.344     0.337           0.342  0.312
+SM_RZ       0.433         0.426     0.423           0.411  0.372
+SM_DEEP     0.460         0.443     0.441           0.415  0.410
+PET         0.367         0.370     0.364           0.367  0.347
+E           0.182         0.187     0.184           0.181  0.181
+SPEI3       0.499         0.498     0.493           0.498  0.454
+RS          0.330         0.330     0.327           0.328  0.319
+RO          0.432         0.436     0.425           0.431  0.388
+TMAX        0.301         0.312     0.302           0.308  0.264
+TMIN        0.267         0.266     0.268           0.270  0.258
+EDD         0.569         0.571     0.572           0.571  0.177
+NHOT        0.579         0.581     0.582           0.582  0.179
+NDRY        0.365         0.370     0.360           0.363  0.293
+LDRY        0.329         0.327     0.322           0.314  0.234
+N50         0.234         0.233     0.244           0.242  0.027
+VPDMAX      0.326         0.333     0.325           0.323  0.276
+EDD30       0.279         0.285     0.279           0.276  0.194
+EDD32       0.289         0.298     0.292           0.287  0.192
+NHOT30      0.261         0.268     0.262           0.266  0.186
+NHOT32      0.293         0.298     0.294           0.289  0.189
+  wrote outputs/shared/model_configs.csv (264 rows)
+  wrote shared/skill/joint_check.csv (120 rows)
+
+Joint model check (22 s), mean CV rho on r16_cropland (per variable vs joint):
+         per_variable_regional_rho  joint_regional_rho  delta_regional
+var                                                                   
+E                            0.214               0.203          -0.011
+P                            0.348               0.344          -0.004
+PET                          0.373               0.364          -0.010
+RO                           0.431               0.427          -0.005
+RS                           0.334               0.333          -0.001
+SM_DEEP                      0.444               0.413          -0.031
+SM_RZ                        0.429               0.420          -0.009
+SPEI3                        0.494               0.483          -0.011
+T                            0.321               0.315          -0.007
+VPD                          0.327               0.320          -0.007
+  wrote outputs/electricity/hist_fitted_17regions.csv (15,402 rows)
+  wrote outputs/electricity/cells_hist_fitted.csv.gz (316,194 rows)
+  wrote outputs/agriculture/hist_fitted_16regions.csv (14,496 rows)
+  wrote outputs/labour/hist_fitted_17regions.csv (15,402 rows)
+  wrote outputs/labour/T_coefficients_monthly_17regions.csv (408 rows)
+  wrote outputs/labour/T_coefficients_quarterly_17regions.csv (136 rows)
+Next: python scripts/04_simulate.py
