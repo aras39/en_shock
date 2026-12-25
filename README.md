@@ -222,7 +222,7 @@ The WBGT and shock files of steps 6–8 are listed under *Labour* below.
 
 For each variable $v$ and target month $m$:
 
-1. **Transform each cell.** Gamma for P and RO, empirical for the counts from hourly data, identity otherwise. Within each training window, remove a linear trend and standardise.
+1. **Transform each cell.** Gamma for P and RO, empirical for the counts from hourly data, identity otherwise. Within each training window, remove a trend and standardise. The trend is linear in time for most variables and, from 25 December 2026, proportional to the smoothed global mean temperature for the temperature variables and WBGT (see *Trend* below).
 2. **Reduce the cells.** Take the leading EOFs of the cells (the $M_y$ modes).
 3. **Fit the CCA.** Run a CCA between those EOFs and the standardised predictors (the $M_c$ modes). The predictors are the indices of `model.predictors` (RONI; RONI and DMI in the `roni_dmi` variant) in the target month, alone (`sync`) or together with their values 1, 3 or 6 months earlier (`sync+lag1`, `sync+lag3`, `sync+lag6`; `model.lag_sets` in `config.yaml`). With RONI alone and one lag, $M_c$ is 1.
 4. **Choose the configuration.** $M_y \in 1..6$ and $M_c \in 1..2$ are chosen by the mean leave-5-out CV Spearman ρ over the cells. The lag set is fixed: the target month and 6 months before (`sync+lag6`, `model.lag_candidates`), for every variable and month (see *Lag rules* below). If `model.lag_candidates` lists several lag sets, the lag set is chosen with $M_y$ and $M_c$ (month by month, or shared with the neighbouring months with `model.lag_choice: window`). The transform, trend, standardisation, EOFs and CCA are re-estimated inside every fold; the choice of configuration is made once, on all years. The nested cross-validation (`outputs/shared/skill/`, `*_nested`) repeats the choice inside each outer fold: 5-year blocks of July–June seasons (Jul 1950–Jun 1955, Jul 1955–Jun 1960, …) are held out in turn, so every month of an ENSO season is held out together and no El Niño (1997–98, 2015–16, 2023–24, but also 1994–95 or 2009–10) is split between training and test. January–June targets are counted with the season that began the previous July.
@@ -502,6 +502,8 @@ python scripts/helpers/draft_services_table.py --year 2021 --out services_assump
 
 ### Tests of the strong episodes, the March correction and the analogue stress paths (Alper, 23 December 2026)
 
+*The numbers of this section are those of the linear trend. The section of 25 December 2026 below updates them for the global-temperature trend and the strong El Niños since 1950.*
+
 The WBGT models capture the average El Niño but underpredict the three strong episodes (supplementary report, Section 3.6). Before changing anything, two explanations were tested on the nested cross-validation errors of the outdoor WBGT (median and 90th percentile, national, 2023 agricultural employment weights, 1950–2025, `wbgt_hist_fitted_17regions.csv`):
 
 * **A change in the response after 2000**, as found for rice. The errors of neutral months show no drift over time, and the errors outside the episodes have no trend (−0.009 °C per decade, p = 0.73). Letting the RONI effects change after 2000 gives no significant change over all months. In April–June the lag-6 effect is larger after 2000 (+0.15 °C per unit, p = 0.049, median; +0.13, p = 0.014, 90th percentile), but the result depends on the cut year (0.11 to 0.18, p = 0.02 to 0.14 for 1990–2005) and on 2010 (p = 0.07 without it), and in January–March the same-month and lag-6 changes offset each other.
@@ -524,3 +526,59 @@ Neither supports a change to the model, so the central shocks are kept. Two chan
 | Observed 2023–24 on the forecast path | 3.24 | 0.38 | 0.90 |
 
 The forecast's stress path for agriculture is close to a repeat of 1997–98. For electricity and other, a repeat of 1997–98 is heavier than the stress path, mainly because of the heat of July–August 1998 (+1.2 °C outdoor median WBGT, national, against 1991–2010), after the El Niño had ended in the Pacific. The analogues are single realisations that include weather unrelated to El Niño and assume the episode's timing; they are stress scenarios, not forecasts. They are delivered in `outputs/delivery/labour_shocks_analog_define_ph.csv` and `labour_shocks_analog_episode_totals.csv`, in the format of the labour delivery. The 1997–98 analogue is proposed as the upper stress scenario and the 2015–16 analogue as a middle one.
+
+### Trend: global mean temperature, and the strong El Niños since 1950 (Alper, 25 December 2026)
+
+**Why.** With a linear trend in time, the nested errors of the temperature variables are U-shaped over 1950–2025 (curvature t = 4.9): Philippine temperatures followed the global warming curve, slow before the 1970s and fast after 2000, not a straight line. The linear trend therefore placed today's climate too low (2016–2025 mean error of T +0.23 °C) and the middle of the record too high. The linear trend could not show this in the earlier check of "no trend in the errors", since a straight line had already been taken out.
+
+**What.** For the temperature variables (T, TMAX, TMIN, EDD, EDD30, EDD32, NHOT, NHOT30, NHOT32) and every WBGT variable, the trend term $\zeta(t - 2000)$ of the transform is replaced by $\zeta\,(g(t) - g(2000))$, where $g$ is the smoothed global mean surface temperature: NOAA NOAAGlobalTemp monthly land and ocean anomalies (base 1901–2000, NCEI Climate at a Glance), with the El Niño part taken out (0.072 °C per unit of RONI three months earlier, estimated on the residual from a smooth curve), smoothed by a local linear fit with a tricube kernel over 25 % of the record (about 19 years) and averaged by year (`scripts/helpers/gmst_trend.py`, `data/indices/gmst/gmst_trend.csv`; 1950 −0.04, 1980 0.17, 2000 0.50, 2010 0.69, 2020 1.01, 2026 1.24 °C). The El Niño part is removed so that an El Niño does not enter both the trend and the shock. Today's climate $t^*$ is the global temperature of 2026. Rainfall, soil moisture, runoff, evaporation, radiation, VPD and the indices built on them keep the linear trend: their trends are weak and not tied to the global temperature in the same way. Settings: `model.trend` in `config.yaml` (`covariate: gmst | linear`, the variables, with `*` wildcards, and the file); `covariate: linear` gives back the earlier models exactly.
+
+**Updating the series.** The global temperature series is not refreshed by the monthly forecast run: it is fixed with the fitted models, so that the shocks of one year use one trend. At the yearly refit: (1) run `python scripts/helpers/gmst_trend.py` (it downloads the NOAA series, takes out the El Niño part and smooths it; without network it keeps the stored copy); (2) refit Stage 1 and the WBGT models (`scripts/03_fit_climate_model.py`, with `--variant roni_dmi`, and `scripts/06_labour.py --from fit --to fit`); (3) upload the new `work/` files to the Azure container, as in the one-off workflow `rebuild-gmst` of the tools repository; (4) commit `data/indices/gmst/`. The models of 25 December 2026 were fitted with the series in the repository on that day.
+
+**Results** (nested cross-validation, the same folds; `trend-test` workflow of the tools repository):
+
+| | Linear trend | Global-temperature trend |
+|---|---|---|
+| Nested ρ, T | 0.274 | 0.314 |
+| Nested ρ, TMIN | 0.233 | 0.270 |
+| Nested ρ, TMAX | 0.302 | 0.316 |
+| Nested ρ, WBGT (mean of the six) | 0.131 | 0.139 |
+| Mean error of T, 2016–2025 | +0.23 °C | +0.02 °C |
+| Mean absolute error, WBGT, 12 El Niño onsets, March–May | 0.304 | 0.334 |
+
+The global-temperature trend is better on every measure but the last, whose change comes from the neutral year of the episodes at the ends of the record (1957–58 and 2023–24), not from the predictions (which change by about 0.01 °C). Four versions of the series (windows of about 15, 19 and 35 years; without taking out the El Niño part) were all better than the linear trend on every skill measure and gave agriculture labour losses of 3.64 to 3.81 % for the forecast (main version 3.73 %, before the March correction and the delivery quarters); the main version is the 19-year window with the El Niño part taken out, chosen before the results were seen.
+
+**Effect on the December 2026 delivery** (total loss, % of a year's productivity; the workbook of 24 December 2026 used the linear trend): agriculture 3.80 % (90 % range 2.54 to 5.72, stress path 5.77; before 3.32, 2.28 to 5.18, 5.16), electricity 0.38 % (0.18 to 0.69, 0.69; before 0.28), other 0.92 % (0.60 to 1.49, 1.49; before 0.77). Food: the direct shocks do not use Stage 1 and do not change; the two-stage timing paths become rice 8.3 % and corn 11.6 % (before 7.8 and 11.2), still inside the direct 90 % range.
+
+**Strong El Niños since 1950.** The episode check (`analysis/wbgt_episodes.py`) now covers every El Niño with a monthly RONI peak of 2 or more since 1950: 1957–58 (2.10), 1965–66 (2.11), 1972–73 (2.02), 1982–83 (2.50), 1991–92 (2.26), 1997–98 (2.29) and 2015–16 (2.27). 2023–24 peaked at 1.55, a moderate El Niño by RONI, and is kept for comparison only. Outdoor WBGT, median hour, national (agricultural employment weights), mean of Q2 of the onset year to Q4 of the next, observed against the neutral year of the model estimated without the episode (`outputs/labour/strong_episodes_summary.csv`):
+
+| | Observed | Predicted |
+|---|---|---|
+| Five strong El Niños since 1970 | 0.22 °C | 0.12 °C |
+| All seven since 1950 | 0.07 °C | 0.11 °C |
+| 1997–98, 2015–16, 2023–24 (the earlier set) | 0.16 °C | 0.10 °C |
+
+Four of the five episodes since 1970 are hotter than predicted (1991–92, after the Pinatubo eruption, is the exception). 1957–58 and 1965–66 come before satellite data, when ERA5 rests on few observations over the Philippines; 1965–66 shows a national cooling of 0.6 °C. The model therefore still underpredicts the strong El Niños, by about half, which is why the analogue stress paths are kept.
+
+**The two tests, again** (`outputs/labour/strong_episode_tests.csv`, the same regressions on the nested errors with both trends):
+
+* *A change in the response after 2000:* unchanged. April–June, lag 6: +0.15 °C per unit, p = 0.035 (median), +0.13, p = 0.023 (90th percentile); January–March: the same-month and lag-6 changes offset each other (−0.43 and +0.49); all months: not significant. Errors outside the episodes have no trend (+0.005 °C per decade, p = 0.71).
+* *A response that grows faster than RONI:* with the global-temperature trend, the same-month excess of RONI above 1 is significant in April–June (+0.28 °C per unit above 1, p = 0.03; 90th percentile +0.46, p = 0.001), but it rests on one year: without 1992 it is +0.13 (p = 0.84). There are 11 such months in eight years. The lag-6 excess stays negative in October–December. Neither supports a change to the model.
+
+The March check (`analysis/march_response.py`) is unchanged in substance: the model gives −0.22 °C per unit of same-month RONI in March, the decay years +0.01 (90 % interval −0.55 to +0.58), so the March correction stays.
+
+**Analogues with the global-temperature trend** (agriculture, electricity, other; % of a year's productivity; `outputs/labour/analog_totals_all.csv`):
+
+| | Agriculture | Electricity | Other |
+|---|---|---|---|
+| Forecast, central (delivered) | 3.80 | 0.38 | 0.92 |
+| 1972–73 | 6.92 | 0.91 | 1.69 |
+| **1997–98 (upper stress scenario)** | **6.89** | **1.30** | **2.28** |
+| **2015–16 (middle stress scenario)** | **4.57** | **0.42** | **0.99** |
+| 1982–83 | 4.07 | 0.38 | 1.05 |
+| 1991–92 | 1.26 | 0.08 | 0.30 |
+| 1957–58 | 0.26 | 0.18 | 0.17 |
+| 2023–24 | 0.17 | −0.09 | 0.01 |
+| 1965–66 | −8.20 | −1.44 | −2.27 |
+
+The 1997–98 analogue rises from 5.20 to 6.89 % and the 2023–24 one falls from 3.24 to 0.17 %: an analogue measures the episode's heat against the model's neutral year of that year, and the global-temperature trend puts that neutral year lower in the 1990s and higher in the 2020s than the straight line did. 2023–24, a moderate El Niño by RONI whose heat the new trend attributes mostly to warming, is no longer used as a stress scenario. 1972–73 and 1982–83 give almost the same losses as 1997–98 and 2015–16, which supports these two as the upper and middle stress scenarios; only these two are delivered (`labour_analog_delivery.py`). Agreed by Alper on 25 December 2026.

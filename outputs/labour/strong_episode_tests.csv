@@ -1,0 +1,133 @@
+leg,var,test,coef,p
+linear,WBGTSUN_P50,"drift outside episodes, per decade",-0.007,0.644
+linear,WBGTSUN_P50,"after 1990 change, all, DR0",-0.092,0.109
+linear,WBGTSUN_P50,"after 1990 change, all, DR6",0.071,0.254
+linear,WBGTSUN_P50,"after 1990 change, JFM, DR0",-0.323,0.091
+linear,WBGTSUN_P50,"after 1990 change, JFM, DR6",0.333,0.102
+linear,WBGTSUN_P50,"after 1990 change, AMJ, DR0",-0.027,0.751
+linear,WBGTSUN_P50,"after 1990 change, AMJ, DR6",0.116,0.086
+linear,WBGTSUN_P50,"after 1995 change, all, DR0",-0.083,0.12
+linear,WBGTSUN_P50,"after 1995 change, all, DR6",0.103,0.078
+linear,WBGTSUN_P50,"after 1995 change, JFM, DR0",-0.401,0.007
+linear,WBGTSUN_P50,"after 1995 change, JFM, DR6",0.421,0.009
+linear,WBGTSUN_P50,"after 1995 change, AMJ, DR0",-0.047,0.676
+linear,WBGTSUN_P50,"after 1995 change, AMJ, DR6",0.129,0.052
+linear,WBGTSUN_P50,"after 2000 change, all, DR0",-0.07,0.181
+linear,WBGTSUN_P50,"after 2000 change, all, DR6",0.088,0.118
+linear,WBGTSUN_P50,"after 2000 change, JFM, DR0",-0.41,0.005
+linear,WBGTSUN_P50,"after 2000 change, JFM, DR6",0.421,0.009
+linear,WBGTSUN_P50,"after 2000 change, AMJ, DR0",0.024,0.839
+linear,WBGTSUN_P50,"after 2000 change, AMJ, DR6",0.151,0.035
+linear,WBGTSUN_P50,"after 2005 change, all, DR0",-0.059,0.246
+linear,WBGTSUN_P50,"after 2005 change, all, DR6",0.103,0.064
+linear,WBGTSUN_P50,"after 2005 change, JFM, DR0",-0.377,0.007
+linear,WBGTSUN_P50,"after 2005 change, JFM, DR6",0.466,0.002
+linear,WBGTSUN_P50,"after 2005 change, AMJ, DR0",0.048,0.689
+linear,WBGTSUN_P50,"after 2005 change, AMJ, DR6",0.192,0.008
+linear,WBGTSUN_P50,"excess RONI>1, all, X0",0.036,0.683
+linear,WBGTSUN_P50,"excess RONI>1, all, X6",-0.066,0.497
+linear,WBGTSUN_P50,"excess RONI>1, JFM, X0",0.068,0.6
+linear,WBGTSUN_P50,"excess RONI>1, JFM, X6",-0.008,0.973
+linear,WBGTSUN_P50,"excess RONI>1, AMJ, X0",0.014,0.916
+linear,WBGTSUN_P50,"excess RONI>1, AMJ, X6",-0.133,0.239
+linear,WBGTSUN_P50,"excess RONI>1, OND, X0",-0.016,0.885
+linear,WBGTSUN_P50,"excess RONI>1, OND, X6",-0.82,0.0
+linear,WBGTSUN_P90,"drift outside episodes, per decade",-0.019,0.238
+linear,WBGTSUN_P90,"after 1990 change, all, DR0",-0.118,0.07
+linear,WBGTSUN_P90,"after 1990 change, all, DR6",0.082,0.203
+linear,WBGTSUN_P90,"after 1990 change, JFM, DR0",-0.422,0.002
+linear,WBGTSUN_P90,"after 1990 change, JFM, DR6",0.454,0.004
+linear,WBGTSUN_P90,"after 1990 change, AMJ, DR0",-0.023,0.812
+linear,WBGTSUN_P90,"after 1990 change, AMJ, DR6",0.117,0.025
+linear,WBGTSUN_P90,"after 1995 change, all, DR0",-0.087,0.144
+linear,WBGTSUN_P90,"after 1995 change, all, DR6",0.119,0.041
+linear,WBGTSUN_P90,"after 1995 change, JFM, DR0",-0.465,0.0
+linear,WBGTSUN_P90,"after 1995 change, JFM, DR6",0.502,0.001
+linear,WBGTSUN_P90,"after 1995 change, AMJ, DR0",-0.023,0.843
+linear,WBGTSUN_P90,"after 1995 change, AMJ, DR6",0.119,0.021
+linear,WBGTSUN_P90,"after 2000 change, all, DR0",-0.07,0.232
+linear,WBGTSUN_P90,"after 2000 change, all, DR6",0.098,0.087
+linear,WBGTSUN_P90,"after 2000 change, JFM, DR0",-0.491,0.0
+linear,WBGTSUN_P90,"after 2000 change, JFM, DR6",0.476,0.001
+linear,WBGTSUN_P90,"after 2000 change, AMJ, DR0",0.06,0.622
+linear,WBGTSUN_P90,"after 2000 change, AMJ, DR6",0.13,0.014
+linear,WBGTSUN_P90,"after 2005 change, all, DR0",-0.058,0.318
+linear,WBGTSUN_P90,"after 2005 change, all, DR6",0.114,0.049
+linear,WBGTSUN_P90,"after 2005 change, JFM, DR0",-0.442,0.0
+linear,WBGTSUN_P90,"after 2005 change, JFM, DR6",0.508,0.0
+linear,WBGTSUN_P90,"after 2005 change, AMJ, DR0",0.114,0.362
+linear,WBGTSUN_P90,"after 2005 change, AMJ, DR6",0.159,0.002
+linear,WBGTSUN_P90,"excess RONI>1, all, X0",0.073,0.488
+linear,WBGTSUN_P90,"excess RONI>1, all, X6",-0.049,0.657
+linear,WBGTSUN_P90,"excess RONI>1, JFM, X0",0.174,0.113
+linear,WBGTSUN_P90,"excess RONI>1, JFM, X6",-0.005,0.984
+linear,WBGTSUN_P90,"excess RONI>1, AMJ, X0",0.161,0.3
+linear,WBGTSUN_P90,"excess RONI>1, AMJ, X6",-0.103,0.327
+linear,WBGTSUN_P90,"excess RONI>1, OND, X0",-0.014,0.909
+linear,WBGTSUN_P90,"excess RONI>1, OND, X6",-0.89,0.0
+gmst,WBGTSUN_P50,"drift outside episodes, per decade",0.005,0.709
+gmst,WBGTSUN_P50,"after 1990 change, all, DR0",-0.045,0.442
+gmst,WBGTSUN_P50,"after 1990 change, all, DR6",0.101,0.115
+gmst,WBGTSUN_P50,"after 1990 change, JFM, DR0",-0.271,0.194
+gmst,WBGTSUN_P50,"after 1990 change, JFM, DR6",0.357,0.103
+gmst,WBGTSUN_P50,"after 1990 change, AMJ, DR0",0.121,0.285
+gmst,WBGTSUN_P50,"after 1990 change, AMJ, DR6",0.118,0.076
+gmst,WBGTSUN_P50,"after 1995 change, all, DR0",-0.065,0.246
+gmst,WBGTSUN_P50,"after 1995 change, all, DR6",0.119,0.05
+gmst,WBGTSUN_P50,"after 1995 change, JFM, DR0",-0.414,0.008
+gmst,WBGTSUN_P50,"after 1995 change, JFM, DR6",0.482,0.004
+gmst,WBGTSUN_P50,"after 1995 change, AMJ, DR0",0.041,0.776
+gmst,WBGTSUN_P50,"after 1995 change, AMJ, DR6",0.13,0.051
+gmst,WBGTSUN_P50,"after 2000 change, all, DR0",-0.04,0.47
+gmst,WBGTSUN_P50,"after 2000 change, all, DR6",0.098,0.118
+gmst,WBGTSUN_P50,"after 2000 change, JFM, DR0",-0.434,0.005
+gmst,WBGTSUN_P50,"after 2000 change, JFM, DR6",0.494,0.003
+gmst,WBGTSUN_P50,"after 2000 change, AMJ, DR0",0.114,0.465
+gmst,WBGTSUN_P50,"after 2000 change, AMJ, DR6",0.151,0.035
+gmst,WBGTSUN_P50,"after 2005 change, all, DR0",-0.034,0.535
+gmst,WBGTSUN_P50,"after 2005 change, all, DR6",0.12,0.064
+gmst,WBGTSUN_P50,"after 2005 change, JFM, DR0",-0.389,0.008
+gmst,WBGTSUN_P50,"after 2005 change, JFM, DR6",0.532,0.001
+gmst,WBGTSUN_P50,"after 2005 change, AMJ, DR0",0.146,0.366
+gmst,WBGTSUN_P50,"after 2005 change, AMJ, DR6",0.197,0.007
+gmst,WBGTSUN_P50,"excess RONI>1, all, X0",0.071,0.404
+gmst,WBGTSUN_P50,"excess RONI>1, all, X6",-0.039,0.688
+gmst,WBGTSUN_P50,"excess RONI>1, JFM, X0",0.114,0.369
+gmst,WBGTSUN_P50,"excess RONI>1, JFM, X6",-0.001,0.998
+gmst,WBGTSUN_P50,"excess RONI>1, AMJ, X0",0.276,0.032
+gmst,WBGTSUN_P50,"excess RONI>1, AMJ, X6",-0.109,0.328
+gmst,WBGTSUN_P50,"excess RONI>1, OND, X0",0.005,0.964
+gmst,WBGTSUN_P50,"excess RONI>1, OND, X6",-0.62,0.001
+gmst,WBGTSUN_P90,"drift outside episodes, per decade",-0.007,0.653
+gmst,WBGTSUN_P90,"after 1990 change, all, DR0",-0.07,0.292
+gmst,WBGTSUN_P90,"after 1990 change, all, DR6",0.111,0.106
+gmst,WBGTSUN_P90,"after 1990 change, JFM, DR0",-0.355,0.022
+gmst,WBGTSUN_P90,"after 1990 change, JFM, DR6",0.455,0.008
+gmst,WBGTSUN_P90,"after 1990 change, AMJ, DR0",0.131,0.293
+gmst,WBGTSUN_P90,"after 1990 change, AMJ, DR6",0.119,0.024
+gmst,WBGTSUN_P90,"after 1995 change, all, DR0",-0.068,0.281
+gmst,WBGTSUN_P90,"after 1995 change, all, DR6",0.133,0.043
+gmst,WBGTSUN_P90,"after 1995 change, JFM, DR0",-0.466,0.0
+gmst,WBGTSUN_P90,"after 1995 change, JFM, DR6",0.543,0.0
+gmst,WBGTSUN_P90,"after 1995 change, AMJ, DR0",0.069,0.653
+gmst,WBGTSUN_P90,"after 1995 change, AMJ, DR6",0.119,0.025
+gmst,WBGTSUN_P90,"after 2000 change, all, DR0",-0.039,0.542
+gmst,WBGTSUN_P90,"after 2000 change, all, DR6",0.105,0.132
+gmst,WBGTSUN_P90,"after 2000 change, JFM, DR0",-0.506,0.0
+gmst,WBGTSUN_P90,"after 2000 change, JFM, DR6",0.534,0.001
+gmst,WBGTSUN_P90,"after 2000 change, AMJ, DR0",0.153,0.347
+gmst,WBGTSUN_P90,"after 2000 change, AMJ, DR6",0.129,0.023
+gmst,WBGTSUN_P90,"after 2005 change, all, DR0",-0.032,0.613
+gmst,WBGTSUN_P90,"after 2005 change, all, DR6",0.128,0.079
+gmst,WBGTSUN_P90,"after 2005 change, JFM, DR0",-0.442,0.0
+gmst,WBGTSUN_P90,"after 2005 change, JFM, DR6",0.556,0.0
+gmst,WBGTSUN_P90,"after 2005 change, AMJ, DR0",0.214,0.199
+gmst,WBGTSUN_P90,"after 2005 change, AMJ, DR6",0.164,0.004
+gmst,WBGTSUN_P90,"excess RONI>1, all, X0",0.111,0.294
+gmst,WBGTSUN_P90,"excess RONI>1, all, X6",-0.015,0.897
+gmst,WBGTSUN_P90,"excess RONI>1, JFM, X0",0.223,0.026
+gmst,WBGTSUN_P90,"excess RONI>1, JFM, X6",0.005,0.985
+gmst,WBGTSUN_P90,"excess RONI>1, AMJ, X0",0.457,0.001
+gmst,WBGTSUN_P90,"excess RONI>1, AMJ, X6",-0.073,0.491
+gmst,WBGTSUN_P90,"excess RONI>1, OND, X0",0.007,0.957
+gmst,WBGTSUN_P90,"excess RONI>1, OND, X6",-0.664,0.0

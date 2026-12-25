@@ -1,0 +1,9 @@
+episode,delivered,agriculture_total_pct_of_annual,electricity_total_pct_of_annual,other_total_pct_of_annual
+1957-58,False,0.258,0.176,0.165
+1965-66,False,-8.198,-1.440,-2.266
+1972-73,False,6.924,0.914,1.691
+1982-83,False,4.073,0.380,1.053
+1991-92,False,1.264,0.076,0.305
+1997-98,True,6.887,1.301,2.282
+2015-16,True,4.568,0.424,0.988
+2023-24,False,0.166,-0.092,0.007

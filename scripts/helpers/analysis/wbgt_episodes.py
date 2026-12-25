@@ -34,7 +34,7 @@ from stage1 import labour as L  # noqa: E402
 
 WS = "r17_population"
 VARS = ["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90", "T"]
-STRONG = [1997, 2015, 2023]
+STRONG = [1957, 1965, 1972, 1982, 1991, 1997, 2015, 2023]
 
 
 def onset_years(roni: pd.Series, min_peak: float = 1.2) -> list[int]:
