@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setcounter{section}{5}
+\setcounter{table}{18}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\begin{center}
+{\Large\bfseries Labour Productivity Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 25 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update adds Section 6. It records the change of the trend of the WBGT models from a straight line in time to the global mean temperature, the extension of the strong-episode check to every strong El Niño since 1950, the tests of Section 5.2 repeated with the new trend, and the analogue stress scenarios recomputed with it. The figures of Section 6.5 supersede those of Tables 17 and 18 of Section 5. The trend itself is documented in the Stage 1 supplementary report of 25 December 2026. The code and outputs are on the branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock}.
+
+\section{Update of 25 December 2026}
+
+\subsection{The trend of the WBGT models}
+Each WBGT model removes a trend before it estimates the El Niño effect, and evaluates the trend at $t^* = 2026$ so that every scenario starts from today's climate. Until now the trend was a straight line in time. Philippine temperatures have followed the global warming curve instead, slow before the 1970s and fast after 2000: with the straight line the errors of the temperature models were U-shaped over 1950--2025 and today's climate was placed too low (mean error of the temperature T over 2016--2025 $+0.23$\,°C). The trend is now proportional to the smoothed global mean temperature, with the El Niño part of the global temperature taken out so that an El Niño does not enter both the trend and the shock (2026: 1.24\,°C above the 1901--2000 mean). It applies to the temperature variables and to every WBGT variable; rainfall and the water variables keep the straight line. The models were refitted on 25 December 2026. With the same nested cross-validation, the rank correlation of the WBGT hindcasts rises from 0.131 to 0.139 (mean of the six WBGT variables) and that of T from 0.274 to 0.314, and the 2016--2025 error of T falls to $+0.02$\,°C.
+
+\subsection{Strong El Niños since 1950}
+Section 3.6 tested the model on 1997--98, 2015--16 and 2023--24. By the RONI, the index of the model, every El Niño with a monthly peak of 2 or more since 1950 is strong: 1957--58 (2.10), 1965--66 (2.11), 1972--73 (2.02), 1982--83 (2.50), 1991--92 (2.26), 1997--98 (2.29) and 2015--16 (2.27). 2023--24 peaked at 1.55 and is a moderate El Niño by the RONI. The check now covers all of them (\texttt{analysis/wbgt\_episodes.py}, \texttt{outputs/labour/strong\_episodes\_summary.csv}), with the global-temperature trend. Table~\ref{tab:strong} gives the outdoor median WBGT, national, from Q2 of the onset year to Q4 of the next: the observed departure from the model's neutral year, and the prediction of the model estimated without the episode.
+
+\begin{table}[h]
+\centering
+\caption{Strong El Niños: outdoor median WBGT, national (agricultural employment weights), mean of Q2 of the onset year to Q4 of the next, °C.}
+\label{tab:strong}
+\begin{tabular}{lcc}
+\toprule
+Episode & Observed & Predicted\\
+\midrule
+1957--58 & $-0.01$ & 0.09\\
+1965--66 & $-0.61$ & 0.10\\
+1972--73 & 0.31 & 0.10\\
+1982--83 & 0.16 & 0.11\\
+1991--92 & 0.09 & 0.11\\
+1997--98 & 0.28 & 0.12\\
+2015--16 & 0.26 & 0.14\\
+\midrule
+Five strong El Niños since 1970 & 0.22 & 0.12\\
+All seven since 1950 & 0.07 & 0.11\\
+2023--24 (moderate) & $-0.05$ & 0.04\\
+1997--98, 2015--16, 2023--24 (the set of Section 3.6) & 0.16 & 0.10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four of the five strong El Niños since 1970 were hotter than predicted; the exception, 1991--92, follows the eruption of Pinatubo in June 1991, whose aerosols cooled global temperatures in 1992. The model therefore still underpredicts the strong El Niños, by about half, and the analogue stress scenarios stay. 1957--58 and 1965--66 point the other way, 1965--66 with a national cooling of 0.6\,°C. Both come before satellite data, when ERA5 rests on few observations over the Philippines, and they are shown but not used to draw conclusions. With the global-temperature trend the set of Section 3.6 gives 0.16\,°C observed against 0.10\,°C predicted (0.21 against 0.09 with the straight line): the difference is on the observed side, since the new trend puts the neutral year of the 2020s higher.
+
+\subsection{The tests of Section 5.2, with the new trend}
+The two regressions of Section 5.2 were run again on the nested errors of the refitted models (\texttt{outputs/labour/strong\_episode\_tests.csv}, which also holds the straight-line results).
+
+\textbf{A change in the response after 2000.} The result does not change. In April--June the lag-6 effect is larger after 2000 ($+0.15$\,°C per unit, $p = 0.035$, median; $+0.13$, $p = 0.023$, 90th percentile); in January--March the same-month and lag-6 changes offset each other ($-0.43$ and $+0.49$); over all months the change is not significant. The errors outside the episodes have no trend ($+0.005$\,°C per decade, $p = 0.71$).
+
+\textbf{A response that grows faster than RONI.} With the new trend the same-month excess of RONI above 1 is significant in April--June ($+0.28$\,°C per unit above 1, $p = 0.03$, median; $+0.46$, $p = 0.001$, 90th percentile). It rests on one year: there are 11 such months, in eight years, and without 1992 the estimate is $+0.13$ ($p = 0.84$). The lag-6 excess stays negative in October--December. Neither test supports a change to the model.
+
+\textbf{The March response.} The model gives $-0.22$\,°C per unit of same-month RONI in March; in the decay years the data give $+0.01$ (90\,\% interval $-0.55$ to $+0.58$). The one-sided correction of Section 5.3 stays.
+
+\subsection{Analogue stress scenarios}
+The analogues of Section 5.4 were recomputed with the refitted models, for every strong El Niño since 1950 and for 2023--24 (Table~\ref{tab:analog2}, \texttt{outputs/labour/analog\_totals\_all.csv}). An analogue measures the heat of its episode against the model's neutral year of that year, so it moves with the trend: the new trend puts the neutral year lower in the 1990s and higher in the 2020s than the straight line did. The 1997--98 analogue rises from 5.20 to 6.89\,\% for agriculture, and the 2023--24 analogue falls from 3.24 to 0.17\,\%: measured against today's warmer neutral weather, most of the heat of 2023--24 is warming, not El Niño.
+
+\begin{table}[h]
+\centering
+\caption{Analogue scenarios with the global-temperature trend: total loss over 2026Q4--2027Q4 (\% of a year's productivity), central value.}
+\label{tab:analog2}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Agriculture & Electricity & Other\\
+\midrule
+C3S forecast of December 2026, central & 3.80 & 0.38 & 0.92\\
+1972--73 & 6.92 & 0.91 & 1.69\\
+1997--98 (upper stress scenario) & 6.89 & 1.30 & 2.28\\
+2015--16 (middle stress scenario) & 4.57 & 0.42 & 0.99\\
+1982--83 & 4.07 & 0.38 & 1.05\\
+1991--92 & 1.26 & 0.08 & 0.30\\
+1957--58 & 0.26 & 0.18 & 0.17\\
+2023--24 (moderate) & 0.17 & $-0.09$ & 0.01\\
+1965--66 & $-8.20$ & $-1.44$ & $-2.27$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+1972--73 gives almost the same losses as 1997--98, and 1982--83 losses close to those of 2015--16, so the two delivered analogues are not outliers among the strong El Niños with reliable data. Only 1997--98 (upper stress scenario) and 2015--16 (middle) are delivered. 2023--24 is no longer delivered: it is a moderate El Niño by the RONI and, with the new trend, no longer a stress. 1957--58 and 1965--66 (before satellite data) and 1991--92 (after Pinatubo) are kept in the table for completeness only.
+
+\subsection{The shocks delivered}
+Table~\ref{tab:dec2} gives the shocks of the C3S forecast of December 2026 with the refitted models. The central loss rises by about 14\,\% for agriculture, 36\,\% for electricity and 19\,\% for the other sector; all three stay inside the 90\,\% ranges of Table 18. The method, the March correction, the onset quarters and the air-conditioned shares are those of Section 5.
+
+\begin{table}[h]
+\centering
+\caption{Shocks for the C3S forecast of December 2026 with the global-temperature trend: total loss (\% of a year's productivity), central value with the 90\,\% range, the stress path and the two analogue scenarios (2026Q4--2027Q4, 90\,\% range of the 73 draws). Table 18 in brackets.}
+\label{tab:dec2}
+\begin{tabular}{lccc}
+\toprule
+Scenario & Agriculture & Electricity & Other\\
+\midrule
+C3S forecast, central (90\,\% range) & 3.80 (2.54 to 5.72) & 0.38 (0.18 to 0.69) & 0.92 (0.60 to 1.49)\\
+ & [3.32] & [0.28] & [0.77]\\
+C3S forecast, stress path & 5.77 & 0.69 & 1.49\\
+Observed 1997--98 on the forecast path & 6.89 (6.46 to 7.31) & 1.30 (1.09 to 1.49) & 2.28 (2.07 to 2.45)\\
+Observed 2015--16 on the forecast path & 4.57 (4.13 to 4.95) & 0.42 (0.33 to 0.49) & 0.99 (0.87 to 1.10)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Files}
+\texttt{outputs/labour/strong\_episodes\_summary.csv} (Table~\ref{tab:strong}, also for the 90th percentile, the shade and T), \texttt{outputs/labour/strong\_episode\_tests.csv} (Section 6.3, both trends), \texttt{outputs/labour/analog\_totals\_all.csv} (Table~\ref{tab:analog2}) and \texttt{outputs/labour/analog\_<year>/}. The README of the repository describes the trend, its settings in \texttt{config.yaml} and the yearly update of the global temperature series.
+
+\end{document}
