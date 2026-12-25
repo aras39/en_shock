@@ -16,9 +16,8 @@ name: El Nino forecast update
 # Also needs AZURE_SAS_URL: the SAS URL of the project's Azure container (read, write and list rights).
 
 on:
-  schedule:
-    - cron: "0 14 10 * *"   # the 10th, 21:00 Bangkok: all ten systems should be out
-    - cron: "0 2 11 * *"    # the 11th, 09:00 Bangkok: retry, accepting at least 8 of the 10 systems
+  push:
+    branches: [forecast-rerun]   # ONE-OFF: December 2026 rerun with the global-temperature trend models
   workflow_dispatch:
     inputs:
       forecast_start:
@@ -56,13 +55,13 @@ jobs:
       - name: Forecast month
         id: month
         run: |
-          m="${{ github.event.inputs.forecast_start }}"
+          m="2026-12"   # rerun of December with the refitted models
           if [ -z "$m" ]; then
             d=$(date -u +%d); if [ "$d" -ge 10 ]; then m=$(date -u +%Y-%m); else m=$(date -u -d "$(date -u +%Y-%m-01) -1 day" +%Y-%m); fi
           fi
           echo "issue=$m" >> "$GITHUB_OUTPUT"
           echo "Forecast issue month: $m"
-          if [ "${{ github.event.inputs.test }}" = "true" ]; then echo "done=false" >> "$GITHUB_OUTPUT"; echo "Test run"; exit 0; fi
+          echo "done=false" >> "$GITHUB_OUTPUT"; echo "Rerun"; exit 0
           if git ls-remote --exit-code --heads "https://github.com/${{ github.repository }}" "forecast/$m" >/dev/null 2>&1; then
             echo "done=true" >> "$GITHUB_OUTPUT"; echo "Branch forecast/$m already exists: nothing to do."
           else
@@ -190,7 +189,7 @@ jobs:
           sed -i -E "s/^(\s*forecast_issue:\s*)\"[0-9-]+\"/\1\"$m\"/" config.yaml
           grep -n "forecast_issue" config.yaml
           python scripts/run_all.py --from 1 --to 1
-          scen="--no-scenarios"; [ "${{ github.event.inputs.extras }}" = "true" ] && scen=""
+          scen=""
           python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks $scen --no-dmi
           python scripts/helpers/labour_march_fix.py
           python scripts/08_prices.py --reps 1000
@@ -212,7 +211,7 @@ jobs:
           mkdir -p "$out/extras"
           gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
           cp van/outputs/shared/path.csv "$out/extras/"
-          if [ "${{ github.event.inputs.extras }}" = "true" ]; then
+          if true; then
             (cd van && tar czf - $(ls -d outputs/shared/scenarios/*/roni/labour outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
             ls -la "$out/extras"
           fi
@@ -239,20 +238,20 @@ jobs:
           AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
         run: |
           m="${{ steps.month.outputs.issue }}"
-          python3 tools/.github/scripts/azure_upload.py "agri/outputs/forecast/$m" "outputs/forecast/$m"
+          python3 tools/.github/scripts/azure_upload.py "agri/outputs/forecast/$m" "outputs/forecast/$m-gmst"
 
       - name: Open a pull request
         if: steps.month.outputs.done == 'false'
         working-directory: agri
         run: |
           m="${{ steps.month.outputs.issue }}"
-          br="forecast/$m"; if [ "${{ github.event.inputs.test }}" = "true" ]; then br="forecast-test/$m"; fi
+          br="forecast-test/$m-gmst"
           git config user.name "elnino-forecast-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git switch -c "$br"
           git add -f data/processed/forecast/c3s_path_$m.csv data/processed/forecast/history.csv "outputs/forecast/$m"
           git commit -m "C3S forecast of $m: El Nino agricultural, labour and world rice shocks and the DEFINE-PH workbook"
-          if [ "${{ github.event.inputs.test }}" = "true" ]; then git push -f origin "$br"; exit 0; fi
+          git push -f origin "$br"; exit 0
           git push origin "$br"
           cat "outputs/forecast/$m/summary.md" > "$RUNNER_TEMP/pr_body.md"
           if [ -f "$RUNNER_TEMP/labour_note.md" ]; then cat "$RUNNER_TEMP/labour_note.md" >> "$RUNNER_TEMP/pr_body.md"; fi
