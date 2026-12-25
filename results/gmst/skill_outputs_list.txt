@@ -1,0 +1,9 @@
+hindcasts.csv
+joint_check.csv
+probabilistic.csv
+skill_cells.csv
+skill_r16_area.csv
+skill_r16_cropland.csv
+skill_r17_area.csv
+skill_r17_population.csv
+skill_summary.csv
