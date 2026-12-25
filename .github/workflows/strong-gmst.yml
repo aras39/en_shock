@@ -1,0 +1,83 @@
+name: Strong El Nino episodes 1950-2025, global-temperature trend (one-off)
+
+# Extends the strong-episode check of the WBGT model and the labour analogue stress paths from 1997-98, 2015-16
+# and 2023-24 to every strong El Nino since 1950 (RONI peak >= 2: 1957, 1965, 1972, 1982, 1991, 1997, 2015;
+# 2023 kept for comparison). Uses the nested WBGT hindcast of tests-gmst-results. Results: strong-gmst-results.
+on:
+  push:
+    branches: [strong-gmst]
+
+permissions:
+  contents: write
+
+jobs:
+  strong:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 0}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Wait for the nested WBGT hindcast (tests-gmst-results)
+        working-directory: tools
+        run: |
+          for i in $(seq 1 120); do git ls-remote --exit-code origin tests-gmst-results >/dev/null && break; sleep 60; done
+          git fetch -q origin tests-gmst-results
+          mkdir -p ../van/outputs/labour
+          git show origin/tests-gmst-results:labour/wbgt_hist_fitted_17regions.csv > ../van/outputs/labour/wbgt_hist_fitted_17regions.csv
+          git show origin/tests-gmst-results:labour/hist_fitted_17regions.csv > ../van/outputs/labour/hist_fitted_17regions.csv
+          wc -l ../van/outputs/labour/*hist_fitted*
+      - name: Working files, monthly ERA5 and the December path from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12-gmst/extras /tmp/extras
+          cp /tmp/extras/path.csv van/outputs/shared/path.csv
+      - name: Prepare
+        working-directory: van
+        run: |
+          set -o pipefail
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' config.yaml
+          sed -i -E 's/^(\s*forecast_issue:\s*)"[0-9-]+"/\1"2026-12"/' config.yaml
+          sed -i -E 's/^STRONG = \[.*\]/STRONG = [1957, 1965, 1972, 1982, 1991, 1997, 2015, 2023]/' scripts/helpers/analysis/wbgt_episodes.py
+          grep -n "^STRONG" scripts/helpers/analysis/wbgt_episodes.py
+          python scripts/01_prepare_inputs.py 2>&1 | tail -3
+      - name: Strong-episode check
+        working-directory: van
+        run: |
+          mkdir -p ../logs
+          python scripts/helpers/analysis/wbgt_episodes.py > ../logs/wbgt_episodes.txt 2>&1 || echo "wbgt_episodes failed" >> ../logs/failed.txt
+          tail -80 ../logs/wbgt_episodes.txt
+      - name: Analogues of the earlier strong episodes
+        working-directory: van
+        run: |
+          for y in 1957 1965 1972 1982 1991; do
+            python scripts/helpers/analysis/../../helpers/labour_shocks_analog.py --analog-onset $y > ../logs/analog_$y.txt 2>&1 || echo "analog $y failed" >> ../logs/failed.txt
+            tail -8 ../logs/analog_$y.txt
+          done
+      - name: Commit the results to strong-gmst-results
+        if: always()
+        run: |
+          mkdir -p /tmp/res/labour
+          cp -r van/outputs/labour/analog_* /tmp/res/labour/ 2>/dev/null || true
+          cp -r van/outputs/shared/analysis/wbgt_episodes /tmp/res/ 2>/dev/null || true
+          cp -r logs /tmp/res/ 2>/dev/null || true
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch --orphan strong-gmst-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/res/* . 2>/dev/null || true
+          printf 'Strong El Nino episodes since 1950: WBGT check and labour analogues, global-temperature trend.\n' > README.md
+          git add -A && git commit -qm "Strong episodes since 1950, global-temperature trend" && git push -f origin strong-gmst-results
