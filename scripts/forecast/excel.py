@@ -3,8 +3,10 @@ the rows of the C3S forecast are replaced in every sheet, the other scenarios ar
 texts that describe the forecast are rewritten."""
 import copy
 import re
+from pathlib import Path
 
 import openpyxl
+import pandas as pd
 
 DATA_SHEETS = ["Totals", "Quarterly shocks", "Quarterly ranges", "Stress paths"]
 
@@ -36,8 +38,13 @@ def _replace_rows(ws, label, new_rows):
 
 
 NOV = "C3S forecast, Nov 2026"
-# 1998 stress factors: FAOSTAT 1998 loss below trend / model loss in 1998 (supplementary report, Table 11a and section 8.2)
+# 1998 stress factors: vegetables and fruits, FAOSTAT 1998 loss below trend / model loss in 1998 (supplementary report,
+# Table 11a and section 8.2); rice and corn, PSA 1998Q1-Q3 loss below trend / model loss in the same quarters
+# (scripts/check_1998_stress_rice_corn.py, outputs/tables/stress_1998_rice_corn.csv; 25 Dec 2026)
 STRESS_K = {"Vegetables": 3.17 / 0.39, "Fruits": 6.32 / 1.41}
+_K = pd.read_csv(Path(__file__).resolve().parents[2] / "outputs/tables/stress_1998_rice_corn.csv")
+_K = _K[_K.window.str.contains("main")].set_index("crop").factor
+STRESS_K.update({"Rice": float(_K["rice"]), "Corn (net)": float(_K["corn"])})
 SENS_HEAD = "Sensitivity and stress paths"
 
 
@@ -164,6 +171,14 @@ def write(template, out, label, tabs, info, version):
                                 f"C3S forecast of {info['issue_long']} totals: vegetables "
                                 f"{t['Vegetables'] * STRESS_K['Vegetables'] * 100:.1f}% (central {t['Vegetables'] * 100:.1f}%), "
                                 f"fruits {t['Fruits'] * STRESS_K['Fruits'] * 100:.1f}% (central {t['Fruits'] * 100:.1f}%)",
+                                cell.value)
+        elif topic == "Rice and corn, 1998 stress":
+            t = tabs["Totals"].set_index("Food type")["Total loss"]
+            cell.value = re.sub(r"C3S forecast[^:]*totals: rice [0-9.]+% \(central [0-9.]+%\), corn [0-9.]+% "
+                                r"\(central [0-9.]+%\)",
+                                f"C3S forecast of {info['issue_long']} totals: rice "
+                                f"{t['Rice'] * STRESS_K['Rice'] * 100:.1f}% (central {t['Rice'] * 100:.1f}%), "
+                                f"corn {t['Corn (net)'] * STRESS_K['Corn (net)'] * 100:.1f}% (central {t['Corn (net)'] * 100:.1f}%)",
                                 cell.value)
         elif topic == "Stress paths":
             cell.value = re.sub(r":\s*for rice, the stress path spreads the loss[^.]*\.", ".", cell.value)

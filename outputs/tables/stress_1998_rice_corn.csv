@@ -1,0 +1,5 @@
+crop,window,observed_loss_pct_of_year,model_loss_pct_of_year,factor
+rice,1998Q1-Q3 (main),15.809,5.181,3.052
+rice,"1998, full year (sensitivity)",26.197,5.2,5.038
+corn,1998Q1-Q3 (main),12.743,10.534,1.21
+corn,"1998, full year (sensitivity)",15.99,9.186,1.741

@@ -27,6 +27,7 @@ Run:  python scripts/validate_two_stage.py
 Writes outputs/tables/validation_two_stage.csv (episode totals), validation_two_stage_quarterly.csv,
 outputs/validation_two_stage.md, outputs/figures/validation_two_stage.png
 """
+import os
 import sys
 from pathlib import Path
 
@@ -48,7 +49,12 @@ from chain_two_stage import MAIN_FEATURES, VRPF  # noqa: E402
 
 TAB, FIG, OUT = ROOT / "outputs/tables", ROOT / "outputs/figures", ROOT / "outputs"
 SERIES = ["irrigated", "rainfed", "corn"]  # VR and PF not chained (no out-of-sample skill; see chain_two_stage)
-EPISODES = {"1997-98": ("1997Q2", "1998Q4"), "2015-16": ("2015Q2", "2016Q4"), "2023-24": ("2023Q2", "2024Q4")}
+EPISODES = {"1991-92": ("1991Q1", "1993Q1"), "1997-98": ("1997Q2", "1998Q4"), "2015-16": ("2015Q2", "2016Q4"),
+            "2023-24": ("2023Q2", "2024Q4")}
+# Stage 1 hindcast: VAN_HIST overrides the default (25 Dec 2026: the hindcast of the global-temperature trend,
+# alper-labour-fixes f3922fc / trend-test-results gmst, hist_fitted_16regions.csv)
+if os.environ.get("VAN_HIST"):
+    HIST = Path(os.environ["VAN_HIST"])
 EXTRA_AFTER = 4
 STATUS = "provisional; diagnostic (validation of the two-stage chain, v5 Section 3.6)"
 INK, MUTED, GRID, BLUE, ORANGE, GREEN = "#0b0b0b", "#52514e", "#d9d8d4", "#2a78d6", "#eb6834", "#3a9a5b"
@@ -105,13 +111,16 @@ def main():
     res = res.sort_values(["series", "episode"], key=lambda c: c.map(order) if c.name == "series" else c)
     res.assign(status=STATUS).round(3).to_csv(TAB / "validation_two_stage.csv", index=False)
     q.round(4).to_csv(TAB / "validation_two_stage_quarterly.csv", index=False)
-    mae = res.groupby("series")[["chain_error_pts", "direct_error_pts"]].apply(lambda x: x.abs().mean()).round(1)
+    three = res[res.episode.isin(["1997-98", "2015-16", "2023-24"])]
+    mae = three.groupby("series")[["chain_error_pts", "direct_error_pts"]].apply(lambda x: x.abs().mean())
+    mae["chain_error_pts_with_1991_92"] = res.groupby("series").chain_error_pts.apply(lambda x: x.abs().mean())
+    mae = mae.round(1)
     s = ["# Validation of the two-stage chain on past episodes (PROVISIONAL)\n",
          "Each episode left out of Stage 2 (with the 4 quarters after it); Stage 1 weather from Van's nested "
          "hindcast (out of sample, from RONI alone). Loss over the episode window, % of production at average "
          "weather. Direct: strict validation of the direct approach (recommended, no DMI; its own reference "
          "is RONI = 0). See scripts/validate_two_stage.py.\n",
-         md(res, "{:.1f}"), "\n## Mean absolute error over the three episodes (points)\n",
+         md(res, "{:.1f}"), "\n## Mean absolute error over 1997-98, 2015-16 and 2023-24 (points; last column: the chain with 1991-92 too)\n",
          md(mae.reset_index(), "{:.1f}")]
     (OUT / "validation_two_stage.md").write_text("\n".join(s) + "\n")
     print("\n".join(s))
@@ -120,7 +129,7 @@ def main():
 
 def figure(q):
     series = SERIES
-    fig, axes = plt.subplots(len(series), 3, figsize=(13, 2.9 * len(series)), constrained_layout=True,
+    fig, axes = plt.subplots(len(series), len(EPISODES), figsize=(13, 2.9 * len(series)), constrained_layout=True,
                              sharey="row")
     for i, s_ in enumerate(series):
         for j, e in enumerate(EPISODES):
