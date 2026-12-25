@@ -13,13 +13,34 @@ permissions:
   contents: write
 
 jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - name: Back up the fitted models (linear trend) on Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          n=$(python3 tools/.github/scripts/azure_blob.py count backup/work_linear_trend_2026-12 || echo 0)
+          echo "already backed up: $n blobs"
+          if [ "${n:-0}" -gt 0 ]; then exit 0; fi
+          mkdir -p w && python3 tools/.github/scripts/azure_blob.py download work w
+          du -sh w && find w -type f | wc -l
+          python3 tools/.github/scripts/azure_blob.py upload w backup/work_linear_trend_2026-12
+          python3 tools/.github/scripts/azure_blob.py count backup/work_linear_trend_2026-12
   fit:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
-        trend: [linear, gmst]
+        include:
+          - {trend: linear, args: ""}
+          - {trend: gmst, args: ""}
+          - {trend: gmst_w15, args: "--frac 0.15"}
+          - {trend: gmst_w35, args: "--frac 0.35"}
+          - {trend: gmst_noenso, args: "--no-enso"}
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -27,10 +48,12 @@ jobs:
         with: {path: tools, fetch-depth: 1}
       - uses: actions/checkout@v4
         with: {ref: trend-gmst, path: van, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: forecast-auto, path: agri, fetch-depth: 1}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Install packages
-        run: pip install -r van/requirements.txt
+        run: pip install -r van/requirements.txt -r agri/scripts/forecast/requirements.txt scikit-learn
       - name: Working files from Azure
         env:
           AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
@@ -44,11 +67,12 @@ jobs:
       - name: Trend setting
         working-directory: van
         run: |
-          if [ "${{ matrix.trend }}" = "gmst" ]; then
-            python scripts/helpers/gmst_trend.py
+          if [ "${{ matrix.trend }}" != "linear" ]; then
+            python scripts/helpers/gmst_trend.py ${{ matrix.args }}
             sed -i -E 's/^(\s*covariate:\s*)linear/\1gmst/' config.yaml
           fi
           grep -n "covariate:" config.yaml
+          cp data/indices/gmst/gmst_trend.csv ../gmst_used.csv || true
       - name: Weather models (step 03)
         working-directory: van
         run: |
@@ -65,6 +89,13 @@ jobs:
         run: |
           set -o pipefail; mkdir -p ../logs
           python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/wbgt_episodes.txt | tail -60
+      - name: Forecast weather and the two-stage food paths
+        if: always()
+        working-directory: van
+        run: |
+          set -o pipefail; mkdir -p ../logs
+          python scripts/04_simulate.py --skip-path --no-refresh 2>&1 | tee ../logs/04_simulate.txt | tail -20
+          python ../tools/.github/scripts/two_stage_forecast.py ../agri outputs/agriculture/simulated_monthly_16regions.csv ../two_stage 2>&1 | tee ../logs/two_stage.txt | tail -20
       - name: Commit the comparison tables
         if: always()
         run: |
@@ -79,6 +110,8 @@ jobs:
             [ -f "$f" ] && cp "$f" ../res/$leg/ || echo "missing $f"
           done
           ls outputs/labour | head -50 > ../res/$leg/labour_outputs_list.txt
+          cp ../two_stage/two_stage_shocks.csv ../res/$leg/ 2>/dev/null || true
+          cp ../gmst_used.csv ../res/$leg/ 2>/dev/null || true
           cp outputs/labour/wbgt_skill_summary.csv outputs/labour/shocks_quarterly_boot.csv ../res/$leg/ 2>/dev/null || true
           mkdir -p ../res/$leg/logs && cp ../logs/*.txt ../res/$leg/logs/ 2>/dev/null || true
           git diff --stat > ../res/$leg/changed_tracked_files.txt || true
