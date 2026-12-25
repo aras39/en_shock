@@ -16,8 +16,8 @@ name: El Nino monitoring
 # Needs the repository secrets CDSAPI_KEY and AZURE_SAS_URL (as the forecast update).
 
 on:
-  schedule:
-    - cron: "0 6 12 * *"    # the 12th, 13:00 Bangkok: after the forecast update of the 10th-11th
+  push:
+    branches: [monitoring-gmst]   # ONE-OFF: December 2026 monitoring with the 25 Dec 2026 models
   workflow_dispatch:
     inputs:
       month:
@@ -70,7 +70,7 @@ jobs:
         run: |
           m="${{ steps.month.outputs.m }}"
           B=tools/.github/scripts/azure_blob.py
-          python3 $B download "outputs/forecast/$m" fc
+          python3 $B download "outputs/forecast/$m-gmst" fc
           ls fc fc/extras
           test -f fc/extras/simulated_monthly_16regions.csv.gz || { echo "::error::No stage-1 weather in outputs/forecast/$m/extras"; exit 1; }
           sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
@@ -154,7 +154,7 @@ jobs:
             python3 $B upload keep/h observed/era5_hourly || true
             python3 $B upload keep/w observed/wbgt_hourly || true
           fi
-          [ -d out/monitoring ] && python3 $B upload out/monitoring "monitoring/$m" || true
+          [ -d out/monitoring ] && python3 $B upload out/monitoring "monitoring/$m-gmst" || true
 
       - name: Commit to the branch 'monitoring'
         if: always()
@@ -174,4 +174,4 @@ jobs:
           cp ../logs/*.txt monitoring/logs/ 2>/dev/null || true
           git add monitoring
           git commit -m "El Nino monitoring, $m run" || exit 0
-          git push origin monitoring
+          git push -f origin HEAD:monitoring-gmst-results
