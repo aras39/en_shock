@@ -11,6 +11,38 @@ from scipy import special, stats
 
 T_REF = 2000.0          # reference year of the trend terms: mu + zeta (t - T_REF)
 
+# Trend covariate (config.yaml, model.trend). By default the trend term is linear in time, zeta (t - T_REF). With
+# model.trend.covariate: gmst, the predictands listed in model.trend.variables use instead zeta (g(t) - g(T_REF)), g the
+# smoothed, ENSO-adjusted global mean surface temperature (scripts/helpers/gmst_trend.py): warming that speeds up, as
+# observed, instead of a straight line through 1950-2025 that is too cool today. The choice travels with each fitted
+# transform (Prep.g), so the simulations use the trend each model was fitted with. config.load() sets both.
+GMST: dict | None = None    # {"years": array, "values": array} once loaded
+
+
+class TrendKind(str):
+    """A transform kind ('none', 'gamma', ...) that also marks its predictand for the global-temperature trend; it
+    compares equal to the plain kind everywhere else."""
+    trend_g = True
+
+
+def set_gmst(years, values) -> None:
+    global GMST
+    GMST = {"years": np.asarray(years, float), "values": np.asarray(values, float)}
+
+
+def trend_x(t, g: bool) -> np.ndarray:
+    """The trend regressor at (fractional) years t: t - T_REF, or g(t) - g(T_REF) for the global-temperature trend
+    (annual values at mid-year, linear interpolation; held at the last value after the end of the series)."""
+    t = np.asarray(t, float)
+    if not g:
+        return t - T_REF
+    if GMST is None:
+        raise SystemExit("this model uses the global-temperature trend: run scripts/helpers/gmst_trend.py and set "
+                         "model.trend in config.yaml")
+    yrs, vals = GMST["years"] + 0.5, GMST["values"]
+    f = lambda x: np.interp(x, yrs, vals)                              # noqa: E731
+    return f(t) - f(T_REF)
+
 
 # ------------------------------------------------------------------ transforms T_v (Eq. 10)
 def gamma_fit(Y: np.ndarray):
@@ -87,27 +119,32 @@ class Prep:
     mu: np.ndarray
     zeta: np.ndarray
     sigma: np.ndarray
+    g: bool = False         # trend in global temperature instead of time (models fitted before this have none)
 
     def standardize(self, Y, t):
         t = np.atleast_1d(np.asarray(t, float))
-        return (self.tf.forward(np.atleast_2d(Y)) - self.mu - self.zeta * (t[:, None] - T_REF)) / self.sigma
+        tc = trend_x(t, getattr(self, "g", False))
+        return (self.tf.forward(np.atleast_2d(Y)) - self.mu - self.zeta * tc[:, None]) / self.sigma
 
     def to_physical(self, y_std, t):
-        """Eq. 10: W = T^-1(mu + zeta (t - T_REF) + sigma y), with y = y_hat + e."""
-        return self.tf.inverse(self.mu + self.zeta * (np.asarray(t, float)[..., None] - T_REF) + self.sigma * y_std)
+        """Eq. 10: W = T^-1(mu + zeta (t - T_REF) + sigma y), with y = y_hat + e (g(t) - g(T_REF) for the
+        global-temperature trend)."""
+        tc = trend_x(t, getattr(self, "g", False))
+        return self.tf.inverse(self.mu + self.zeta * tc[..., None] + self.sigma * y_std)
 
 
 def prep_y(Y, t, kinds):
-    tf = Transform(kinds).fit(Y)
+    g = bool(len(kinds)) and all(getattr(k, "trend_g", False) for k in kinds)
+    tf = Transform([str(k) for k in kinds]).fit(Y)
     Yt = tf.forward(Y)
-    tc = np.asarray(t, float) - T_REF
+    tc = trend_x(t, g)
     tb = tc.mean()
     zeta = ((tc - tb)[:, None] * (Yt - Yt.mean(0))).sum(0) / ((tc - tb) ** 2).sum()
     mu = Yt.mean(0) - zeta * tb
     resid = Yt - mu - zeta * tc[:, None]
     sigma = resid.std(0, ddof=1)
     sigma = np.where(sigma > 1e-12, sigma, 1.0)          # constant columns (e.g. no hot days ever) stay constant
-    return Prep(tf, mu, zeta, sigma), resid / sigma
+    return Prep(tf, mu, zeta, sigma, g), resid / sigma
 
 
 @dataclass

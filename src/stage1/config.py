@@ -83,7 +83,34 @@ def load(path=None, variant: str | None = None) -> dict:
         cfg["_models_from"] = None if models_from == "main" else (models_from or variant)
     predictors(cfg)
     register_thresholds(cfg)
+    apply_trend(cfg)
     return cfg
+
+
+def apply_trend(cfg: dict) -> None:
+    """model.trend: covariate 'linear' (default: zeta (t - T_REF)) or 'gmst' (zeta (g(t) - g(T_REF)), g the smoothed,
+    ENSO-adjusted global mean temperature of scripts/helpers/gmst_trend.py) for the predictands in model.trend.variables
+    (a name ending in '*' covers all that start with it, e.g. WBGT*)."""
+    from . import engine as E
+    tr = (cfg.get("model") or {}).get("trend") or {}
+    cov = str(tr.get("covariate", "linear"))
+    for v, spec in PREDICTANDS.items():                     # reset (a second load in the same process)
+        if getattr(spec[3], "trend_g", False):
+            PREDICTANDS[v] = spec[:3] + (str(spec[3]),) + spec[4:]
+    if cov == "linear":
+        return
+    if cov != "gmst":
+        raise SystemExit(f"model.trend.covariate must be linear or gmst, not {cov!r}")
+    f = ROOT / str(tr.get("file", "data/indices/gmst/gmst_trend.csv"))
+    if not f.exists():
+        raise SystemExit(f"{f} is missing: run scripts/helpers/gmst_trend.py")
+    import pandas as pd
+    g = pd.read_csv(f)
+    E.set_gmst(g["year"].to_numpy(), g["gmst_trend"].to_numpy())
+    pats = [str(p) for p in tr.get("variables") or []]
+    for v, spec in list(PREDICTANDS.items()):
+        if any(v == p or (p.endswith("*") and v.startswith(p[:-1])) for p in pats):
+            PREDICTANDS[v] = spec[:3] + (E.TrendKind(spec[3]),) + spec[4:]
 
 
 def register_thresholds(cfg: dict) -> None:

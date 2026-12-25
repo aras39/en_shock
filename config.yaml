@@ -42,6 +42,13 @@ model:
   # the out-of-sample hindcasts (README, "The DMI"). The RONI + DMI fit is kept as the variant roni_dmi
   # below, for the sensitivity and for stress scenarios that combine El Nino with a positive IOD.
   predictors: [roni]
+  # Trend term of every predictand: linear in time, zeta (t - 2000) (covariate: linear), or in the smoothed,
+  # ENSO-adjusted global mean temperature, zeta (g(t) - g(2000)) (covariate: gmst; scripts/helpers/gmst_trend.py
+  # writes the file), for the predictands listed in variables ('WBGT*' = all WBGT statistics). See the README, "Trend".
+  trend:
+    covariate: linear
+    variables: [T, TMAX, TMIN, EDD, EDD30, EDD32, NHOT, NHOT30, NHOT32, "WBGT*"]
+    file: data/indices/gmst/gmst_trend.csv
   variables: [T, VPD, P, SM_RZ, SM_DEEP, PET, E, SPEI3, RS, RO]   # monthly Table 2 predictands
   hourly_variables: [TMAX, TMIN, EDD, NHOT, NDRY, LDRY, N50, VPDMAX,  # used only when the hourly metrics exist
                      EDD30, EDD32, NHOT30, NHOT32]   # the lower thresholds of hourly.t_star_extra
