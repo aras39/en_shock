@@ -1,7 +1,9 @@
 name: SST predictor test with the global-temperature trend (one-off)
 
 # Van's sst_predictors.py (other SST indices and the SST field as Stage 1 predictors), run again now that the
-# temperature predictands use the global-temperature trend. Nothing uploaded; results to sst-gmst-results.
+# temperature predictands use the global-temperature trend. The 22 variables x 12 months are run in four parts
+# (one GitHub job may last at most six hours); the tables and the bootstrap are then made once from all parts
+# together, which gives the same numbers as one run. Nothing uploaded; results to sst-gmst-results.
 on:
   push:
     branches: [sst-gmst]
@@ -10,9 +12,17 @@ permissions:
   contents: write
 
 jobs:
-  sst:
+  part:
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {n: 1, vars: "T VPD P SM_RZ SM_DEEP PET"}
+          - {n: 2, vars: "E SPEI3 RS RO TMAX TMIN"}
+          - {n: 3, vars: "EDD NHOT NDRY LDRY N50"}
+          - {n: 4, vars: "VPDMAX EDD30 EDD32 NHOT30 NHOT32"}
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -34,15 +44,58 @@ jobs:
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
           mkdir -p van/data/shared/archive/stage1_sst
           curl -sSL -o van/data/shared/archive/stage1_sst/ersst.v5.sst.mnmean.nc https://downloads.psl.noaa.gov/Datasets/noaa.ersst.v5/sst.mnmean.nc
-          ls -la van/data/shared/archive/stage1_sst
-      - name: SST predictors (both steps)
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' van/config.yaml
+          grep -n "covariate:" van/config.yaml
+      - name: Cross-validation of this part
         working-directory: van
         run: |
           set -o pipefail
-          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' config.yaml
-          grep -n "covariate:" config.yaml
-          mkdir -p ../logs
-          python scripts/helpers/analysis/sst_predictors.py --workers 4 2>&1 | tee ../logs/sst_predictors.txt | tail -60
+          mkdir -p ../parts
+          python scripts/helpers/analysis/sst_predictors.py --workers 4 --vars ${{ matrix.vars }} \
+            --save-part ../parts/part${{ matrix.n }}.pkl 2>&1 | tee ../parts/log_part${{ matrix.n }}.txt | tail -30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: part-${{ matrix.n }}
+          path: parts/
+
+  pool:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files and monthly ERA5 from Azure, ERSSTv5
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          mkdir -p van/data/shared/archive/stage1_sst
+          curl -sSL -o van/data/shared/archive/stage1_sst/ersst.v5.sst.mnmean.nc https://downloads.psl.noaa.gov/Datasets/noaa.ersst.v5/sst.mnmean.nc
+          sed -i 's/^\(\s*refresh:\s*\)true/\1false/' van/config.yaml
+      - uses: actions/download-artifact@v4
+        with: {path: art}
+      - name: Tables and bootstrap from all four parts
+        working-directory: van
+        run: |
+          set -o pipefail
+          mkdir -p ../logs && cp ../art/*/log_part*.txt ../logs/ 2>/dev/null || true
+          ls ../art/*/part*.pkl
+          n=$(ls ../art/*/part*.pkl | wc -l); if [ "$n" -lt 4 ]; then echo "::error::only $n of 4 parts"; exit 1; fi
+          python scripts/helpers/analysis/sst_predictors.py --from-parts ../art/*/part*.pkl 2>&1 | tee ../logs/sst_predictors.txt | tail -80
       - name: Commit the results to sst-gmst-results
         if: always()
         run: |
@@ -55,5 +108,5 @@ jobs:
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r /tmp/res/* . 2>/dev/null || true
-          printf 'SST predictor test with the global-temperature trend.\n' > README.md
+          printf 'SST predictor test with the global-temperature trend (four parts pooled).\n' > README.md
           git add -A && git commit -qm "SST predictors, global-temperature trend" && git push -f origin sst-gmst-results
