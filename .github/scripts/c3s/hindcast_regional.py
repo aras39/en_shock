@@ -12,10 +12,11 @@ import pandas as pd
 import xarray as xr
 
 wcsv, nc_dir, centre, system, out = sys.argv[1:6]
+suffix = sys.argv[6] if len(sys.argv) > 6 else "w"   # file names {centre}_{system}_{suffix}*.nc
 cw = pd.read_csv(wcsv)
 cw = cw[cw.w_cropland > 0]
 rows = []
-for f in sorted(pathlib.Path(nc_dir).glob(f"{centre}_{system}_w*.nc")):
+for f in sorted(pathlib.Path(nc_dir).glob(f"{centre}_{system}_{suffix}*.nc")):
     ds = xr.open_dataset(f)
     lat = "latitude" if "latitude" in ds.dims else "lat"
     lon = "longitude" if "longitude" in ds.dims else "lon"

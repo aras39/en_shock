@@ -14,6 +14,7 @@ import pandas as pd
 import xarray as xr
 
 van, nc_dir, centre, system, out = sys.argv[1:6]
+suffix = sys.argv[6] if len(sys.argv) > 6 else "m"   # file names {centre}_{system}_{suffix}*.nc
 sys.path.insert(0, str(pathlib.Path(van) / "src"))
 from stage1 import labour as L  # noqa: E402
 
@@ -26,7 +27,7 @@ cw = cw[cw.w > 0]
 cw["w"] = cw.w / cw.w.sum()
 
 rows = []
-for f in sorted(pathlib.Path(nc_dir).glob(f"{centre}_{system}_m*.nc")):
+for f in sorted(pathlib.Path(nc_dir).glob(f"{centre}_{system}_{suffix}*.nc")):
     ds = xr.open_dataset(f)
     lat = "latitude" if "latitude" in ds.dims else "lat"
     lon = "longitude" if "longitude" in ds.dims else "lon"

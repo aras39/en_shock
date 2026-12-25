@@ -1,0 +1,103 @@
+name: C3S hindcasts, submit once and collect
+
+# Every hour: submits the C3S hindcast requests (one per system: 12 start months, 1993-2016, leads 1-6, 2 m
+# temperature, dew point and precipitation), checks the open ones and downloads what has finished to Azure
+# (c3s_hindcast/combined/). The request ids are kept on the branch c3s-queue-state. When every system is complete it
+# writes the national means (labour weights, branch c3s-hindcast-results) and the regional means (16 regions,
+# cropland weights, branch c3s-hindcast-water-results), then switches itself off.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: c3s-hindcast-queue
+  cancel-in-progress: false
+
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - name: State
+        run: |
+          mkdir -p state
+          if git -C tools ls-remote --exit-code origin c3s-queue-state >/dev/null; then
+            git -C tools fetch -q --depth 1 origin c3s-queue-state
+            git -C tools show FETCH_HEAD:state.json > state/state.json
+          fi
+          ls -la state
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas openpyxl
+      - name: Submit, check, download
+        env:
+          ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
+          ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: python3 tools/.github/scripts/c3s/hindcast_queue.py state/state.json nc
+      - name: New files to Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          if ls nc/*.nc >/dev/null 2>&1; then python3 tools/.github/scripts/azure_blob.py upload nc c3s_hindcast/combined; fi
+      - name: Save the state
+        if: always()
+        run: |
+          [ -f state/state.json ] || exit 0
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch -q --orphan c3s-queue-state
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../state/state.json .
+          printf 'Request ids and progress of the C3S hindcast downloads (workflow c3s-hindcast-queue).\n' > README.md
+          git add -A && git commit -qm "C3S hindcast queue state" && git push -q -f origin c3s-queue-state
+      - name: All done?
+        id: done
+        run: python3 -c "import json;print('all=' + str(json.load(open('state/state.json')).get('all_done', False)).lower())" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.done.outputs.all == 'true'
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        if: steps.done.outputs.all == 'true'
+        with: {ref: forecast-auto, path: agri, fetch-depth: 1, sparse-checkout: data/reference/van/cropland_weights}
+      - name: National and regional means
+        if: steps.done.outputs.all == 'true'
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          pip install -q -r van/requirements.txt
+          python3 tools/.github/scripts/azure_blob.py download c3s_hindcast/combined all_nc
+          mkdir -p res_t res_w
+          for s in "ecmwf 51" "ukmo 610" "meteo_france 9" "dwd 22" "cmcc 4" "ncep 2" "jma 4" "eccc 4" "eccc 5" "bom 2"; do
+            set -- $s
+            python3 tools/.github/scripts/c3s/hindcast_national.py van all_nc "$1" "$2" "res_t/${1}_${2}_national.csv" c || echo "::warning::national means failed for $1 $2"
+            python3 tools/.github/scripts/c3s/hindcast_regional.py agri/data/reference/van/cropland_weights/cropland_weights_16regions.csv \
+              all_nc "$1" "$2" "res_w/${1}_${2}_water.csv" c || echo "::warning::regional means failed for $1 $2"
+          done
+          ls res_t res_w
+      - name: Commit the results and switch off
+        if: steps.done.outputs.all == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          for pair in "res_t:c3s-hindcast-results:national monthly 2 m temperature and dew point per member (labour weights)" \
+                      "res_w:c3s-hindcast-water-results:regional monthly rainfall, temperature and dew point per member (16 regions, cropland weights)"; do
+            dir=${pair%%:*}; rest=${pair#*:}; br=${rest%%:*}; what=${rest#*:}
+            git switch -q --orphan "$br"
+            git rm -rq --cached . 2>/dev/null || true
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+            cp ../$dir/*.csv . 2>/dev/null || true
+            printf 'C3S hindcasts 1993-2016: %s.\n' "$what" > README.md
+            git add -A && git commit -qm "C3S hindcasts: $what" && git push -q -f origin "$br"
+          done
+          gh workflow disable "C3S hindcasts, submit once and collect" --repo "${{ github.repository }}"
