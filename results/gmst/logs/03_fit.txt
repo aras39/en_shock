@@ -1,29 +1,29 @@
 Stage 1 fit, main run (RONI)
 indices: RONI to 2026-10, DMI to 2026-07
 22 variables x 12 months on 349 cells; weight sets ['r16_cropland', 'r16_area', 'r17_population', 'r17_area']; nested CV on
-  T       mean CV rho: cells 0.288; r16_area 0.318, r16_cropland 0.326, r17_area 0.319, r17_population 0.324  [25 s]
-  VPD     mean CV rho: cells 0.282; r16_area 0.320, r16_cropland 0.327, r17_area 0.319, r17_population 0.320  [24 s]
-  P       mean CV rho: cells 0.317; r16_area 0.348, r16_cropland 0.348, r17_area 0.341, r17_population 0.345  [102 s]
-  SM_RZ   mean CV rho: cells 0.378; r16_area 0.436, r16_cropland 0.429, r17_area 0.427, r17_population 0.417  [24 s]
-  SM_DEEP mean CV rho: cells 0.411; r16_area 0.459, r16_cropland 0.444, r17_area 0.443, r17_population 0.419  [24 s]
-  PET     mean CV rho: cells 0.351; r16_area 0.370, r16_cropland 0.373, r17_area 0.367, r17_population 0.372  [24 s]
-  E       mean CV rho: cells 0.201; r16_area 0.212, r16_cropland 0.214, r17_area 0.213, r17_population 0.212  [24 s]
-  SPEI3   mean CV rho: cells 0.451; r16_area 0.495, r16_cropland 0.494, r17_area 0.490, r17_population 0.494  [24 s]
-  RS      mean CV rho: cells 0.322; r16_area 0.333, r16_cropland 0.334, r17_area 0.329, r17_population 0.331  [23 s]
-  RO      mean CV rho: cells 0.385; r16_area 0.428, r16_cropland 0.431, r17_area 0.421, r17_population 0.427  [107 s]
-  TMAX    mean CV rho: cells 0.277; r16_area 0.314, r16_cropland 0.324, r17_area 0.315, r17_population 0.321  [25 s]
-  TMIN    mean CV rho: cells 0.274; r16_area 0.285, r16_cropland 0.284, r17_area 0.285, r17_population 0.286  [25 s]
-  EDD     mean CV rho: cells 0.143; r16_area 0.568, r16_cropland 0.569, r17_area 0.572, r17_population 0.570  [88 s]
-  NHOT    mean CV rho: cells 0.142; r16_area 0.573, r16_cropland 0.573, r17_area 0.577, r17_population 0.575  [88 s]
-  NDRY    mean CV rho: cells 0.293; r16_area 0.372, r16_cropland 0.374, r17_area 0.367, r17_population 0.371  [94 s]
-  LDRY    mean CV rho: cells 0.232; r16_area 0.337, r16_cropland 0.335, r17_area 0.330, r17_population 0.323  [95 s]
-  N50     mean CV rho: cells 0.032; r16_area 0.235, r16_cropland 0.233, r17_area 0.245, r17_population 0.243  [92 s]
-  VPDMAX  mean CV rho: cells 0.286; r16_area 0.332, r16_cropland 0.338, r17_area 0.330, r17_population 0.330  [24 s]
-  EDD30   mean CV rho: cells 0.203; r16_area 0.283, r16_cropland 0.288, r17_area 0.283, r17_population 0.281  [94 s]
-  EDD32   mean CV rho: cells 0.180; r16_area 0.289, r16_cropland 0.296, r17_area 0.291, r17_population 0.287  [93 s]
-  NHOT30  mean CV rho: cells 0.194; r16_area 0.274, r16_cropland 0.276, r17_area 0.274, r17_population 0.276  [95 s]
-  NHOT32  mean CV rho: cells 0.178; r16_area 0.285, r16_cropland 0.290, r17_area 0.288, r17_population 0.282  [94 s]
-fitted in 1309 s
+  T       mean CV rho: cells 0.288; r16_area 0.318, r16_cropland 0.326, r17_area 0.319, r17_population 0.324  [26 s]
+  VPD     mean CV rho: cells 0.282; r16_area 0.320, r16_cropland 0.327, r17_area 0.319, r17_population 0.320  [26 s]
+  P       mean CV rho: cells 0.317; r16_area 0.348, r16_cropland 0.348, r17_area 0.341, r17_population 0.345  [109 s]
+  SM_RZ   mean CV rho: cells 0.378; r16_area 0.436, r16_cropland 0.429, r17_area 0.427, r17_population 0.417  [26 s]
+  SM_DEEP mean CV rho: cells 0.411; r16_area 0.459, r16_cropland 0.444, r17_area 0.443, r17_population 0.419  [26 s]
+  PET     mean CV rho: cells 0.351; r16_area 0.370, r16_cropland 0.373, r17_area 0.367, r17_population 0.372  [26 s]
+  E       mean CV rho: cells 0.201; r16_area 0.212, r16_cropland 0.214, r17_area 0.213, r17_population 0.212  [26 s]
+  SPEI3   mean CV rho: cells 0.451; r16_area 0.495, r16_cropland 0.494, r17_area 0.490, r17_population 0.494  [25 s]
+  RS      mean CV rho: cells 0.322; r16_area 0.333, r16_cropland 0.334, r17_area 0.329, r17_population 0.331  [26 s]
+  RO      mean CV rho: cells 0.385; r16_area 0.428, r16_cropland 0.431, r17_area 0.421, r17_population 0.427  [117 s]
+  TMAX    mean CV rho: cells 0.277; r16_area 0.314, r16_cropland 0.324, r17_area 0.315, r17_population 0.321  [28 s]
+  TMIN    mean CV rho: cells 0.274; r16_area 0.285, r16_cropland 0.284, r17_area 0.285, r17_population 0.286  [28 s]
+  EDD     mean CV rho: cells 0.143; r16_area 0.568, r16_cropland 0.569, r17_area 0.572, r17_population 0.570  [98 s]
+  NHOT    mean CV rho: cells 0.142; r16_area 0.573, r16_cropland 0.573, r17_area 0.577, r17_population 0.575  [94 s]
+  NDRY    mean CV rho: cells 0.293; r16_area 0.372, r16_cropland 0.374, r17_area 0.367, r17_population 0.371  [103 s]
+  LDRY    mean CV rho: cells 0.232; r16_area 0.337, r16_cropland 0.335, r17_area 0.330, r17_population 0.323  [103 s]
+  N50     mean CV rho: cells 0.032; r16_area 0.235, r16_cropland 0.233, r17_area 0.245, r17_population 0.243  [101 s]
+  VPDMAX  mean CV rho: cells 0.286; r16_area 0.332, r16_cropland 0.338, r17_area 0.330, r17_population 0.330  [27 s]
+  EDD30   mean CV rho: cells 0.203; r16_area 0.283, r16_cropland 0.288, r17_area 0.283, r17_population 0.281  [106 s]
+  EDD32   mean CV rho: cells 0.180; r16_area 0.289, r16_cropland 0.296, r17_area 0.291, r17_population 0.287  [102 s]
+  NHOT30  mean CV rho: cells 0.194; r16_area 0.274, r16_cropland 0.276, r17_area 0.274, r17_population 0.276  [102 s]
+  NHOT32  mean CV rho: cells 0.178; r16_area 0.285, r16_cropland 0.290, r17_area 0.288, r17_population 0.282  [98 s]
+fitted in 1422 s
   wrote shared/skill/skill_r16_cropland.csv (8,448 rows)
   wrote shared/skill/skill_r16_area.csv (8,448 rows)
   wrote shared/skill/skill_r17_population.csv (8,976 rows)
@@ -61,7 +61,7 @@ NHOT32      0.294         0.300     0.295           0.289  0.188
   wrote outputs/shared/model_configs.csv (264 rows)
   wrote shared/skill/joint_check.csv (120 rows)
 
-Joint model check (17 s), mean CV rho on r16_cropland (per variable vs joint):
+Joint model check (18 s), mean CV rho on r16_cropland (per variable vs joint):
          per_variable_regional_rho  joint_regional_rho  delta_regional
 var                                                                   
 E                            0.214               0.202          -0.012

@@ -4,12 +4,12 @@
 ====================================================================================================
 WBGT fit, main run (RONI)
 6 WBGT statistics x 12 months on 349 cells, 76 years; weight sets ['r17_population', 'r17_area']; nested CV on
-  WBGTSUN_P50   mean CV rho at the cells 0.213  [23 s]
-  WBGTSUN_P90   mean CV rho at the cells 0.123  [23 s]
-  WBGTSUN_DMAX  mean CV rho at the cells 0.168  [23 s]
-  WBGTSHD_P50   mean CV rho at the cells 0.186  [23 s]
-  WBGTSHD_P90   mean CV rho at the cells 0.140  [23 s]
-  WBGTSHD_DMAX  mean CV rho at the cells 0.156  [23 s]
+  WBGTSUN_P50   mean CV rho at the cells 0.213  [24 s]
+  WBGTSUN_P90   mean CV rho at the cells 0.123  [25 s]
+  WBGTSUN_DMAX  mean CV rho at the cells 0.168  [26 s]
+  WBGTSHD_P50   mean CV rho at the cells 0.186  [25 s]
+  WBGTSHD_P90   mean CV rho at the cells 0.140  [26 s]
+  WBGTSHD_DMAX  mean CV rho at the cells 0.156  [25 s]
   wrote outputs/labour/wbgt_skill_17regions.csv (4,896 rows)
   wrote outputs/labour/wbgt_skill_cells.csv (25,128 rows)
   wrote outputs/labour/wbgt_model_configs.csv (72 rows)
@@ -54,7 +54,7 @@ simulating the hourly WBGT and the work capacity …
   2027-12
   2028-04
   2028-07
-simulating the hourly WBGT and the work capacity: done in 82 s
+simulating the hourly WBGT and the work capacity: done in 92 s
   wrote outputs/labour/shocks_quarterly.csv (600 rows)
   wrote outputs/labour/shocks_monthly.csv (186 rows)
   wrote outputs/labour/shocks_by_draw_quarterly.csv (4,380 rows)
