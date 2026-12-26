@@ -89,13 +89,25 @@ def main(argv=None):
                     help="also the paired weather + parameter draws (each draw with its own replicate of the WBGT models)")
     ap.add_argument("--analog-onset", type=int, help="onset year of the past El Nino to replay as the scenario")
     ap.add_argument("--path-onset", type=int, default=2026, help="onset year of the path (default 2026)")
+    ap.add_argument("--enso-lag", type=int, default=None,
+                    help="El Nino part of the analogue (27 Dec 2026): keep the observed departure only in the months of "
+                         "the analogue whose RONI, or that of one of the LAG months before, is 0.5 or more; in the other "
+                         "months the scenario is the model's response to the forecast path")
+    ap.add_argument("--scale-to-path", action="store_true",
+                    help="scale the kept departures by the ratio of the forecast path's El Nino (sum of positive RONI over "
+                         "the path months) to the analogue's over the same months")
     a = ap.parse_args(argv)
     cfg = C.load(a.config, a.variant)
     scen = scenario_dest(cfg)
 
     def out(name: str) -> pathlib.Path:
         if a.analog_onset:
-            dd = C.out(cfg, "labour", name).parent / f"analog_{a.analog_onset}"
+            tag = f"analog_{a.analog_onset}"
+            if a.enso_lag is not None:
+                tag += f"_enso_lag{a.enso_lag}"
+            if a.scale_to_path:
+                tag += "_scaled"
+            dd = C.out(cfg, "labour", name).parent / tag
             dd.mkdir(parents=True, exist_ok=True)
             return dd / name
         if scen is None:
@@ -118,6 +130,22 @@ def main(argv=None):
     dates = path.index[~path["lead_in"].to_numpy()]
     t_star = float(cfg["period"]["t_star"])
     store = C.work(cfg, "wbgt_hourly")
+    keep, scale = {}, 1.0
+    if a.analog_onset and (a.enso_lag is not None or a.scale_to_path):
+        rr = pd.read_csv(pathlib.Path(__file__).resolve().parents[2] / "data/indices/roni/roni_nino34_monthly_ersst.csv")
+        roni = pd.Series(rr["rel_ssta"].to_numpy(float), index=pd.to_datetime(rr["month"]))
+        lag = a.enso_lag if a.enso_lag is not None else 0
+        for d in dates:
+            ya = pd.Timestamp(d.year - a.path_onset + a.analog_onset, d.month, 1)
+            win = [ya - pd.DateOffset(months=k) for k in range(lag + 1)]
+            keep[d] = (a.enso_lag is None) or bool(max(roni.get(w, -9) for w in win) >= 0.5)
+        if a.scale_to_path:
+            fc = sum(max(0.0, float(path.loc[d, "roni"])) for d in dates)
+            an = sum(max(0.0, float(roni.get(pd.Timestamp(d.year - a.path_onset + a.analog_onset, d.month, 1), 0.0)))
+                     for d in dates)
+            scale = fc / an if an > 0 else 1.0
+        print(f"El Nino part of the analogue: lag {a.enso_lag}, months kept "
+              f"{[f'{d:%Y-%m}' for d in dates if keep[d]]}; scale {scale:.3f}", flush=True)
     qvars = [f"WBGT{e}_P{int(q)}" for e in WB.ENVS for q in (q50, q90)]
 
     # ---------------------------------------------------------------- blocks: those of step 5 when available
@@ -181,11 +209,11 @@ def main(argv=None):
                 for q in (q50, q90):
                     mdl = models[(f"WBGT{e}_P{int(q)}", d.month)]
                     resp[(ke, q)] = [mdl.physical(simulate.x_vector(mdl, path, d, neutral), t_star)[0] for neutral in (False, True)]
-                    if a.analog_onset:
+                    if a.analog_onset and keep.get(d, True):
                         ya = d.year - a.path_onset + a.analog_onset
                         obs = D.fields[f"WBGT{e}_P{int(q)}"].loc[pd.Timestamp(ya, d.month, 1)].to_numpy(float)
                         neu = mdl.physical(simulate.x_vector(mdl, path, d, True), float(ya))[0]
-                        resp[(ke, q)][0] = resp[(ke, q)][1] + (obs - neu)
+                        resp[(ke, q)][0] = resp[(ke, q)][1] + scale * (obs - neu)
                 shift[0, j, ke] = (resp[(ke, q50)][0] - resp[(ke, q50)][1]) @ Wm.T
                 shift[1, j, ke] = (resp[(ke, q90)][0] - resp[(ke, q90)][1]) @ Wm.T
             for b, sh in enumerate(blocks["shift_years"].to_numpy()):
