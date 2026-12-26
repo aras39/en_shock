@@ -15,14 +15,14 @@ date,roni,roni_source,dmi,dmi_source,roni_q10,roni_q90,dmi_q10,dmi_q90,n_members
 2026-08-01,1.69,observed,0.437609,interpolated,1.68667,1.68667,,,100.0,False
 2026-09-01,2.01,observed,0.473219,interpolated,1.95,1.95,,,100.0,False
 2026-10-01,2.15,observed,0.508828,interpolated,2.28449,2.56731,,,100.0,False
-2026-11-01,3.08906,forecast,0.544437,forecast,2.54537,3.18641,0.242061,0.81141,100.0,False
-2026-12-01,3.53777,forecast,0.408787,forecast,2.7066,3.66449,0.092691,0.675147,100.0,False
-2027-01-01,3.43478,forecast,0.166903,forecast,2.47574,3.60558,-0.208196,0.435495,100.0,False
-2027-02-01,3.12372,forecast,-0.0866133,forecast,1.96228,3.31949,-0.388679,0.247161,100.0,False
-2027-03-01,2.81723,forecast,-0.202918,forecast,1.25675,2.90107,-0.462518,0.160826,100.0,False
-2027-04-01,2.72983,forecast,-0.214672,forecast,0.842907,2.78806,-0.479519,0.188994,100.0,False
-2027-05-01,1.8198866666666669,decay to zero (path.tail),-0.143115,decay to zero (path.tail),,,,,,False
-2027-06-01,0.9099433333333334,decay to zero (path.tail),-0.0715574,decay to zero (path.tail),,,,,,False
+2026-11-01,3.35938,forecast,0.322736,forecast,2.54537,3.18641,0.242061,0.81141,100.0,False
+2026-12-01,4.0067,forecast,0.280221,forecast,2.7066,3.66449,0.092691,0.675147,100.0,False
+2027-01-01,4.1285,forecast,0.217952,forecast,2.47574,3.60558,-0.208196,0.435495,100.0,False
+2027-02-01,4.06349,forecast,0.112761,forecast,1.96228,3.31949,-0.388679,0.247161,100.0,False
+2027-03-01,3.65569,forecast,-0.22387,forecast,1.25675,2.90107,-0.462518,0.160826,100.0,False
+2027-04-01,3.31205,forecast,-0.571689,forecast,0.842907,2.78806,-0.479519,0.188994,100.0,False
+2027-05-01,2.2080333333333333,decay to zero (path.tail),-0.381126,decay to zero (path.tail),,,,,,False
+2027-06-01,1.1040166666666666,decay to zero (path.tail),-0.190563,decay to zero (path.tail),,,,,,False
 2027-07-01,0.0,zero (path.tail),0.0,zero (path.tail),,,,,,False
 2027-08-01,0.0,zero (path.tail),0.0,zero (path.tail),,,,,,False
 2027-09-01,0.0,zero (path.tail),0.0,zero (path.tail),,,,,,False
