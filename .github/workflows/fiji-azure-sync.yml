@@ -1,0 +1,22 @@
+name: Fiji El Nino, copy data to Azure
+
+# Copies fiji/README.md and fiji/data/ of the fiji-elnino branch to Azure Blob Storage under fiji/.
+on:
+  push:
+    branches: [fiji-elnino]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Upload
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p up && cp fiji/README.md up/ && cp -r fiji/data up/
+          python3 .github/scripts/azure_blob.py upload up fiji
+          python3 .github/scripts/azure_blob.py count fiji
