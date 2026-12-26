@@ -28,6 +28,9 @@ SYSTEMS = [("ecmwf", "51"), ("ukmo", "610"), ("meteo_france", "9"), ("dwd", "22"
            ("jma", "4"), ("eccc", "4"), ("eccc", "5"), ("bom", "2")]
 VARIABLES = ["2m_temperature", "2m_dewpoint_temperature", "total_precipitation"]
 MAX_TRIES = 3
+# Systems moved to the end of the queue: their open request is deleted once (so the next systems can start), they are
+# split into four requests of three start months, and these are submitted only after every other system is complete.
+DEFER = {"ukmo_610"}
 
 state_path, out_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 out_dir.mkdir(parents=True, exist_ok=True)
@@ -75,6 +78,31 @@ if not state.get("cleaned"):
     print(f"deleted {len(old)} queued or running hindcast requests left over from the earlier runs")
     state["cleaned"] = True
 
+# 1b. move the deferred systems to the end of the queue (once)
+for key in DEFER:
+    flag = f"deferred_{key}"
+    if state.get(flag):
+        continue
+    chunks = state["systems"].get(key, [])
+    if any(c.get("done") for c in chunks):
+        state[flag] = True
+        continue
+    open_ids = [c["id"] for c in chunks if c.get("id")]
+    if open_ids:
+        try:
+            client.delete(*open_ids)
+        except Exception as e:  # already finished or gone
+            print(f"{key}: could not delete the open request ({type(e).__name__})")
+    state["systems"][key] = [{"months": list(range(m, m + 3)), "tries": 0} for m in (1, 4, 7, 10)]
+    state[flag] = True
+    print(f"{key}: open request deleted; moved to the end of the queue as four requests of three start months")
+
+
+def others_done(skip):
+    return all(all(c.get("done") or c.get("gave_up") for c in state["systems"].get(f"{c_}_{s_}", [{}]))
+               for c_, s_ in SYSTEMS if f"{c_}_{s_}" not in skip)
+
+
 # 2. submit, check, download
 for centre, system in SYSTEMS:
     key = f"{centre}_{system}"
@@ -85,6 +113,10 @@ for centre, system in SYSTEMS:
             new.append(ch)
             continue
         if not ch.get("id"):
+            if key in DEFER and not others_done(DEFER):
+                print(f"{key} months {ch['months'][0]}-{ch['months'][-1]}: waiting for the other systems")
+                new.append(ch)
+                continue
             ch["id"] = client.submit(DATASET, request(centre, system, ch["months"])).request_id
             ch["tries"] = ch.get("tries", 0) + 1
             print(f"{key} months {ch['months'][0]}-{ch['months'][-1]}: submitted")
