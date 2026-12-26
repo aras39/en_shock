@@ -29,7 +29,7 @@ SYSTEMS = [("ecmwf", "51"), ("ukmo", "610"), ("meteo_france", "9"), ("dwd", "22"
 VARIABLES = ["2m_temperature", "2m_dewpoint_temperature", "total_precipitation"]
 MAX_TRIES = 3
 # Systems moved to the end of the queue: their open request is deleted once (so the next systems can start), they are
-# split into four requests of three start months, and these are submitted only after every other system is complete.
+# sent again as one request (split in halves only if it fails, as for any system) once every other system is complete.
 DEFER = {"ukmo_610"}
 
 state_path, out_dir = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
@@ -93,9 +93,16 @@ for key in DEFER:
             client.delete(*open_ids)
         except Exception as e:  # already finished or gone
             print(f"{key}: could not delete the open request ({type(e).__name__})")
-    state["systems"][key] = [{"months": list(range(m, m + 3)), "tries": 0} for m in (1, 4, 7, 10)]
+    state["systems"][key] = [{"months": list(range(1, 13)), "tries": 0}]
     state[flag] = True
-    print(f"{key}: open request deleted; moved to the end of the queue as four requests of three start months")
+    print(f"{key}: open request deleted; moved to the end of the queue")
+
+# an earlier version split the deferred system into four parts; merge them back into one request if none was sent
+for key in DEFER:
+    chunks = state["systems"].get(key, [])
+    if len(chunks) > 1 and not any(c.get("id") or c.get("done") or c.get("gave_up") for c in chunks):
+        state["systems"][key] = [{"months": list(range(1, 13)), "tries": 0}]
+        print(f"{key}: the four waiting parts merged back into one request")
 
 
 def others_done(skip):
