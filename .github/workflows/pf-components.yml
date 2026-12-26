@@ -1,0 +1,33 @@
+name: Philippines El Nino, fruit shock crop by crop
+
+# Re-estimates the perennial fruit (PF) shock crop by crop with RONI lags 1-6 (scripts/shocks_pf_components.py,
+# 200 bootstrap draws) and commits the tables and figure to the branch pf-components-results.
+on:
+  push:
+    branches: [pf-components]
+    paths: [".github/workflows/pf-components.yml", "scripts/shocks_pf_components.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas statsmodels patsy matplotlib scipy
+      - run: python3 scripts/shocks_pf_components.py --reps 200
+      - name: Commit the results
+        run: |
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          mkdir -p /tmp/res && cp outputs/tables/shocks_pfc*.csv outputs/tables/direct_pfc_timing.csv outputs/figures/shocks_pfc.png /tmp/res/
+          git switch -q --orphan pf-components-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/res/* .
+          printf 'Fruit (PF) shock crop by crop, RONI lags 1-6 (workflow pf-components, branch pf-components).\n' > README.md
+          git add -A && git commit -qm "PF shock crop by crop: results" && git push -q -f origin pf-components-results
