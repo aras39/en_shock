@@ -27,30 +27,49 @@ from ecmwf.datastores import Client
 out = pathlib.Path(sys.argv[1])
 out.mkdir(parents=True, exist_ok=True)
 today = dt.date.today()
-years = [str(y) for y in range(1950, today.year + 1)]
-req = {"product_type": ["monthly_averaged_reanalysis"],
-       "variable": ["total_precipitation", "2m_temperature", "2m_dewpoint_temperature",
-                    "volumetric_soil_water_layer_1", "volumetric_soil_water_layer_2", "land_sea_mask"],
-       "year": years, "month": [f"{m:02d}" for m in range(1, 13)], "time": ["00:00"],
-       "area": [-15.5, 176.5, -19.5, 180.0], "data_format": "netcdf", "download_format": "unarchived"}
-raw = out / "era5_raw.download"
-Client(progress=False, maximum_tries=10).retrieve("reanalysis-era5-single-levels-monthly-means", req, str(raw))
-
+VARS = ["total_precipitation", "2m_temperature", "2m_dewpoint_temperature",
+        "volumetric_soil_water_layer_1", "volumetric_soil_water_layer_2"]
+client = Client(progress=False, maximum_tries=10)
 files = []
-if zipfile.is_zipfile(raw):
-    with zipfile.ZipFile(raw) as z:
-        for i, n in enumerate(x for x in z.namelist() if x.endswith(".nc")):
-            p = out / f"part_{i}.nc"
-            p.write_bytes(z.read(n))
-            files.append(p)
-    raw.unlink()
-else:
-    p = out / "part_0.nc"
-    raw.rename(p)
-    files.append(p)
-ds = xr.merge([xr.open_dataset(f) for f in files], compat="override")
-tname = "valid_time" if "valid_time" in ds.dims else "time"
-ds = ds.rename({tname: "time"})
+
+
+def fetch(years, variables, tag):
+    """One request (Copernicus refuses requests above its cost limit, so the years are sent in 10-year parts)."""
+    req = {"product_type": ["monthly_averaged_reanalysis"], "variable": variables,
+           "year": [str(y) for y in years], "month": [f"{m:02d}" for m in range(1, 13)], "time": ["00:00"],
+           "area": [-15.5, 176.5, -19.5, 180.0], "data_format": "netcdf", "download_format": "unarchived"}
+    raw = out / f"{tag}.download"
+    client.retrieve("reanalysis-era5-single-levels-monthly-means", req, str(raw))
+    if zipfile.is_zipfile(raw):
+        with zipfile.ZipFile(raw) as z:
+            for i, n in enumerate(x for x in z.namelist() if x.endswith(".nc")):
+                p = out / f"{tag}_{i}.nc"
+                p.write_bytes(z.read(n))
+                files.append(p)
+        raw.unlink()
+    else:
+        p = out / f"{tag}.nc"
+        raw.rename(p)
+        files.append(p)
+    print(f"{tag}: downloaded", flush=True)
+
+
+fetch([1979], ["land_sea_mask"], "lsm")
+for y0 in range(1950, today.year + 1, 10):
+    fetch(range(y0, min(y0 + 10, today.year + 1)), VARS, f"y{y0}")
+lsm_files = [f for f in files if f.name.startswith("lsm")]
+data_files = [f for f in files if not f.name.startswith("lsm")]
+def norm(d):
+    t = "valid_time" if "valid_time" in d.dims else "time"
+    d = d.rename({t: "time"})
+    return d.drop_vars([v for v in ("number", "expver") if v in d.variables])
+
+
+parts = {}
+for f in data_files:  # parts of one 10-year request (instant and accumulated fields) are merged, then decades joined
+    parts.setdefault(f.name.split("_")[0], []).append(norm(xr.open_dataset(f)))
+ds = xr.concat([xr.merge(v, compat="override") for _, v in sorted(parts.items())], dim="time").sortby("time")
+ds["lsm"] = norm(xr.merge([xr.open_dataset(f) for f in lsm_files]))["lsm"].isel(time=0, drop=True)
 ds.to_netcdf(out / "era5_fiji_monthly.nc")
 for f in files:
     f.unlink()
