@@ -191,8 +191,10 @@ def write(template, out, label, tabs, info, version):
 
 RICE_98_PART = ("Measured by the El Niño part alone (the weather that the model links to the RONI), the rice "
                 "loss of 1998Q1–Q3 is 3.07 times the central shock, close to the factor of 3.05 fitted to the total "
-                "loss: the rice path is a 1998-type El Niño (Supplementary Report, update of 26 December 2026, "
-                "Section 6).")
+                "loss: the rice path is a 1998-type El Niño. The central shock replays 1997–98 under today's "
+                "conditions, with the smaller El Niño effect on rice since 2000, so the ratio holds both the model's "
+                "under-prediction and that change: the path is a 1998-type El Niño that hits today's rice sector as "
+                "hard as it hit the sector of 1998 (Supplementary Report, update of 26 December 2026, Section 6).")
 
 
 RANGE_ADD = (" For the C3S forecast, each of the 200 draws also uses one of the C3S member paths (each member equally "
