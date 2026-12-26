@@ -219,6 +219,14 @@ jobs:
           python3 tools/.github/scripts/build_define_ph_workbook.py "$out/ElNino_agricultural_shocks_DEFINE-PH_C3S_$m.xlsx" \
             van/outputs/delivery "$out/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx"
           python3 tools/.github/scripts/add_food_model_check.py "$out/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx"
+          # rice early-season check (26 Dec 2026): the latest index written by the monitoring run, else the stored copy
+          if git -C tools fetch -q --depth 1 origin monitoring:refs/remotes/origin/monitoring 2>/dev/null \
+             && git -C tools show origin/monitoring:monitoring/rice_trigger.csv > rice_trigger.csv 2>/dev/null; then
+            echo "rice check: index from the monitoring branch"
+          else
+            cp tools/.github/data/rice_trigger.csv rice_trigger.csv; echo "rice check: stored index"
+          fi
+          python3 tools/.github/scripts/add_rice_trigger_sheet.py "$out/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx" rice_trigger.csv "Food model check"
           python3 tools/.github/scripts/labour_rice_note.py "$out/labour_rice" > "$RUNNER_TEMP/labour_note.md"
           cat "$RUNNER_TEMP/labour_note.md"
 

@@ -92,6 +92,12 @@ jobs:
           mkdir -p logs; set -o pipefail
           python3 tools/.github/scripts/monitoring/observed_inputs.py van van/data/shared/era5/hourly obs "$start" 2>&1 | tee logs/weather.txt
 
+      - name: Rice early-season check
+        if: steps.weather.outcome == 'success'
+        continue-on-error: true
+        run: |
+          python3 tools/.github/scripts/monitoring/rice_trigger.py agri van/data/shared/era5/hourly rice_trigger.csv 2>&1 | tee logs/rice_trigger.txt
+
       - name: Food
         id: food
         if: steps.weather.outcome == 'success'
@@ -133,6 +139,10 @@ jobs:
           python3 tools/.github/scripts/monitoring/build_monitoring.py "$m" "fc/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx" "$f" "$l" \
             van/outputs/shared/analysis/wbgt_episodes/quarters_strong.csv out/monitoring/history.csv \
             "out/monitoring/ElNino_monitoring_PH_$m.xlsx"
+          if [ -s rice_trigger.csv ]; then
+            cp rice_trigger.csv out/monitoring/rice_trigger.csv
+            python3 tools/.github/scripts/add_rice_trigger_sheet.py "out/monitoring/ElNino_monitoring_PH_$m.xlsx" rice_trigger.csv Food
+          fi
           [ "${{ steps.weather.outcome }}" = "success" ] || echo "::warning::Observed weather could not be prepared: food and labour keep last month's results"
           [ "$f" = "-" ] && echo "::warning::Food part not updated this month (see the Food step)"
           [ "$l" = "-" ] && echo "::warning::Labour part not updated this month (see the Labour step)"
