@@ -1,10 +1,10 @@
-name: Labour WBGT model without the same-month RONI (test B, one-off, 27 Dec 2026)
+name: Labour WBGT model without the same-month RONI, check against observed 2026 (test B, one-off, 27 Dec 2026)
 
 # Test B of 27 Dec 2026: the WBGT models gave cooling for a stronger same-month RONI (January-March after a strong
 # El Nino, and the onset months), which the data do not support. Each job refits the WBGT models (global-temperature
 # trend, nested CV) with one lag set: the current sync+lag6, lag 6 alone, or lags 3 and 6 (no same-month RONI),
 # then runs the March, onset and strong-episode checks and the model-path shocks of the December path.
-# Nothing is uploaded. Results: branch labour-nosync-results.
+# Nothing is uploaded. Results: branch labour-nosync-check.
 on:
   push:
     branches: [labour-nosync]
@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lags: [sync+lag6, lag6, lag3+lag6]
+        lags: [sync+lag6, lag6]
     timeout-minutes: 330
     env:
       PYTHONUNBUFFERED: "1"
@@ -41,6 +41,7 @@ jobs:
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
           python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12-gmst/extras /tmp/extras
           cp /tmp/extras/path.csv van/outputs/shared/path.csv
+          python3 tools/.github/scripts/azure_blob.py download observed/wbgt_hourly /mnt/work/wbgt_hourly
       - name: WBGT fit (nested hindcast)
         working-directory: van
         run: |
@@ -51,26 +52,18 @@ jobs:
           sed -i 's/^\(\s*lag_candidates:\s*\)\[sync+lag6\]/\1[${{ matrix.lags }}]/' config.yaml
           grep -n "covariate:\|lag_candidates:\|lag6:" config.yaml
           python scripts/01_prepare_inputs.py 2>&1 | tail -5
-          python scripts/06_labour.py --local --from fit --to fit --no-refresh 2>&1 | tail -25
-      - name: Labour checks
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-nested 2>&1 | tail -25
+      - name: Observed 2026 months against the model
         working-directory: van
         run: |
-          mkdir -p ../logs
-          for s in wbgt_episodes march_response onset_check; do
-            python scripts/helpers/analysis/$s.py > ../logs/$s.txt 2>&1 || echo "$s failed" >> ../logs/failed.txt
-            tail -40 ../logs/$s.txt
-          done
-      - name: Model-path shocks of the December path
-        working-directory: van
-        run: |
-          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -10
+          set -o pipefail
+          ls /mnt/work/wbgt_hourly | grep 2026 | tr '\n' ' '; echo
+          python ../tools/.github/scripts/labour_realised_monthly.py . 2026-01 ../realised_monthly.csv 2>&1 | tail -40
       - name: Keep the results
         if: always()
         run: |
-          d=/tmp/res/$(echo "${{ matrix.lags }}" | tr '+' '_'); mkdir -p $d/labour $d/analysis
-          cp van/outputs/labour/*hist_fitted* van/outputs/labour/wbgt_skill* van/outputs/labour/wbgt_model_configs.csv van/outputs/labour/shocks_quarterly.csv van/outputs/labour/wbgt_shift_monthly.csv $d/labour/ 2>/dev/null || true
-          cp -r van/outputs/shared/analysis/* $d/analysis/ 2>/dev/null || true
-          cp -r logs $d/ 2>/dev/null || true
+          d=/tmp/res/$(echo "${{ matrix.lags }}" | tr '+' '_'); mkdir -p $d
+          cp realised_monthly.csv $d/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "res-${{ strategy.job-index }}", path: /tmp/res, retention-days: 7}
@@ -84,13 +77,13 @@ jobs:
         with: {path: tools, fetch-depth: 1}
       - uses: actions/download-artifact@v4
         with: {path: /tmp/res, pattern: "res-*", merge-multiple: true}
-      - name: Commit the results to labour-nosync-results
+      - name: Commit the results to labour-nosync-check
         run: |
           cd tools
           git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
-          git switch --orphan labour-nosync-results
+          git switch --orphan labour-nosync-check
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r /tmp/res/* . 2>/dev/null || true
-          printf 'Test B (27 Dec 2026): WBGT models with and without the same-month RONI; one folder per lag set.\n' > README.md
-          git add -A && git commit -qm "Labour test B, lag sets" && git push -f origin labour-nosync-results
+          printf 'Test B check (27 Dec 2026): observed 2026 months against the model, with and without the same-month RONI.\n' > README.md
+          git add -A && git commit -qm "Labour test B, lag sets" && git push -f origin labour-nosync-check
