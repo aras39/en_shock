@@ -91,6 +91,24 @@ for mod in (m, sd):
     if hasattr(mod, "GROUP"):
         mod.GROUP.update({s: "pf" for s in list(PARTS) + [K6]})
 
+_fit = sd.fit_params
+
+
+def fit_params(d, y, LR, LD, base, model, grid, spec):
+    """As shocks_direct.fit_params, after dropping the region x quarter cells that are all zero in the sample:
+    a bootstrap draw of a small crop can leave such cells, whose fixed effect then diverges and stops the
+    Poisson fit (NaN weights)."""
+    y = np.asarray(y, float)
+    cell = (d.region_code.astype(str) + d.q.astype(str)).to_numpy()
+    tot = pd.Series(y).groupby(cell).transform("sum").to_numpy()
+    k = tot > 0
+    if k.all():
+        return _fit(d, y, LR, LD, base, model, grid, spec)
+    return _fit(d[k].reset_index(drop=True), y[k], LR[k], LD[k], base[k].reset_index(drop=True), model, grid, spec)
+
+
+sd.fit_params = fit_params
+
 SPEC = replace(m.RECOMMENDED_VRPF, name="recommended_vrpf_k6", K=6)
 m.RECOMMENDED_BY_CROP["pfc"] = SPEC
 sd.CONF["pfc"] = {"series": list(PARTS) + [K6], "main": "pf crop by crop",
