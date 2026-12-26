@@ -4,7 +4,7 @@ name: Labour WBGT model without the same-month RONI, check against observed 2026
 # El Nino, and the onset months), which the data do not support. Each job refits the WBGT models (global-temperature
 # trend, nested CV) with one lag set: the current sync+lag6, lag 6 alone, or lags 3 and 6 (no same-month RONI),
 # then runs the March, onset and strong-episode checks and the model-path shocks of the December path.
-# Nothing is uploaded. Results: branch labour-nosync-check.
+# Nothing is uploaded. Results: branch labour-nosync-history.
 on:
   push:
     branches: [labour-nosync]
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         lags: [sync+lag6, lag6]
-    timeout-minutes: 330
+    timeout-minutes: 340
     env:
       PYTHONUNBUFFERED: "1"
     steps:
@@ -58,7 +58,8 @@ jobs:
         run: |
           set -o pipefail
           ls /mnt/work/wbgt_hourly | grep 2026 | tr '\n' ' '; echo
-          python ../tools/.github/scripts/labour_realised_monthly.py . 2026-01 ../realised_monthly.csv 2>&1 | tail -40
+          python ../tools/.github/scripts/elnino_months.py data/indices/roni/roni_nino34_monthly_ersst.csv ../months.txt
+          python ../tools/.github/scripts/labour_realised_monthly.py . ../months.txt ../realised_monthly.csv 2>&1 | tail -30
       - name: Keep the results
         if: always()
         run: |
@@ -77,13 +78,13 @@ jobs:
         with: {path: tools, fetch-depth: 1}
       - uses: actions/download-artifact@v4
         with: {path: /tmp/res, pattern: "res-*", merge-multiple: true}
-      - name: Commit the results to labour-nosync-check
+      - name: Commit the results to labour-nosync-history
         run: |
           cd tools
           git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
-          git switch --orphan labour-nosync-check
+          git switch --orphan labour-nosync-history
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r /tmp/res/* . 2>/dev/null || true
-          printf 'Test B check (27 Dec 2026): observed 2026 months against the model, with and without the same-month RONI.\n' > README.md
-          git add -A && git commit -qm "Labour test B, lag sets" && git push -f origin labour-nosync-check
+          printf 'Test B (27 Dec 2026): observed heat shock of every El Nino month since 1951 against the model (in sample, cell level), with and without the same-month RONI.\n' > README.md
+          git add -A && git commit -qm "Labour test B, lag sets" && git push -f origin labour-nosync-history
