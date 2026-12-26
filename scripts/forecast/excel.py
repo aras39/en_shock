@@ -180,11 +180,19 @@ def write(template, out, label, tabs, info, version):
                                 f"{t['Rice'] * STRESS_K['Rice'] * 100:.1f}% (central {t['Rice'] * 100:.1f}%), "
                                 f"corn {t['Corn (net)'] * STRESS_K['Corn (net)'] * 100:.1f}% (central {t['Corn (net)'] * 100:.1f}%)",
                                 cell.value)
+            if "El Niño part alone" not in cell.value:      # 26 Dec 2026: the factor checked on the El Niño part
+                cell.value = cell.value.rstrip() + " " + RICE_98_PART
         elif topic == "Stress paths":
             cell.value = re.sub(r":\s*for rice, the stress path spreads the loss[^.]*\.", ".", cell.value)
         elif topic == "Version":
             cell.value = version
     wb.save(out)
+
+
+RICE_98_PART = ("Measured by the El Niño part alone (the weather that the model links to the RONI), the rice "
+                "loss of 1998Q1–Q3 is 3.07 times the central shock, close to the factor of 3.05 fitted to the total "
+                "loss: the rice path is a 1998-type El Niño (Supplementary Report, update of 26 December 2026, "
+                "Section 6).")
 
 
 RANGE_ADD = (" For the C3S forecast, each of the 200 draws also uses one of the C3S member paths (each member equally "
