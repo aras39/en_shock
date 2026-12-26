@@ -1,0 +1,33 @@
+name: Rainfall of 2026 by region (one-off check)
+on:
+  push:
+    branches: [q3-check]
+permissions:
+  contents: write
+jobs:
+  rain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q xarray netCDF4 h5netcdf pandas
+      - name: Hourly ERA5 of the monitoring from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python3 tools/.github/scripts/azure_blob.py download observed/era5_hourly h
+          ls h
+      - name: Monthly rainfall by region
+        run: python3 tools/.github/scripts/oneoff/rain_2026.py h tools/.github/scripts/oneoff/era5_region_cells.csv rain_2025_2026.csv
+      - name: Commit to q3-check-results
+        run: |
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch -q --orphan q3-check-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../rain_2025_2026.csv .
+          git add -A && git commit -qm "Monthly rainfall by region, 2025-2026, from the hourly ERA5 of the monitoring" && git push -q -f origin q3-check-results
