@@ -79,12 +79,12 @@ def main():
         return mdl.physical(np.atleast_2d(xvec(var, d, which)), np.atleast_1d(float(d.year)))[0]
 
     rows = []
-    it = iter(month_list) if month_list is not None else None
-    q = next(it) if it else first_m
+    mit = iter(month_list) if month_list is not None else None
+    q = next(mit) if mit else first_m
     while True:
         months = [q.to_timestamp()]
-        if it is not None and not WB.store_path(store, months[0]).exists():
-            print(f"{q}: no hourly WBGT"); q = next(it, None)
+        if mit is not None and not WB.store_path(store, months[0]).exists():
+            print(f"{q}: no hourly WBGT"); q = next(mit, None)
             if q is None: break
             continue
         if not all(WB.store_path(store, d).exists() for d in months):
@@ -113,8 +113,8 @@ def main():
                     for ki, it in enumerate(WB.INTENSITIES):
                         Cr[kr, jm, ke, ki] = WB.hothaps(Vs, it).mean(axis=0) @ W.T
         if not ok:
-            if it is None: break
-            q = next(it, None)
+            if mit is None: break
+            q = next(mit, None)
             if q is None: break
             continue
         days = np.array(days, float)
@@ -123,10 +123,10 @@ def main():
             obs, neu, pth, orn = (cap[s] * days).sum(-1) / days.sum()
             rows.append(dict(sector=s, period=str(q), realised=1 - obs / neu, model_path=1 - pth / neu,
                              model_obs_roni=1 - orn / neu))
-        if it is None:
+        if mit is None:
             q += 1
         else:
-            q = next(it, None)
+            q = next(mit, None)
             if q is None: break
     res = pd.DataFrame(rows, columns=["sector", "period", "realised", "model_path", "model_obs_roni"])
     res.to_csv(out_csv, index=False)
