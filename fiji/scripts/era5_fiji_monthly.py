@@ -62,6 +62,8 @@ data_files = [f for f in files if not f.name.startswith("lsm")]
 def norm(d):
     t = "valid_time" if "valid_time" in d.dims else "time"
     d = d.rename({t: "time"})
+    # accumulated and instantaneous fields can carry different time stamps within the month: align on the month start
+    d = d.assign_coords(time=pd.DatetimeIndex(d.time.values).to_period("M").to_timestamp())
     return d.drop_vars([v for v in ("number", "expver") if v in d.variables])
 
 
