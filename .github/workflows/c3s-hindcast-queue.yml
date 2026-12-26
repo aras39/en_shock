@@ -21,7 +21,7 @@ concurrency:
 jobs:
   step:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with: {path: tools, fetch-depth: 1}
@@ -37,16 +37,21 @@ jobs:
         with: {python-version: "3.12"}
       - name: Install packages
         run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas openpyxl
-      - name: Submit, check, download
+      - name: Submit, check, download (every 10 minutes, for up to five hours)
         env:
           ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
           ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
-        run: python3 tools/.github/scripts/c3s/hindcast_queue.py state/state.json nc
-      - name: New files to Azure
-        env:
           AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
         run: |
-          if ls nc/*.nc >/dev/null 2>&1; then python3 tools/.github/scripts/azure_blob.py upload nc c3s_hindcast/combined; fi
+          # GitHub starts scheduled runs late (hours), so each run keeps checking by itself and starts the next one
+          end=$(( $(date +%s) + 5*3600 ))
+          while :; do
+            python3 tools/.github/scripts/c3s/hindcast_queue.py state/state.json nc
+            if ls nc/*.nc >/dev/null 2>&1; then python3 tools/.github/scripts/azure_blob.py upload nc c3s_hindcast/combined; mkdir -p nc_done; mv nc/*.nc nc_done/; fi
+            python3 -c "import json,sys;sys.exit(0 if json.load(open('state/state.json')).get('all_done') else 1)" && break
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep 600
+          done
       - name: Save the state
         if: always()
         run: |
@@ -62,6 +67,11 @@ jobs:
       - name: All done?
         id: done
         run: python3 -c "import json;print('all=' + str(json.load(open('state/state.json')).get('all_done', False)).lower())" >> "$GITHUB_OUTPUT"
+      - name: Start the next run if not finished
+        if: steps.done.outputs.all != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run c3s-hindcast-queue.yml --repo "${{ github.repository }}" --ref main
       - uses: actions/checkout@v4
         if: steps.done.outputs.all == 'true'
         with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
