@@ -1,0 +1,46 @@
+National values with agricultural employment weights (2023); °C per unit of RONI. 'sync' = the RONI of the month, 'lag6' = the RONI six months before; data = OLS of observed minus the model's neutral year, 1950-2025, 90 % bootstrap interval over years.
+
+        var  month  corr_sync_lag6  model_sync  data_sync  data_sync_p05  data_sync_p95  model_lag6  data_lag6  data_lag6_p05  data_lag6_p95  data_sync_alone  share_boot_sync_negative  nested_corr_regions_mean
+WBGTSUN_P50      1           0.928         NaN      0.154         -0.166          0.495       0.162      0.175         -0.376          0.704            0.263                     0.202                     0.316
+WBGTSUN_P50      2           0.936         NaN     -0.050         -0.358          0.270       0.392      0.304         -0.186          0.758            0.144                     0.602                     0.125
+WBGTSUN_P50      3           0.947         NaN     -0.154         -0.407          0.116       0.330      0.339         -0.014          0.670            0.091                     0.827                     0.184
+WBGTSUN_P90      1           0.928         NaN      0.045         -0.212          0.308       0.029      0.053         -0.359          0.482            0.078                     0.400                     0.090
+WBGTSUN_P90      2           0.936         NaN     -0.153         -0.460          0.174       0.186      0.204         -0.308          0.683           -0.023                     0.798                    -0.121
+WBGTSUN_P90      3           0.947         NaN     -0.300         -0.536         -0.063       0.358      0.356          0.038          0.660           -0.043                     0.981                     0.166
+WBGTSHD_P50      1           0.928         NaN      0.078         -0.195          0.353       0.131      0.098         -0.338          0.562            0.140                     0.329                     0.203
+WBGTSHD_P50      2           0.936         NaN     -0.221         -0.468          0.047       0.374      0.428          0.022          0.797            0.053                     0.910                     0.111
+WBGTSHD_P50      3           0.947         NaN     -0.202         -0.444          0.057       0.335      0.337         -0.018          0.651            0.041                     0.896                     0.138
+WBGTSHD_P90      1           0.928         NaN      0.058         -0.146          0.248      -0.014     -0.021         -0.349          0.363            0.044                     0.342                    -0.071
+WBGTSHD_P90      2           0.936         NaN     -0.195         -0.460          0.084       0.268      0.268         -0.169          0.689           -0.024                     0.870                    -0.020
+WBGTSHD_P90      3           0.947         NaN     -0.214         -0.430          0.019       0.280      0.261         -0.067          0.545           -0.025                     0.936                     0.057
+          T      1           0.861      -0.013     -0.033         -0.192          0.131       0.294      0.344          0.025          0.674            0.153                     0.634                       NaN
+          T      2           0.840      -0.096     -0.098         -0.256          0.087       0.364      0.363          0.132          0.570            0.152                     0.830                       NaN
+          T      3           0.776      -0.120     -0.124         -0.295          0.069       0.377      0.376          0.197          0.525            0.220                     0.870                       NaN
+
+The same partial coefficient within the decay years only (lag-6 RONI >= 1.0), 90 % bootstrap interval, and the highest same-month RONI observed after a September with RONI >= 1.5:
+        var  month  n_decay_years  model_sync  decay_sync  decay_sync_p05  decay_sync_p95  max_sync_roni_after_strong
+WBGTSUN_P50      1              6         NaN      -0.009         -10.328           5.348                        2.22
+WBGTSUN_P50      2              8         NaN       0.016          -1.461           1.630                        2.25
+WBGTSUN_P50      3             11         NaN      -0.087          -0.837           1.184                        2.36
+WBGTSUN_P90      1              6         NaN       0.048          -7.882           5.595                        2.22
+WBGTSUN_P90      2              8         NaN       0.028          -1.396           1.901                        2.25
+WBGTSUN_P90      3             11         NaN      -0.106          -0.654           0.896                        2.36
+WBGTSHD_P50      1              6         NaN      -0.335          -9.286           4.863                        2.22
+WBGTSHD_P50      2              8         NaN      -0.317          -1.328           1.094                        2.25
+WBGTSHD_P50      3             11         NaN      -0.155          -0.873           1.030                        2.36
+WBGTSHD_P90      1              6         NaN      -0.267          -8.010           5.773                        2.22
+WBGTSHD_P90      2              8         NaN      -0.204          -1.415           1.151                        2.25
+WBGTSHD_P90      3             11         NaN      -0.172          -0.719           0.965                        2.36
+          T      1              6      -0.013      -0.327          -0.728           1.461                        2.13
+          T      2              8      -0.096      -0.108          -0.687           0.500                        1.82
+          T      3             11      -0.120      -0.018          -0.451           0.450                        1.67
+
+C3S members, 2027 (model, central): slope across the 100 members against the member's RONI
+  WBGTSUN_P50 month 1: +0.036 °C per unit RONI of the month (member RONI 2.48 to 3.61, 10th-90th percentile)
+  WBGTSHD_P50 month 1: +0.012 °C per unit RONI of the month (member RONI 2.48 to 3.61, 10th-90th percentile)
+  WBGTSUN_P50 month 2: -0.047 °C per unit RONI of the month (member RONI 1.96 to 3.32, 10th-90th percentile)
+  WBGTSHD_P50 month 2: -0.063 °C per unit RONI of the month (member RONI 1.96 to 3.32, 10th-90th percentile)
+  WBGTSUN_P50 month 3: -0.067 °C per unit RONI of the month (member RONI 1.26 to 2.90, 10th-90th percentile)
+  WBGTSHD_P50 month 3: -0.092 °C per unit RONI of the month (member RONI 1.26 to 2.90, 10th-90th percentile)
+  2027Q1 shock, agriculture: -0.14 points per unit of Q1 RONI; strongest 10 members 2.41%, weakest 10 2.71%, median path 2.27%
+  2027Q1 shock, other: -0.08 points per unit of Q1 RONI; strongest 10 members 0.46%, weakest 10 0.64%, median path 0.40%

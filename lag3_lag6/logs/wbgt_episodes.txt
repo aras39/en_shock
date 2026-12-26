@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 172, in <module>
+    main()
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 121, in main
+    acc = [one(var, Y, Y + 1, m) for m in (3, 4, 5)]
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 92, in one
+    mdl, rep, yi, Xl = models_for(var, m, Y)
+                       ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/en_shock/en_shock/van/scripts/helpers/analysis/wbgt_episodes.py", line 83, in models_for
+    Xl = X[mdl.lagset]
+         ~^^^^^^^^^^^^
+KeyError: 'sync+lag6'

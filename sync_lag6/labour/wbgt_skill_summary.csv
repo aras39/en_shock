@@ -1,0 +1,13 @@
+var,long_name,weights,rho_cv,rho_nested,pct_significant,n_region_months,n_significant_negative,rho_cells_cv,rho_cells_nested,crpss,coverage_10_90
+WBGTSUN_P50,"WBGT in the sun, median of working hours",r17_population,0.226719,0.213946,62.2549,204,2,0.212684,0.20009,0.0255311,78.6969
+WBGTSUN_P50,"WBGT in the sun, median of working hours",r17_area,0.225988,0.213216,61.2745,204,3,0.212684,0.20009,,
+WBGTSUN_P90,"WBGT in the sun, 90th percentile of working hours",r17_population,0.121597,0.0754351,34.8039,204,22,0.122501,0.0785374,0.00611578,78.6631
+WBGTSUN_P90,"WBGT in the sun, 90th percentile of working hours",r17_area,0.128429,0.0816522,32.8431,204,22,0.122501,0.0785374,,
+WBGTSUN_DMAX,"WBGT in the sun, mean daily maximum in working hours",r17_population,0.172785,0.150069,43.6275,204,6,0.168219,0.146549,0.0149034,78.6891
+WBGTSUN_DMAX,"WBGT in the sun, mean daily maximum in working hours",r17_area,0.172143,0.148292,46.0784,204,10,0.168219,0.146549,,
+WBGTSHD_P50,"WBGT in the shade, median of working hours",r17_population,0.198181,0.163357,42.1569,204,6,0.186215,0.152991,0.0161496,78.6516
+WBGTSHD_P50,"WBGT in the shade, median of working hours",r17_area,0.195871,0.161505,43.1373,204,6,0.186215,0.152991,,
+WBGTSHD_P90,"WBGT in the shade, 90th percentile of working hours",r17_population,0.149547,0.108766,36.7647,204,5,0.139511,0.10115,0.00497606,78.5278
+WBGTSHD_P90,"WBGT in the shade, 90th percentile of working hours",r17_area,0.151737,0.109482,37.7451,204,4,0.139511,0.10115,,
+WBGTSHD_DMAX,"WBGT in the shade, mean daily maximum in working hours",r17_population,0.160804,0.122586,38.2353,204,13,0.155625,0.11566,0.0111634,78.7676
+WBGTSHD_DMAX,"WBGT in the shade, mean daily maximum in working hours",r17_area,0.161586,0.12253,35.2941,204,15,0.155625,0.11566,,
