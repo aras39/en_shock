@@ -6,7 +6,9 @@ Stage A (weather -> cane), crop years 1979-2024 (satellite era):
                   + a3 * soil(Jun-Nov t) + c * severe cyclone + e_t
   soil = ERA5 root-zone soil water (layer 2, 7-28 cm) anomaly against 1991-2020, in % volume, averaged over the cane
   belt (west Viti Levu 63%, Labasa 37%: shares of the 2019 crush by mill).
-Stage B (El Nino -> weather): each window's soil anomaly on the RONI mean of the same window, 1979-2024.
+Stage B (El Nino -> weather): each window's soil anomaly on the RONI mean of the same window and the global-temperature
+  trend, zeta (g(t) - g(2000)), with g the smoothed global mean surface temperature with its El Nino part removed
+  (data/enso/gmst_trend.csv, as in the Stage 1 of the El Nino framework), 1979-2024.
 El Nino part of a crop year = sum over windows of a_k * (stage B slope_k * RONI_k); all weather = sum of a_k * soil_k.
 Also: rainfall anomalies (% of 1991-2020) by window, and the leave-one-out error of the weather model against the
 direct model (RONI -> cane).
@@ -32,6 +34,7 @@ ro = pd.Series(ro.rel_ssta.values, index=pd.to_datetime(ro.month))
 c3 = pd.read_csv(D / "enso/c3s_roni_path_2026-12.csv", parse_dates=["date"]).set_index("date")
 R = pd.concat([ro[:"2026-03-01"], c3.roni["2026-04-01":"2026-10-01"]])  # observed RONI to October 2026
 R = R[~R.index.duplicated(keep="last")]
+gm = pd.read_csv(D / "enso/gmst_trend.csv").set_index("year").gmst_trend
 cyc = pd.read_csv(D / "cyclones/cyclones_within_200km_of_fiji_ibtracs.csv").groupby("crop_year").max_wind_kt.max()
 
 w = pd.read_csv(D / "era5_fiji_cane_belt_monthly.csv")
@@ -55,6 +58,7 @@ for k, (a, b) in WIN.items():
     Z[k + "_soil"] = [wm(soil, y, a, b) for y in ALL]
     Z[k + "_rain_pct"] = [wm(rain_pct, y, a, b) for y in ALL]
     Z[k + "_roni"] = [wm(R, y, a, b) for y in ALL]
+Z["gmst"] = [gm.get(y, gm.iloc[-1]) - gm[2000] for y in ALL]
 Z["tc96"] = [1.0 if cyc.get(y, 0) >= 96 else 0.0 for y in ALL]
 Z["enso_direct"] = [max(wm(R, y, -6, 4), 0) for y in ALL]
 
@@ -70,9 +74,10 @@ def loo(m):
     return np.mean((m.resid / (1 - m.get_influence().hat_matrix_diag)) ** 2) * 1e3
 
 
-B = {k: sm.OLS(Z.loc[FIT, k + "_soil"], sm.add_constant(Z.loc[FIT, k + "_roni"])).fit() for k in WIN}
+B = {k: sm.OLS(Z.loc[FIT, k + "_soil"], sm.add_constant(Z.loc[FIT, [k + "_roni", "gmst"]])).fit() for k in WIN}
 rows = [["stage_A_" + k, mA.params[k + "_soil"], mA.tvalues[k + "_soil"], None] for k in WIN]
 rows += [["stage_B_" + k, B[k].params[k + "_roni"], B[k].tvalues[k + "_roni"], B[k].rsquared] for k in WIN]
+rows += [["stage_B_gmst_" + k, B[k].params["gmst"], B[k].tvalues["gmst"], None] for k in WIN]
 rows += [["loo_weather_model_x1e3", loo(mA), None, None], ["loo_direct_model_x1e3", loo(mD), None, None]]
 pd.DataFrame(rows, columns=["term", "estimate", "t", "r2"]).round(4).to_csv(OUT / "sugar_cane_weather_model.csv", index=False)
 
@@ -91,6 +96,31 @@ for yy in (1983, 1987, 1998, 2016, 2024, 2025, 2026):
                 "harvest_season_soil_effect_pct": round(100 * (np.exp(hv) - 1), 1),
                 "observed_vs_no_el_nino_path_pct": round(100 * (cane[yy] / np.exp(base) - 1), 1)})
 res = pd.DataFrame(out)
+
+# two-stage paths on the C3S December 2026 forecast (crop years 2026-2028): El Nino part through the soil water,
+# with a pairs bootstrap of both stages (2,000 draws, 3-year blocks) for the range
+full = pd.concat([ro[:"2026-03-01"], c3.roni["2026-04-01":]])
+full = full[~full.index.duplicated(keep="last")]
+FC = {yy: {k: wm(full, yy, a, b) for k, (a, b) in WIN.items()} for yy in (2026, 2027, 2028)}
+rng = np.random.default_rng(42)
+blocks = [FIT[i:i + 3] for i in range(0, len(FIT), 3)]
+XA = pd.concat([T, Z[sc + ["tc96"]]], axis=1).loc[FIT]
+draws = {yy: [] for yy in FC}
+for _ in range(2000):
+    idx = np.concatenate([blocks[j] for j in rng.integers(0, len(blocks), len(blocks))])
+    a = sm.OLS(y.loc[idx].values, XA.loc[idx].values).fit().params
+    a = dict(zip(XA.columns, a))
+    bb = {k: sm.OLS(Z.loc[idx, k + "_soil"].values, sm.add_constant(Z.loc[idx, [k + "_roni", "gmst"]]).values).fit().params[1] for k in WIN}
+    for yy in FC:
+        draws[yy].append(100 * (np.exp(sum(a[k + "_soil"] * bb[k] * FC[yy][k] for k in WIN)) - 1))
+tp = []
+for yy in FC:
+    c = 100 * (np.exp(sum(mA.params[k + "_soil"] * B[k].params[k + "_roni"] * FC[yy][k] for k in WIN)) - 1)
+    d = np.array(draws[yy])
+    tp.append({"crop_year": yy, **{k + "_roni": round(FC[yy][k], 2) for k in WIN}, "two_stage_central_pct": round(c, 1),
+               "two_stage_range_5_pct": round(np.percentile(d, 5), 1), "two_stage_range_95_pct": round(np.percentile(d, 95), 1)})
+pd.DataFrame(tp).to_csv(OUT / "sugar_cane_two_stage_paths_C3S_2026-12.csv", index=False)
+print(pd.DataFrame(tp).to_string(index=False))
 res.to_csv(OUT / "sugar_cane_weather_check.csv", index=False)
 print(pd.read_csv(OUT / "sugar_cane_weather_model.csv").to_string(index=False))
 print(res.to_string(index=False))

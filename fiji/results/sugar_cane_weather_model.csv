@@ -2,8 +2,11 @@ term,estimate,t,r2
 stage_A_dry_prev,-0.0082,-0.8836,
 stage_A_wet,0.0324,2.3884,
 stage_A_harv,0.0174,1.6623,
-stage_B_dry_prev,0.3725,0.7426,0.0124
-stage_B_wet,-1.4207,-8.5245,0.6229
-stage_B_harv,0.0091,0.0215,0.0
+stage_B_dry_prev,0.4444,0.8696,0.0276
+stage_B_wet,-1.355,-8.2507,0.656
+stage_B_harv,0.0894,0.2066,0.0212
+stage_B_gmst_dry_prev,1.0815,0.8214,
+stage_B_gmst_wet,1.0993,2.0344,
+stage_B_gmst_harv,1.1682,0.9653,
 loo_weather_model_x1e3,20.5694,,
 loo_direct_model_x1e3,15.9984,,

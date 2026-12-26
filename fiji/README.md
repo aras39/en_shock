@@ -38,3 +38,7 @@ The 2026 crush (1.127 Mt, Fiji Sugar Corporation) was well below expectations. I
 - Supplementary report (window choice, robustness, out-of-sample check by crop year, onset-year test, weather check and the 2026 crush, root crops): "Fiji El Nino framework: agriculture supplementary report".
 
 Both are kept as Claude Docs (exportable to Word or PDF); every number in them comes from the scripts and results in this folder.
+
+## Two-stage model with the global-temperature trend (26 December 2026)
+
+Stage B of the weather check now includes the global-temperature trend, zeta (g(t) - g(2000)), with g the smoothed global mean surface temperature with its El Nino part removed (`data/enso/gmst_trend.csv`). El Nino lowers wet-season root-zone soil water by 1.36 points per unit of the index (t = -8.3; -1.42 without the trend). Two-stage El Nino paths on the C3S December 2026 forecast (`results/sugar_cane_two_stage_paths_C3S_2026-12.csv`): 2026 +3.7%, 2027 -10.4% (90% range -18.6% to -3.7%), 2028 -0.1%. The two-stage path is a sensitivity path; it would replace the upper end of the shock only if its loss were above the direct model's 90% range, which it is not, so the direct shocks stand.
