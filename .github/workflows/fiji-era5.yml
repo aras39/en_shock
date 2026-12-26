@@ -1,0 +1,43 @@
+name: Fiji El Nino, ERA5 monthly weather
+
+# Downloads ERA5 monthly means over Fiji (1950 to date), writes cane-belt averages to the branch fiji-era5-results
+# and the NetCDF file to Azure (fiji/era5/). Runs when this file or the script changes on fiji-elnino.
+on:
+  push:
+    branches: [fiji-elnino]
+    paths: [".github/workflows/fiji-era5.yml", "fiji/scripts/era5_fiji_monthly.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  era5:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas
+      - name: Download and average
+        env:
+          ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
+          ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: python3 fiji/scripts/era5_fiji_monthly.py out
+      - name: Upload the NetCDF to Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p up && mv out/era5_fiji_monthly.nc up/
+          python3 .github/scripts/azure_blob.py upload up fiji/era5
+      - name: Commit the averages
+        run: |
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          cp out/era5_fiji_cane_belt_monthly.csv /tmp/
+          git switch -q --orphan fiji-era5-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/era5_fiji_cane_belt_monthly.csv .
+          printf 'ERA5 monthly means over Fiji cane belt regions (workflow fiji-era5).\n' > README.md
+          git add -A && git commit -qm "Fiji ERA5 monthly cane-belt averages" && git push -q -f origin fiji-era5-results
