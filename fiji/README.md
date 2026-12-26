@@ -31,3 +31,10 @@ Script: `scripts/sugar_cane_direct_model.py`; results in `results/`.
 Script: `scripts/sugar_cane_weather_check.py`; results `results/sugar_cane_weather_check.csv` and `results/sugar_cane_weather_model.csv`. Weather: ERA5 monthly over the cane belt (west Viti Levu 63%, Labasa 37%), workflow `fiji-era5`.
 
 The 2026 crush (1.127 Mt, Fiji Sugar Corporation) was well below expectations. Its growing season was wet (November 2025 to June 2026; root-zone soil water +1.8 points in November to April); the dry spell came in July to November 2026, during the harvest (rain -48%, soil water -4.4 points), after the El Nino onset. The weather model puts the effect of all 2026 weather on the crush at about zero, and its El Nino part at +3.6% (the growing season had no El Nino). In 1979-2024 El Nino dries the wet-season soil strongly (-1.4 points per unit of the index, t = -8.5) but not the harvest season (t = 0.0). If the whole harvest-season dry spell were taken as El Nino, the effect would be -7.4%, an upper bound; the shortfall against the no-El-Nino path is about -26% to -34% (depending on the trend period), the rest being late mill starts (63 days), the Rarawai mill closure, lower cane quality and labour shortages, as reported. Decision (26 December 2026): no central El Nino shock for 2026; -7.4% noted as an upper bound. The dry spell of mid-2026 enters the 2027 crop, which the direct model puts at -24.1%.
+
+## Documents (26 December 2026)
+
+- Methodology note with Annexes A-D (data sources, severe cyclones, equations and coefficients, code): "Fiji El Nino framework: agriculture methodology".
+- Supplementary report (window choice, robustness, out-of-sample check by crop year, onset-year test, weather check and the 2026 crush, root crops): "Fiji El Nino framework: agriculture supplementary report".
+
+Both are kept as Claude Docs (exportable to Word or PDF); every number in them comes from the scripts and results in this folder.
