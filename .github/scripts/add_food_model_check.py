@@ -44,6 +44,12 @@ NOTES = [
      "strong El Niños since 1965 cost more than the model gives in all but one case. The central shocks therefore "
      "describe an average strong El Niño; for a 1997–98-type drought, use the stress paths, including the rice and "
      "corn 1998 stress paths of 'Food sensitivity paths'."),
+    ("Crop model check", "Process-based crop models of the Inter-Sectoral Impact Model Intercomparison Project "
+     "(ISIMIP3a, 13 models, 1961–2016), which hold planted area fixed and assume full irrigation, show small "
+     "weather-only yield losses in El Niño years, except for the dry-season rainfed rice crop. The production data "
+     "used for the shocks also capture area not planted and reduced irrigation water, which account for most of the "
+     "loss in strong El Niño years. The stress paths describe a strong El Niño in which these channels act as in "
+     "1997–98 (check of 26 December 2026)."),
     ("Source", "Leave-one-episode-out validation of the agricultural model (Supplementary Report on the agricultural "
      "results, Table 2a and the corresponding tables for corn, vegetables and fruits; section 8.4 for 1991–92; update "
      "of 25 December 2026)."),
