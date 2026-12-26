@@ -72,7 +72,7 @@ def main():
         mdl = MW[(var, d.month)]
         if which == "neutral":
             return np.zeros(len(mdl.x_names()))
-        return SIM.x_vector(mdl, path if which == "path" else P, d)
+        return SIM.x_vector(mdl, path if (which == "path" and d in path.index) else P, d)
 
     def cellpred(var, d, which):
         mdl = MW[(var, d.month)]
