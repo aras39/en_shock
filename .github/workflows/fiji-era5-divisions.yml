@@ -1,0 +1,36 @@
+name: Fiji El Nino, ERA5 by division
+
+# Reads the ERA5 monthly file already on Azure (fiji/era5/) and writes division averages to the branch
+# fiji-era5-divisions. No Copernicus request.
+on:
+  push:
+    branches: [fiji-elnino]
+    paths: [".github/workflows/fiji-era5-divisions.yml", "fiji/scripts/era5_fiji_divisions.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  divisions:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q xarray netCDF4 h5netcdf pandas
+      - name: Download the ERA5 file from Azure and average by division
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python3 .github/scripts/azure_blob.py download fiji/era5 era5
+          python3 fiji/scripts/era5_fiji_divisions.py era5/era5_fiji_monthly.nc /tmp/era5_fiji_divisions_monthly.csv
+      - name: Commit
+        run: |
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch -q --orphan fiji-era5-divisions
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/era5_fiji_divisions_monthly.csv .
+          printf 'ERA5 monthly means over the four divisions of Fiji (workflow fiji-era5-divisions).\n' > README.md
+          git add -A && git commit -qm "Fiji ERA5 monthly averages by division" && git push -q -f origin fiji-era5-divisions
