@@ -1,6 +1,6 @@
-crop,loo_weather_x1e3,loo_without_weather_x1e3,a_wet,t_a_wet,a_dry,t_a_dry,el_nino_part_2026_pct,el_nino_part_2027_pct,el_nino_part_2028_pct,stage_B_wet_per_roni,stage_B_wet_t,stage_B_dry_per_roni,stage_B_dry_t
-cassava,216.94,209.25,0.0498,0.8,-0.0433,-1.0,3.0,-12.0,0.0,-1.06,-8.2,0.15,0.3
-taro,163.18,159.61,0.0471,0.9,-0.0456,-1.3,2.7,-11.4,0.0,-1.06,-8.2,0.15,0.3
-sweet_potato,130.56,127.44,0.0065,0.1,-0.048,-1.4,-0.5,-1.9,0.0,-1.06,-8.2,0.15,0.3
-yams,358.16,313.45,0.0232,0.3,0.0247,0.5,2.3,-5.5,0.0,-1.06,-8.2,0.15,0.3
-roots_total,152.32,146.18,0.0379,0.7,-0.0328,-1.0,2.2,-9.2,0.0,-1.06,-8.2,0.15,0.3
+crop,weights,loo_weather_x1e3,loo_without_weather_x1e3,a_wet,t_a_wet,stage_B_wet_per_roni,stage_B_wet_t,a_dry,t_a_dry,stage_B_dry_per_roni,stage_B_dry_t,el_nino_part_2026_pct,el_nino_part_2027_pct,el_nino_part_2028_pct
+cassava,central 38%; eastern 11%; northern 10%; western 40%,216.55,209.25,0.0701,0.8,-0.78,-8.0,-0.0565,-1.1,0.07,0.2,3.5,-12.2,0.0
+taro,central 66%; eastern 11%; northern 18%; western 4%,163.29,159.61,0.0904,0.8,-0.48,-7.8,-0.0817,-1.3,-0.11,-0.5,4.6,-9.4,0.0
+sweet_potato,central 39%; eastern 2%; northern 1%; western 58%,135.21,127.44,0.0042,0.1,-0.9,-7.7,-0.0391,-1.1,0.12,0.3,-0.4,-1.1,0.0
+yams,central 5%; eastern 60%; northern 17%; western 18%,359.8,313.45,0.0662,0.4,-0.47,-8.2,0.0415,0.4,0.07,0.4,2.7,-6.9,0.0
+roots_total,central 51%; eastern 11%; northern 14%; western 24%,152.38,146.18,0.0645,0.8,-0.64,-8.0,-0.0503,-1.0,-0.01,-0.0,3.1,-9.3,0.0
