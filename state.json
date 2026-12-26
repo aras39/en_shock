@@ -1,0 +1,219 @@
+{
+ "systems": {
+  "ecmwf_51": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "1e2fbff9-ff12-4de1-9aed-eb7e1ef8fa09",
+    "status": "successful",
+    "files": [
+     "ecmwf_51_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "ukmo_610": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 0
+   }
+  ],
+  "meteo_france_9": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "ba7e0ab5-0ede-440b-a335-379e32a5fea6",
+    "status": "accepted"
+   }
+  ],
+  "dwd_22": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "6d61209e-e166-4354-9171-1db8b60ed505",
+    "status": "accepted"
+   }
+  ],
+  "cmcc_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "9bb4e41d-0168-49ef-996c-f7a698df34c4",
+    "status": "accepted"
+   }
+  ],
+  "ncep_2": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "90471769-9293-41c7-b25c-2f621f09a037",
+    "status": "accepted"
+   }
+  ],
+  "jma_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "38adc9f1-d67f-44a1-a3ab-de4c01309c0a",
+    "status": "accepted"
+   }
+  ],
+  "eccc_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "0e5d9cbc-240a-4310-acd2-02cd98e4349e",
+    "status": "accepted"
+   }
+  ],
+  "eccc_5": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "b1af487d-fe1f-4708-90b7-ff65a00ce53d",
+    "status": "accepted"
+   }
+  ],
+  "bom_2": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "ef3b766f-1eb6-40ca-ba3b-91e12a36a9f2",
+    "status": "accepted"
+   }
+  ]
+ },
+ "cleaned": true,
+ "all_done": false,
+ "deferred_ukmo_610": true
+}
