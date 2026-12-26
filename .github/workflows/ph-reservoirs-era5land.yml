@@ -1,0 +1,44 @@
+name: Philippines El Nino, ERA5-Land runoff over the irrigation reservoir catchments
+
+# Downloads ERA5-Land monthly means over central and northern Luzon (1950 to date), writes catchment averages
+# (Angat, Pantabangan, Magat, San Roque) to the branch ph-reservoirs-results and the NetCDF file to Azure
+# (philippines/reservoirs/). Runs when this file or the script changes on ph-reservoirs.
+on:
+  push:
+    branches: [ph-reservoirs]
+    paths: [".github/workflows/ph-reservoirs-era5land.yml", "scripts/era5land_reservoir_catchments.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  era5land:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas
+      - name: Download and average
+        env:
+          ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
+          ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: python3 scripts/era5land_reservoir_catchments.py out
+      - name: Upload the NetCDF to Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p up && mv out/era5land_luzon_reservoirs_monthly.nc up/
+          python3 .github/scripts/azure_blob.py upload up philippines/reservoirs
+      - name: Commit the catchment averages
+        run: |
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          cp out/era5land_reservoir_catchments_monthly.csv /tmp/
+          git switch -q --orphan ph-reservoirs-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/era5land_reservoir_catchments_monthly.csv .
+          printf 'ERA5-Land monthly means over the Angat, Pantabangan, Magat and San Roque catchments (workflow ph-reservoirs-era5land).\n' > README.md
+          git add -A && git commit -qm "ERA5-Land reservoir catchment averages" && git push -q -f origin ph-reservoirs-results
