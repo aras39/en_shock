@@ -1,11 +1,11 @@
-name: Labour analogues with the global-temperature trend (one-off)
+name: Labour shocks of the upper C3S member (one-off, 27 Dec 2026)
 
 # Recomputes the labour analogue stress paths (observed WBGT of 1997-98, 2015-16, 2023-24 on the December 2026
 # forecast path) with the WBGT models refitted with the global-temperature trend (Azure work/), and the model path
-# with the same code as a check against the December rerun. Results: branch analog-gmst-results.
+# with the same code as a check against the December rerun. Results: branch labour-upper-results.
 on:
   push:
-    branches: [analog-gmst]
+    branches: [labour-upper]
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
           python3 tools/.github/scripts/azure_blob.py download work /mnt/work
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
           python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12-gmst/extras /tmp/extras
-          cp /tmp/extras/path.csv van/outputs/shared/path.csv
+          cp tools/.github/data/path_upper_member.csv van/outputs/shared/path.csv
       - name: Prepare
         working-directory: van
         run: |
@@ -54,26 +54,18 @@ jobs:
         working-directory: van
         run: |
           set -o pipefail
-          for y in 1997 2015 2023; do python scripts/helpers/labour_shocks_analog.py --analog-onset $y 2>&1 | tail -15; done
-      - name: Model path with the same code (check against the December rerun)
-        working-directory: van
-        run: |
-          set -o pipefail
-          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -15
-          mkdir -p outputs/labour/model_path && cp outputs/labour/shocks_quarterly.csv outputs/labour/shocks_by_draw_quarterly.csv outputs/labour/model_path/
-      - name: Delivery files
-        working-directory: van
-        run: python scripts/helpers/labour_analog_delivery.py
-      - name: Commit the results to analog-gmst-results
+          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -10
+          mkdir -p outputs/labour/upper_model_path && cp outputs/labour/shocks_quarterly.csv outputs/labour/upper_model_path/
+          for L in 0 2 3; do python scripts/helpers/labour_shocks_analog.py --analog-onset 1997 --enso-lag $L --scale-to-path 2>&1 | tail -8; done
+      - name: Commit the results to labour-upper-results
         if: always()
         run: |
-          mkdir -p /tmp/res/delivery && cp -r van/outputs/labour/analog_* van/outputs/labour/model_path /tmp/res/ 2>/dev/null || true
-          cp van/outputs/delivery/labour_shocks_analog_* /tmp/res/delivery/ 2>/dev/null || true
-          cd tools
+          mkdir -p /tmp/res/delivery && cp -r van/outputs/labour/analog_* van/outputs/labour/upper_model_path /tmp/res/ 2>/dev/null || true
+                    cd tools
           git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
-          git switch --orphan analog-gmst-results
+          git switch --orphan labour-upper-results
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r /tmp/res/* . 2>/dev/null || true
-          printf 'Labour analogue stress paths recomputed with the global-temperature-trend WBGT models (Dec 2026 path).\n' > README.md
-          git add -A && git commit -qm "Labour analogues, global-temperature trend" && git push -f origin analog-gmst-results
+          printf 'Labour shocks of the upper C3S member (ECCC GEM5.2-NEMO 4, 90th percentile of strength): model path and 1997-98 El Nino part scaled to it.\n' > README.md
+          git add -A && git commit -qm "Labour shocks, upper C3S member" && git push -f origin labour-upper-results
