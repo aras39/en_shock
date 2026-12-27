@@ -477,6 +477,9 @@ if HAS_WC:
          "in the first quarter of 2027 the band members whose January–March RONI is above the median path's take the "
          "median path's model value (the model gives a smaller loss at higher same-month RONI in those months, which "
          "the data do not support after a strong El Niño)."),
+        ("Food: no total-weather path", "No separate 'total weather' path is given for food. The 1998 factor is "
+         "computed from the whole observed 1998 loss, so it already holds every part of the loss that the model does "
+         "not explain; in the production data the El Niño part cannot be separated from other weather."),
         ("Total heat of 1997–98", "For information, the 'Analogue: observed 1997–98 heat' rows of the labour sheets "
          "replay all the observed heat of 1997–98, including the heat that was not El Niño (for example July–August "
          "1998, after the El Niño had ended). They are not an El Niño shock."),
