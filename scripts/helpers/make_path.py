@@ -9,11 +9,18 @@ outputs/shared/path.csv, path_members.csv and path_systems.csv.
 
   python scripts/helpers/make_path.py                         # the forecast issued this month (from the 11th)
   python scripts/helpers/make_path.py --forecast-start 2026-11
+
+January 2027 revision: if the environment variables AMP_SCRIPT (the amplitude correction script,
+.github/scripts/amplitude_correction.py of main), AMP_HINDCAST_DIR (its hindcast data) and AMP_JSON (its report)
+are set, the El Nino amplitude of the forecast months of path.csv and path_members.csv is corrected right after
+they are written (main run only, not for variants), so every step that rebuilds the path uses the corrected one.
 """
 from __future__ import annotations
 
 import argparse
+import os
 import pathlib
+import subprocess
 import sys
 
 import pandas as pd
@@ -42,6 +49,11 @@ def main(argv=None):
     if members is not None:
         write_csv(members, C.out(cfg, "shared", "path_members.csv"))
         write_csv(pd.DataFrame(meta["systems"]), C.out(cfg, "shared", "path_systems.csv"))
+        amp = [os.environ.get(k) for k in ("AMP_SCRIPT", "AMP_HINDCAST_DIR", "AMP_JSON")]
+        if all(amp) and not a.variant:
+            subprocess.run([sys.executable, amp[0], str(C.out(cfg, "shared", "path.csv")),
+                            str(C.out(cfg, "shared", "path_members.csv")), amp[1], amp[2]], check=True)
+            out = pd.read_csv(C.out(cfg, "shared", "path.csv"), parse_dates=["date"])
     show = out[["date", "roni", "roni_source", "dmi", "dmi_source"]].copy()
     show["date"] = show["date"].dt.strftime("%Y-%m")
     print(show.round(2).to_string(index=False))
