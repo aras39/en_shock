@@ -132,6 +132,49 @@ All 1997--98 heat, scaled (information) & 7.09 & 6.15 & 1.76 & 1.48 & 2.91 & 2.5
 
 The central losses fall by 8 to 10\,\%, about as much as the El Niño of the forecast months, since the onset quarters are zero and most of the labour loss falls in the forecast months. The 1998-type, worst-case and information paths fall more (13 to 21\,\%), because the 1997--98 heat is scaled to the strength of the forecast El Niño, which the correction lowers directly. Probability of the worst case: in the comparable hindcast starts the observed strength reached the band of the corrected members (85th to 95th percentile) in about one start in ten and never went beyond it.
 
+\subsection{Past episodes in the climate of their own time}\label{sec:labthen}
+For calibrating DEFINE-PH against the economic outcomes of past El Niños, the workbook of the January 2027 revision gives, in the sheets ``Past episodes'', the labour shocks of all El Niño episodes since 1986 in the climate of their own time. The episodes are those of the agricultural side (runs of quarterly RONI $\geq 0.5$, two quarters or more or a peak of 0.9 or more; \texttt{scripts/helpers/make\_episode\_paths.py}). The variants \texttt{scen\_<episode>\_then} of \texttt{config.yaml} evaluate the WBGT models in the climate of the episode's first year $t_e$ instead of 2026, with the same draws and Hothaps functions as the replayed episodes:
+\begin{equation}
+S^{\mathrm{then}}_q = 1 - \frac{C(x^S;\,t_e)}{C(0;\,t_e)},
+\end{equation}
+with $C$ the capacity of Section 5; the path quarters of the onset year up to July--September are set to zero, as for the replayed episodes and the forecast. These results do not depend on the forecast: they are computed once (workflow \texttt{labour-past-episodes}) and stored in \texttt{data/stored/labour\_past\_episodes/}.
+
+\paragraph{Heat-stress loss under the observed weather.} No national productivity series isolates heat, so the counterpart of the observed food losses is the labour model run on the weather that actually happened. For each month of an episode's quarters, the observed hourly WBGT $V$ is compared with the same hours shifted to the normal weather of that year:
+\begin{equation}
+S^{\mathrm{obs}}_q = 1 - \frac{C(V)}{C(V + D)}, \qquad D_p = \hat W_p(0;\,y) - O_p(y), \quad D(r) = D_{50} + (D_{90} - D_{50})\,\frac{r - 50}{40},
+\end{equation}
+for the median and 90th percentile $p$, with $O_p(y)$ the observed percentile of the month, $\hat W_p(0; y)$ the WBGT model with neutral climate modes in the climate of year $y$, and $r$ the hour's percentile (\texttt{scripts/helpers/labour\_observed\_weather.py}). It contains every weather cause (El Niño, other heat, rain and cloud) and none of the economy; it is not an observed productivity loss and it has no range. It checks the simulated El Niño weather: an El Niño shock well above it would mean that the model overstates the heat of the episode.
+
+\begin{table}[h]
+\centering
+\caption{Past episodes, labour productivity: El Niño shock in the climate of the time (90\% range of the paired draws) and heat-stress loss under the observed weather, total over the quarters of each episode, \% of a year's productivity.}
+\label{tab:labthen}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{Agriculture} & \multicolumn{2}{c}{Other sectors}\\
+Episode & Climate of & El Niño, then & Observed weather & El Niño, then & Observed weather\\
+\midrule
+1986--87 & 1986 & 1.56 (0.83 to 2.46) & 8.39 & 0.34 (0.18 to 0.57) & 2.25\\
+1991--92 & 1991 & 1.84 (1.18 to 2.63) & 2.51 & 0.45 (0.25 to 0.65) & 0.59\\
+1993 & 1993 & 0.31 (0.11 to 0.57) & 3.98 & 0.09 (0.03 to 0.19) & 1.08\\
+1994--95 & 1994 & 1.15 (0.74 to 1.54) & -2.50 & 0.27 (0.17 to 0.38) & -0.41\\
+1997--98 & 1997 & 2.61 (1.76 to 3.66) & 5.40 & 0.62 (0.40 to 0.89) & 1.85\\
+2002 & 2002 & 1.10 (0.63 to 1.65) & 0.55 & 0.25 (0.13 to 0.40) & 0.38\\
+2004 & 2004 & 0.71 (0.38 to 1.08) & 2.58 & 0.16 (0.08 to 0.26) & 0.82\\
+2006 & 2006 & 0.53 (0.32 to 0.76) & 4.14 & 0.11 (0.06 to 0.18) & 1.11\\
+2009--10 & 2009 & 1.08 (0.69 to 1.56) & 5.81 & 0.25 (0.15 to 0.39) & 1.30\\
+2015--16 & 2015 & 2.77 (1.87 to 3.87) & 3.74 & 0.67 (0.44 to 0.96) & 0.86\\
+2018--19 & 2018 & 0.63 (0.35 to 0.93) & -1.72 & 0.14 (0.07 to 0.23) & -0.44\\
+2023--24 & 2023 & 1.72 (1.15 to 2.35) & -0.40 & 0.41 (0.26 to 0.61) & -0.03\\
+\midrule
+Sum & & 16.03 & 32.49 & 3.75 & 9.36\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Summed over the episodes, the heat-stress loss under the observed weather in agriculture (32.5\% of a year) is larger than the El Niño shock of the time (16.0\%): the observed weather carries other heat besides El Niño, and the model does not overstate the El Niño heat of the episodes as a whole. Episode by episode the two differ widely (correlation 0.23); the observed weather is above the 90\% range of the El Niño shock in 6 of 12 episodes and below normal (negative) in 1994--95, 2018--19, 2023--24. As for food, one episode tells little, and the comparison is for calibration, not a test of the model.
+
 \subsection{Files}
 \texttt{labour-nosync-results/<lag set>/labour/} (refitted models: skill, configurations, model-path shocks), \texttt{labour-nosync-check/<lag set>/realised\_monthly.csv} (Section 7.3), \texttt{labour-nosync-history/<lag set>/realised\_monthly.csv} (Sections 7.4 and 7.5). The scripts are \texttt{.github/scripts/labour\_realised\_monthly.py} and \texttt{.github/scripts/elnino\_months.py} on the branch \texttt{labour-nosync}.
 

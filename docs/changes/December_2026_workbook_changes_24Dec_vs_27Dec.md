@@ -4,7 +4,7 @@ Compared files: `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx` as delivered on 24 De
 
 ## New sheets
 
-Forecast correction; Food model check; Rice pass-through (F8); Food price response; Food price estimates; Food price notes; Worst case totals; Worst case paths; Worst case notes. Contents lists them.
+Forecast correction; Food model check; Rice pass-through (F8); Food price response; Food price estimates; Food price notes; Worst case totals; Worst case paths; Worst case notes; Past episodes totals; Past episodes quarterly; Past episodes annual; Past episodes notes; Past episodes evidence. Contents lists them.
 
 ## Changes in the sheets that were delivered, and their causes
 
@@ -23,3 +23,5 @@ Forecast correction; Food model check; Rice pass-through (F8); Food price respon
 5. **Two-stage timing paths (sensitivity).** They are now recomputed on the current forecast; the delivered file still carried the November 2026 paths, labelled "C3S forecast, Nov 2026". Rice 7.7 % to 7.4 %, corn 10.1 % to 10.3 %.
 6. **1998 stress rows** added under Food totals (rice and corn, forecast and 1997–98 replayed).
 7. **Notes** (Food, Labour, Rice price) rewritten to match the numbers above.
+8. **Past El Niño episodes for calibration (new sheets "Past episodes").** All 12 El Niño episodes since 1986 (runs of quarterly RONI of 0.5 or more, two quarters or more or a peak of 0.9 or more), with (a) the El Niño shocks in the conditions of each episode's own time (food: the El Niño effect and neutral production of the episode's first year; labour: the climate of that year), with 90 % ranges; (b) the same episodes under today's conditions; (c) the observed change from ALL causes, which is not an El Niño shock: rice and corn quarterly losses against trend (PSA), vegetables and fruits by year (FAOSTAT) with the noise of the series, and for labour the heat-stress loss under the observed weather. These results do not depend on the forecast; they are computed once and stored, and each monthly workbook copies them. Main findings: rice in 1997–98, 22.4 % (El Niño, conditions of the time) against 23.3 % observed; but the same pre-2000 sensitivity gives 62.6 % for the other El Niños before 2000 against 10.5 % observed, so it is read as largely specific to 1997–98 and the 1998-type path stays an upper bound; summed over the episodes, the labour heat-stress loss under the observed weather in agriculture is larger than the El Niño shock (32.5 % against 16.0 % of a year), so the model does not overstate the El Niño heat. Methodology ("Past episodes in the conditions of the time"); agricultural supplementary report, Section 10; labour supplementary report, Section 7.8.
+9. **Workbook code.** The block that writes the Forecast correction and Past episodes sheets was present twice in the builder from 27 December (commit a3dee88) to its removal (commit 4eeeeef); the sheet order kept one copy of each sheet, but the duplicate is removed.
