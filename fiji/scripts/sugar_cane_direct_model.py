@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fiji El Nino framework, agriculture: direct model for sugar cane (RONI -> cane crushed), as for the Philippines.
 
-Model (annual, crop years 1962-2024, FAOSTAT sugar cane, all official figures):
+Model (annual, crop years 1962-2024; sugar cane crushed: Fiji Sugar Corporation (FSC) mill records for the crushing
+seasons 1997-2023 (data/fsc/fsc_national_1997_2023.csv, from fsc_check.py), FAOSTAT for the other years):
     log(cane_t) = smooth trend (natural cubic spline, 5 df)
                   + b * max(RONI mean June of t-1 to April of t, 0)
                   + c * severe cyclone (>= 96 kt within 200 km of Fiji, November t-1 to October t) + e_t
@@ -12,9 +13,12 @@ part); La Nina years count as neutral. A quadratic form (b2 * window^2) is repor
 Outputs (fiji/results): episode validation (leave-one-episode-out), coefficients, and the shocks for the crop years
 2026-2028 on the C3S December 2026 RONI path, in % of the crop year's cane crush against the same year without El Nino.
 
-  python fiji/scripts/sugar_cane_direct_model.py   (run from the repository root)
+  python fiji/scripts/sugar_cane_direct_model.py [--faostat-only]   (run from the repository root)
+
+--faostat-only reproduces the earlier FAOSTAT-only version (to stdout and *_faostat_only files) for comparison.
 """
 import pathlib
+import sys
 
 import numpy as np
 import pandas as pd
@@ -28,7 +32,12 @@ YEARS = np.arange(1962, 2025)
 rng = np.random.default_rng(42)
 
 fa = pd.read_csv(D / "faostat/fiji_target_crops_long.csv")
-cane = fa[(fa.Element == "Production") & (fa.crop == "sugar_cane")].set_index("Year").Value
+cane = fa[(fa.Element == "Production") & (fa.crop == "sugar_cane")].set_index("Year").Value.astype(float)
+FAO_ONLY = "--faostat-only" in sys.argv
+SUF = "_faostat_only" if FAO_ONLY else ""
+if not FAO_ONLY:  # FSC mill records (thousand tonnes) replace FAOSTAT where they exist
+    fsc = pd.read_csv(D / "fsc/fsc_national_1997_2023.csv").set_index("season").cane_kt * 1000
+    cane.loc[fsc.index] = fsc.values
 roni = pd.read_csv(D / "enso/roni_nino34_monthly_ersst.csv")
 roni = pd.Series(roni.rel_ssta.values, index=pd.to_datetime(roni.month))
 c3 = pd.read_csv(D / "enso/c3s_roni_path_2026-12.csv", parse_dates=["date"]).set_index("date")
@@ -71,9 +80,9 @@ for e in [yy for yy in YEARS if X0.enso[yy] >= 0.5]:
                  round(shock(X0.enso[e] ** 2, pq), 1), round(100 * (np.exp(obs) - 1), 1)])
 pd.DataFrame(rows, columns=["crop_year", "roni_window_jun_prev_to_apr", "severe_cyclone", "linear_out_of_sample_pct",
                             "quadratic_out_of_sample_pct", "observed_el_nino_part_pct"]).to_csv(
-    OUT / "sugar_cane_episode_validation.csv", index=False)
+    OUT / f"sugar_cane_episode_validation{SUF}.csv", index=False)
 pd.DataFrame({"term": m_l.params.index, "coef": m_l.params.values, "se": m_l.bse.values}).to_csv(
-    OUT / "sugar_cane_model_linear_coefficients.csv", index=False)
+    OUT / f"sugar_cane_model_linear_coefficients{SUF}.csv", index=False)
 
 # block bootstrap of the coefficients (3-year blocks)
 blocks = [YEARS[i:i + 3] for i in range(0, len(YEARS), 3)]
@@ -112,5 +121,5 @@ S = pd.DataFrame({
     "quadratic_range_5_pct": [0.0, round(np.percentile(dq, 5), 1), None],
     "quadratic_range_95_pct": [0.0, round(np.percentile(dq, 95), 1), None],
 })
-S.to_csv(OUT / "sugar_cane_el_nino_shocks_C3S_2026-12.csv", index=False)
+S.to_csv(OUT / f"sugar_cane_el_nino_shocks_C3S_2026-12{SUF}.csv", index=False)
 print(S.to_string(index=False))

@@ -1,0 +1,3 @@
+data,enso,enso_se,severe_cyclone,t_cyclone,enso_trend_df3,enso_trend_df4,enso_trend_df5,enso_trend_df6,enso_trend_df7,enso_1962_1993,enso_1994_2024,bootstrap_share_below_zero,loo_mse_linear_x1e3,loo_mse_quadratic_x1e3
+FAOSTAT only,-0.136,0.0348,-0.0847,-1.7531,-0.1211,-0.1204,-0.136,-0.1345,-0.1314,-0.1222,-0.1614,0.999,19.8522,17.7018
+"FSC 1997-2023, FAOSTAT otherwise (in use)",-0.147,0.0361,-0.086,-1.7138,-0.1324,-0.1318,-0.147,-0.1453,-0.1426,-0.1222,-0.1864,0.9995,21.8508,19.8308
