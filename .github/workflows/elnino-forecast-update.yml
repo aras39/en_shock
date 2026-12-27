@@ -196,7 +196,9 @@ jobs:
           sed -i -E "s/^(\s*forecast_issue:\s*)\"[0-9-]+\"/\1\"$m\"/" config.yaml
           grep -n "forecast_issue" config.yaml
           python scripts/run_all.py --from 1 --to 1
-          scen="--no-scenarios"; [ "${{ github.event.inputs.extras }}" = "true" ] && scen=""
+          # the replayed episodes and the unit path are recomputed every month, so that they always use the current
+          # WBGT models (the stored scenario shocks can be older than the models)
+          scen=""
           python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks $scen --no-dmi
           python scripts/helpers/labour_march_fix.py
           python scripts/08_prices.py --reps 1000
