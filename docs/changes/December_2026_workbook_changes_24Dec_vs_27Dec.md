@@ -1,0 +1,25 @@
+# December 2026 workbook: changes from the 24 December 2026 delivery to the 27 December 2026 rebuild
+
+Compared files: `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx` as delivered on 24 December 2026 (branch `ft`, commit 5300481) and the rebuild of 27 December 2026 (workflow run 52096627545, branch `forecast-test/2026-12`, Azure `outputs/forecast-test/2026-12`). The same C3S forecast of December 2026 is used in both. Every changed cell is listed in `December_2026_workbook_cell_differences_24Dec_vs_27Dec.csv`. The 24 December file is kept unchanged for the record.
+
+## New sheets
+
+Forecast correction; Food model check; Rice pass-through (F8); Food price response; Food price estimates; Food price notes; Worst case totals; Worst case paths; Worst case notes. Contents lists them.
+
+## Changes in the sheets that were delivered, and their causes
+
+1. **Forecast amplitude correction (27 December).** The El Niño months of the C3S forecast are multiplied by k = 0.78, estimated from the C3S hindcasts of 1993–2016 (methodology, "Forecast amplitude correction"; agricultural supplementary report, Section 9; labour supplementary report, Section 7.7). It changes every forecast row: Scenarios (peak quarterly RONI 2.6 to 2.3), Food totals, Food quarterly shocks, ranges, stress and sensitivity paths, the labour forecast rows and the quarterly RONI column of the rice price sheets. Totals, central (90 % range):
+   - Rice 6.7 % (−1.8 to 17.7) to 6.1 % (−1.1 to 15.7)
+   - Corn (net) 10.1 % (−17.3 to 20.0) to 10.1 % (−12.0 to 18.5)
+   - Corn, gross 13.7 % (6.9 to 26.1) to 13.2 % (6.5 to 23.1)
+   - Vegetables 0.55 % (−3.5 to 4.2) to 0.48 % (−3.0 to 3.5)
+   - Fruits 2.0 % (0.9 to 3.7) to 1.8 % (0.8 to 3.2)
+2. **Labour Stage 1 with the global mean surface temperature trend (25 December)** and the correction above. Labour forecast totals, central (90 % range; stress path):
+   - Agriculture 3.32 % (2.28 to 5.18; 5.16) to 3.43 % (2.31 to 5.12; 5.15); 3.80 % with the trend alone
+   - Electricity 0.28 % (0.13 to 0.56; 0.56) to 0.35 % (0.17 to 0.60; 0.61)
+   - Other sectors 0.77 % (0.50 to 1.28; 1.29) to 0.82 % (0.53 to 1.30; 1.30)
+3. **Labour analogue scenarios redesigned (January revision).** The three rows "Analogue: observed heat on the Dec 2026 forecast path" are replaced by the replayed episodes (1997–98, 2015–16, 2023–24), and the 1998-type and worst-case paths are in the new Worst case sheets.
+4. **Rice export ban scenario.** For the forecast the ban now starts in the first quarter after the forecast issue, since no ban was in force when it was issued: 2 quarters (2027Q1–Q2), total 11.0 %, instead of 4 quarters from 2026Q3, total 21.9 %. The replayed 1997–98 ban is unchanged.
+5. **Two-stage timing paths (sensitivity).** They are now recomputed on the current forecast; the delivered file still carried the November 2026 paths, labelled "C3S forecast, Nov 2026". Rice 7.7 % to 7.4 %, corn 10.1 % to 10.3 %.
+6. **1998 stress rows** added under Food totals (rice and corn, forecast and 1997–98 replayed).
+7. **Notes** (Food, Labour, Rice price) rewritten to match the numbers above.

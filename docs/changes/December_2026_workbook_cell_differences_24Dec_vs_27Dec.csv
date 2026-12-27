@@ -1,0 +1,3068 @@
+sheet,cell,24 Dec,27 Dec
+Contents,A2,"All shocks are quarterly, national and measured against the neutral path (RONI = 0). Values are fractions shown as percentages.","All shocks are quarterly, national and measured against the neutral path (RONI = 0). Values are fractions shown as percentages. Each quarter's value is that quarter's own deviation from the neutral path, not a cumulative change: enter each quarter as it is. The totals (the sum of the quarterly shocks divided by four) summarise an episode and are not model inputs."
+Contents,A5,Scenarios,Forecast correction
+Contents,B5,"The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path, the labour analogues","Correction of the El Niño amplitude of the C3S forecast from the C3S hindcasts: method, factor, reliability"
+Contents,A6,Food totals,Scenarios
+Contents,B6,"Food production: total loss by scenario and food type, with 90% range","The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path"
+Contents,A7,Food quarterly shocks,Food totals
+Contents,B7,Food production: quarterly shocks S_D (central),"Food production: total loss by scenario and food type, with 90% range"
+Contents,A8,Food quarterly ranges,Food quarterly shocks
+Contents,B8,Food production: quarterly shocks with 90% range,Food production: quarterly shocks S_D (central)
+Contents,A9,Food stress paths,Food quarterly ranges
+Contents,B9,Food production: stress paths,Food production: quarterly shocks with 90% range
+Contents,A10,Food sensitivity paths,Food stress paths
+Contents,B10,Food production: sensitivity paths for additional runs,Food production: stress paths
+Contents,A11,Food notes,Food sensitivity paths
+Contents,B11,"Food production: method, entry into DEFINE-PH, caveats",Food production: sensitivity paths for additional runs
+Contents,A12,Labour totals,Food notes
+Contents,B12,"Labour productivity: total loss by scenario and sector, range, stress and lower bound","Food production: method, entry into DEFINE-PH, caveats"
+Contents,A13,Labour quarterly shocks,Food model check
+Contents,B13,"Labour productivity: quarterly shocks S (central, upper bound), incl. analogues",Food production: observed against predicted losses in past El Niño episodes (out-of-sample check)
+Contents,A14,Labour lower bounds,Labour totals
+Contents,B14,Labour productivity: quarterly lower bounds S_lower,"Labour productivity: total loss by scenario and sector, range, stress and lower bound"
+Contents,A15,Labour stress paths,Labour quarterly shocks
+Contents,B15,Labour productivity: stress paths S_stress,"Labour productivity: quarterly shocks S (central, upper bound)"
+Contents,A16,Labour quarterly ranges,Labour lower bounds
+Contents,B16,Labour productivity: quarterly shocks with 90% range,Labour productivity: quarterly lower bounds S_lower
+Contents,A17,Labour notes,Labour stress paths
+Contents,B17,"Labour productivity: method, entry into DEFINE-PH, bounds, analogues, caveats",Labour productivity: stress paths S_stress
+Contents,A18,Rice price totals,Labour quarterly ranges
+Contents,B18,World rice price: totals without and with an export ban,Labour productivity: quarterly shocks with 90% range
+Contents,A19,Rice price quarterly shocks,Labour notes
+Contents,B19,"World rice price: quarterly shocks, range and stress path, by case","Labour productivity: method, entry into DEFINE-PH, bounds, strong El Niños, caveats"
+Contents,A20,Rice price notes,Rice price totals
+Contents,B20,"World rice price: method, entry into DEFINE-PH, the two cases",World rice price: totals without and with an export ban
+Contents,A21,,Rice price quarterly shocks
+Contents,B21,,"World rice price: quarterly shocks, range and stress path, by case"
+Contents,A22,,Rice price notes
+Contents,B22,,"World rice price: method, entry into DEFINE-PH, the two cases"
+Contents,A23,,Rice pass-through (F8)
+Contents,B23,,Pass-through of rice import prices to the rice CPI (Eq. F8): values for the calibration
+Contents,A24,,Food price response
+Contents,B24,,"Total El Niño response of relative food prices, by item: quarterly benchmark for SOAS (not a shock)"
+Contents,A25,,Food price estimates
+Contents,B25,,"Food price response: estimates by item, El Niño and La Niña effects"
+Contents,A26,,Food price notes
+Contents,B26,,"Food price response: purpose, measure, method, results, interpretation, reliability"
+Contents,A27,,Worst case totals
+Contents,B27,,"Food and labour: total loss of the central, 1998-type and worst-case paths"
+Contents,A28,,Worst case paths
+Contents,B28,,Food and labour: quarterly 1998-type and worst-case paths for stress runs
+Contents,A29,,Worst case notes
+Contents,B29,,"1998-type and worst-case paths: definition, C3S members used, probability, use"
+Scenarios,B3,2.6 (2026Q4),2.3 (2026Q4)
+Scenarios,C3,"The current El Niño. The Relative Oceanic Niño Index (RONI) is observed up to October 2026, then follows the median of the December 2026 forecasts of the Copernicus Climate Change Service (C3S), the European Union's climate service, using 10 members from each of 10 seasonal forecasting systems (100 members in all). At the monthly peak in December 2026, the members range from about 2.5 to 3.6 (10th to 90th percentiles). The path declines to zero by August 2027. It starts at the El Niño onset (2026Q2): the 2025–26 La Niña before it belongs to the baseline. Its peak is above any value since 1950.","The current El Niño. The Relative Oceanic Niño Index (RONI) is observed up to October 2026, then follows the median of the December 2026 forecasts of the Copernicus Climate Change Service (C3S), the European Union's climate service, using 10 members from each of 10 seasonal forecasting systems (100 members in all). At the monthly peak in November 2026, the members range from about 2.4 to 2.8 (10th to 90th percentiles). The path declines to zero by August 2027. It starts at the El Niño onset (2026Q2): the 2025–26 La Niña before it belongs to the baseline. Its peak is above any value since 1950."
+Scenarios,A10,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,
+Scenarios,C10,"Labour only. The observed heat (WBGT) of 1997–98, month by month, as its departure from that year's neutral weather, added to today's neutral weather on the quarters of the Dec 2026 forecast path (onset year aligned with 2026). It carries all the weather of those years, not only the El Niño effect, so only 2026Q4 to 2027Q4 are kept.",
+Scenarios,D10,Labour stress scenario,
+Scenarios,A11,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,
+Scenarios,C11,"Labour only. The observed heat (WBGT) of 2015–16, month by month, as its departure from that year's neutral weather, added to today's neutral weather on the quarters of the Dec 2026 forecast path (onset year aligned with 2026). It carries all the weather of those years, not only the El Niño effect, so only 2026Q4 to 2027Q4 are kept.",
+Scenarios,D11,Labour stress scenario,
+Scenarios,A12,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,
+Scenarios,C12,"Labour only. The observed heat (WBGT) of 2023–24, month by month, as its departure from that year's neutral weather, added to today's neutral weather on the quarters of the Dec 2026 forecast path (onset year aligned with 2026). It carries all the weather of those years, not only the El Niño effect, so only 2026Q4 to 2027Q4 are kept.",
+Scenarios,D12,Labour stress scenario,
+Food totals,C3,0.067217,0.061174
+Food totals,D3,-0.018088,-0.011133
+Food totals,E3,0.176841,0.156872
+Food totals,C4,0.101425,0.101414
+Food totals,D4,-0.172932,-0.120058
+Food totals,E4,0.200355,0.185328
+Food totals,C5,0.005501,0.004836
+Food totals,D5,-0.034972,-0.029531
+Food totals,E5,0.041725,0.035446
+Food totals,C6,0.020049,0.017658
+Food totals,D6,0.009321,0.008276
+Food totals,E6,0.036924,0.031809
+Food totals,C7,0.137482,0.131814
+Food totals,D7,0.068807,0.064686
+Food totals,E7,0.260582,0.230697
+Food totals,C8,0.128739,0.116525
+Food totals,D8,-0.003484,-0.001412
+Food totals,E8,0.244122,0.216854
+Food totals,A35,"C3S forecast, Nov 2026","C3S forecast, Dec 2026"
+Food totals,C35,0.07688,0.07359
+Food totals,A40,"C3S forecast, Nov 2026","C3S forecast, Dec 2026"
+Food totals,C40,0.10062,0.10308
+Food totals,C45,0.044714,0.039307
+Food totals,D45,-0.284261,-0.240038
+Food totals,E45,0.339153,0.28811
+Food totals,C46,0.089865,0.079149
+Food totals,D46,0.041779,0.037097
+Food totals,E46,0.165503,0.142578
+Food totals,A49,,"C3S forecast, Dec 2026"
+Food totals,B49,,"Rice, 1998 stress"
+Food totals,C49,,0.186703
+Food totals,D49,,-0.033979
+Food totals,E49,,0.478772
+Food totals,A50,,"C3S forecast, Dec 2026"
+Food totals,B50,,"Corn (net), 1998 stress"
+Food totals,C50,,0.12271
+Food totals,D50,,-0.145271
+Food totals,E50,,0.224247
+Food totals,A51,,1997–98 replayed
+Food totals,B51,,"Rice, 1998 stress"
+Food totals,C51,,0.174544
+Food totals,D51,,-0.010316
+Food totals,E51,,0.41733
+Food totals,A52,,1997–98 replayed
+Food totals,B52,,"Corn (net), 1998 stress"
+Food totals,C52,,0.10965
+Food totals,D52,,-0.067736
+Food totals,E52,,0.200364
+Food quarterly shocks,E6,0.098683,0.094887
+Food quarterly shocks,F6,0.329875,0.322285
+Food quarterly shocks,G6,0.002557,0.002496
+Food quarterly shocks,H6,0.004173,0.004143
+Food quarterly shocks,I6,0.329875,0.322285
+Food quarterly shocks,J6,0.151009,0.146134
+Food quarterly shocks,E7,0.104282,0.093578
+Food quarterly shocks,F7,0.268579,0.25194
+Food quarterly shocks,G7,0.006119,0.005656
+Food quarterly shocks,H7,0.013861,0.013451
+Food quarterly shocks,I7,0.268579,0.25194
+Food quarterly shocks,J7,0.185287,0.169092
+Food quarterly shocks,E8,0.021664,0.0182
+Food quarterly shocks,F8,-0.25837,-0.21421
+Food quarterly shocks,G8,0.004926,0.004235
+Food quarterly shocks,H8,0.020544,0.018929
+Food quarterly shocks,I8,-0.25837,-0.21421
+Food quarterly shocks,J8,0.038836,0.032894
+Food quarterly shocks,E9,0.004912,0.004262
+Food quarterly shocks,F9,-0.105377,-0.082748
+Food quarterly shocks,G9,0.004777,0.003853
+Food quarterly shocks,H9,0.021372,0.018081
+Food quarterly shocks,J9,0.046552,0.037705
+Food quarterly shocks,E10,0.022276,0.017462
+Food quarterly shocks,F10,0.185325,0.147998
+Food quarterly shocks,G10,0.001745,0.001362
+Food quarterly shocks,H10,0.013148,0.010276
+Food quarterly shocks,I10,0.185325,0.147998
+Food quarterly shocks,J10,0.050871,0.040002
+Food quarterly shocks,E11,0.00337,0.002632
+Food quarterly shocks,F11,0.025746,0.020199
+Food quarterly shocks,G11,0.000593,0.000463
+Food quarterly shocks,H11,0.005603,0.004375
+Food quarterly shocks,I11,0.025746,0.020199
+Food quarterly shocks,J11,0.00961,0.007511
+Food quarterly shocks,E12,3.4e-05,2.7e-05
+Food quarterly shocks,F12,-0.001228,-0.000958
+Food quarterly shocks,G12,3.7e-05,2.9e-05
+Food quarterly shocks,H12,0.000535,0.000418
+Food quarterly shocks,I12,-0.001228,-0.000958
+Food quarterly shocks,J12,0.000121,9.5e-05
+Food quarterly ranges,E21,0.098683,0.094887
+Food quarterly ranges,F21,0.027323,0.02632
+Food quarterly ranges,G21,0.146673,0.139891
+Food quarterly ranges,E22,0.329875,0.322285
+Food quarterly ranges,F22,0.209646,0.205081
+Food quarterly ranges,G22,0.476313,0.467401
+Food quarterly ranges,E23,0.002557,0.002496
+Food quarterly ranges,F23,-0.029486,-0.026972
+Food quarterly ranges,G23,0.026157,0.024968
+Food quarterly ranges,E24,0.004173,0.004143
+Food quarterly ranges,G24,0.022881,0.022004
+Food quarterly ranges,E25,0.329875,0.322285
+Food quarterly ranges,F25,0.209646,0.205081
+Food quarterly ranges,G25,0.476313,0.467401
+Food quarterly ranges,E26,0.151009,0.146134
+Food quarterly ranges,F26,0.034045,0.033083
+Food quarterly ranges,G26,0.20501,0.196841
+Food quarterly ranges,E27,0.104282,0.093578
+Food quarterly ranges,F27,0.015685,0.014413
+Food quarterly ranges,G27,0.193111,0.178073
+Food quarterly ranges,E28,0.268579,0.25194
+Food quarterly ranges,F28,0.139648,0.116529
+Food quarterly ranges,G28,0.381762,0.359723
+Food quarterly ranges,E29,0.006119,0.005656
+Food quarterly ranges,F29,-0.048071,-0.038221
+Food quarterly ranges,G29,0.049264,0.042053
+Food quarterly ranges,E30,0.013861,0.013451
+Food quarterly ranges,F30,0.004807,0.004797
+Food quarterly ranges,G30,0.036119,0.031827
+Food quarterly ranges,E31,0.268579,0.25194
+Food quarterly ranges,F31,0.139648,0.116529
+Food quarterly ranges,G31,0.381762,0.359723
+Food quarterly ranges,E32,0.185287,0.169092
+Food quarterly ranges,F32,0.041284,0.037216
+Food quarterly ranges,G32,0.259509,0.235154
+Food quarterly ranges,E33,0.021664,0.0182
+Food quarterly ranges,F33,-0.052004,-0.042031
+Food quarterly ranges,G33,0.145053,0.119555
+Food quarterly ranges,E34,-0.25837,-0.21421
+Food quarterly ranges,F34,-0.867666,-0.63695
+Food quarterly ranges,G34,-0.030953,-0.025403
+Food quarterly ranges,E35,0.004926,0.004235
+Food quarterly ranges,F35,-0.021996,-0.017148
+Food quarterly ranges,G35,0.033249,0.027769
+Food quarterly ranges,E36,0.020544,0.018929
+Food quarterly ranges,F36,0.006636,0.005278
+Food quarterly ranges,G36,0.034533,0.03047
+Food quarterly ranges,E37,-0.25837,-0.21421
+Food quarterly ranges,F37,-0.379121,-0.358229
+Food quarterly ranges,G37,-0.02592,-0.01776
+Food quarterly ranges,E38,0.038836,0.032894
+Food quarterly ranges,F38,-0.051689,-0.042167
+Food quarterly ranges,G38,0.146791,0.12222
+Food quarterly ranges,E39,0.004912,0.004262
+Food quarterly ranges,F39,-0.093489,-0.066729
+Food quarterly ranges,G39,0.173048,0.142516
+Food quarterly ranges,E40,-0.105377,-0.082748
+Food quarterly ranges,F40,-0.305394,-0.22529
+Food quarterly ranges,G40,-0.008591,-0.006035
+Food quarterly ranges,E41,0.004777,0.003853
+Food quarterly ranges,F41,-0.027668,-0.02475
+Food quarterly ranges,G41,0.034333,0.028871
+Food quarterly ranges,E42,0.021372,0.018081
+Food quarterly ranges,F42,0.001989,0.001558
+Food quarterly ranges,G42,0.038672,0.034107
+Food quarterly ranges,E44,0.046552,0.037705
+Food quarterly ranges,F44,-0.078103,-0.060943
+Food quarterly ranges,G44,0.2125,0.174427
+Food quarterly ranges,E45,0.022276,0.017462
+Food quarterly ranges,F45,0.001498,0.00117
+Food quarterly ranges,G45,0.096992,0.077534
+Food quarterly ranges,E46,0.185325,0.147998
+Food quarterly ranges,F46,0.009076,0.007097
+Food quarterly ranges,G46,0.480167,0.399902
+Food quarterly ranges,E47,0.001745,0.001362
+Food quarterly ranges,F47,-0.019041,-0.014823
+Food quarterly ranges,G47,0.018926,0.014805
+Food quarterly ranges,E48,0.013148,0.010276
+Food quarterly ranges,F48,0.000221,0.000172
+Food quarterly ranges,G48,0.035071,0.027484
+Food quarterly ranges,E49,0.185325,0.147998
+Food quarterly ranges,F49,0.009076,0.007097
+Food quarterly ranges,G49,0.480167,0.399902
+Food quarterly ranges,E50,0.050871,0.040002
+Food quarterly ranges,F50,0.002219,0.001734
+Food quarterly ranges,G50,0.163162,0.130439
+Food quarterly ranges,E51,0.00337,0.002632
+Food quarterly ranges,F51,8.2e-05,6.4e-05
+Food quarterly ranges,G51,0.02725,0.021401
+Food quarterly ranges,E52,0.025746,0.020199
+Food quarterly ranges,F52,0.000451,0.000352
+Food quarterly ranges,G52,0.109815,0.087729
+Food quarterly ranges,E53,0.000593,0.000463
+Food quarterly ranges,F53,-0.012214,-0.00952
+Food quarterly ranges,G53,0.008122,0.006343
+Food quarterly ranges,E54,0.005603,0.004375
+Food quarterly ranges,F54,1.1e-05,9e-06
+Food quarterly ranges,G54,0.02328,0.018209
+Food quarterly ranges,E55,0.025746,0.020199
+Food quarterly ranges,F55,0.000451,0.000352
+Food quarterly ranges,G55,0.109815,0.087729
+Food quarterly ranges,E56,0.00961,0.007511
+Food quarterly ranges,F56,0.00015,0.000117
+Food quarterly ranges,G56,0.050534,0.039757
+Food quarterly ranges,E57,3.4e-05,2.7e-05
+Food quarterly ranges,F57,-0.000124,-9.7e-05
+Food quarterly ranges,G57,0.000872,0.000681
+Food quarterly ranges,E58,-0.001228,-0.000958
+Food quarterly ranges,F58,-0.004606,-0.003592
+Food quarterly ranges,E59,3.7e-05,2.9e-05
+Food quarterly ranges,F59,-0.000988,-0.000771
+Food quarterly ranges,G59,0.000599,0.000467
+Food quarterly ranges,E60,0.000535,0.000418
+Food quarterly ranges,G60,0.0025,0.001952
+Food quarterly ranges,E61,-0.001228,-0.000958
+Food quarterly ranges,F61,-0.004606,-0.003592
+Food quarterly ranges,E62,0.000121,9.5e-05
+Food quarterly ranges,F62,-0.000133,-0.000104
+Food quarterly ranges,G62,0.001258,0.000982
+Food stress paths,E4,0.016776,0.020925
+Food stress paths,F4,-0.000955,-0.001806
+Food stress paths,H4,0.000932,0.00056
+Food stress paths,I4,0.000117,0
+Food stress paths,E5,0.119032,0.143102
+Food stress paths,F5,-0.006455,-0.010952
+Food stress paths,H5,0.004313,0.002557
+Food stress paths,I5,0.00089,0
+Food stress paths,E6,0.131017,0.119164
+Food stress paths,F6,0.317142,0.328211
+Food stress paths,G6,0.02154,0.020447
+Food stress paths,H6,0.010447,0.006428
+Food stress paths,I6,0.365063,0.370136
+Food stress paths,J6,0.182655,0.17505
+Food stress paths,E7,0.135167,0.112491
+Food stress paths,F7,0.296597,0.304001
+Food stress paths,G7,0.044714,0.039353
+Food stress paths,H7,0.0254,0.018857
+Food stress paths,I7,0.347816,0.340638
+Food stress paths,J7,0.223263,0.200721
+Food stress paths,E8,0.125607,0.104527
+Food stress paths,F8,-0.127297,-0.167919
+Food stress paths,G8,0.03285,0.027902
+Food stress paths,H8,0.033588,0.030039
+Food stress paths,I8,-0.246781,-0.269669
+Food stress paths,J8,0.14147,0.11885
+Food stress paths,E9,0.117571,0.09017
+Food stress paths,F9,-0.07048,-0.094829
+Food stress paths,G9,0.031307,0.025641
+Food stress paths,H9,0.034862,0.033302
+Food stress paths,I9,0.006451,0
+Food stress paths,J9,0.192943,0.15748
+Food stress paths,E10,0.049802,0.035914
+Food stress paths,F10,0.342629,0.341666
+Food stress paths,G10,0.013675,0.010704
+Food stress paths,H10,0.025982,0.023988
+Food stress paths,I10,0.486002,0.427059
+Food stress paths,J10,0.086682,0.069101
+Food stress paths,E11,0.012352,0.009347
+Food stress paths,F11,0.069685,0.071043
+Food stress paths,G11,0.006626,0.005178
+Food stress paths,H11,0.015983,0.014481
+Food stress paths,I11,0.107888,0.093077
+Food stress paths,J11,0.020552,0.01614
+Food stress paths,E12,0.000352,0.000249
+Food stress paths,F12,-0.001444,-0.001959
+Food stress paths,G12,0.000492,0.000384
+Food stress paths,H12,0.001651,0.001501
+Food stress paths,I12,-0.003661,-0.003596
+Food stress paths,J12,0.000558,0.000435
+Food sensitivity paths,I2,,"Rice, 1998 stress"
+Food sensitivity paths,J2,,"Corn (net), 1998 stress"
+Food sensitivity paths,E3,,0
+Food sensitivity paths,F3,,0.00346
+Food sensitivity paths,I3,,0
+Food sensitivity paths,J3,,0
+Food sensitivity paths,E4,,0.00271
+Food sensitivity paths,F4,,-0.01418
+Food sensitivity paths,I4,,0.007901
+Food sensitivity paths,J4,,-0.00982
+Food sensitivity paths,E5,,0.0189
+Food sensitivity paths,F5,,0.02157
+Food sensitivity paths,I5,,0.033753
+Food sensitivity paths,J5,,-0.037191
+Food sensitivity paths,E6,,0.06899
+Food sensitivity paths,F6,,0.11524
+Food sensitivity paths,G6,0.020787,0.020286
+Food sensitivity paths,H6,0.018703,0.01857
+Food sensitivity paths,I6,,0.289596
+Food sensitivity paths,J6,,0.389965
+Food sensitivity paths,E7,,0.0874
+Food sensitivity paths,F7,,0.15141
+Food sensitivity paths,G7,0.049738,0.045975
+Food sensitivity paths,H7,0.062131,0.060292
+Food sensitivity paths,I7,,0.2856
+Food sensitivity paths,J7,,0.304848
+Food sensitivity paths,E8,,0.08451
+Food sensitivity paths,F8,,0.12469
+Food sensitivity paths,G8,0.04004,0.034426
+Food sensitivity paths,H8,0.092085,0.084846
+Food sensitivity paths,I8,,0.055546
+Food sensitivity paths,J8,,-0.259194
+Food sensitivity paths,E9,,0.02748
+Food sensitivity paths,F9,,0.00587
+Food sensitivity paths,G9,0.038828,0.031316
+Food sensitivity paths,H9,0.095794,0.081044
+Food sensitivity paths,I9,,0.013007
+Food sensitivity paths,J9,,-0.100125
+Food sensitivity paths,E10,,0.00241
+Food sensitivity paths,F10,,0.00385
+Food sensitivity paths,G10,0.014186,0.011072
+Food sensitivity paths,H10,0.058933,0.046061
+Food sensitivity paths,I10,,0.053294
+Food sensitivity paths,J10,,0.179078
+Food sensitivity paths,E11,,0.00196
+Food sensitivity paths,F11,,0.00043
+Food sensitivity paths,G11,0.004823,0.003764
+Food sensitivity paths,H11,0.025116,0.019609
+Food sensitivity paths,I11,,0.008031
+Food sensitivity paths,J11,,0.02444
+Food sensitivity paths,G12,0.000297,0.000232
+Food sensitivity paths,H12,0.002398,0.001872
+Food sensitivity paths,I12,,8.2e-05
+Food sensitivity paths,J12,,-0.00116
+Food sensitivity paths,A13,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B13,2026Q2,1997Q2
+Food sensitivity paths,E13,0,0.00094
+Food sensitivity paths,F13,-0.03993,0.00631
+Food sensitivity paths,G13,,0
+Food sensitivity paths,H13,,0
+Food sensitivity paths,I13,,0
+Food sensitivity paths,J13,,0
+Food sensitivity paths,A14,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B14,2026Q3,1997Q3
+Food sensitivity paths,E14,-0.00961,0.00611
+Food sensitivity paths,F14,-0.03906,-0.00842
+Food sensitivity paths,G14,,0.00187
+Food sensitivity paths,H14,,0.00054
+Food sensitivity paths,I14,,0.013642
+Food sensitivity paths,J14,,-0.017206
+Food sensitivity paths,A15,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B15,2026Q4,1997Q4
+Food sensitivity paths,E15,0.00687,0.01546
+Food sensitivity paths,F15,0.02446,0.01979
+Food sensitivity paths,G15,,0.0126
+Food sensitivity paths,H15,,0.00623
+Food sensitivity paths,I15,,0.038638
+Food sensitivity paths,J15,,-0.05105
+Food sensitivity paths,A16,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B16,2027Q1,1998Q1
+Food sensitivity paths,E16,0.07893,0.0635
+Food sensitivity paths,F16,0.13802,0.10734
+Food sensitivity paths,G16,,0.02357
+Food sensitivity paths,H16,,0.02519
+Food sensitivity paths,I16,,0.306299
+Food sensitivity paths,J16,,0.43082
+Food sensitivity paths,A17,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B17,2027Q2,1998Q2
+Food sensitivity paths,D17,Yes,No
+Food sensitivity paths,E17,0.09261,0.07897
+Food sensitivity paths,F17,0.16658,0.14131
+Food sensitivity paths,G17,,0.04747
+Food sensitivity paths,H17,,0.0697
+Food sensitivity paths,I17,,0.283439
+Food sensitivity paths,J17,,0.308816
+Food sensitivity paths,A18,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B18,2027Q3,1998Q3
+Food sensitivity paths,E18,0.09378,0.05534
+Food sensitivity paths,F18,0.15012,0.09985
+Food sensitivity paths,G18,,0.0317
+Food sensitivity paths,H18,,0.08494
+Food sensitivity paths,I18,,0.042728
+Food sensitivity paths,J18,,-0.229779
+Food sensitivity paths,A19,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B19,2027Q4,1998Q4
+Food sensitivity paths,E19,0.04196,0.02536
+Food sensitivity paths,F19,0.00265,0.00114
+Food sensitivity paths,G19,,0.02252
+Food sensitivity paths,H19,,0.07302
+Food sensitivity paths,I19,,0.002381
+Food sensitivity paths,J19,,-0.065255
+Food sensitivity paths,A20,"C3S forecast, Nov 2026",1997–98 replayed
+Food sensitivity paths,B20,2028Q1,1999Q1
+Food sensitivity paths,E20,0.00289,0.00106
+Food sensitivity paths,F20,-0.00037,0
+Food sensitivity paths,G20,,0.00423
+Food sensitivity paths,H20,,0.03012
+Food sensitivity paths,I20,,0.011018
+Food sensitivity paths,J20,,0.062279
+Food sensitivity paths,A21,"C3S forecast, Nov 2026",2015–16 replayed
+Food sensitivity paths,B21,2028Q2,2015Q2
+Food sensitivity paths,C21,8,0
+Food sensitivity paths,D21,No,Yes
+Food sensitivity paths,E21,0.00011,0.00143
+Food sensitivity paths,F21,0,0.00815
+Food sensitivity paths,A22,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B22,1997Q2,2015Q3
+Food sensitivity paths,C22,0,1
+Food sensitivity paths,E22,0.00094,0.00589
+Food sensitivity paths,F22,0.00631,-0.00736
+Food sensitivity paths,G22,0,
+Food sensitivity paths,H22,0,
+Food sensitivity paths,A23,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B23,1997Q3,2015Q4
+Food sensitivity paths,C23,1,2
+Food sensitivity paths,E23,0.00611,0.015
+Food sensitivity paths,F23,-0.00842,0.01819
+Food sensitivity paths,G23,0.00187,
+Food sensitivity paths,H23,0.00054,
+Food sensitivity paths,A24,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B24,1997Q4,2016Q1
+Food sensitivity paths,C24,2,3
+Food sensitivity paths,E24,0.01546,0.05827
+Food sensitivity paths,F24,0.01979,0.10305
+Food sensitivity paths,G24,0.0126,
+Food sensitivity paths,H24,0.00623,
+Food sensitivity paths,A25,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B25,1998Q1,2016Q2
+Food sensitivity paths,C25,3,4
+Food sensitivity paths,D25,Yes,No
+Food sensitivity paths,E25,0.0635,0.0701
+Food sensitivity paths,F25,0.10734,0.13297
+Food sensitivity paths,G25,0.02357,
+Food sensitivity paths,H25,0.02519,
+Food sensitivity paths,A26,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B26,1998Q2,2016Q3
+Food sensitivity paths,C26,4,5
+Food sensitivity paths,E26,0.07897,0.05295
+Food sensitivity paths,F26,0.14131,0.09716
+Food sensitivity paths,G26,0.04747,
+Food sensitivity paths,H26,0.0697,
+Food sensitivity paths,A27,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B27,1998Q3,2016Q4
+Food sensitivity paths,C27,5,6
+Food sensitivity paths,E27,0.05534,0.02513
+Food sensitivity paths,F27,0.09985,0.00114
+Food sensitivity paths,G27,0.0317,
+Food sensitivity paths,H27,0.08494,
+Food sensitivity paths,A28,1997–98 replayed,2015–16 replayed
+Food sensitivity paths,B28,1998Q4,2017Q1
+Food sensitivity paths,C28,6,7
+Food sensitivity paths,E28,0.02536,0.00107
+Food sensitivity paths,F28,0.00114,0
+Food sensitivity paths,G28,0.02252,
+Food sensitivity paths,H28,0.07302,
+Food sensitivity paths,A29,1997–98 replayed,2023–24 replayed
+Food sensitivity paths,B29,1999Q1,2023Q3
+Food sensitivity paths,C29,7,0
+Food sensitivity paths,D29,No,Yes
+Food sensitivity paths,E29,0.00106,-0.0002
+Food sensitivity paths,F29,0,-0.00884
+Food sensitivity paths,G29,0.00423,
+Food sensitivity paths,H29,0.03012,
+Food sensitivity paths,A30,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B30,2015Q2,2023Q4
+Food sensitivity paths,C30,0,1
+Food sensitivity paths,E30,0.00143,0.00726
+Food sensitivity paths,F30,0.00815,0.00966
+Food sensitivity paths,A31,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B31,2015Q3,2024Q1
+Food sensitivity paths,C31,1,2
+Food sensitivity paths,E31,0.00589,0.0262
+Food sensitivity paths,F31,-0.00736,0.04597
+Food sensitivity paths,A32,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B32,2015Q4,2024Q2
+Food sensitivity paths,C32,2,3
+Food sensitivity paths,D32,Yes,No
+Food sensitivity paths,E32,0.015,0.03686
+Food sensitivity paths,F32,0.01819,0.07992
+Food sensitivity paths,A33,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B33,2016Q1,2024Q3
+Food sensitivity paths,C33,3,4
+Food sensitivity paths,D33,Yes,No
+Food sensitivity paths,E33,0.05827,0.02762
+Food sensitivity paths,F33,0.10305,0.0561
+Food sensitivity paths,A34,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B34,2016Q2,2024Q4
+Food sensitivity paths,C34,4,5
+Food sensitivity paths,E34,0.0701,0.01197
+Food sensitivity paths,F34,0.13297,0.0003
+Food sensitivity paths,A35,2015–16 replayed,2023–24 replayed
+Food sensitivity paths,B35,2016Q3,2025Q1
+Food sensitivity paths,C35,5,6
+Food sensitivity paths,E35,0.05295,0.00039
+Food sensitivity paths,F35,0.09716,0
+Food sensitivity paths,A36,2015–16 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B36,2016Q4,2001Q3
+Food sensitivity paths,C36,6,0
+Food sensitivity paths,D36,No,Yes
+Food sensitivity paths,E36,0.02513,-0.00068
+Food sensitivity paths,F36,0.00114,-0.01245
+Food sensitivity paths,A37,2015–16 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B37,2017Q1,2001Q4
+Food sensitivity paths,C37,7,1
+Food sensitivity paths,D37,No,Yes
+Food sensitivity paths,E37,0.00107,0.00381
+Food sensitivity paths,F37,0,0.00768
+Food sensitivity paths,A38,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B38,2023Q3,2002Q1
+Food sensitivity paths,C38,0,2
+Food sensitivity paths,E38,-0.0002,0.03006
+Food sensitivity paths,F38,-0.00884,0.05107
+Food sensitivity paths,A39,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B39,2023Q4,2002Q2
+Food sensitivity paths,C39,1,3
+Food sensitivity paths,E39,0.00726,0.03892
+Food sensitivity paths,F39,0.00966,0.08041
+Food sensitivity paths,A40,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B40,2024Q1,2002Q3
+Food sensitivity paths,C40,2,4
+Food sensitivity paths,D40,Yes,No
+Food sensitivity paths,E40,0.0262,0.03085
+Food sensitivity paths,F40,0.04597,0.05776
+Food sensitivity paths,A41,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B41,2024Q2,2002Q4
+Food sensitivity paths,C41,3,5
+Food sensitivity paths,E41,0.03686,0.01675
+Food sensitivity paths,F41,0.07992,0.00099
+Food sensitivity paths,A42,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B42,2024Q3,2003Q1
+Food sensitivity paths,C42,4,6
+Food sensitivity paths,E42,0.02762,0.00211
+Food sensitivity paths,F42,0.0561,0.00046
+Food sensitivity paths,A43,2023–24 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Food sensitivity paths,B43,2024Q4,2003Q2
+Food sensitivity paths,C43,5,7
+Food sensitivity paths,E43,0.01197,0.00026
+Food sensitivity paths,F43,0.0003,0
+Food sensitivity paths,A44,2023–24 replayed,
+Food sensitivity paths,B44,2025Q1,
+Food sensitivity paths,C44,6,
+Food sensitivity paths,D44,No,
+Food sensitivity paths,E44,0.00039,
+Food sensitivity paths,F44,0,
+Food sensitivity paths,A45,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B45,2001Q3,
+Food sensitivity paths,C45,0,
+Food sensitivity paths,D45,Yes,
+Food sensitivity paths,E45,-0.00068,
+Food sensitivity paths,F45,-0.01245,
+Food sensitivity paths,A46,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B46,2001Q4,
+Food sensitivity paths,C46,1,
+Food sensitivity paths,D46,Yes,
+Food sensitivity paths,E46,0.00381,
+Food sensitivity paths,F46,0.00768,
+Food sensitivity paths,A47,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B47,2002Q1,
+Food sensitivity paths,C47,2,
+Food sensitivity paths,D47,Yes,
+Food sensitivity paths,E47,0.03006,
+Food sensitivity paths,F47,0.05107,
+Food sensitivity paths,A48,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B48,2002Q2,
+Food sensitivity paths,C48,3,
+Food sensitivity paths,D48,Yes,
+Food sensitivity paths,E48,0.03892,
+Food sensitivity paths,F48,0.08041,
+Food sensitivity paths,A49,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B49,2002Q3,
+Food sensitivity paths,C49,4,
+Food sensitivity paths,D49,No,
+Food sensitivity paths,E49,0.03085,
+Food sensitivity paths,F49,0.05776,
+Food sensitivity paths,A50,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B50,2002Q4,
+Food sensitivity paths,C50,5,
+Food sensitivity paths,D50,No,
+Food sensitivity paths,E50,0.01675,
+Food sensitivity paths,F50,0.00099,
+Food sensitivity paths,A51,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B51,2003Q1,
+Food sensitivity paths,C51,6,
+Food sensitivity paths,D51,No,
+Food sensitivity paths,E51,0.00211,
+Food sensitivity paths,F51,0.00046,
+Food sensitivity paths,A52,"Unit path (RONI +1, 4 quarters from Q3)",
+Food sensitivity paths,B52,2003Q2,
+Food sensitivity paths,C52,7,
+Food sensitivity paths,D52,No,
+Food sensitivity paths,E52,0.00026,
+Food sensitivity paths,F52,0,
+Food notes,B4,"The quarterly shocks are S_D: the share of production lost, scaled to a quarter-average of annual production (Eq. 13b of v5), since DEFINE-PH has no seasonal pattern in food production. They enter as the El Niño food shock in Eqs. D77 and D105. A negative value means production above the neutral path.","The quarterly shocks are S_D: the share of production lost, scaled to a quarter-average of annual production (Eq. 13b of v5), since DEFINE-PH has no seasonal pattern in food production. They enter as the El Niño food shock in Eqs. D77 and D105. A negative value means production above the neutral path. This mostly reflects losses moving between quarters, such as a corn harvest delayed by the drought, not a gain from El Niño; over the episode the net effect is a loss."
+Food notes,B6,"The main shocks are net effects, which include the gains seen after past El Niños, and are meant for runs with the DEFINE-PH supply response switched off during the path. For rice, vegetables and fruits the gross effect is the same as the net one. For corn, the timing-adjusted gross effect is for runs with the supply response on: every loss is counted, the gain in the quarter right after a loss quarter is kept up to the size of that loss (the delayed harvest), and other gains are dropped.","The main shocks are net effects, which include the gains seen after past El Niños, and are meant for runs with the DEFINE-PH supply response switched off during the path. For rice, vegetables and fruits the gross effect is the same as the net one. For corn, the timing-adjusted gross effect is for runs with the supply response on: every loss is counted, the gain in the quarter right after a loss quarter is kept up to the size of that loss (the delayed harvest), and other gains are dropped. With the supply response on, the model produces the recovery itself, so the net shock would count it twice."
+Food notes,B10,"5th to 95th percentile of a block bootstrap over years (200 draws). The totals are the sum of the scaled quarterly shocks divided by four, as a share of a year's production. For the C3S forecast, each of the 200 draws also uses one of the C3S member paths (each member equally often), so its range includes the uncertainty of the forecast as well as that of the estimates.","5th to 95th percentile of a block bootstrap over years (200 draws). The totals are the sum of the scaled quarterly shocks divided by four, as a share of a year's production. For the C3S forecast, each of the 200 draws also uses one of the C3S member paths (each member equally often), so its range includes the uncertainty of the forecast as well as that of the estimates. The lower ends of the range are statistical, not scenarios: in some draws the strong episodes are left out, and for corn (net) some draws give recovery gains far larger than any observed (down to a gain of more than 80% of a quarter-average in one quarter). Use the stress paths for stress runs."
+Food notes,B11,"The central shocks of the C3S forecast use the median path of the C3S members. With the estimates at their central values, the 100 member paths give total losses of rice 5.7% to 9.2%; corn (net) 9.3% to 10.7%; vegetables 0.4% to 0.9%; fruits 1.6% to 3.1% of a year's production (5th to 95th percentiles). The mean over the members differs from the central shock by at most 0.8 percentage points, so the forecast spread changes the ranges and stress paths much less than the uncertainty of the estimates does.","The central shocks of the C3S forecast use the median path of the C3S members. With the estimates at their central values, the 100 member paths give total losses of rice 5.3% to 8.2%; corn (net) 9.4% to 11.0%; vegetables 0.4% to 0.7%; fruits 1.4% to 2.7% of a year's production (5th to 95th percentiles). The mean over the members differs from the central shock by at most 0.4 percentage points, so the forecast spread changes the ranges and stress paths much less than the uncertainty of the estimates does."
+Food notes,B12,"The forecast El Niño peak (quarterly RONI of 2.6 in 2026Q4) is above any value since 1950 (2.25 in 1997Q4). The direct model extrapolates the response of past episodes, and the validation on all eight El Niño episodes in the data shows errors of 10 points or more in single episodes, in both directions (1997–98 and 2009–10 under-predicted, 1991–92 over-predicted). For stress runs, use the 'Stress paths' sheet rather than the central shocks. Do not combine the quarterly 90% ranges of the 'Quarterly ranges' sheet into one path: all quarters are unlikely to be at the upper end of their range at the same time, and such a path gives a total loss well above the 95th percentile (for the C3S forecast, 24.4% against 17.7% of a year's production for rice, and 35.2% against 20.0% for corn).","The forecast El Niño peak (quarterly RONI of 2.3 in 2026Q4) is above any value since 1950 (2.25 in 1997Q4). The direct model extrapolates the response of past episodes, and the validation on all eight El Niño episodes in the data shows errors of 10 points or more in single episodes, in both directions (1997–98 and 2009–10 under-predicted, 1991–92 over-predicted). For stress runs, use the 'Stress paths' sheet rather than the central shocks. Do not combine the quarterly 90% ranges of the 'Quarterly ranges' sheet into one path: all quarters are unlikely to be at the upper end of their range at the same time, and such a path gives a total loss well above the 95th percentile (for the C3S forecast, 21.8% against 15.7% of a year's production for rice, and 32.1% against 18.5% for corn). For a 1998-type drought, use the 1998 stress paths of the 'Sensitivity paths' sheet: past strong El Niños cost more than the direct model gives."
+Food notes,B13,"The two-stage approach (climate indices to weather to production) gave totals inside the 90% range of the direct approach for every scenario of the version of 3 December 2026 (C3S forecast of November 2026), so only the direct shocks are delivered. The monthly forecast update recomputes the direct shocks only; the two-stage check is not repeated. For rice and corn, the two-stage paths are given in the 'Sensitivity paths' sheet.","The two-stage approach (climate indices to weather to production) was run again for the C3S forecast of December 2026, with that forecast's simulated weather. Its totals are inside the 90% range of the direct approach (rice 7.4%, range -1.1% to 15.7%; corn 10.3%, range -12.0% to 18.5%), so only the direct shocks are delivered as central estimates. The two-stage paths are in the 'Sensitivity paths' sheet."
+Food notes,B15,"The 'Sensitivity paths' sheet gives two further sets of paths for additional DEFINE-PH runs, not central estimates, in the same units as the 'Quarterly shocks' sheet (S_D). Rice, two-stage timing and Corn, two-stage timing: the shocks of the two-stage approach (climate indices to weather to production), for every scenario; they test the timing of the losses. Vegetables, 1998 stress and Fruits, 1998 stress: the central paths scaled to the 1998 losses in the annual FAOSTAT data, for the C3S forecast and 1997–98 only (blank for the other scenarios); they test a 1998-type drought. Use each column in a separate run, in place of the central shock of the same food type, with the central shocks for the other food types. The method is in methodology note v5 (Section 3.5) and the details in the supplementary report on the agricultural results (section 8). For the current forecast the two-stage timing paths are not recomputed each month: the rows labelled 'C3S forecast, Nov 2026' give them for the November 2026 forecast.","The 'Sensitivity paths' sheet gives two further sets of paths for additional DEFINE-PH runs, not central estimates, in the same units as the 'Quarterly shocks' sheet (S_D). Rice, two-stage timing and Corn, two-stage timing: the shocks of the two-stage approach (climate indices to weather to production), for every scenario; they test the timing of the losses. Vegetables, 1998 stress and Fruits, 1998 stress: the central paths scaled to the 1998 losses in the annual FAOSTAT data; Rice, 1998 stress and Corn (net), 1998 stress: the central paths scaled to the observed 1998 losses in the PSA quarterly data; all four for the C3S forecast and 1997–98 only (blank for the other scenarios); they test a 1998-type drought. Use each column in a separate run, in place of the central shock of the same food type, with the central shocks for the other food types. The method is in methodology note v5 (Section 3.5) and the details in the supplementary report on the agricultural results (section 8)."
+Food notes,B16,"The two-stage paths for rice and corn (climate indices to weather to production) give total losses close to the central shocks (C3S forecast of November 2026: rice 7.7% against 6.8%, corn 10.1% against 9.6% of a year's production) but a different timing. For corn there is no loss in 2028Q1 and no gain in 2027Q3; for rice more of the loss falls in the wet-season harvest of 2027Q3. Use them as second runs to test how far the results depend on the timing of the losses. They are not central estimates, since they fit past episodes slightly less well. No 90% range is given for their totals. In past El Niño episodes the two-stage timing matches the observed quarterly losses more closely than the direct approach, while the direct approach is closer on the total loss. Where the quarter in which the loss falls matters, run this path as well.","The two-stage paths for rice and corn (climate indices to weather to production) give total losses close to the central shocks (C3S forecast of December 2026: rice 7.4% against 6.1%, corn 10.3% against 10.1% of a year's production) but a different timing. For corn there is almost no loss in 2028Q1 and no gain in 2027Q3; for rice more of the loss falls in the wet-season harvest of 2027Q3. Use them as second runs to test how far the results depend on the timing of the losses. They are not central estimates, since they fit past episodes slightly less well. No 90% range is given for their totals. In past El Niño episodes the two-stage timing matches the observed quarterly losses more closely than the direct approach, while the direct approach is closer on the total loss. Where the quarter in which the loss falls matters, run this path as well. The corn loss in 2028Q1 of the central shock, after the El Niño has ended, and the gain in 2027Q3 come from the lag structure of the direct model (a four-quarter lag of the climate index), which fits past corn losses best: a three-quarter lag and a growing-season window were tested and fit no better (mean absolute error 4.4 and 6.2 points, against 4.5). The two-stage path, which has no 2028Q1 loss, shows how far results depend on this timing."
+Food notes,B17,"The central path scaled so that the model's 1998 loss matches the 1998 loss in the annual FAOSTAT data (factor 8.1 for vegetables, 4.5 for fruits). C3S forecast of December 2026 totals: vegetables 4.5% (central 0.6%), fruits 9.0% (central 2.0%). A 1998-type outcome for stress runs, not the expected one: the 2015–16 and 2023–24 episodes show no such losses, the 1998 fruit loss comes from bananas, and the 1998 vegetable loss is within normal year-to-year variation.","The central path scaled so that the model's 1998 loss matches the 1998 loss in the annual FAOSTAT data (factor 8.1 for vegetables, 4.5 for fruits). C3S forecast of December 2026 totals: vegetables 3.9% (central 0.5%), fruits 7.9% (central 1.8%). A 1998-type outcome for stress runs, not the expected one: the 2015–16 and 2023–24 episodes show no such losses, the 1998 fruit loss comes from bananas, and the 1998 vegetable loss is within normal year-to-year variation."
+Food notes,A18,Version,"Rice and corn, 1998 stress"
+Food notes,B18,"Monthly forecast update, C3S forecast of December 2026, built 23 December 2026 from version 2 of 6 December 2026 (only the forecast rows and texts changed).","The central path scaled so that the model's loss in 1998Q1–Q3 matches the observed national loss in the PSA quarterly data in the same quarters, against the 1990–2005 trend (factor 3.05 for rice, 1.21 for corn). 1998Q4 is left out because the typhoons of October and November 1998 hit the wet-season harvest; with the full year the factors are 5.04 and 1.74. C3S forecast of December 2026 totals: rice 18.7% (central 6.1%), corn 12.3% (central 10.1%). Why: replayed through the direct model, past strong El Niños give national losses well below the observed ones in the FAOSTAT annual data since 1961 in every strong episode (1965–66, 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) except rice in 1982–83, by more than half in most of them. A 1998-type outcome for stress runs, not the expected one: other weather and non-weather shocks also enter the observed losses. Measured by the El Niño part alone (the weather that the model links to the RONI), the rice loss of 1998Q1–Q3 is 3.07 times the central shock, close to the factor of 3.05 fitted to the total loss: the rice path is a 1998-type El Niño. The central shock replays 1997–98 under today's conditions, with the smaller El Niño effect on rice since 2000, so the ratio holds both the model's under-prediction and that change: the path is a 1998-type El Niño that hits today's rice sector as hard as it hit the sector of 1998 (Supplementary Report, update of 26 December 2026, Section 6)."
+Food notes,A19,Replayed episodes and observed losses,Version
+Food notes,B19,"The replayed paths show what each past El Niño would cost under today's conditions, not what it cost at the time. Rice has become less sensitive to El Niño since 2000, with wider irrigation, drought-tolerant varieties and early warning, and the model uses today's response. With the sensitivity of 1998, the model gives a loss of about 11% for irrigated palay in 1998, close to the El Niño-driven loss of about 14% in the data; with today's sensitivity, the same El Niño gives 5.7% of a year's rice production. Part of the observed fall in 1998 came from the typhoons of October 1998 and the La Niña rains that followed; typhoon and flood losses are covered by the catastrophe (CAT) shocks, so they are left out here to avoid counting them twice. Year-on-year changes in the production data (1998 against 1997) are also not the same measure as these shocks, which are losses against the production expected without El Niño.","Monthly forecast update, C3S forecast of December 2026, built 27 December 2026 from version 2 of 6 December 2026 (only the forecast rows and texts changed)."
+Food notes,A20,,Replayed episodes and observed losses
+Food notes,B20,,"The replayed paths show what each past El Niño would cost under today's conditions, not what it cost at the time. Rice has become less sensitive to El Niño since 2000, with wider irrigation, drought-tolerant varieties and early warning, and the model uses today's response. With the sensitivity of 1998, the model gives a loss of about 11% for irrigated palay in 1998, close to the El Niño-driven loss of about 14% in the data; with today's sensitivity, the same El Niño gives 5.7% of a year's rice production. Part of the observed fall in 1998 came from the typhoons of October 1998 and the La Niña rains that followed; typhoon and flood losses are covered by the catastrophe (CAT) shocks, so they are left out here to avoid counting them twice. Year-on-year changes in the production data (1998 against 1997) are also not the same measure as these shocks, which are losses against the production expected without El Niño."
+Labour totals,C3,0.03319,0.03428
+Labour totals,D3,0.02284,0.02306
+Labour totals,E3,0.05181,0.05123
+Labour totals,F3,0.05158,0.05145
+Labour totals,C4,0.00282,0.00349
+Labour totals,D4,0.00134,0.0017
+Labour totals,E4,0.00555,0.006
+Labour totals,F4,0.005580000000000001,0.00605
+Labour totals,G4,0.00134,0.0017
+Labour totals,C5,0.00771,0.008199999999999999
+Labour totals,D5,0.00502,0.00534
+Labour totals,E5,0.01278,0.01299
+Labour totals,F5,0.0129,0.01302
+Labour totals,G5,0.00502,0.00534
+Labour totals,A6,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour totals,C6,0.05202,0.034
+Labour totals,D6,0.04821,0.02388
+Labour totals,E6,0.05594,0.04668
+Labour totals,F6,0.05594,0.04678
+Labour totals,A7,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour totals,C7,0.008804,0.00361
+Labour totals,D7,0.007149,0.00179
+Labour totals,E7,0.01106,0.00593
+Labour totals,F7,0.01091,0.005909999999999999
+Labour totals,G7,0.007149,0.00179
+Labour totals,A8,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour totals,C8,0.01763,0.00828
+Labour totals,D8,0.01571,0.005330000000000001
+Labour totals,E8,0.01933,0.01195
+Labour totals,F8,0.01941,0.012
+Labour totals,G8,0.01571,0.005330000000000001
+Labour totals,A9,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour totals,C9,0.04615,0.03161
+Labour totals,D9,0.04157,0.02158
+Labour totals,E9,0.05043,0.04323
+Labour totals,F9,0.05061,0.04308
+Labour totals,A10,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour totals,C10,0.004112,0.00329
+Labour totals,D10,0.00328,0.00163
+Labour totals,E10,0.00493,0.005390000000000001
+Labour totals,F10,0.004983,0.00538
+Labour totals,G10,0.00328,0.00163
+Labour totals,A11,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour totals,C11,0.01021,0.00768
+Labour totals,D11,0.008978,0.00507
+Labour totals,E11,0.01153,0.01121
+Labour totals,F11,0.01156,0.01121
+Labour totals,G11,0.008978,0.00507
+Labour totals,A12,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour totals,C12,0.03244,0.01789
+Labour totals,D12,0.02984,0.01194
+Labour totals,E12,0.03498,0.02424
+Labour totals,F12,0.03495,0.02427
+Labour totals,A13,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour totals,C13,0.003777,0.00172
+Labour totals,D13,0.003003,0.00064
+Labour totals,E13,0.004569,0.0028
+Labour totals,F13,0.004546,0.00282
+Labour totals,G13,0.003003,0.00064
+Labour totals,A14,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour totals,C14,0.008277,0.00423
+Labour totals,D14,0.007295,0.00274
+Labour totals,E14,0.009109,0.0063
+Labour totals,F14,0.009154,0.00634
+Labour totals,G14,0.007295,0.00274
+Labour totals,A15,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour totals,C15,0.01765,0.01585
+Labour totals,D15,0.00842,0.00975
+Labour totals,E15,0.02723,0.02328
+Labour totals,F15,0.02716,0.02332
+Labour totals,A16,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour totals,C16,0.00175,0.0016
+Labour totals,D16,0.0005,0.00057
+Labour totals,E16,0.00328,0.00254
+Labour totals,F16,0.00326,0.00256
+Labour totals,G16,0.0005,0.00057
+Labour totals,A17,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour totals,C17,0.00384,0.00378
+Labour totals,D17,0.00156,0.00239
+Labour totals,E17,0.00657,0.00549
+Labour totals,F17,0.00668,0.005520000000000001
+Labour totals,G17,0.00156,0.00239
+Labour totals,A18,2015–16 replayed,
+Labour totals,B18,Agriculture,
+Labour totals,C18,0.01778,
+Labour totals,D18,0.00978,
+Labour totals,E18,0.0262,
+Labour totals,F18,0.02647,
+Labour totals,G18,0,
+Labour totals,A19,2015–16 replayed,
+Labour totals,B19,Electricity,
+Labour totals,C19,0.00162,
+Labour totals,D19,0.0005600000000000001,
+Labour totals,E19,0.00296,
+Labour totals,F19,0.00296,
+Labour totals,G19,0.0005600000000000001,
+Labour totals,A20,2015–16 replayed,
+Labour totals,B20,Other sectors,
+Labour totals,C20,0.00387,
+Labour totals,D20,0.00178,
+Labour totals,E20,0.00621,
+Labour totals,F20,0.00645,
+Labour totals,G20,0.00178,
+Labour totals,A21,2023–24 replayed,
+Labour totals,B21,Agriculture,
+Labour totals,C21,0.01083,
+Labour totals,D21,0.005849999999999999,
+Labour totals,E21,0.01559,
+Labour totals,F21,0.01563,
+Labour totals,G21,0,
+Labour totals,A22,2023–24 replayed,
+Labour totals,B22,Electricity,
+Labour totals,C22,0.00094,
+Labour totals,D22,0.00021,
+Labour totals,E22,0.00178,
+Labour totals,F22,0.00179,
+Labour totals,G22,0.00021,
+Labour totals,A23,2023–24 replayed,
+Labour totals,B23,Other sectors,
+Labour totals,C23,0.00238,
+Labour totals,D23,0.00116,
+Labour totals,E23,0.004030000000000001,
+Labour totals,F23,0.004079999999999999,
+Labour totals,G23,0.00116,
+Labour totals,A24,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour totals,B24,Agriculture,
+Labour totals,C24,0.007169999999999999,
+Labour totals,D24,0.00192,
+Labour totals,E24,0.01258,
+Labour totals,F24,0.01244,
+Labour totals,G24,0,
+Labour totals,A25,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour totals,B25,Electricity,
+Labour totals,C25,0.00066,
+Labour totals,D25,-0.00011,
+Labour totals,E25,0.0016,
+Labour totals,F25,0.00161,
+Labour totals,G25,-0.00011,
+Labour totals,A26,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour totals,B26,Other sectors,
+Labour totals,C26,0.00138,
+Labour totals,D26,3e-05,
+Labour totals,E26,0.00296,
+Labour totals,F26,0.00297,
+Labour totals,G26,3e-05,
+Labour quarterly shocks,E5,0.026556,0.029736
+Labour quarterly shocks,F5,-0.000708,-7.7e-05
+Labour quarterly shocks,G5,0.003661,0.004415
+Labour quarterly shocks,E6,0.023118,0.028729
+Labour quarterly shocks,F6,-5e-06,0.001134
+Labour quarterly shocks,G6,0.0042,0.006131
+Labour quarterly shocks,E7,0.048594,0.047194
+Labour quarterly shocks,F7,0.006449,0.007207
+Labour quarterly shocks,G7,0.011989,0.012222
+Labour quarterly shocks,E8,0.028447,0.024779
+Labour quarterly shocks,F8,0.003966,0.004039
+Labour quarterly shocks,G8,0.008909,0.007871
+Labour quarterly shocks,E9,0.003772,0.004683
+Labour quarterly shocks,F9,0.001331,0.001412
+Labour quarterly shocks,G9,0.001547,0.00168
+Labour quarterly shocks,E10,0.002284,0.002007
+Labour quarterly shocks,F10,0.000241,0.000247
+Labour quarterly shocks,G10,0.000537,0.000485
+Labour quarterly shocks,A12,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B12,2026Q2,1997Q2
+Labour quarterly shocks,D12,No,Yes
+Labour quarterly shocks,A13,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B13,2026Q3,1997Q3
+Labour quarterly shocks,D13,No,Yes
+Labour quarterly shocks,A14,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B14,2026Q4,1997Q4
+Labour quarterly shocks,E14,0.00985649,0.030508
+Labour quarterly shocks,F14,-3.18183e-05,0.000485
+Labour quarterly shocks,G14,0.00304649,0.004989
+Labour quarterly shocks,A15,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B15,2027Q1,1998Q1
+Labour quarterly shocks,E15,0.0399934,0.03356
+Labour quarterly shocks,F15,0.00377313,0.002018
+Labour quarterly shocks,G15,0.0119024,0.007594
+Labour quarterly shocks,A16,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B16,2027Q2,1998Q2
+Labour quarterly shocks,D16,Yes,No
+Labour quarterly shocks,E16,0.014154,0.04507
+Labour quarterly shocks,F16,0.00744535,0.007894
+Labour quarterly shocks,G16,0.00600253,0.012075
+Labour quarterly shocks,A17,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B17,2027Q3,1998Q3
+Labour quarterly shocks,D17,Yes,No
+Labour quarterly shocks,E17,0.115726,0.026853
+Labour quarterly shocks,F17,0.0148047,0.004024
+Labour quarterly shocks,G17,0.0357607,0.008459
+Labour quarterly shocks,A18,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B18,2027Q4,1998Q4
+Labour quarterly shocks,D18,Yes,No
+Labour quarterly shocks,E18,0.0283512,0
+Labour quarterly shocks,F18,0.0092254,0
+Labour quarterly shocks,G18,0.013826,0
+Labour quarterly shocks,A19,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly shocks,B19,2028Q1,1999Q1
+Labour quarterly shocks,A20,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B20,2028Q2,2015Q2
+Labour quarterly shocks,C20,8,0
+Labour quarterly shocks,D20,No,Yes
+Labour quarterly shocks,A21,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B21,2026Q2,2015Q3
+Labour quarterly shocks,C21,0,1
+Labour quarterly shocks,D21,No,Yes
+Labour quarterly shocks,A22,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B22,2026Q3,2015Q4
+Labour quarterly shocks,C22,1,2
+Labour quarterly shocks,D22,No,Yes
+Labour quarterly shocks,E22,0,0.029688
+Labour quarterly shocks,F22,0,0.000507
+Labour quarterly shocks,G22,0,0.004918
+Labour quarterly shocks,A23,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B23,2026Q4,2016Q1
+Labour quarterly shocks,C23,2,3
+Labour quarterly shocks,E23,0.0276,0.02629
+Labour quarterly shocks,F23,0.00116651,0.001016
+Labour quarterly shocks,G23,0.00397767,0.005594
+Labour quarterly shocks,A24,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B24,2027Q1,2016Q2
+Labour quarterly shocks,C24,3,4
+Labour quarterly shocks,D24,Yes,No
+Labour quarterly shocks,E24,0.0527882,0.043428
+Labour quarterly shocks,F24,0.00290118,0.007585
+Labour quarterly shocks,G24,0.0116772,0.011688
+Labour quarterly shocks,A25,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B25,2027Q2,2016Q3
+Labour quarterly shocks,C25,4,5
+Labour quarterly shocks,D25,Yes,No
+Labour quarterly shocks,E25,0.064326,0.027019
+Labour quarterly shocks,F25,0.00719148,0.004064
+Labour quarterly shocks,G25,0.0152125,0.008518
+Labour quarterly shocks,A26,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B26,2027Q3,2016Q4
+Labour quarterly shocks,C26,5,6
+Labour quarterly shocks,D26,Yes,No
+Labour quarterly shocks,E26,0.0433705,0
+Labour quarterly shocks,F26,0.00471724,0
+Labour quarterly shocks,G26,0.0108507,0
+Labour quarterly shocks,A27,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly shocks,B27,2027Q4,2017Q1
+Labour quarterly shocks,C27,6,7
+Labour quarterly shocks,D27,Yes,No
+Labour quarterly shocks,E27,-0.00348104,0
+Labour quarterly shocks,F27,0.000471306,0
+Labour quarterly shocks,G27,-0.000871093,0
+Labour quarterly shocks,A28,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B28,2028Q1,2023Q3
+Labour quarterly shocks,C28,7,0
+Labour quarterly shocks,D28,No,Yes
+Labour quarterly shocks,A29,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B29,2028Q2,2023Q4
+Labour quarterly shocks,C29,8,1
+Labour quarterly shocks,D29,No,Yes
+Labour quarterly shocks,E29,0,0.015657
+Labour quarterly shocks,F29,0,-0.000667
+Labour quarterly shocks,G29,0,0.001986
+Labour quarterly shocks,A30,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B30,2026Q2,2024Q1
+Labour quarterly shocks,C30,0,2
+Labour quarterly shocks,D30,No,Yes
+Labour quarterly shocks,E30,0,0.01583
+Labour quarterly shocks,F30,0,0.001041
+Labour quarterly shocks,G30,0,0.003685
+Labour quarterly shocks,A31,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B31,2026Q3,2024Q2
+Labour quarterly shocks,C31,1,3
+Labour quarterly shocks,E31,0,0.027436
+Labour quarterly shocks,F31,0,0.004693
+Labour quarterly shocks,G31,0,0.007297
+Labour quarterly shocks,A32,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B32,2026Q4,2024Q3
+Labour quarterly shocks,C32,2,4
+Labour quarterly shocks,D32,Yes,No
+Labour quarterly shocks,E32,0.0568752,0.012646
+Labour quarterly shocks,F32,0.00397239,0.001805
+Labour quarterly shocks,G32,0.0117189,0.003942
+Labour quarterly shocks,A33,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B33,2027Q1,2024Q4
+Labour quarterly shocks,C33,3,5
+Labour quarterly shocks,D33,Yes,No
+Labour quarterly shocks,E33,-0.00453133,0
+Labour quarterly shocks,F33,-0.000760248,0
+Labour quarterly shocks,G33,-0.00226735,0
+Labour quarterly shocks,A34,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly shocks,B34,2027Q2,2025Q1
+Labour quarterly shocks,C34,4,6
+Labour quarterly shocks,D34,Yes,No
+Labour quarterly shocks,E34,0.0351822,0
+Labour quarterly shocks,F34,0.00458093,0
+Labour quarterly shocks,G34,0.00957274,0
+Labour quarterly shocks,A35,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B35,2027Q3,2001Q3
+Labour quarterly shocks,C35,5,0
+Labour quarterly shocks,E35,0.0222034,0
+Labour quarterly shocks,F35,0.00443618,0
+Labour quarterly shocks,G35,0.00782977,0
+Labour quarterly shocks,A36,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B36,2027Q4,2001Q4
+Labour quarterly shocks,C36,6,1
+Labour quarterly shocks,E36,0.0200492,0.011235
+Labour quarterly shocks,F36,0.00287999,-0.000503
+Labour quarterly shocks,G36,0.00625546,0.001418
+Labour quarterly shocks,A37,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B37,2028Q1,2002Q1
+Labour quarterly shocks,C37,7,2
+Labour quarterly shocks,D37,No,Yes
+Labour quarterly shocks,E37,0,0.013724
+Labour quarterly shocks,F37,0,0.000543
+Labour quarterly shocks,G37,0,0.002794
+Labour quarterly shocks,A38,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B38,2028Q2,2002Q2
+Labour quarterly shocks,C38,8,3
+Labour quarterly shocks,D38,No,Yes
+Labour quarterly shocks,E38,0,0.018808
+Labour quarterly shocks,F38,0,0.002424
+Labour quarterly shocks,G38,0,0.004507
+Labour quarterly shocks,A39,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B39,1997Q2,2002Q3
+Labour quarterly shocks,C39,0,4
+Labour quarterly shocks,D39,Yes,No
+Labour quarterly shocks,E39,-0.001451,0.014229
+Labour quarterly shocks,F39,-0.000626,0.002146
+Labour quarterly shocks,G39,-0.001019,0.004438
+Labour quarterly shocks,A40,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B40,1997Q3,2002Q4
+Labour quarterly shocks,C40,1,5
+Labour quarterly shocks,D40,Yes,No
+Labour quarterly shocks,E40,-0.043488,0.005396
+Labour quarterly shocks,F40,-0.00321,0.001788
+Labour quarterly shocks,G40,-0.011252,0.001973
+Labour quarterly shocks,A41,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B41,1997Q4,2003Q1
+Labour quarterly shocks,C41,2,6
+Labour quarterly shocks,D41,Yes,No
+Labour quarterly shocks,E41,0.02427,0
+Labour quarterly shocks,F41,-0.000144,0
+Labour quarterly shocks,G41,0.003669,0
+Labour quarterly shocks,A42,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly shocks,B42,1998Q1,2003Q2
+Labour quarterly shocks,C42,3,7
+Labour quarterly shocks,D42,Yes,No
+Labour quarterly shocks,E42,0.02691,0
+Labour quarterly shocks,F42,0.001352,0
+Labour quarterly shocks,G42,0.005885,0
+Labour quarterly shocks,A43,1997–98 replayed,
+Labour quarterly shocks,B43,1998Q2,
+Labour quarterly shocks,C43,4,
+Labour quarterly shocks,D43,No,
+Labour quarterly shocks,E43,0.040047,
+Labour quarterly shocks,F43,0.006517,
+Labour quarterly shocks,G43,0.010555,
+Labour quarterly shocks,A44,1997–98 replayed,
+Labour quarterly shocks,B44,1998Q3,
+Labour quarterly shocks,C44,5,
+Labour quarterly shocks,D44,No,
+Labour quarterly shocks,E44,0.02433,
+Labour quarterly shocks,F44,0.003104,
+Labour quarterly shocks,G44,0.007528,
+Labour quarterly shocks,A45,1997–98 replayed,
+Labour quarterly shocks,B45,1998Q4,
+Labour quarterly shocks,C45,6,
+Labour quarterly shocks,D45,No,
+Labour quarterly shocks,E45,0,
+Labour quarterly shocks,F45,0,
+Labour quarterly shocks,G45,0,
+Labour quarterly shocks,A46,1997–98 replayed,
+Labour quarterly shocks,B46,1999Q1,
+Labour quarterly shocks,C46,7,
+Labour quarterly shocks,D46,No,
+Labour quarterly shocks,E46,0,
+Labour quarterly shocks,F46,0,
+Labour quarterly shocks,G46,0,
+Labour quarterly shocks,A47,2015–16 replayed,
+Labour quarterly shocks,B47,2015Q2,
+Labour quarterly shocks,C47,0,
+Labour quarterly shocks,D47,Yes,
+Labour quarterly shocks,E47,-0.000644,
+Labour quarterly shocks,F47,-0.000747,
+Labour quarterly shocks,G47,-0.000878,
+Labour quarterly shocks,A48,2015–16 replayed,
+Labour quarterly shocks,B48,2015Q3,
+Labour quarterly shocks,C48,1,
+Labour quarterly shocks,D48,Yes,
+Labour quarterly shocks,E48,-0.037132,
+Labour quarterly shocks,F48,-0.002758,
+Labour quarterly shocks,G48,-0.00965,
+Labour quarterly shocks,A49,2015–16 replayed,
+Labour quarterly shocks,B49,2015Q4,
+Labour quarterly shocks,C49,2,
+Labour quarterly shocks,D49,Yes,
+Labour quarterly shocks,E49,0.023908,
+Labour quarterly shocks,F49,-0.000111,
+Labour quarterly shocks,G49,0.003701,
+Labour quarterly shocks,A50,2015–16 replayed,
+Labour quarterly shocks,B50,2016Q1,
+Labour quarterly shocks,C50,3,
+Labour quarterly shocks,D50,Yes,
+Labour quarterly shocks,E50,0.021852,
+Labour quarterly shocks,F50,0.000679,
+Labour quarterly shocks,G50,0.004475,
+Labour quarterly shocks,A51,2015–16 replayed,
+Labour quarterly shocks,B51,2016Q2,
+Labour quarterly shocks,C51,4,
+Labour quarterly shocks,D51,No,
+Labour quarterly shocks,E51,0.038626,
+Labour quarterly shocks,F51,0.006276,
+Labour quarterly shocks,G51,0.010234,
+Labour quarterly shocks,A52,2015–16 replayed,
+Labour quarterly shocks,B52,2016Q3,
+Labour quarterly shocks,C52,5,
+Labour quarterly shocks,D52,No,
+Labour quarterly shocks,E52,0.024492,
+Labour quarterly shocks,F52,0.003136,
+Labour quarterly shocks,G52,0.007583,
+Labour quarterly shocks,A53,2015–16 replayed,
+Labour quarterly shocks,B53,2016Q4,
+Labour quarterly shocks,C53,6,
+Labour quarterly shocks,D53,No,
+Labour quarterly shocks,E53,0,
+Labour quarterly shocks,F53,0,
+Labour quarterly shocks,G53,0,
+Labour quarterly shocks,A54,2015–16 replayed,
+Labour quarterly shocks,B54,2017Q1,
+Labour quarterly shocks,C54,7,
+Labour quarterly shocks,D54,No,
+Labour quarterly shocks,E54,0,
+Labour quarterly shocks,F54,0,
+Labour quarterly shocks,G54,0,
+Labour quarterly shocks,A55,2023–24 replayed,
+Labour quarterly shocks,B55,2023Q3,
+Labour quarterly shocks,C55,0,
+Labour quarterly shocks,D55,Yes,
+Labour quarterly shocks,E55,-0.018582,
+Labour quarterly shocks,F55,-0.00141,
+Labour quarterly shocks,G55,-0.004861,
+Labour quarterly shocks,A56,2023–24 replayed,
+Labour quarterly shocks,B56,2023Q4,
+Labour quarterly shocks,C56,1,
+Labour quarterly shocks,D56,Yes,
+Labour quarterly shocks,E56,0.013567,
+Labour quarterly shocks,F56,-0.000782,
+Labour quarterly shocks,G56,0.001646,
+Labour quarterly shocks,A57,2023–24 replayed,
+Labour quarterly shocks,B57,2024Q1,
+Labour quarterly shocks,C57,2,
+Labour quarterly shocks,D57,Yes,
+Labour quarterly shocks,E57,0.012572,
+Labour quarterly shocks,F57,0.000688,
+Labour quarterly shocks,G57,0.00286,
+Labour quarterly shocks,A58,2023–24 replayed,
+Labour quarterly shocks,B58,2024Q2,
+Labour quarterly shocks,C58,3,
+Labour quarterly shocks,D58,No,
+Labour quarterly shocks,E58,0.02435,
+Labour quarterly shocks,F58,0.003879,
+Labour quarterly shocks,G58,0.006376,
+Labour quarterly shocks,A59,2023–24 replayed,
+Labour quarterly shocks,B59,2024Q3,
+Labour quarterly shocks,C59,4,
+Labour quarterly shocks,D59,No,
+Labour quarterly shocks,E59,0.011433,
+Labour quarterly shocks,F59,0.001388,
+Labour quarterly shocks,G59,0.003513,
+Labour quarterly shocks,A60,2023–24 replayed,
+Labour quarterly shocks,B60,2024Q4,
+Labour quarterly shocks,C60,5,
+Labour quarterly shocks,D60,No,
+Labour quarterly shocks,E60,0,
+Labour quarterly shocks,F60,0,
+Labour quarterly shocks,G60,0,
+Labour quarterly shocks,A61,2023–24 replayed,
+Labour quarterly shocks,B61,2025Q1,
+Labour quarterly shocks,C61,6,
+Labour quarterly shocks,D61,No,
+Labour quarterly shocks,E61,0,
+Labour quarterly shocks,F61,0,
+Labour quarterly shocks,G61,0,
+Labour quarterly shocks,A62,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B62,2001Q3,
+Labour quarterly shocks,C62,0,
+Labour quarterly shocks,D62,Yes,
+Labour quarterly shocks,E62,-0.025383,
+Labour quarterly shocks,F62,-0.001897,
+Labour quarterly shocks,G62,-0.006681,
+Labour quarterly shocks,A63,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B63,2001Q4,
+Labour quarterly shocks,C63,1,
+Labour quarterly shocks,D63,Yes,
+Labour quarterly shocks,E63,0.009737,
+Labour quarterly shocks,F63,-0.000584,
+Labour quarterly shocks,G63,0.001176,
+Labour quarterly shocks,A64,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B64,2002Q1,
+Labour quarterly shocks,C64,2,
+Labour quarterly shocks,D64,Yes,
+Labour quarterly shocks,E64,0.011164,
+Labour quarterly shocks,F64,0.000339,
+Labour quarterly shocks,G64,0.002164,
+Labour quarterly shocks,A65,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B65,2002Q2,
+Labour quarterly shocks,C65,3,
+Labour quarterly shocks,D65,Yes,
+Labour quarterly shocks,E65,0.017402,
+Labour quarterly shocks,F65,0.001785,
+Labour quarterly shocks,G65,0.003626,
+Labour quarterly shocks,A66,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B66,2002Q3,
+Labour quarterly shocks,C66,4,
+Labour quarterly shocks,D66,No,
+Labour quarterly shocks,E66,0.012906,
+Labour quarterly shocks,F66,0.001668,
+Labour quarterly shocks,G66,0.003953,
+Labour quarterly shocks,A67,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B67,2002Q4,
+Labour quarterly shocks,C67,5,
+Labour quarterly shocks,D67,No,
+Labour quarterly shocks,E67,0.002845,
+Labour quarterly shocks,F67,0.001314,
+Labour quarterly shocks,G67,0.001284,
+Labour quarterly shocks,A68,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B68,2003Q1,
+Labour quarterly shocks,C68,6,
+Labour quarterly shocks,D68,No,
+Labour quarterly shocks,E68,0,
+Labour quarterly shocks,F68,0,
+Labour quarterly shocks,G68,0,
+Labour quarterly shocks,A69,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly shocks,B69,2003Q2,
+Labour quarterly shocks,C69,7,
+Labour quarterly shocks,D69,No,
+Labour quarterly shocks,E69,0,
+Labour quarterly shocks,F69,0,
+Labour quarterly shocks,G69,0,
+Labour lower bounds,F5,-0.002922,-0.002317
+Labour lower bounds,G5,-0.001463,-0.000988
+Labour lower bounds,F6,-0.000868,-0.000146
+Labour lower bounds,G6,0.000867,0.002426
+Labour lower bounds,F7,0.002768,0.002429
+Labour lower bounds,G7,0.006255,0.006853
+Labour lower bounds,F8,0.001691,0.001589
+Labour lower bounds,G8,0.003672,0.003053
+Labour lower bounds,F9,-0.000391,-0.000309
+Labour lower bounds,G9,-0.000745,-0.000367
+Labour lower bounds,F10,-8.7e-05,-4.3e-05
+Labour lower bounds,G10,-3.9e-05,-5.6e-05
+Labour lower bounds,A12,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B12,2026Q2,1997Q2
+Labour lower bounds,D12,No,Yes
+Labour lower bounds,A13,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B13,2026Q3,1997Q3
+Labour lower bounds,D13,No,Yes
+Labour lower bounds,A14,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B14,2026Q4,1997Q4
+Labour lower bounds,F14,-0.000480723,-0.001087
+Labour lower bounds,G14,0.00244646,0.000806
+Labour lower bounds,A15,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B15,2027Q1,1998Q1
+Labour lower bounds,F15,0.0023019,0.000352
+Labour lower bounds,G15,0.00871807,0.00318
+Labour lower bounds,A16,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B16,2027Q2,1998Q2
+Labour lower bounds,D16,Yes,No
+Labour lower bounds,F16,0.00603934,0.00375
+Labour lower bounds,G16,0.00443424,0.006718
+Labour lower bounds,A17,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B17,2027Q3,1998Q3
+Labour lower bounds,D17,Yes,No
+Labour lower bounds,F17,0.0123188,0.001918
+Labour lower bounds,G17,0.0322059,0.004184
+Labour lower bounds,A18,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B18,2027Q4,1998Q4
+Labour lower bounds,D18,Yes,No
+Labour lower bounds,F18,0.00611333,0
+Labour lower bounds,G18,0.0112339,0
+Labour lower bounds,A19,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour lower bounds,B19,2028Q1,1999Q1
+Labour lower bounds,A20,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B20,2028Q2,2015Q2
+Labour lower bounds,C20,8,0
+Labour lower bounds,D20,No,Yes
+Labour lower bounds,A21,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B21,2026Q2,2015Q3
+Labour lower bounds,C21,0,1
+Labour lower bounds,D21,No,Yes
+Labour lower bounds,A22,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B22,2026Q3,2015Q4
+Labour lower bounds,C22,1,2
+Labour lower bounds,D22,No,Yes
+Labour lower bounds,F22,0,-0.000886
+Labour lower bounds,G22,0,0.000928
+Labour lower bounds,A23,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B23,2026Q4,2016Q1
+Labour lower bounds,C23,2,3
+Labour lower bounds,F23,0.000764498,-0.000312
+Labour lower bounds,G23,0.00282919,0.002184
+Labour lower bounds,A24,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B24,2027Q1,2016Q2
+Labour lower bounds,C24,3,4
+Labour lower bounds,D24,Yes,No
+Labour lower bounds,F24,0.00162995,0.003629
+Labour lower bounds,G24,0.00854304,0.006571
+Labour lower bounds,A25,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B25,2027Q2,2016Q3
+Labour lower bounds,C25,4,5
+Labour lower bounds,D25,Yes,No
+Labour lower bounds,F25,0.0055048,0.001923
+Labour lower bounds,G25,0.0129738,0.004193
+Labour lower bounds,A26,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B26,2027Q3,2016Q4
+Labour lower bounds,C26,5,6
+Labour lower bounds,D26,Yes,No
+Labour lower bounds,F26,0.00380992,0
+Labour lower bounds,G26,0.00925264,0
+Labour lower bounds,A27,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour lower bounds,B27,2027Q4,2017Q1
+Labour lower bounds,C27,6,7
+Labour lower bounds,D27,Yes,No
+Labour lower bounds,F27,5.51621e-05,0
+Labour lower bounds,G27,-0.00161055,0
+Labour lower bounds,A28,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B28,2028Q1,2023Q3
+Labour lower bounds,C28,7,0
+Labour lower bounds,D28,No,Yes
+Labour lower bounds,A29,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B29,2028Q2,2023Q4
+Labour lower bounds,C29,8,1
+Labour lower bounds,D29,No,Yes
+Labour lower bounds,F29,0,-0.00226
+Labour lower bounds,G29,0,-0.001791
+Labour lower bounds,A30,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B30,2026Q2,2024Q1
+Labour lower bounds,C30,0,2
+Labour lower bounds,D30,No,Yes
+Labour lower bounds,F30,0,0.000247
+Labour lower bounds,G30,0,0.001842
+Labour lower bounds,A31,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B31,2026Q3,2024Q2
+Labour lower bounds,C31,1,3
+Labour lower bounds,F31,0,0.001884
+Labour lower bounds,G31,0,0.004171
+Labour lower bounds,A32,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B32,2026Q4,2024Q3
+Labour lower bounds,C32,2,4
+Labour lower bounds,D32,Yes,No
+Labour lower bounds,F32,0.00265188,0.000838
+Labour lower bounds,G32,0.00939395,0.00197
+Labour lower bounds,A33,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B33,2027Q1,2024Q4
+Labour lower bounds,C33,3,5
+Labour lower bounds,D33,Yes,No
+Labour lower bounds,F33,-0.00111759,0
+Labour lower bounds,G33,-0.00274397,0
+Labour lower bounds,A34,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour lower bounds,B34,2027Q2,2025Q1
+Labour lower bounds,C34,4,6
+Labour lower bounds,D34,Yes,No
+Labour lower bounds,F34,0.00343723,0
+Labour lower bounds,G34,0.00785564,0
+Labour lower bounds,A35,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B35,2027Q3,2001Q3
+Labour lower bounds,C35,5,0
+Labour lower bounds,F35,0.00345674,0
+Labour lower bounds,G35,0.00649213,0
+Labour lower bounds,A36,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B36,2027Q4,2001Q4
+Labour lower bounds,C36,6,1
+Labour lower bounds,F36,0.00202537,-0.001689
+Labour lower bounds,G36,0.00536688,-0.001307
+Labour lower bounds,A37,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B37,2028Q1,2002Q1
+Labour lower bounds,C37,7,2
+Labour lower bounds,D37,No,Yes
+Labour lower bounds,F37,0,-0.0005
+Labour lower bounds,G37,0,0.000642
+Labour lower bounds,A38,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B38,2028Q2,2002Q2
+Labour lower bounds,C38,8,3
+Labour lower bounds,D38,No,Yes
+Labour lower bounds,F38,0,0.000398
+Labour lower bounds,G38,0,0.001825
+Labour lower bounds,A39,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B39,1997Q2,2002Q3
+Labour lower bounds,C39,0,4
+Labour lower bounds,D39,Yes,No
+Labour lower bounds,F39,-0.002047,0.000861
+Labour lower bounds,G39,-0.003796,0.002056
+Labour lower bounds,A40,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B40,1997Q3,2002Q4
+Labour lower bounds,C40,1,5
+Labour lower bounds,D40,Yes,No
+Labour lower bounds,F40,-0.005762,-0.000294
+Labour lower bounds,G40,-0.015115,-0.00055
+Labour lower bounds,A41,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B41,1997Q4,2003Q1
+Labour lower bounds,C41,2,6
+Labour lower bounds,D41,Yes,No
+Labour lower bounds,F41,-0.001653,0
+Labour lower bounds,G41,-0.000187,0
+Labour lower bounds,A42,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour lower bounds,B42,1998Q1,2003Q2
+Labour lower bounds,C42,3,7
+Labour lower bounds,D42,Yes,No
+Labour lower bounds,F42,0.000211,0
+Labour lower bounds,G42,0.002565,0
+Labour lower bounds,A43,1997–98 replayed,
+Labour lower bounds,B43,1998Q2,
+Labour lower bounds,C43,4,
+Labour lower bounds,D43,No,
+Labour lower bounds,E43,0,
+Labour lower bounds,F43,0.003254,
+Labour lower bounds,G43,0.005035,
+Labour lower bounds,A44,1997–98 replayed,
+Labour lower bounds,B44,1998Q3,
+Labour lower bounds,C44,5,
+Labour lower bounds,D44,No,
+Labour lower bounds,E44,0,
+Labour lower bounds,F44,0.001522,
+Labour lower bounds,G44,0.003999,
+Labour lower bounds,A45,1997–98 replayed,
+Labour lower bounds,B45,1998Q4,
+Labour lower bounds,C45,6,
+Labour lower bounds,D45,No,
+Labour lower bounds,E45,0,
+Labour lower bounds,F45,0,
+Labour lower bounds,G45,0,
+Labour lower bounds,A46,1997–98 replayed,
+Labour lower bounds,B46,1999Q1,
+Labour lower bounds,C46,7,
+Labour lower bounds,D46,No,
+Labour lower bounds,E46,0,
+Labour lower bounds,F46,0,
+Labour lower bounds,G46,0,
+Labour lower bounds,A47,2015–16 replayed,
+Labour lower bounds,B47,2015Q2,
+Labour lower bounds,C47,0,
+Labour lower bounds,D47,Yes,
+Labour lower bounds,E47,0,
+Labour lower bounds,F47,-0.002348,
+Labour lower bounds,G47,-0.003442,
+Labour lower bounds,A48,2015–16 replayed,
+Labour lower bounds,B48,2015Q3,
+Labour lower bounds,C48,1,
+Labour lower bounds,D48,Yes,
+Labour lower bounds,E48,0,
+Labour lower bounds,F48,-0.004984,
+Labour lower bounds,G48,-0.013003,
+Labour lower bounds,A49,2015–16 replayed,
+Labour lower bounds,B49,2015Q4,
+Labour lower bounds,C49,2,
+Labour lower bounds,D49,Yes,
+Labour lower bounds,E49,0,
+Labour lower bounds,F49,-0.001401,
+Labour lower bounds,G49,0.000143,
+Labour lower bounds,A50,2015–16 replayed,
+Labour lower bounds,B50,2016Q1,
+Labour lower bounds,C50,3,
+Labour lower bounds,D50,Yes,
+Labour lower bounds,E50,0,
+Labour lower bounds,F50,-0.000126,
+Labour lower bounds,G50,0.001564,
+Labour lower bounds,A51,2015–16 replayed,
+Labour lower bounds,B51,2016Q2,
+Labour lower bounds,C51,4,
+Labour lower bounds,D51,No,
+Labour lower bounds,E51,0,
+Labour lower bounds,F51,0.003126,
+Labour lower bounds,G51,0.004975,
+Labour lower bounds,A52,2015–16 replayed,
+Labour lower bounds,B52,2016Q3,
+Labour lower bounds,C52,5,
+Labour lower bounds,D52,No,
+Labour lower bounds,E52,0,
+Labour lower bounds,F52,0.001525,
+Labour lower bounds,G52,0.004007,
+Labour lower bounds,A53,2015–16 replayed,
+Labour lower bounds,B53,2016Q4,
+Labour lower bounds,C53,6,
+Labour lower bounds,D53,No,
+Labour lower bounds,E53,0,
+Labour lower bounds,F53,0,
+Labour lower bounds,G53,0,
+Labour lower bounds,A54,2015–16 replayed,
+Labour lower bounds,B54,2017Q1,
+Labour lower bounds,C54,7,
+Labour lower bounds,D54,No,
+Labour lower bounds,E54,0,
+Labour lower bounds,F54,0,
+Labour lower bounds,G54,0,
+Labour lower bounds,A55,2023–24 replayed,
+Labour lower bounds,B55,2023Q3,
+Labour lower bounds,C55,0,
+Labour lower bounds,D55,Yes,
+Labour lower bounds,E55,0,
+Labour lower bounds,F55,-0.002621,
+Labour lower bounds,G55,-0.006739,
+Labour lower bounds,A56,2023–24 replayed,
+Labour lower bounds,B56,2023Q4,
+Labour lower bounds,C56,1,
+Labour lower bounds,D56,Yes,
+Labour lower bounds,E56,0,
+Labour lower bounds,F56,-0.002353,
+Labour lower bounds,G56,-0.001713,
+Labour lower bounds,A57,2023–24 replayed,
+Labour lower bounds,B57,2024Q1,
+Labour lower bounds,C57,2,
+Labour lower bounds,D57,Yes,
+Labour lower bounds,E57,0,
+Labour lower bounds,F57,0.000208,
+Labour lower bounds,G57,0.001567,
+Labour lower bounds,A58,2023–24 replayed,
+Labour lower bounds,B58,2024Q2,
+Labour lower bounds,C58,3,
+Labour lower bounds,D58,No,
+Labour lower bounds,E58,0,
+Labour lower bounds,F58,0.001811,
+Labour lower bounds,G58,0.002974,
+Labour lower bounds,A59,2023–24 replayed,
+Labour lower bounds,B59,2024Q3,
+Labour lower bounds,C59,4,
+Labour lower bounds,D59,No,
+Labour lower bounds,E59,0,
+Labour lower bounds,F59,0.000685,
+Labour lower bounds,G59,0.001855,
+Labour lower bounds,A60,2023–24 replayed,
+Labour lower bounds,B60,2024Q4,
+Labour lower bounds,C60,5,
+Labour lower bounds,D60,No,
+Labour lower bounds,E60,0,
+Labour lower bounds,F60,0,
+Labour lower bounds,G60,0,
+Labour lower bounds,A61,2023–24 replayed,
+Labour lower bounds,B61,2025Q1,
+Labour lower bounds,C61,6,
+Labour lower bounds,D61,No,
+Labour lower bounds,E61,0,
+Labour lower bounds,F61,0,
+Labour lower bounds,G61,0,
+Labour lower bounds,A62,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B62,2001Q3,
+Labour lower bounds,C62,0,
+Labour lower bounds,D62,Yes,
+Labour lower bounds,E62,0,
+Labour lower bounds,F62,-0.003433,
+Labour lower bounds,G62,-0.009078,
+Labour lower bounds,A63,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B63,2001Q4,
+Labour lower bounds,C63,1,
+Labour lower bounds,D63,Yes,
+Labour lower bounds,E63,0,
+Labour lower bounds,F63,-0.001763,
+Labour lower bounds,G63,-0.001288,
+Labour lower bounds,A64,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B64,2002Q1,
+Labour lower bounds,C64,2,
+Labour lower bounds,D64,Yes,
+Labour lower bounds,E64,0,
+Labour lower bounds,F64,-0.000274,
+Labour lower bounds,G64,0.000408,
+Labour lower bounds,A65,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B65,2002Q2,
+Labour lower bounds,C65,3,
+Labour lower bounds,D65,Yes,
+Labour lower bounds,E65,0,
+Labour lower bounds,F65,0.000188,
+Labour lower bounds,G65,0.000928,
+Labour lower bounds,A66,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B66,2002Q3,
+Labour lower bounds,C66,4,
+Labour lower bounds,D66,No,
+Labour lower bounds,E66,0,
+Labour lower bounds,F66,0.000786,
+Labour lower bounds,G66,0.001794,
+Labour lower bounds,A67,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B67,2002Q4,
+Labour lower bounds,C67,5,
+Labour lower bounds,D67,No,
+Labour lower bounds,E67,0,
+Labour lower bounds,F67,-0.000242,
+Labour lower bounds,G67,-0.000756,
+Labour lower bounds,A68,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B68,2003Q1,
+Labour lower bounds,C68,6,
+Labour lower bounds,D68,No,
+Labour lower bounds,E68,0,
+Labour lower bounds,F68,0,
+Labour lower bounds,G68,0,
+Labour lower bounds,A69,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour lower bounds,B69,2003Q2,
+Labour lower bounds,C69,7,
+Labour lower bounds,D69,No,
+Labour lower bounds,E69,0,
+Labour lower bounds,F69,0,
+Labour lower bounds,G69,0,
+Labour stress paths,E5,0.029998,0.036925
+Labour stress paths,F5,-0.00151,-0.000905
+Labour stress paths,G5,0.003397,0.004948
+Labour stress paths,E6,0.030061,0.040705
+Labour stress paths,F6,0.001043,0.003035
+Labour stress paths,G6,0.006763,0.010271
+Labour stress paths,E7,0.075881,0.072224
+Labour stress paths,F7,0.010176,0.011633
+Labour stress paths,G7,0.01933,0.019608
+Labour stress paths,E8,0.04295,0.033727
+Labour stress paths,F8,0.007088,0.006067
+Labour stress paths,G8,0.013888,0.01131
+Labour stress paths,E9,0.019968,0.015304
+Labour stress paths,F9,0.004813,0.003738
+Labour stress paths,G9,0.006734,0.004764
+Labour stress paths,E10,0.007473,0.006931
+Labour stress paths,F10,0.00071,0.000638
+Labour stress paths,G10,0.001502,0.001159
+Labour stress paths,A12,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B12,2026Q2,1997Q2
+Labour stress paths,D12,No,Yes
+Labour stress paths,A13,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B13,2026Q3,1997Q3
+Labour stress paths,D13,No,Yes
+Labour stress paths,A14,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B14,2026Q4,1997Q4
+Labour stress paths,E14,0.0106694,0.027415
+Labour stress paths,F14,0.00030559,0.000173
+Labour stress paths,G14,0.00338099,0.003903
+Labour stress paths,A15,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B15,2027Q1,1998Q1
+Labour stress paths,E15,0.0490469,0.06346
+Labour stress paths,F15,0.0054762,0.004957
+Labour stress paths,G15,0.0132709,0.014551
+Labour stress paths,A16,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B16,2027Q2,1998Q2
+Labour stress paths,D16,Yes,No
+Labour stress paths,E16,0.014639,0.064068
+Labour stress paths,F16,0.00864571,0.014155
+Labour stress paths,G16,0.00625031,0.01991
+Labour stress paths,A17,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B17,2027Q3,1998Q3
+Labour stress paths,D17,Yes,No
+Labour stress paths,E17,0.121307,0.032193
+Labour stress paths,F17,0.0177991,0.004372
+Labour stress paths,G17,0.0392523,0.009649
+Labour stress paths,A18,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B18,2027Q4,1998Q4
+Labour stress paths,D18,Yes,No
+Labour stress paths,E18,0.0281087,0
+Labour stress paths,F18,0.0114231,0
+Labour stress paths,G18,0.0154903,0
+Labour stress paths,A19,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour stress paths,B19,2028Q1,1999Q1
+Labour stress paths,A20,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B20,2028Q2,2015Q2
+Labour stress paths,C20,8,0
+Labour stress paths,D20,No,Yes
+Labour stress paths,A21,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B21,2026Q2,2015Q3
+Labour stress paths,C21,0,1
+Labour stress paths,D21,No,Yes
+Labour stress paths,A22,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B22,2026Q3,2015Q4
+Labour stress paths,C22,1,2
+Labour stress paths,D22,No,Yes
+Labour stress paths,E22,0,0.030243
+Labour stress paths,F22,0,-0.000119
+Labour stress paths,G22,0,0.004048
+Labour stress paths,A23,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B23,2026Q4,2016Q1
+Labour stress paths,C23,2,3
+Labour stress paths,E23,0.0308262,0.048354
+Labour stress paths,F23,0.00122643,0.002467
+Labour stress paths,G23,0.00422392,0.011048
+Labour stress paths,A24,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B24,2027Q1,2016Q2
+Labour stress paths,C24,3,4
+Labour stress paths,D24,Yes,No
+Labour stress paths,E24,0.0620969,0.057347
+Labour stress paths,F24,0.00425704,0.013097
+Labour stress paths,G24,0.0148155,0.01841
+Labour stress paths,A25,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B25,2027Q2,2016Q3
+Labour stress paths,C25,4,5
+Labour stress paths,D25,Yes,No
+Labour stress paths,E25,0.0664914,0.036395
+Labour stress paths,F25,0.00841509,0.006068
+Labour stress paths,G25,0.0158634,0.011326
+Labour stress paths,A26,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B26,2027Q3,2016Q4
+Labour stress paths,C26,5,6
+Labour stress paths,D26,Yes,No
+Labour stress paths,E26,0.0460903,0
+Labour stress paths,F26,0.00557529,0
+Labour stress paths,G26,0.0118598,0
+Labour stress paths,A27,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour stress paths,B27,2027Q4,2017Q1
+Labour stress paths,C27,6,7
+Labour stress paths,D27,Yes,No
+Labour stress paths,E27,-0.00307245,0
+Labour stress paths,F27,0.000457126,0
+Labour stress paths,G27,-0.000532914,0
+Labour stress paths,A28,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B28,2028Q1,2023Q3
+Labour stress paths,C28,7,0
+Labour stress paths,D28,No,Yes
+Labour stress paths,A29,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B29,2028Q2,2023Q4
+Labour stress paths,C29,8,1
+Labour stress paths,D29,No,Yes
+Labour stress paths,E29,0,0.017977
+Labour stress paths,F29,0,-0.001038
+Labour stress paths,G29,0,0.003267
+Labour stress paths,A30,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B30,2026Q2,2024Q1
+Labour stress paths,C30,0,2
+Labour stress paths,D30,No,Yes
+Labour stress paths,E30,0,0.026415
+Labour stress paths,F30,0,0.001806
+Labour stress paths,G30,0,0.006301
+Labour stress paths,A31,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B31,2026Q3,2024Q2
+Labour stress paths,C31,1,3
+Labour stress paths,E31,0,0.04122
+Labour stress paths,F31,0,0.007996
+Labour stress paths,G31,0,0.011513
+Labour stress paths,A32,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B32,2026Q4,2024Q3
+Labour stress paths,C32,2,4
+Labour stress paths,D32,Yes,No
+Labour stress paths,E32,0.0628882,0.011463
+Labour stress paths,F32,0.00482885,0.002507
+Labour stress paths,G32,0.0133374,0.004283
+Labour stress paths,A33,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B33,2027Q1,2024Q4
+Labour stress paths,C33,3,5
+Labour stress paths,D33,Yes,No
+Labour stress paths,E33,-0.00413619,0
+Labour stress paths,F33,-0.00078864,0
+Labour stress paths,G33,-0.00240365,0
+Labour stress paths,A34,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour stress paths,B34,2027Q2,2025Q1
+Labour stress paths,C34,4,6
+Labour stress paths,D34,Yes,No
+Labour stress paths,E34,0.0378011,0
+Labour stress paths,F34,0.00513207,0
+Labour stress paths,G34,0.0102897,0
+Labour stress paths,A35,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B35,2027Q3,2001Q3
+Labour stress paths,C35,5,0
+Labour stress paths,E35,0.0221708,0
+Labour stress paths,F35,0.00527007,0
+Labour stress paths,G35,0.0083336,0
+Labour stress paths,A36,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B36,2027Q4,2001Q4
+Labour stress paths,C36,6,1
+Labour stress paths,E36,0.0210838,0.010194
+Labour stress paths,F36,0.00374186,-0.001429
+Labour stress paths,G36,0.00705984,0.001257
+Labour stress paths,A37,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B37,2028Q1,2002Q1
+Labour stress paths,C37,7,2
+Labour stress paths,D37,No,Yes
+Labour stress paths,E37,0,0.023098
+Labour stress paths,F37,0,0.001196
+Labour stress paths,G37,0,0.004951
+Labour stress paths,A38,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B38,2028Q2,2002Q2
+Labour stress paths,C38,8,3
+Labour stress paths,D38,No,Yes
+Labour stress paths,E38,0,0.030687
+Labour stress paths,F38,0,0.003395
+Labour stress paths,G38,0,0.006963
+Labour stress paths,A39,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B39,1997Q2,2002Q3
+Labour stress paths,C39,0,4
+Labour stress paths,D39,Yes,No
+Labour stress paths,E39,-0.002183,0.01804
+Labour stress paths,F39,-0.000679,0.00308
+Labour stress paths,G39,-0.001942,0.004466
+Labour stress paths,A40,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B40,1997Q3,2002Q4
+Labour stress paths,C40,1,5
+Labour stress paths,D40,Yes,No
+Labour stress paths,E40,-0.043017,0.011269
+Labour stress paths,F40,-0.002857,0.004011
+Labour stress paths,G40,-0.008925,0.00444
+Labour stress paths,A41,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B41,1997Q4,2003Q1
+Labour stress paths,C41,2,6
+Labour stress paths,D41,Yes,No
+Labour stress paths,E41,0.033496,0
+Labour stress paths,F41,-0.000265,0
+Labour stress paths,G41,0.004927,0
+Labour stress paths,A42,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour stress paths,B42,1998Q1,2003Q2
+Labour stress paths,C42,3,7
+Labour stress paths,D42,Yes,No
+Labour stress paths,E42,0.041767,0
+Labour stress paths,F42,0.002831,0
+Labour stress paths,G42,0.008585,0
+Labour stress paths,A43,1997–98 replayed,
+Labour stress paths,B43,1998Q2,
+Labour stress paths,C43,4,
+Labour stress paths,D43,No,
+Labour stress paths,E43,0.051286,
+Labour stress paths,F43,0.009375,
+Labour stress paths,G43,0.015088,
+Labour stress paths,A44,1997–98 replayed,
+Labour stress paths,B44,1998Q3,
+Labour stress paths,C44,5,
+Labour stress paths,D44,No,
+Labour stress paths,E44,0.027273,
+Labour stress paths,F44,0.004627,
+Labour stress paths,G44,0.008997,
+Labour stress paths,A45,1997–98 replayed,
+Labour stress paths,B45,1998Q4,
+Labour stress paths,C45,6,
+Labour stress paths,D45,No,
+Labour stress paths,E45,0,
+Labour stress paths,F45,0,
+Labour stress paths,G45,0,
+Labour stress paths,A46,1997–98 replayed,
+Labour stress paths,B46,1999Q1,
+Labour stress paths,C46,7,
+Labour stress paths,D46,No,
+Labour stress paths,E46,0,
+Labour stress paths,F46,0,
+Labour stress paths,G46,0,
+Labour stress paths,A47,2015–16 replayed,
+Labour stress paths,B47,2015Q2,
+Labour stress paths,C47,0,
+Labour stress paths,D47,Yes,
+Labour stress paths,E47,-0.00107,
+Labour stress paths,F47,-0.00104,
+Labour stress paths,G47,-0.001824,
+Labour stress paths,A48,2015–16 replayed,
+Labour stress paths,B48,2015Q3,
+Labour stress paths,C48,1,
+Labour stress paths,D48,Yes,
+Labour stress paths,E48,-0.040356,
+Labour stress paths,F48,-0.002786,
+Labour stress paths,G48,-0.007682,
+Labour stress paths,A49,2015–16 replayed,
+Labour stress paths,B49,2015Q4,
+Labour stress paths,C49,2,
+Labour stress paths,D49,Yes,
+Labour stress paths,E49,0.027129,
+Labour stress paths,F49,8.6e-05,
+Labour stress paths,G49,0.00504,
+Labour stress paths,A50,2015–16 replayed,
+Labour stress paths,B50,2016Q1,
+Labour stress paths,C50,3,
+Labour stress paths,D50,Yes,
+Labour stress paths,E50,0.035518,
+Labour stress paths,F50,0.002302,
+Labour stress paths,G50,0.006589,
+Labour stress paths,A51,2015–16 replayed,
+Labour stress paths,B51,2016Q2,
+Labour stress paths,C51,4,
+Labour stress paths,D51,No,
+Labour stress paths,E51,0.053076,
+Labour stress paths,F51,0.009026,
+Labour stress paths,G51,0.014578,
+Labour stress paths,A52,2015–16 replayed,
+Labour stress paths,B52,2016Q3,
+Labour stress paths,C52,5,
+Labour stress paths,D52,No,
+Labour stress paths,E52,0.031571,
+Labour stress paths,F52,0.00426,
+Labour stress paths,G52,0.009116,
+Labour stress paths,A53,2015–16 replayed,
+Labour stress paths,B53,2016Q4,
+Labour stress paths,C53,6,
+Labour stress paths,D53,No,
+Labour stress paths,E53,0,
+Labour stress paths,F53,0,
+Labour stress paths,G53,0,
+Labour stress paths,A54,2015–16 replayed,
+Labour stress paths,B54,2017Q1,
+Labour stress paths,C54,7,
+Labour stress paths,D54,No,
+Labour stress paths,E54,0,
+Labour stress paths,F54,0,
+Labour stress paths,G54,0,
+Labour stress paths,A55,2023–24 replayed,
+Labour stress paths,B55,2023Q3,
+Labour stress paths,C55,0,
+Labour stress paths,D55,Yes,
+Labour stress paths,E55,-0.016302,
+Labour stress paths,F55,-0.001442,
+Labour stress paths,G55,-0.005332,
+Labour stress paths,A56,2023–24 replayed,
+Labour stress paths,B56,2023Q4,
+Labour stress paths,C56,1,
+Labour stress paths,D56,Yes,
+Labour stress paths,E56,0.018798,
+Labour stress paths,F56,-0.000662,
+Labour stress paths,G56,0.001529,
+Labour stress paths,A57,2023–24 replayed,
+Labour stress paths,B57,2024Q1,
+Labour stress paths,C57,2,
+Labour stress paths,D57,Yes,
+Labour stress paths,E57,0.018012,
+Labour stress paths,F57,0.001314,
+Labour stress paths,G57,0.004774,
+Labour stress paths,A58,2023–24 replayed,
+Labour stress paths,B58,2024Q2,
+Labour stress paths,C58,3,
+Labour stress paths,D58,No,
+Labour stress paths,E58,0.03135,
+Labour stress paths,F58,0.00605,
+Labour stress paths,G58,0.011412,
+Labour stress paths,A59,2023–24 replayed,
+Labour stress paths,B59,2024Q3,
+Labour stress paths,C59,4,
+Labour stress paths,D59,No,
+Labour stress paths,E59,0.010644,
+Labour stress paths,F59,0.001891,
+Labour stress paths,G59,0.003941,
+Labour stress paths,A60,2023–24 replayed,
+Labour stress paths,B60,2024Q4,
+Labour stress paths,C60,5,
+Labour stress paths,D60,No,
+Labour stress paths,E60,0,
+Labour stress paths,F60,0,
+Labour stress paths,G60,0,
+Labour stress paths,A61,2023–24 replayed,
+Labour stress paths,B61,2025Q1,
+Labour stress paths,C61,6,
+Labour stress paths,D61,No,
+Labour stress paths,E61,0,
+Labour stress paths,F61,0,
+Labour stress paths,G61,0,
+Labour stress paths,A62,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B62,2001Q3,
+Labour stress paths,C62,0,
+Labour stress paths,D62,Yes,
+Labour stress paths,E62,-0.028444,
+Labour stress paths,F62,-0.001747,
+Labour stress paths,G62,-0.006758,
+Labour stress paths,A63,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B63,2001Q4,
+Labour stress paths,C63,1,
+Labour stress paths,D63,Yes,
+Labour stress paths,E63,0.009912,
+Labour stress paths,F63,-0.001231,
+Labour stress paths,G63,0.000908,
+Labour stress paths,A64,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B64,2002Q1,
+Labour stress paths,C64,2,
+Labour stress paths,D64,Yes,
+Labour stress paths,E64,0.022894,
+Labour stress paths,F64,0.000341,
+Labour stress paths,G64,0.003633,
+Labour stress paths,A65,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B65,2002Q2,
+Labour stress paths,C65,3,
+Labour stress paths,D65,Yes,
+Labour stress paths,E65,0.020065,
+Labour stress paths,F65,0.003405,
+Labour stress paths,G65,0.006221,
+Labour stress paths,A66,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B66,2002Q3,
+Labour stress paths,C66,4,
+Labour stress paths,D66,No,
+Labour stress paths,E66,0.009404,
+Labour stress paths,F66,0.002506,
+Labour stress paths,G66,0.004892,
+Labour stress paths,A67,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B67,2002Q4,
+Labour stress paths,C67,5,
+Labour stress paths,D67,No,
+Labour stress paths,E67,0.015944,
+Labour stress paths,F67,0.003152,
+Labour stress paths,G67,0.002974,
+Labour stress paths,A68,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B68,2003Q1,
+Labour stress paths,C68,6,
+Labour stress paths,D68,No,
+Labour stress paths,E68,0,
+Labour stress paths,F68,0,
+Labour stress paths,G68,0,
+Labour stress paths,A69,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour stress paths,B69,2003Q2,
+Labour stress paths,C69,7,
+Labour stress paths,D69,No,
+Labour stress paths,E69,0,
+Labour stress paths,F69,0,
+Labour stress paths,G69,0,
+Labour quarterly ranges,E9,0.026556,0.029736
+Labour quarterly ranges,F9,-2e-06,0.005981
+Labour quarterly ranges,G9,0.049552,0.050381
+Labour quarterly ranges,E10,-0.000708,-7.7e-05
+Labour quarterly ranges,F10,-0.002922,-0.002317
+Labour quarterly ranges,G10,0.001138,0.00243
+Labour quarterly ranges,E11,0.003661,0.004415
+Labour quarterly ranges,F11,-0.001463,-0.000988
+Labour quarterly ranges,G11,0.009283,0.009422
+Labour quarterly ranges,E12,0.023118,0.028729
+Labour quarterly ranges,F12,0.008241,0.01193
+Labour quarterly ranges,G12,0.042642,0.052193
+Labour quarterly ranges,E13,-5e-06,0.001134
+Labour quarterly ranges,F13,-0.000868,-0.000146
+Labour quarterly ranges,G13,0.002206,0.004398
+Labour quarterly ranges,E14,0.0042,0.006131
+Labour quarterly ranges,F14,0.000867,0.002426
+Labour quarterly ranges,G14,0.009042,0.012477
+Labour quarterly ranges,E15,0.048594,0.047194
+Labour quarterly ranges,F15,0.027761,0.027104
+Labour quarterly ranges,G15,0.079817,0.077073
+Labour quarterly ranges,E16,0.006449,0.007207
+Labour quarterly ranges,F16,0.002768,0.002429
+Labour quarterly ranges,G16,0.011033,0.012488
+Labour quarterly ranges,E17,0.011989,0.012222
+Labour quarterly ranges,F17,0.006255,0.006853
+Labour quarterly ranges,G17,0.02108,0.02116
+Labour quarterly ranges,E18,0.028447,0.024779
+Labour quarterly ranges,F18,0.011365,0.009102
+Labour quarterly ranges,G18,0.052812,0.045004
+Labour quarterly ranges,E19,0.003966,0.004039
+Labour quarterly ranges,F19,0.001691,0.001589
+Labour quarterly ranges,G19,0.007804,0.006963
+Labour quarterly ranges,E20,0.008909,0.007871
+Labour quarterly ranges,F20,0.003672,0.003053
+Labour quarterly ranges,G20,0.016685,0.014066
+Labour quarterly ranges,E21,0.003772,0.004683
+Labour quarterly ranges,F21,-0.004511,-0.002509
+Labour quarterly ranges,G21,0.028237,0.024383
+Labour quarterly ranges,E22,0.001331,0.001412
+Labour quarterly ranges,F22,-0.000391,-0.000309
+Labour quarterly ranges,G22,0.006706,0.006028
+Labour quarterly ranges,E23,0.001547,0.00168
+Labour quarterly ranges,F23,-0.000745,-0.000367
+Labour quarterly ranges,G23,0.009259,0.008031
+Labour quarterly ranges,E24,0.002284,0.002007
+Labour quarterly ranges,F24,-0.000194,-0.000176
+Labour quarterly ranges,G24,0.009575,0.008455
+Labour quarterly ranges,E25,0.000241,0.000247
+Labour quarterly ranges,F25,-8.7e-05,-4.3e-05
+Labour quarterly ranges,G25,0.001111,0.001087
+Labour quarterly ranges,E26,0.000537,0.000485
+Labour quarterly ranges,F26,-3.9e-05,-5.6e-05
+Labour quarterly ranges,G26,0.002177,0.001928
+Labour quarterly ranges,A30,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B30,2026Q2,1997Q2
+Labour quarterly ranges,A31,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B31,2026Q2,1997Q2
+Labour quarterly ranges,A32,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B32,2026Q2,1997Q2
+Labour quarterly ranges,A33,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B33,2026Q3,1997Q3
+Labour quarterly ranges,A34,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B34,2026Q3,1997Q3
+Labour quarterly ranges,A35,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B35,2026Q3,1997Q3
+Labour quarterly ranges,A36,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B36,2026Q4,1997Q4
+Labour quarterly ranges,E36,0.00985649,0.030508
+Labour quarterly ranges,F36,0.00803259,0.010779
+Labour quarterly ranges,G36,0.0116603,0.047236
+Labour quarterly ranges,A37,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B37,2026Q4,1997Q4
+Labour quarterly ranges,E37,-3.18183e-05,0.000485
+Labour quarterly ranges,F37,-0.000480723,-0.001087
+Labour quarterly ranges,G37,0.000510685,0.002856
+Labour quarterly ranges,A38,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B38,2026Q4,1997Q4
+Labour quarterly ranges,E38,0.00304649,0.004989
+Labour quarterly ranges,F38,0.00244646,0.000806
+Labour quarterly ranges,G38,0.00370992,0.008971
+Labour quarterly ranges,A39,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B39,2027Q1,1998Q1
+Labour quarterly ranges,E39,0.0399934,0.03356
+Labour quarterly ranges,F39,0.0304548,0.013899
+Labour quarterly ranges,G39,0.0485975,0.061794
+Labour quarterly ranges,A40,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B40,2027Q1,1998Q1
+Labour quarterly ranges,E40,0.00377313,0.002018
+Labour quarterly ranges,F40,0.0023019,0.000352
+Labour quarterly ranges,G40,0.00555254,0.005441
+Labour quarterly ranges,A41,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B41,2027Q1,1998Q1
+Labour quarterly ranges,E41,0.0119024,0.007594
+Labour quarterly ranges,F41,0.00871807,0.00318
+Labour quarterly ranges,G41,0.0146313,0.015055
+Labour quarterly ranges,A42,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B42,2027Q2,1998Q2
+Labour quarterly ranges,E42,0.014154,0.04507
+Labour quarterly ranges,F42,0.0123554,0.025465
+Labour quarterly ranges,G42,0.0161506,0.069045
+Labour quarterly ranges,A43,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B43,2027Q2,1998Q2
+Labour quarterly ranges,E43,0.00744535,0.007894
+Labour quarterly ranges,F43,0.00603934,0.00375
+Labour quarterly ranges,G43,0.00863402,0.013542
+Labour quarterly ranges,A44,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B44,2027Q2,1998Q2
+Labour quarterly ranges,E44,0.00600253,0.012075
+Labour quarterly ranges,F44,0.00443424,0.006718
+Labour quarterly ranges,G44,0.00708504,0.020619
+Labour quarterly ranges,A45,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B45,2027Q3,1998Q3
+Labour quarterly ranges,E45,0.115726,0.026853
+Labour quarterly ranges,F45,0.106581,0.012635
+Labour quarterly ranges,G45,0.124391,0.040641
+Labour quarterly ranges,A46,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B46,2027Q3,1998Q3
+Labour quarterly ranges,E46,0.0148047,0.004024
+Labour quarterly ranges,F46,0.0123188,0.001918
+Labour quarterly ranges,G46,0.018187,0.005945
+Labour quarterly ranges,A47,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B47,2027Q3,1998Q3
+Labour quarterly ranges,E47,0.0357607,0.008459
+Labour quarterly ranges,F47,0.0322059,0.004184
+Labour quarterly ranges,G47,0.0390756,0.012947
+Labour quarterly ranges,A48,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B48,2027Q4,1998Q4
+Labour quarterly ranges,E48,0.0283512,0
+Labour quarterly ranges,F48,0.0246623,0
+Labour quarterly ranges,G48,0.0312735,0
+Labour quarterly ranges,A49,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B49,2027Q4,1998Q4
+Labour quarterly ranges,E49,0.0092254,0
+Labour quarterly ranges,F49,0.00611333,0
+Labour quarterly ranges,G49,0.0114756,0
+Labour quarterly ranges,A50,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B50,2027Q4,1998Q4
+Labour quarterly ranges,E50,0.013826,0
+Labour quarterly ranges,F50,0.0112339,0
+Labour quarterly ranges,G50,0.0157616,0
+Labour quarterly ranges,A51,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B51,2028Q1,1999Q1
+Labour quarterly ranges,A52,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B52,2028Q1,1999Q1
+Labour quarterly ranges,A53,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,1997–98 replayed
+Labour quarterly ranges,B53,2028Q1,1999Q1
+Labour quarterly ranges,A54,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B54,2028Q2,2015Q2
+Labour quarterly ranges,C54,8,0
+Labour quarterly ranges,A55,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B55,2028Q2,2015Q2
+Labour quarterly ranges,C55,8,0
+Labour quarterly ranges,A56,Analogue: observed 1997–98 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B56,2028Q2,2015Q2
+Labour quarterly ranges,C56,8,0
+Labour quarterly ranges,A57,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B57,2026Q2,2015Q3
+Labour quarterly ranges,C57,0,1
+Labour quarterly ranges,A58,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B58,2026Q2,2015Q3
+Labour quarterly ranges,C58,0,1
+Labour quarterly ranges,A59,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B59,2026Q2,2015Q3
+Labour quarterly ranges,C59,0,1
+Labour quarterly ranges,A60,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B60,2026Q3,2015Q4
+Labour quarterly ranges,C60,1,2
+Labour quarterly ranges,E60,0,0.029688
+Labour quarterly ranges,F60,0,0.011313
+Labour quarterly ranges,G60,0,0.044539
+Labour quarterly ranges,A61,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B61,2026Q3,2015Q4
+Labour quarterly ranges,C61,1,2
+Labour quarterly ranges,E61,0,0.000507
+Labour quarterly ranges,F61,0,-0.000886
+Labour quarterly ranges,G61,0,0.00262
+Labour quarterly ranges,A62,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B62,2026Q3,2015Q4
+Labour quarterly ranges,C62,1,2
+Labour quarterly ranges,E62,0,0.004918
+Labour quarterly ranges,F62,0,0.000928
+Labour quarterly ranges,G62,0,0.008673
+Labour quarterly ranges,A63,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B63,2026Q4,2016Q1
+Labour quarterly ranges,C63,2,3
+Labour quarterly ranges,E63,0.0276,0.02629
+Labour quarterly ranges,F63,0.0221754,0.010456
+Labour quarterly ranges,G63,0.0322925,0.050251
+Labour quarterly ranges,A64,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B64,2026Q4,2016Q1
+Labour quarterly ranges,C64,2,3
+Labour quarterly ranges,E64,0.00116651,0.001016
+Labour quarterly ranges,F64,0.000764498,-0.000312
+Labour quarterly ranges,G64,0.00152645,0.003247
+Labour quarterly ranges,A65,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B65,2026Q4,2016Q1
+Labour quarterly ranges,C65,2,3
+Labour quarterly ranges,E65,0.00397767,0.005594
+Labour quarterly ranges,F65,0.00282919,0.002184
+Labour quarterly ranges,G65,0.00493227,0.01137
+Labour quarterly ranges,A66,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B66,2027Q1,2016Q2
+Labour quarterly ranges,C66,3,4
+Labour quarterly ranges,E66,0.0527882,0.043428
+Labour quarterly ranges,F66,0.0409013,0.024946
+Labour quarterly ranges,G66,0.0639605,0.066355
+Labour quarterly ranges,A67,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B67,2027Q1,2016Q2
+Labour quarterly ranges,C67,3,4
+Labour quarterly ranges,E67,0.00290118,0.007585
+Labour quarterly ranges,F67,0.00162995,0.003629
+Labour quarterly ranges,G67,0.00434449,0.012918
+Labour quarterly ranges,A68,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B68,2027Q1,2016Q2
+Labour quarterly ranges,C68,3,4
+Labour quarterly ranges,E68,0.0116772,0.011688
+Labour quarterly ranges,F68,0.00854304,0.006571
+Labour quarterly ranges,G68,0.0148553,0.019817
+Labour quarterly ranges,A69,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B69,2027Q2,2016Q3
+Labour quarterly ranges,C69,4,5
+Labour quarterly ranges,E69,0.064326,0.027019
+Labour quarterly ranges,F69,0.0566018,0.012449
+Labour quarterly ranges,G69,0.06906,0.041033
+Labour quarterly ranges,A70,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B70,2027Q2,2016Q3
+Labour quarterly ranges,C70,4,5
+Labour quarterly ranges,E70,0.00719148,0.004064
+Labour quarterly ranges,F70,0.0055048,0.001923
+Labour quarterly ranges,G70,0.00848804,0.006021
+Labour quarterly ranges,A71,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B71,2027Q2,2016Q3
+Labour quarterly ranges,C71,4,5
+Labour quarterly ranges,E71,0.0152125,0.008518
+Labour quarterly ranges,F71,0.0129738,0.004193
+Labour quarterly ranges,G71,0.0166126,0.013083
+Labour quarterly ranges,A72,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B72,2027Q3,2016Q4
+Labour quarterly ranges,C72,5,6
+Labour quarterly ranges,E72,0.0433705,0
+Labour quarterly ranges,F72,0.0391731,0
+Labour quarterly ranges,G72,0.0466799,0
+Labour quarterly ranges,A73,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B73,2027Q3,2016Q4
+Labour quarterly ranges,C73,5,6
+Labour quarterly ranges,E73,0.00471724,0
+Labour quarterly ranges,F73,0.00380992,0
+Labour quarterly ranges,G73,0.00566235,0
+Labour quarterly ranges,A74,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B74,2027Q3,2016Q4
+Labour quarterly ranges,C74,5,6
+Labour quarterly ranges,E74,0.0108507,0
+Labour quarterly ranges,F74,0.00925264,0
+Labour quarterly ranges,G74,0.0120156,0
+Labour quarterly ranges,A75,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B75,2027Q4,2017Q1
+Labour quarterly ranges,C75,6,7
+Labour quarterly ranges,E75,-0.00348104,0
+Labour quarterly ranges,F75,-0.00574906,0
+Labour quarterly ranges,G75,-0.00099838,0
+Labour quarterly ranges,A76,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B76,2027Q4,2017Q1
+Labour quarterly ranges,C76,6,7
+Labour quarterly ranges,E76,0.000471306,0
+Labour quarterly ranges,F76,5.51621e-05,0
+Labour quarterly ranges,G76,0.000964633,0
+Labour quarterly ranges,A77,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2015–16 replayed
+Labour quarterly ranges,B77,2027Q4,2017Q1
+Labour quarterly ranges,C77,6,7
+Labour quarterly ranges,E77,-0.000871093,0
+Labour quarterly ranges,F77,-0.00161055,0
+Labour quarterly ranges,G77,-8.87772e-05,0
+Labour quarterly ranges,A78,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B78,2028Q1,2023Q3
+Labour quarterly ranges,C78,7,0
+Labour quarterly ranges,A79,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B79,2028Q1,2023Q3
+Labour quarterly ranges,C79,7,0
+Labour quarterly ranges,A80,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B80,2028Q1,2023Q3
+Labour quarterly ranges,C80,7,0
+Labour quarterly ranges,A81,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B81,2028Q2,2023Q4
+Labour quarterly ranges,C81,8,1
+Labour quarterly ranges,E81,0,0.015657
+Labour quarterly ranges,F81,0,-0.000281
+Labour quarterly ranges,G81,0,0.023339
+Labour quarterly ranges,A82,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B82,2028Q2,2023Q4
+Labour quarterly ranges,C82,8,1
+Labour quarterly ranges,E82,0,-0.000667
+Labour quarterly ranges,F82,0,-0.00226
+Labour quarterly ranges,G82,0,0.000894
+Labour quarterly ranges,A83,Analogue: observed 2015–16 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B83,2028Q2,2023Q4
+Labour quarterly ranges,C83,8,1
+Labour quarterly ranges,E83,0,0.001986
+Labour quarterly ranges,F83,0,-0.001791
+Labour quarterly ranges,G83,0,0.004262
+Labour quarterly ranges,A84,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B84,2026Q2,2024Q1
+Labour quarterly ranges,C84,0,2
+Labour quarterly ranges,E84,0,0.01583
+Labour quarterly ranges,F84,0,0.007573
+Labour quarterly ranges,G84,0,0.025456
+Labour quarterly ranges,A85,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B85,2026Q2,2024Q1
+Labour quarterly ranges,C85,0,2
+Labour quarterly ranges,E85,0,0.001041
+Labour quarterly ranges,F85,0,0.000247
+Labour quarterly ranges,G85,0,0.002249
+Labour quarterly ranges,A86,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B86,2026Q2,2024Q1
+Labour quarterly ranges,C86,0,2
+Labour quarterly ranges,E86,0,0.003685
+Labour quarterly ranges,F86,0,0.001842
+Labour quarterly ranges,G86,0,0.006142
+Labour quarterly ranges,A87,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B87,2026Q3,2024Q2
+Labour quarterly ranges,C87,1,3
+Labour quarterly ranges,E87,0,0.027436
+Labour quarterly ranges,F87,0,0.016283
+Labour quarterly ranges,G87,0,0.043978
+Labour quarterly ranges,A88,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B88,2026Q3,2024Q2
+Labour quarterly ranges,C88,1,3
+Labour quarterly ranges,E88,0,0.004693
+Labour quarterly ranges,F88,0,0.001884
+Labour quarterly ranges,G88,0,0.007886
+Labour quarterly ranges,A89,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B89,2026Q3,2024Q2
+Labour quarterly ranges,C89,1,3
+Labour quarterly ranges,E89,0,0.007297
+Labour quarterly ranges,F89,0,0.004171
+Labour quarterly ranges,G89,0,0.012001
+Labour quarterly ranges,A90,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B90,2026Q4,2024Q3
+Labour quarterly ranges,C90,2,4
+Labour quarterly ranges,E90,0.0568752,0.012646
+Labour quarterly ranges,F90,0.0478855,0.005999
+Labour quarterly ranges,G90,0.0642937,0.01854
+Labour quarterly ranges,A91,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B91,2026Q4,2024Q3
+Labour quarterly ranges,C91,2,4
+Labour quarterly ranges,E91,0.00397239,0.001805
+Labour quarterly ranges,F91,0.00265188,0.000838
+Labour quarterly ranges,G91,0.00528867,0.002603
+Labour quarterly ranges,A92,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B92,2026Q4,2024Q3
+Labour quarterly ranges,C92,2,4
+Labour quarterly ranges,E92,0.0117189,0.003942
+Labour quarterly ranges,F92,0.00939395,0.00197
+Labour quarterly ranges,G92,0.013775,0.005703
+Labour quarterly ranges,A93,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B93,2027Q1,2024Q4
+Labour quarterly ranges,C93,3,5
+Labour quarterly ranges,E93,-0.00453133,0
+Labour quarterly ranges,F93,-0.00553741,0
+Labour quarterly ranges,G93,-0.00327665,0
+Labour quarterly ranges,A94,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B94,2027Q1,2024Q4
+Labour quarterly ranges,C94,3,5
+Labour quarterly ranges,E94,-0.000760248,0
+Labour quarterly ranges,F94,-0.00111759,0
+Labour quarterly ranges,G94,-0.000372052,0
+Labour quarterly ranges,A95,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B95,2027Q1,2024Q4
+Labour quarterly ranges,C95,3,5
+Labour quarterly ranges,E95,-0.00226735,0
+Labour quarterly ranges,F95,-0.00274397,0
+Labour quarterly ranges,G95,-0.00172989,0
+Labour quarterly ranges,A96,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B96,2027Q2,2025Q1
+Labour quarterly ranges,C96,4,6
+Labour quarterly ranges,E96,0.0351822,0
+Labour quarterly ranges,F96,0.0290967,0
+Labour quarterly ranges,G96,0.0390452,0
+Labour quarterly ranges,A97,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B97,2027Q2,2025Q1
+Labour quarterly ranges,C97,4,6
+Labour quarterly ranges,E97,0.00458093,0
+Labour quarterly ranges,F97,0.00343723,0
+Labour quarterly ranges,G97,0.00534892,0
+Labour quarterly ranges,A98,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,2023–24 replayed
+Labour quarterly ranges,B98,2027Q2,2025Q1
+Labour quarterly ranges,C98,4,6
+Labour quarterly ranges,E98,0.00957274,0
+Labour quarterly ranges,F98,0.00785564,0
+Labour quarterly ranges,G98,0.0106929,0
+Labour quarterly ranges,A99,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B99,2027Q3,2001Q3
+Labour quarterly ranges,C99,5,0
+Labour quarterly ranges,E99,0.0222034,0
+Labour quarterly ranges,F99,0.0194929,0
+Labour quarterly ranges,G99,0.0248387,0
+Labour quarterly ranges,A100,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B100,2027Q3,2001Q3
+Labour quarterly ranges,C100,5,0
+Labour quarterly ranges,E100,0.00443618,0
+Labour quarterly ranges,F100,0.00345674,0
+Labour quarterly ranges,G100,0.00580737,0
+Labour quarterly ranges,A101,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B101,2027Q3,2001Q3
+Labour quarterly ranges,C101,5,0
+Labour quarterly ranges,E101,0.00782977,0
+Labour quarterly ranges,F101,0.00649213,0
+Labour quarterly ranges,G101,0.00931275,0
+Labour quarterly ranges,A102,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B102,2027Q4,2001Q4
+Labour quarterly ranges,C102,6,1
+Labour quarterly ranges,E102,0.0200492,0.011235
+Labour quarterly ranges,F102,0.0180806,-0.000358
+Labour quarterly ranges,G102,0.0215569,0.017037
+Labour quarterly ranges,A103,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B103,2027Q4,2001Q4
+Labour quarterly ranges,C103,6,1
+Labour quarterly ranges,E103,0.00287999,-0.000503
+Labour quarterly ranges,F103,0.00202537,-0.001689
+Labour quarterly ranges,G103,0.00361186,0.000618
+Labour quarterly ranges,A104,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B104,2027Q4,2001Q4
+Labour quarterly ranges,C104,6,1
+Labour quarterly ranges,E104,0.00625546,0.001418
+Labour quarterly ranges,F104,0.00536688,-0.001307
+Labour quarterly ranges,G104,0.00712712,0.003081
+Labour quarterly ranges,A105,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B105,2028Q1,2002Q1
+Labour quarterly ranges,C105,7,2
+Labour quarterly ranges,E105,0,0.013724
+Labour quarterly ranges,F105,0,0.004429
+Labour quarterly ranges,G105,0,0.027522
+Labour quarterly ranges,A106,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B106,2028Q1,2002Q1
+Labour quarterly ranges,C106,7,2
+Labour quarterly ranges,E106,0,0.000543
+Labour quarterly ranges,F106,0,-0.0005
+Labour quarterly ranges,G106,0,0.002032
+Labour quarterly ranges,A107,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B107,2028Q1,2002Q1
+Labour quarterly ranges,C107,7,2
+Labour quarterly ranges,E107,0,0.002794
+Labour quarterly ranges,F107,0,0.000642
+Labour quarterly ranges,G107,0,0.006132
+Labour quarterly ranges,A108,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B108,2028Q2,2002Q2
+Labour quarterly ranges,C108,8,3
+Labour quarterly ranges,E108,0,0.018808
+Labour quarterly ranges,F108,0,0.008094
+Labour quarterly ranges,G108,0,0.032194
+Labour quarterly ranges,A109,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B109,2028Q2,2002Q2
+Labour quarterly ranges,C109,8,3
+Labour quarterly ranges,E109,0,0.002424
+Labour quarterly ranges,F109,0,0.000398
+Labour quarterly ranges,G109,0,0.00375
+Labour quarterly ranges,A110,Analogue: observed 2023–24 heat on the Dec 2026 forecast path,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B110,2028Q2,2002Q2
+Labour quarterly ranges,C110,8,3
+Labour quarterly ranges,E110,0,0.004507
+Labour quarterly ranges,F110,0,0.001825
+Labour quarterly ranges,G110,0,0.008049
+Labour quarterly ranges,A111,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B111,1997Q2,2002Q3
+Labour quarterly ranges,C111,0,4
+Labour quarterly ranges,E111,-0.001451,0.014229
+Labour quarterly ranges,F111,-0.011725,0.005876
+Labour quarterly ranges,G111,0.007405,0.023656
+Labour quarterly ranges,A112,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B112,1997Q2,2002Q3
+Labour quarterly ranges,C112,0,4
+Labour quarterly ranges,E112,-0.000626,0.002146
+Labour quarterly ranges,F112,-0.002047,0.000861
+Labour quarterly ranges,G112,0.000951,0.003103
+Labour quarterly ranges,A113,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B113,1997Q2,2002Q3
+Labour quarterly ranges,C113,0,4
+Labour quarterly ranges,E113,-0.001019,0.004438
+Labour quarterly ranges,F113,-0.003796,0.002056
+Labour quarterly ranges,G113,0.001408,0.006977
+Labour quarterly ranges,A114,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B114,1997Q3,2002Q4
+Labour quarterly ranges,C114,1,5
+Labour quarterly ranges,E114,-0.043488,0.005396
+Labour quarterly ranges,F114,-0.059493,-0.00347
+Labour quarterly ranges,G114,-0.025547,0.020329
+Labour quarterly ranges,A115,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B115,1997Q3,2002Q4
+Labour quarterly ranges,C115,1,5
+Labour quarterly ranges,E115,-0.00321,0.001788
+Labour quarterly ranges,F115,-0.005762,-0.000294
+Labour quarterly ranges,G115,-0.000923,0.005345
+Labour quarterly ranges,A116,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B116,1997Q3,2002Q4
+Labour quarterly ranges,C116,1,5
+Labour quarterly ranges,E116,-0.011252,0.001973
+Labour quarterly ranges,F116,-0.015115,-0.00055
+Labour quarterly ranges,G116,-0.005945,0.006423
+Labour quarterly ranges,A117,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B117,1997Q4,2003Q1
+Labour quarterly ranges,C117,2,6
+Labour quarterly ranges,E117,0.02427,0
+Labour quarterly ranges,F117,0.008986,0
+Labour quarterly ranges,G117,0.043272,0
+Labour quarterly ranges,A118,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B118,1997Q4,2003Q1
+Labour quarterly ranges,C118,2,6
+Labour quarterly ranges,E118,-0.000144,0
+Labour quarterly ranges,F118,-0.001653,0
+Labour quarterly ranges,G118,0.001562,0
+Labour quarterly ranges,A119,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B119,1997Q4,2003Q1
+Labour quarterly ranges,C119,2,6
+Labour quarterly ranges,E119,0.003669,0
+Labour quarterly ranges,F119,-0.000187,0
+Labour quarterly ranges,G119,0.008173,0
+Labour quarterly ranges,A120,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B120,1998Q1,2003Q2
+Labour quarterly ranges,C120,3,7
+Labour quarterly ranges,E120,0.02691,0
+Labour quarterly ranges,F120,0.01169,0
+Labour quarterly ranges,G120,0.048775,0
+Labour quarterly ranges,A121,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B121,1998Q1,2003Q2
+Labour quarterly ranges,C121,3,7
+Labour quarterly ranges,E121,0.001352,0
+Labour quarterly ranges,F121,0.000211,0
+Labour quarterly ranges,G121,0.003981,0
+Labour quarterly ranges,A122,1997–98 replayed,"Unit path (RONI +1, 4 quarters from Q3)"
+Labour quarterly ranges,B122,1998Q1,2003Q2
+Labour quarterly ranges,C122,3,7
+Labour quarterly ranges,E122,0.005885,0
+Labour quarterly ranges,F122,0.002565,0
+Labour quarterly ranges,G122,0.011336,0
+Labour quarterly ranges,A123,1997–98 replayed,
+Labour quarterly ranges,B123,1998Q2,
+Labour quarterly ranges,C123,4,
+Labour quarterly ranges,D123,Agriculture,
+Labour quarterly ranges,E123,0.040047,
+Labour quarterly ranges,F123,0.021677,
+Labour quarterly ranges,G123,0.058194,
+Labour quarterly ranges,A124,1997–98 replayed,
+Labour quarterly ranges,B124,1998Q2,
+Labour quarterly ranges,C124,4,
+Labour quarterly ranges,D124,Electricity,
+Labour quarterly ranges,E124,0.006517,
+Labour quarterly ranges,F124,0.003254,
+Labour quarterly ranges,G124,0.011058,
+Labour quarterly ranges,A125,1997–98 replayed,
+Labour quarterly ranges,B125,1998Q2,
+Labour quarterly ranges,C125,4,
+Labour quarterly ranges,D125,Other sectors,
+Labour quarterly ranges,E125,0.010555,
+Labour quarterly ranges,F125,0.005035,
+Labour quarterly ranges,G125,0.017037,
+Labour quarterly ranges,A126,1997–98 replayed,
+Labour quarterly ranges,B126,1998Q3,
+Labour quarterly ranges,C126,5,
+Labour quarterly ranges,D126,Agriculture,
+Labour quarterly ranges,E126,0.02433,
+Labour quarterly ranges,F126,0.012074,
+Labour quarterly ranges,G126,0.036749,
+Labour quarterly ranges,A127,1997–98 replayed,
+Labour quarterly ranges,B127,1998Q3,
+Labour quarterly ranges,C127,5,
+Labour quarterly ranges,D127,Electricity,
+Labour quarterly ranges,E127,0.003104,
+Labour quarterly ranges,F127,0.001522,
+Labour quarterly ranges,G127,0.005045,
+Labour quarterly ranges,A128,1997–98 replayed,
+Labour quarterly ranges,B128,1998Q3,
+Labour quarterly ranges,C128,5,
+Labour quarterly ranges,D128,Other sectors,
+Labour quarterly ranges,E128,0.007528,
+Labour quarterly ranges,F128,0.003999,
+Labour quarterly ranges,G128,0.011548,
+Labour quarterly ranges,A129,1997–98 replayed,
+Labour quarterly ranges,B129,1998Q4,
+Labour quarterly ranges,C129,6,
+Labour quarterly ranges,D129,Agriculture,
+Labour quarterly ranges,E129,0,
+Labour quarterly ranges,F129,0,
+Labour quarterly ranges,G129,0,
+Labour quarterly ranges,A130,1997–98 replayed,
+Labour quarterly ranges,B130,1998Q4,
+Labour quarterly ranges,C130,6,
+Labour quarterly ranges,D130,Electricity,
+Labour quarterly ranges,E130,0,
+Labour quarterly ranges,F130,0,
+Labour quarterly ranges,G130,0,
+Labour quarterly ranges,A131,1997–98 replayed,
+Labour quarterly ranges,B131,1998Q4,
+Labour quarterly ranges,C131,6,
+Labour quarterly ranges,D131,Other sectors,
+Labour quarterly ranges,E131,0,
+Labour quarterly ranges,F131,0,
+Labour quarterly ranges,G131,0,
+Labour quarterly ranges,A132,1997–98 replayed,
+Labour quarterly ranges,B132,1999Q1,
+Labour quarterly ranges,C132,7,
+Labour quarterly ranges,D132,Agriculture,
+Labour quarterly ranges,E132,0,
+Labour quarterly ranges,F132,0,
+Labour quarterly ranges,G132,0,
+Labour quarterly ranges,A133,1997–98 replayed,
+Labour quarterly ranges,B133,1999Q1,
+Labour quarterly ranges,C133,7,
+Labour quarterly ranges,D133,Electricity,
+Labour quarterly ranges,E133,0,
+Labour quarterly ranges,F133,0,
+Labour quarterly ranges,G133,0,
+Labour quarterly ranges,A134,1997–98 replayed,
+Labour quarterly ranges,B134,1999Q1,
+Labour quarterly ranges,C134,7,
+Labour quarterly ranges,D134,Other sectors,
+Labour quarterly ranges,E134,0,
+Labour quarterly ranges,F134,0,
+Labour quarterly ranges,G134,0,
+Labour quarterly ranges,A135,2015–16 replayed,
+Labour quarterly ranges,B135,2015Q2,
+Labour quarterly ranges,C135,0,
+Labour quarterly ranges,D135,Agriculture,
+Labour quarterly ranges,E135,-0.000644,
+Labour quarterly ranges,F135,-0.01033,
+Labour quarterly ranges,G135,0.008255,
+Labour quarterly ranges,A136,2015–16 replayed,
+Labour quarterly ranges,B136,2015Q2,
+Labour quarterly ranges,C136,0,
+Labour quarterly ranges,D136,Electricity,
+Labour quarterly ranges,E136,-0.000747,
+Labour quarterly ranges,F136,-0.002348,
+Labour quarterly ranges,G136,0.000993,
+Labour quarterly ranges,A137,2015–16 replayed,
+Labour quarterly ranges,B137,2015Q2,
+Labour quarterly ranges,C137,0,
+Labour quarterly ranges,D137,Other sectors,
+Labour quarterly ranges,E137,-0.000878,
+Labour quarterly ranges,F137,-0.003442,
+Labour quarterly ranges,G137,0.001735,
+Labour quarterly ranges,A138,2015–16 replayed,
+Labour quarterly ranges,B138,2015Q3,
+Labour quarterly ranges,C138,1,
+Labour quarterly ranges,D138,Agriculture,
+Labour quarterly ranges,E138,-0.037132,
+Labour quarterly ranges,F138,-0.050929,
+Labour quarterly ranges,G138,-0.021836,
+Labour quarterly ranges,A139,2015–16 replayed,
+Labour quarterly ranges,B139,2015Q3,
+Labour quarterly ranges,C139,1,
+Labour quarterly ranges,D139,Electricity,
+Labour quarterly ranges,E139,-0.002758,
+Labour quarterly ranges,F139,-0.004984,
+Labour quarterly ranges,G139,-0.000792,
+Labour quarterly ranges,A140,2015–16 replayed,
+Labour quarterly ranges,B140,2015Q3,
+Labour quarterly ranges,C140,1,
+Labour quarterly ranges,D140,Other sectors,
+Labour quarterly ranges,E140,-0.00965,
+Labour quarterly ranges,F140,-0.013003,
+Labour quarterly ranges,G140,-0.005085,
+Labour quarterly ranges,A141,2015–16 replayed,
+Labour quarterly ranges,B141,2015Q4,
+Labour quarterly ranges,C141,2,
+Labour quarterly ranges,D141,Agriculture,
+Labour quarterly ranges,E141,0.023908,
+Labour quarterly ranges,F141,0.008296,
+Labour quarterly ranges,G141,0.040776,
+Labour quarterly ranges,A142,2015–16 replayed,
+Labour quarterly ranges,B142,2015Q4,
+Labour quarterly ranges,C142,2,
+Labour quarterly ranges,D142,Electricity,
+Labour quarterly ranges,E142,-0.000111,
+Labour quarterly ranges,F142,-0.001401,
+Labour quarterly ranges,G142,0.001481,
+Labour quarterly ranges,A143,2015–16 replayed,
+Labour quarterly ranges,B143,2015Q4,
+Labour quarterly ranges,C143,2,
+Labour quarterly ranges,D143,Other sectors,
+Labour quarterly ranges,E143,0.003701,
+Labour quarterly ranges,F143,0.000143,
+Labour quarterly ranges,G143,0.007578,
+Labour quarterly ranges,A144,2015–16 replayed,
+Labour quarterly ranges,B144,2016Q1,
+Labour quarterly ranges,C144,3,
+Labour quarterly ranges,D144,Agriculture,
+Labour quarterly ranges,E144,0.021852,
+Labour quarterly ranges,F144,0.00963,
+Labour quarterly ranges,G144,0.039586,
+Labour quarterly ranges,A145,2015–16 replayed,
+Labour quarterly ranges,B145,2016Q1,
+Labour quarterly ranges,C145,3,
+Labour quarterly ranges,D145,Electricity,
+Labour quarterly ranges,E145,0.000679,
+Labour quarterly ranges,F145,-0.000126,
+Labour quarterly ranges,G145,0.002373,
+Labour quarterly ranges,A146,2015–16 replayed,
+Labour quarterly ranges,B146,2016Q1,
+Labour quarterly ranges,C146,3,
+Labour quarterly ranges,D146,Other sectors,
+Labour quarterly ranges,E146,0.004475,
+Labour quarterly ranges,F146,0.001564,
+Labour quarterly ranges,G146,0.00889,
+Labour quarterly ranges,A147,2015–16 replayed,
+Labour quarterly ranges,B147,2016Q2,
+Labour quarterly ranges,C147,4,
+Labour quarterly ranges,D147,Agriculture,
+Labour quarterly ranges,E147,0.038626,
+Labour quarterly ranges,F147,0.021093,
+Labour quarterly ranges,G147,0.056115,
+Labour quarterly ranges,A148,2015–16 replayed,
+Labour quarterly ranges,B148,2016Q2,
+Labour quarterly ranges,C148,4,
+Labour quarterly ranges,D148,Electricity,
+Labour quarterly ranges,E148,0.006276,
+Labour quarterly ranges,F148,0.003126,
+Labour quarterly ranges,G148,0.010628,
+Labour quarterly ranges,A149,2015–16 replayed,
+Labour quarterly ranges,B149,2016Q2,
+Labour quarterly ranges,C149,4,
+Labour quarterly ranges,D149,Other sectors,
+Labour quarterly ranges,E149,0.010234,
+Labour quarterly ranges,F149,0.004975,
+Labour quarterly ranges,G149,0.016464,
+Labour quarterly ranges,A150,2015–16 replayed,
+Labour quarterly ranges,B150,2016Q3,
+Labour quarterly ranges,C150,5,
+Labour quarterly ranges,D150,Agriculture,
+Labour quarterly ranges,E150,0.024492,
+Labour quarterly ranges,F150,0.011976,
+Labour quarterly ranges,G150,0.037291,
+Labour quarterly ranges,A151,2015–16 replayed,
+Labour quarterly ranges,B151,2016Q3,
+Labour quarterly ranges,C151,5,
+Labour quarterly ranges,D151,Electricity,
+Labour quarterly ranges,E151,0.003136,
+Labour quarterly ranges,F151,0.001525,
+Labour quarterly ranges,G151,0.005119,
+Labour quarterly ranges,A152,2015–16 replayed,
+Labour quarterly ranges,B152,2016Q3,
+Labour quarterly ranges,C152,5,
+Labour quarterly ranges,D152,Other sectors,
+Labour quarterly ranges,E152,0.007583,
+Labour quarterly ranges,F152,0.004007,
+Labour quarterly ranges,G152,0.011679,
+Labour quarterly ranges,A153,2015–16 replayed,
+Labour quarterly ranges,B153,2016Q4,
+Labour quarterly ranges,C153,6,
+Labour quarterly ranges,D153,Agriculture,
+Labour quarterly ranges,E153,0,
+Labour quarterly ranges,F153,0,
+Labour quarterly ranges,G153,0,
+Labour quarterly ranges,A154,2015–16 replayed,
+Labour quarterly ranges,B154,2016Q4,
+Labour quarterly ranges,C154,6,
+Labour quarterly ranges,D154,Electricity,
+Labour quarterly ranges,E154,0,
+Labour quarterly ranges,F154,0,
+Labour quarterly ranges,G154,0,
+Labour quarterly ranges,A155,2015–16 replayed,
+Labour quarterly ranges,B155,2016Q4,
+Labour quarterly ranges,C155,6,
+Labour quarterly ranges,D155,Other sectors,
+Labour quarterly ranges,E155,0,
+Labour quarterly ranges,F155,0,
+Labour quarterly ranges,G155,0,
+Labour quarterly ranges,A156,2015–16 replayed,
+Labour quarterly ranges,B156,2017Q1,
+Labour quarterly ranges,C156,7,
+Labour quarterly ranges,D156,Agriculture,
+Labour quarterly ranges,E156,0,
+Labour quarterly ranges,F156,0,
+Labour quarterly ranges,G156,0,
+Labour quarterly ranges,A157,2015–16 replayed,
+Labour quarterly ranges,B157,2017Q1,
+Labour quarterly ranges,C157,7,
+Labour quarterly ranges,D157,Electricity,
+Labour quarterly ranges,E157,0,
+Labour quarterly ranges,F157,0,
+Labour quarterly ranges,G157,0,
+Labour quarterly ranges,A158,2015–16 replayed,
+Labour quarterly ranges,B158,2017Q1,
+Labour quarterly ranges,C158,7,
+Labour quarterly ranges,D158,Other sectors,
+Labour quarterly ranges,E158,0,
+Labour quarterly ranges,F158,0,
+Labour quarterly ranges,G158,0,
+Labour quarterly ranges,A159,2023–24 replayed,
+Labour quarterly ranges,B159,2023Q3,
+Labour quarterly ranges,C159,0,
+Labour quarterly ranges,D159,Agriculture,
+Labour quarterly ranges,E159,-0.018582,
+Labour quarterly ranges,F159,-0.024836,
+Labour quarterly ranges,G159,-0.0107,
+Labour quarterly ranges,A160,2023–24 replayed,
+Labour quarterly ranges,B160,2023Q3,
+Labour quarterly ranges,C160,0,
+Labour quarterly ranges,D160,Electricity,
+Labour quarterly ranges,E160,-0.00141,
+Labour quarterly ranges,F160,-0.002621,
+Labour quarterly ranges,G160,-0.000419,
+Labour quarterly ranges,A161,2023–24 replayed,
+Labour quarterly ranges,B161,2023Q3,
+Labour quarterly ranges,C161,0,
+Labour quarterly ranges,D161,Other sectors,
+Labour quarterly ranges,E161,-0.004861,
+Labour quarterly ranges,F161,-0.006739,
+Labour quarterly ranges,G161,-0.002702,
+Labour quarterly ranges,A162,2023–24 replayed,
+Labour quarterly ranges,B162,2023Q4,
+Labour quarterly ranges,C162,1,
+Labour quarterly ranges,D162,Agriculture,
+Labour quarterly ranges,E162,0.013567,
+Labour quarterly ranges,F162,-0.001211,
+Labour quarterly ranges,G162,0.020222,
+Labour quarterly ranges,A163,2023–24 replayed,
+Labour quarterly ranges,B163,2023Q4,
+Labour quarterly ranges,C163,1,
+Labour quarterly ranges,D163,Electricity,
+Labour quarterly ranges,E163,-0.000782,
+Labour quarterly ranges,F163,-0.002353,
+Labour quarterly ranges,G163,0.00042,
+Labour quarterly ranges,A164,2023–24 replayed,
+Labour quarterly ranges,B164,2023Q4,
+Labour quarterly ranges,C164,1,
+Labour quarterly ranges,D164,Other sectors,
+Labour quarterly ranges,E164,0.001646,
+Labour quarterly ranges,F164,-0.001713,
+Labour quarterly ranges,G164,0.003309,
+Labour quarterly ranges,A165,2023–24 replayed,
+Labour quarterly ranges,B165,2024Q1,
+Labour quarterly ranges,C165,2,
+Labour quarterly ranges,D165,Agriculture,
+Labour quarterly ranges,E165,0.012572,
+Labour quarterly ranges,F165,0.007199,
+Labour quarterly ranges,G165,0.019968,
+Labour quarterly ranges,A166,2023–24 replayed,
+Labour quarterly ranges,B166,2024Q1,
+Labour quarterly ranges,C166,2,
+Labour quarterly ranges,D166,Electricity,
+Labour quarterly ranges,E166,0.000688,
+Labour quarterly ranges,F166,0.000208,
+Labour quarterly ranges,G166,0.001545,
+Labour quarterly ranges,A167,2023–24 replayed,
+Labour quarterly ranges,B167,2024Q1,
+Labour quarterly ranges,C167,2,
+Labour quarterly ranges,D167,Other sectors,
+Labour quarterly ranges,E167,0.00286,
+Labour quarterly ranges,F167,0.001567,
+Labour quarterly ranges,G167,0.004697,
+Labour quarterly ranges,A168,2023–24 replayed,
+Labour quarterly ranges,B168,2024Q2,
+Labour quarterly ranges,C168,3,
+Labour quarterly ranges,D168,Agriculture,
+Labour quarterly ranges,E168,0.02435,
+Labour quarterly ranges,F168,0.013432,
+Labour quarterly ranges,G168,0.037249,
+Labour quarterly ranges,A169,2023–24 replayed,
+Labour quarterly ranges,B169,2024Q2,
+Labour quarterly ranges,C169,3,
+Labour quarterly ranges,D169,Electricity,
+Labour quarterly ranges,E169,0.003879,
+Labour quarterly ranges,F169,0.001811,
+Labour quarterly ranges,G169,0.006518,
+Labour quarterly ranges,A170,2023–24 replayed,
+Labour quarterly ranges,B170,2024Q2,
+Labour quarterly ranges,C170,3,
+Labour quarterly ranges,D170,Other sectors,
+Labour quarterly ranges,E170,0.006376,
+Labour quarterly ranges,F170,0.002974,
+Labour quarterly ranges,G170,0.010084,
+Labour quarterly ranges,A171,2023–24 replayed,
+Labour quarterly ranges,B171,2024Q3,
+Labour quarterly ranges,C171,4,
+Labour quarterly ranges,D171,Agriculture,
+Labour quarterly ranges,E171,0.011433,
+Labour quarterly ranges,F171,0.006061,
+Labour quarterly ranges,G171,0.016657,
+Labour quarterly ranges,A172,2023–24 replayed,
+Labour quarterly ranges,B172,2024Q3,
+Labour quarterly ranges,C172,4,
+Labour quarterly ranges,D172,Electricity,
+Labour quarterly ranges,E172,0.001388,
+Labour quarterly ranges,F172,0.000685,
+Labour quarterly ranges,G172,0.002212,
+Labour quarterly ranges,A173,2023–24 replayed,
+Labour quarterly ranges,B173,2024Q3,
+Labour quarterly ranges,C173,4,
+Labour quarterly ranges,D173,Other sectors,
+Labour quarterly ranges,E173,0.003513,
+Labour quarterly ranges,F173,0.001855,
+Labour quarterly ranges,G173,0.005341,
+Labour quarterly ranges,A174,2023–24 replayed,
+Labour quarterly ranges,B174,2024Q4,
+Labour quarterly ranges,C174,5,
+Labour quarterly ranges,D174,Agriculture,
+Labour quarterly ranges,E174,0,
+Labour quarterly ranges,F174,0,
+Labour quarterly ranges,G174,0,
+Labour quarterly ranges,A175,2023–24 replayed,
+Labour quarterly ranges,B175,2024Q4,
+Labour quarterly ranges,C175,5,
+Labour quarterly ranges,D175,Electricity,
+Labour quarterly ranges,E175,0,
+Labour quarterly ranges,F175,0,
+Labour quarterly ranges,G175,0,
+Labour quarterly ranges,A176,2023–24 replayed,
+Labour quarterly ranges,B176,2024Q4,
+Labour quarterly ranges,C176,5,
+Labour quarterly ranges,D176,Other sectors,
+Labour quarterly ranges,E176,0,
+Labour quarterly ranges,F176,0,
+Labour quarterly ranges,G176,0,
+Labour quarterly ranges,A177,2023–24 replayed,
+Labour quarterly ranges,B177,2025Q1,
+Labour quarterly ranges,C177,6,
+Labour quarterly ranges,D177,Agriculture,
+Labour quarterly ranges,E177,0,
+Labour quarterly ranges,F177,0,
+Labour quarterly ranges,G177,0,
+Labour quarterly ranges,A178,2023–24 replayed,
+Labour quarterly ranges,B178,2025Q1,
+Labour quarterly ranges,C178,6,
+Labour quarterly ranges,D178,Electricity,
+Labour quarterly ranges,E178,0,
+Labour quarterly ranges,F178,0,
+Labour quarterly ranges,G178,0,
+Labour quarterly ranges,A179,2023–24 replayed,
+Labour quarterly ranges,B179,2025Q1,
+Labour quarterly ranges,C179,6,
+Labour quarterly ranges,D179,Other sectors,
+Labour quarterly ranges,E179,0,
+Labour quarterly ranges,F179,0,
+Labour quarterly ranges,G179,0,
+Labour quarterly ranges,A180,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B180,2001Q3,
+Labour quarterly ranges,C180,0,
+Labour quarterly ranges,D180,Agriculture,
+Labour quarterly ranges,E180,-0.025383,
+Labour quarterly ranges,F180,-0.033668,
+Labour quarterly ranges,G180,-0.014833,
+Labour quarterly ranges,A181,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B181,2001Q3,
+Labour quarterly ranges,C181,0,
+Labour quarterly ranges,D181,Electricity,
+Labour quarterly ranges,E181,-0.001897,
+Labour quarterly ranges,F181,-0.003433,
+Labour quarterly ranges,G181,-0.000621,
+Labour quarterly ranges,A182,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B182,2001Q3,
+Labour quarterly ranges,C182,0,
+Labour quarterly ranges,D182,Other sectors,
+Labour quarterly ranges,E182,-0.006681,
+Labour quarterly ranges,F182,-0.009078,
+Labour quarterly ranges,G182,-0.003783,
+Labour quarterly ranges,A183,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B183,2001Q4,
+Labour quarterly ranges,C183,1,
+Labour quarterly ranges,D183,Agriculture,
+Labour quarterly ranges,E183,0.009737,
+Labour quarterly ranges,F183,-0.000907,
+Labour quarterly ranges,G183,0.014778,
+Labour quarterly ranges,A184,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B184,2001Q4,
+Labour quarterly ranges,C184,1,
+Labour quarterly ranges,D184,Electricity,
+Labour quarterly ranges,E184,-0.000584,
+Labour quarterly ranges,F184,-0.001763,
+Labour quarterly ranges,G184,0.000273,
+Labour quarterly ranges,A185,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B185,2001Q4,
+Labour quarterly ranges,C185,1,
+Labour quarterly ranges,D185,Other sectors,
+Labour quarterly ranges,E185,0.001176,
+Labour quarterly ranges,F185,-0.001288,
+Labour quarterly ranges,G185,0.002347,
+Labour quarterly ranges,A186,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B186,2002Q1,
+Labour quarterly ranges,C186,2,
+Labour quarterly ranges,D186,Agriculture,
+Labour quarterly ranges,E186,0.011164,
+Labour quarterly ranges,F186,0.003845,
+Labour quarterly ranges,G186,0.02158,
+Labour quarterly ranges,A187,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B187,2002Q1,
+Labour quarterly ranges,C187,2,
+Labour quarterly ranges,D187,Electricity,
+Labour quarterly ranges,E187,0.000339,
+Labour quarterly ranges,F187,-0.000274,
+Labour quarterly ranges,G187,0.001338,
+Labour quarterly ranges,A188,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B188,2002Q1,
+Labour quarterly ranges,C188,2,
+Labour quarterly ranges,D188,Other sectors,
+Labour quarterly ranges,E188,0.002164,
+Labour quarterly ranges,F188,0.000408,
+Labour quarterly ranges,G188,0.004765,
+Labour quarterly ranges,A189,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B189,2002Q2,
+Labour quarterly ranges,C189,3,
+Labour quarterly ranges,D189,Agriculture,
+Labour quarterly ranges,E189,0.017402,
+Labour quarterly ranges,F189,0.006868,
+Labour quarterly ranges,G189,0.028726,
+Labour quarterly ranges,A190,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B190,2002Q2,
+Labour quarterly ranges,C190,3,
+Labour quarterly ranges,D190,Electricity,
+Labour quarterly ranges,E190,0.001785,
+Labour quarterly ranges,F190,0.000188,
+Labour quarterly ranges,G190,0.003378,
+Labour quarterly ranges,A191,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B191,2002Q2,
+Labour quarterly ranges,C191,3,
+Labour quarterly ranges,D191,Other sectors,
+Labour quarterly ranges,E191,0.003626,
+Labour quarterly ranges,F191,0.000928,
+Labour quarterly ranges,G191,0.00666,
+Labour quarterly ranges,A192,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B192,2002Q3,
+Labour quarterly ranges,C192,4,
+Labour quarterly ranges,D192,Agriculture,
+Labour quarterly ranges,E192,0.012906,
+Labour quarterly ranges,F192,0.005973,
+Labour quarterly ranges,G192,0.020461,
+Labour quarterly ranges,A193,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B193,2002Q3,
+Labour quarterly ranges,C193,4,
+Labour quarterly ranges,D193,Electricity,
+Labour quarterly ranges,E193,0.001668,
+Labour quarterly ranges,F193,0.000786,
+Labour quarterly ranges,G193,0.002706,
+Labour quarterly ranges,A194,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B194,2002Q3,
+Labour quarterly ranges,C194,4,
+Labour quarterly ranges,D194,Other sectors,
+Labour quarterly ranges,E194,0.003953,
+Labour quarterly ranges,F194,0.001794,
+Labour quarterly ranges,G194,0.006177,
+Labour quarterly ranges,A195,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B195,2002Q4,
+Labour quarterly ranges,C195,5,
+Labour quarterly ranges,D195,Agriculture,
+Labour quarterly ranges,E195,0.002845,
+Labour quarterly ranges,F195,-0.004105,
+Labour quarterly ranges,G195,0.018298,
+Labour quarterly ranges,A196,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B196,2002Q4,
+Labour quarterly ranges,C196,5,
+Labour quarterly ranges,D196,Electricity,
+Labour quarterly ranges,E196,0.001314,
+Labour quarterly ranges,F196,-0.000242,
+Labour quarterly ranges,G196,0.004165,
+Labour quarterly ranges,A197,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B197,2002Q4,
+Labour quarterly ranges,C197,5,
+Labour quarterly ranges,D197,Other sectors,
+Labour quarterly ranges,E197,0.001284,
+Labour quarterly ranges,F197,-0.000756,
+Labour quarterly ranges,G197,0.005483,
+Labour quarterly ranges,A198,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B198,2003Q1,
+Labour quarterly ranges,C198,6,
+Labour quarterly ranges,D198,Agriculture,
+Labour quarterly ranges,E198,0,
+Labour quarterly ranges,F198,0,
+Labour quarterly ranges,G198,0,
+Labour quarterly ranges,A199,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B199,2003Q1,
+Labour quarterly ranges,C199,6,
+Labour quarterly ranges,D199,Electricity,
+Labour quarterly ranges,E199,0,
+Labour quarterly ranges,F199,0,
+Labour quarterly ranges,G199,0,
+Labour quarterly ranges,A200,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B200,2003Q1,
+Labour quarterly ranges,C200,6,
+Labour quarterly ranges,D200,Other sectors,
+Labour quarterly ranges,E200,0,
+Labour quarterly ranges,F200,0,
+Labour quarterly ranges,G200,0,
+Labour quarterly ranges,A201,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B201,2003Q2,
+Labour quarterly ranges,C201,7,
+Labour quarterly ranges,D201,Agriculture,
+Labour quarterly ranges,E201,0,
+Labour quarterly ranges,F201,0,
+Labour quarterly ranges,G201,0,
+Labour quarterly ranges,A202,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B202,2003Q2,
+Labour quarterly ranges,C202,7,
+Labour quarterly ranges,D202,Electricity,
+Labour quarterly ranges,E202,0,
+Labour quarterly ranges,F202,0,
+Labour quarterly ranges,G202,0,
+Labour quarterly ranges,A203,"Unit path (RONI +1, 4 quarters from Q3)",
+Labour quarterly ranges,B203,2003Q2,
+Labour quarterly ranges,C203,7,
+Labour quarterly ranges,D203,Other sectors,
+Labour quarterly ranges,E203,0,
+Labour quarterly ranges,F203,0,
+Labour quarterly ranges,G203,0,
+Labour notes,B3,"Hourly wet-bulb globe temperature (WBGT) from ERA5, shifted by the El Niño effect estimated with an EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, passed through the Hothaps work capacity functions and aggregated to regions, sectors and quarters with 2023 employment weights (labour note in methodology v5, Sections 9 to 12). National, quarterly, against the neutral path (RONI = 0), under today's climate.","Hourly wet-bulb globe temperature (WBGT) from ERA5, shifted by the El Niño effect estimated with an EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, with a trend that follows the smoothed global mean temperature (El Niño part removed), passed through the Hothaps work capacity functions and aggregated to regions, sectors and quarters with 2023 employment weights (labour note in methodology v5, Sections 9 to 12). National, quarterly, against the neutral path (RONI = 0), under today's climate."
+Labour notes,B7,"For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by the observed July to September 2026.","For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by the observed July to September 2026. For the same reason, the onset-quarter gains of the replayed episodes and the unit path are also set to zero (1997Q2-Q3, 2015Q2-Q3, 2023Q3 and 2001Q3)."
+Labour notes,B9,"Total loss, % of a year's productivity: agriculture 3.32% (90% range 2.28 to 5.18, stress path 5.16%), electricity 0.28% (0.13 to 0.56, stress 0.56%), other sectors 0.77% (0.50 to 1.28, stress 1.29%).","Total loss, % of a year's productivity: agriculture 3.43% (90% range 2.31 to 5.12, stress path 5.14%), electricity 0.35% (0.17 to 0.60, stress 0.60%), other sectors 0.82% (0.53 to 1.30, stress 1.30%)."
+Labour notes,A10,Analogue stress scenarios,Strong El Niños
+Labour notes,B10,"The WBGT model captures the average El Niño but underpredicts the strong episodes (0.09 °C against 0.21 °C observed over 1997–98, 2015–16 and 2023–24). Tests of a stronger response after 2000 and of a response that grows faster than RONI did not support a change to the model. The analogue scenarios replay the observed heat of the three episodes on the forecast path in today's climate. A repeat of 1997–98 gives agriculture 5.20%, electricity 0.88% and other sectors 1.76%. Proposed use: the 1997–98 analogue as the upper stress scenario and 2015–16 as a middle one. They are stress scenarios, not forecasts.","The WBGT model captures the average El Niño but underpredicts the strong ones: over the five strong El Niños since 1970 (RONI peak of 2 or more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) the observed heat (outdoor WBGT, national) rose 0.22 °C above that year's neutral weather against 0.12 °C predicted by the model estimated without the episode. Tests of a stronger response after 2000, of a response that grows faster than RONI and of a model without the same-month RONI did not support a change to the model. For stress runs, use the 1998-type and worst-case paths ('Worst case' sheets), which apply the observed heat of the El Niño months of 1997–98 to the forecast path, scaled to the forecast El Niño. The observed weather of 1997–98 and of 2015–16 applied in full to the forecast path, which also carries weather that was not El Niño, is in the labour supplementary report."
+Rice price totals,C4,0.2194,0.1097
+Rice price totals,D4,0.02634,0.01317
+Rice price totals,E4,0.39873,0.19936
+Rice price totals,F4,0.40291,0.20145
+Rice price totals,G4,4,2
+Rice price totals,H4,2026Q3,2027Q1
+Rice price quarterly shocks,F5,2.56,2.342
+Rice price quarterly shocks,F6,2.418,1.886
+Rice price quarterly shocks,F7,1.118,0.873
+Rice price quarterly shocks,F8,0.131,0.102
+Rice price quarterly shocks,G13,Yes,No
+Rice price quarterly shocks,H13,0.2194,0
+Rice price quarterly shocks,I13,0.02634,0
+Rice price quarterly shocks,J13,0.39873,0
+Rice price quarterly shocks,K13,0.402907,0
+Rice price quarterly shocks,F14,2.56,2.342
+Rice price quarterly shocks,G14,Yes,No
+Rice price quarterly shocks,H14,0.2194,0
+Rice price quarterly shocks,I14,0.02634,0
+Rice price quarterly shocks,J14,0.39873,0
+Rice price quarterly shocks,K14,0.402907,0
+Rice price quarterly shocks,F15,2.418,1.886
+Rice price quarterly shocks,F16,1.118,0.873
+Rice price quarterly shocks,F17,0.131,0.102
+Rice price notes,B6,"A separate stress scenario: an export ban by India, or by several large exporters at once, in the quarters of the path with RONI of 0.5 or more (C3S forecast, Dec 2026: 4 quarters, 2026Q3 to 2027Q2). The price is 21.9% above the neutral path in each ban quarter (90% range 2.6% to 39.9%). Bans are no more frequent in El Niño quarters, so it can be run alone or with the El Niño scenarios of the other channels, as in 2023.","A separate stress scenario: an export ban by India, or by several large exporters at once, in the quarters of the path with RONI of 0.5 or more (C3S forecast, Dec 2026: 2 quarters, 2027Q1 to 2027Q2). For the forecast, the ban starts in the first quarter after the forecast issue, since no export ban by the main exporters was in force when it was issued, so no ban falls in quarters already past. The price is 21.9% above the neutral path in each ban quarter (90% range 2.6% to 39.9%). Bans are no more frequent in El Niño quarters, so it can be run alone or with the El Niño scenarios of the other channels, as in 2023."
+Rice price notes,A8,,Pass-through (F8)
+Rice price notes,B8,,"The rice price shock enters the food import bill and the importers' margin. Its effect on the domestic rice price comes from the model's import elasticity, which can be calibrated to the F8 estimate in the 'Rice pass-through (F8)' sheet. The shock is a shock to the Thai 5% export price: apply 0.25 to it as it is, or scale it by 0.56 and apply 0.44. Applying 0.44 to the unscaled shock would overstate the rice price effect by about 1.8 times."
