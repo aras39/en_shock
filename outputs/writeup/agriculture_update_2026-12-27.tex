@@ -18,7 +18,7 @@ Alper Aras\\
 United Nations Office for Disaster Risk Reduction (UNDRR)
 \end{center}
 
-This update adds three sections. Section~\ref{sec:checks} records the checks of 26 and 27 December 2026 on why the direct model under-predicts the losses of strong El Niños, and whether a better model, or a correction of the model, is available. None of them changes the central shocks or their 90\,\% ranges. Section~\ref{sec:worst} describes the 1998-type and worst-case paths added to the DEFINE-PH workbook in the January 2027 revision, and Section~\ref{sec:amp} the correction of the forecast amplitude from the C3S hindcasts, which all the shocks of the forecast now use. The code is on the branches \texttt{forecast-auto} (food), \texttt{ph-reservoirs} and \texttt{pf-components} of \texttt{aras39/en\_shock}.
+This update adds four sections. Section~\ref{sec:checks} records the checks of 26 and 27 December 2026 on why the direct model under-predicts the losses of strong El Niños, and whether a better model, or a correction of the model, is available. None of them changes the central shocks or their 90\,\% ranges. Section~\ref{sec:worst} describes the 1998-type and worst-case paths added to the DEFINE-PH workbook in the January 2027 revision, and Section~\ref{sec:amp} the correction of the forecast amplitude from the C3S hindcasts, which all the shocks of the forecast now use, and Section~\ref{sec:then} the past episodes in the conditions of the time, for calibration. The code is on the branches \texttt{forecast-auto} (food), \texttt{ph-reservoirs} and \texttt{pf-components} of \texttt{aras39/en\_shock}.
 
 \section{Strong El Niño and process checks}\label{sec:checks}
 The direct model gives about a third of the observed 1998 rice loss (Section 5 of the update of 25 December: factor 3.05). The checks below ask where the rest comes from. Negative results are reported as they came.
@@ -162,5 +162,51 @@ Fruits & 2.0 & 1.8 & 9.0 & 7.9 & 12.3 & 10.6\\
 \end{table}
 
 The correction lowers the central rice loss by 9\,\% and the vegetables and fruits losses by 12\,\%; the net corn loss does not change, because most of it falls in quarters already observed or in the lagged response to the months of 2026, while the gross loss falls by 4\,\%. In the worst case the net corn loss rises a little (12.5 to 13.1), since a weaker band moves less of the harvest into the next quarter. With the correction the upper band is again five members of DWD GCFS2.2, three of ECCC GEM5.2-NEMO and one each of ECMWF SEAS5 and JMA CPS4, with corrected strengths of 13.2 to 19.0 against 9.8 for the median member. Labour productivity, which uses the same corrected forecast, is in the update of the labour supplementary report.
+
+
+\section{Past episodes in the conditions of the time}\label{sec:then}
+The replayed episodes of the workbook apply each past El Niño to today's conditions: the El Niño effect of today (for rice, the effect since 2000) and neutral production of 2025. For calibrating DEFINE-PH against the economic outcomes of the episodes, the workbook of the January 2027 revision also gives, in the sheets ``Past episodes'', the shocks in the conditions of each episode's own time, and beside them the observed change of rice and corn production from all causes. These are for calibration only, not scenarios.
+
+\paragraph{El Niño shocks in the conditions of the time.} With the same estimates (central and the 200 block-bootstrap draws), the scenario rows are set in the episode's first year $Y_e$ instead of 2025:
+\begin{equation}
+S^{\mathrm{then}}_{q} = 1 - \exp\Big(\sum_k \beta_k(Y_e)\, x_{q,k}\Big), \qquad y_0 = \hat y\,(x=0;\,Y_e),
+\end{equation}
+seasonally scaled as $S^D$. For rice in 1997--98 this is the effect before 2000. Vegetables and fruits have data only from 2010, so for 1997--98 their neutral production is that of 2010 and their effect is the one estimated on 2010 onward (code \texttt{scripts/forecast/past\_episodes.py}).
+
+\paragraph{Observed losses from all causes.} These are not El Niño shocks. For quarter $q$ of year $y$,
+\begin{equation}
+L_{q,y} = \frac{T_{q,y} - Y_{q,y}}{\tfrac14 \sum_{q'=1}^{4} T_{q',y}}, \qquad T_{q,y} = \exp(a_q + b_q\, y),
+\end{equation}
+with $Y$ national PSA production and $T$ a log-linear trend of each quarter fitted on the trend years without the episode's years: 1990--2005 without 1997--1999 (as for the 1998 factors), 2007--2023 without 2015--2017, and 2015--2025 without 2023--2025 (only 2015--2022 left, the least reliable trend). Vegetables and fruits are left out: over 2010--2025 the vegetable index rises to 2017 and falls after it, and a log-linear trend on so few years turns that hump into an apparent gain of about 19\% of a year's production in 2015--16 (code \texttt{scripts/forecast/observed\_episodes.py}).
+
+\begin{table}[h]
+\centering
+\caption{Past episodes: total over the delivered quarters, \% of a year's production. ``Then'': in the conditions of the time; ``today'': the replay under today's conditions.}
+\label{tab:then}
+\small
+\begin{tabular}{llccc}
+\toprule
+Episode & Food type & El Niño, then (90\% range) & El Niño, today & Observed, all causes\\
+\midrule
+1997--98 & Rice & 22.4 (-3.2 to 32.8) & 5.7 & 23.3\\
+1997--98 & Corn (net) & 9.5 (-5.4 to 17.1) & 9.1 & 16.4\\
+1997--98 & Corn, gross & 12.2 (6.7 to 17.9) & 11.8 & 16.4\\
+1997--98 & Vegetables & 0.4 (-2.3 to 3.0) & 0.4 & --\\
+1997--98 & Fruits & 1.6 (0.8 to 2.8) & 1.6 & --\\
+2015--16 & Rice & 5.4 (-0.5 to 13.1) & 5.4 & 4.4\\
+2015--16 & Corn (net) & 8.7 (-5.7 to 16.1) & 8.4 & 6.2\\
+2015--16 & Corn, gross & 11.3 (5.9 to 17.4) & 11.1 & 6.2\\
+2015--16 & Vegetables & 0.4 (-2.2 to 2.8) & 0.4 & --\\
+2015--16 & Fruits & 1.5 (0.8 to 2.6) & 1.5 & --\\
+2023--24 & Rice & 2.9 (0.6 to 5.7) & 2.9 & 9.5\\
+2023--24 & Corn (net) & 5.2 (1.4 to 8.3) & 5.2 & 8.4\\
+2023--24 & Corn, gross & 6.0 (3.8 to 9.4) & 6.0 & 8.4\\
+2023--24 & Vegetables & 0.2 (-1.0 to 1.3) & 0.2 & --\\
+2023--24 & Fruits & 0.7 (0.4 to 1.2) & 0.7 & --\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading the difference.} For rice in 1997--98, the El Niño shock of the time (22.4\%) is close to the observed loss (23.3\%), and in 1998Q1--Q3, without the typhoon quarter, 14.6\% against 15.8\%. Most of the gap between the replay under today's conditions (5.7\%) and the observed loss therefore comes from the higher sensitivity of rice before 2000, not from other causes; the large loss of 1998Q4 (42\% of a quarter's trend production) came with the typhoons of October--November 1998. This also means that the 1998-type path of Section~\ref{sec:worst} applies the 1998 sensitivity to today's rice: it is an upper bound, since rice has become less sensitive since 2000. For corn in 1997--98 the observed loss (16.4\%) is well above the El Niño shock (9.5\%). In 2015--16 both are close; in 2023--24 the observed rice loss (9.5\%) is well above the El Niño shock (2.9\%), with its largest quarter in 2024Q3, after the El Niño quarters, and a trend resting on eight years. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice.
 
 \end{document}
