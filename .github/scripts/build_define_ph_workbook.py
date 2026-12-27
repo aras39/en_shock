@@ -246,9 +246,9 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      f"against {SE.predicted_degC:.2f} °C predicted by the model estimated without the episode. Tests of a stronger "
      "response after 2000, of a response that grows faster than RONI and of a model without the same-month RONI did "
      "not support a change to the model. For stress runs, use the 1998-type and worst-case paths ('Worst case' "
-     "sheets), which replay the observed heat of the El Niño months of 1997–98, scaled to the forecast El Niño. The "
-     "replays of all the observed heat of 1997–98 and 2015–16 on the forecast path, which also carry weather that was "
-     "not El Niño, are in the labour supplementary report."),
+     "sheets), which apply the observed heat of the El Niño months of 1997–98 to the forecast path, scaled to the "
+     "forecast El Niño. The observed weather of 1997–98 and of 2015–16 applied in full to the forecast path, which "
+     "also carries weather that was not El Niño, is in the labour supplementary report."),
     ("Caveats", "The Hothaps functions allow no adaptation (shifting work to cooler hours, longer breaks), one reason S "
      "is an upper end. The outdoor shares of the services groups (Table 2a) are documented assumptions. The air-conditioned "
      "shares are calibrated to the 2025 Jobs and Skills Survey (PSA and ADB; Jandoc et al. 2026, Table 14: 35.7% of "
@@ -454,7 +454,7 @@ if HAS_WC:
          f"{len(wbd)} members between the 85th and 95th percentiles form the upper band ({band_txt}; strength "
          f"{smin:.1f} to {smax:.1f}, against {smed:.1f} for the median member). Each band member is run through the "
          "food model and the labour model, the shocks are averaged quarter by quarter, and the 1998 severity is "
-         "applied as above (food: the 1998 factors; labour: the replay of the El Niño months of 1997–98, scaled to each member). Food and "
+         "applied as above (food: the 1998 factors; labour: the observed heat of the El Niño months of 1997–98, scaled to each member). Food and "
          "labour use the same members, so the two channels describe one El Niño."),
         ("Probability", "No probability can be given to the whole scenario. The El Niño strength part: about 10% of "
          "the C3S members are at least as strong as the band average. This uses the raw members and is not yet calibrated "
@@ -478,8 +478,8 @@ if HAS_WC:
         ("Food: no total-weather path", "No separate 'total weather' path is given for food. The 1998 factor is "
          "computed from the whole observed 1998 loss, so it already holds every part of the loss that the model does "
          "not explain; in the production data the El Niño part cannot be separated from other weather."),
-        ("Total heat of 1997–98", "For information only, the last labour rows of 'Worst case paths' replay all the "
-         "observed heat of 1997–98, scaled to the forecast El Niño in the same way, including the heat that was not El "
+        ("Total heat of 1997–98", "For information only, the last labour rows of 'Worst case paths' apply all the "
+         "observed heat of 1997–98 to the forecast path, scaled to the forecast El Niño in the same way, including the heat that was not El "
          "Niño (for example July–August 1998, after the El Niño had ended). They are not an El Niño shock and are not "
          "for DEFINE-PH runs. Food has no such row (see 'Food: no total-weather path')."),
         ("Use in DEFINE-PH", "Run each path as a separate scenario, with every quarter entered as it is. Do not "
