@@ -1,0 +1,256 @@
+sector,path,scenario_q,q,step,in_path,S,S_p05,S_p95,S_stress,S_lower,status,climate_year
+agriculture,1986-87,1986Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1986
+agriculture,1986-87,1986Q4,4,1,True,0.00823518,-0.00171541,0.0134972,0.01101908,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1987Q1,1,2,True,0.000840999,-0.00566882,0.00895448,-0.002385978,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1987Q2,2,3,True,0.0182088,0.0101452,0.0292432,0.023924225,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1987Q3,3,4,True,-0.00975655,-0.0207459,0.00195759,-0.0143883675,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1987Q4,4,5,True,0.0113108,0.00538099,0.0184852,0.01596846,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1988Q1,1,6,False,0.0193982,0.00680326,0.0475078,0.0435923,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1988Q2,2,7,False,0.0143177,0.00724197,0.0229177,0.02001685,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1988Q3,3,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1986-87,1988Q4,4,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1986Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1986
+electricity,1986-87,1986Q4,4,1,True,-0.000304495,-0.000966076,0.000336867,-0.0005175685,-0.000966076,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1987Q1,1,2,True,-0.000537715,-0.00100046,0.000105731,-0.0007620246750000002,-0.00100046,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1987Q2,2,3,True,0.00174267,0.000511997,0.00260573,0.002288065,0.000511997,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1987Q3,3,4,True,0.000294285,-0.000819449,0.00106715,-3.026000000000008e-06,-0.000819449,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1987Q4,4,5,True,0.000443749,-0.00023149,0.00117626,0.00041025925000000003,-0.00023149,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1988Q1,1,6,False,0.00179595,0.000242444,0.00452512,0.0045362825,0.000242444,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1988Q2,2,7,False,0.00159303,0.000665874,0.00277584,0.002738645,0.000665874,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1988Q3,3,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+electricity,1986-87,1988Q4,4,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1986Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1986
+other,1986-87,1986Q4,4,1,True,0.00102865,-0.00115226,0.00244467,0.0017138412499999999,-0.00115226,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1987Q1,1,2,True,-0.000148185,-0.00171056,0.00180804,-0.0007957235000000001,-0.00171056,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1987Q2,2,3,True,0.00432323,0.00239838,0.00700737,0.0060569825,0.00239838,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1987Q3,3,4,True,-0.00194665,-0.00494149,0.00103666,-0.0029181100000000002,-0.00494149,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1987Q4,4,5,True,0.0021326,0.000691569,0.00385777,0.0030221325,0.000691569,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1988Q1,1,6,False,0.00492313,0.00197509,0.0114831,0.0106933725,0.00197509,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1988Q2,2,7,False,0.00335439,0.00158062,0.00591968,0.00515438,0.00158062,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1988Q3,3,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+other,1986-87,1988Q4,4,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1986
+agriculture,1991-92,1991Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+agriculture,1991-92,1991Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+agriculture,1991-92,1991Q3,3,2,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+agriculture,1991-92,1991Q4,4,3,True,0.0139119,0.00451879,0.0216947,0.0121852725,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1992Q1,1,4,True,0.00104938,-0.00869709,0.0128881,0.0039425497500000005,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1992Q2,2,5,True,0.0264014,0.0149057,0.0404,0.0364046,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1992Q3,3,6,False,0.0258982,0.0114907,0.0407537,0.038264125,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1992Q4,4,7,False,0.00653892,-0.00279649,0.0209256,0.013744415,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1993Q1,1,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1991-92,1993Q2,2,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1991Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+electricity,1991-92,1991Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+electricity,1991-92,1991Q3,3,2,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+electricity,1991-92,1991Q4,4,3,True,5.48894e-05,-0.000460313,0.000755977,-0.000259991825,-0.000460313,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1992Q1,1,4,True,-0.000878333,-0.00144954,-5.58614e-05,-0.000336289925,-0.00144954,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1992Q2,2,5,True,0.00220097,0.000531389,0.00355157,0.00332623,0.000531389,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1992Q3,3,6,False,0.0027317,0.00119014,0.00405489,0.0028911875,0.00119014,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1992Q4,4,7,False,0.00111011,-0.0001195,0.00310692,0.0030995099999999998,-0.0001195,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1993Q1,1,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+electricity,1991-92,1993Q2,2,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1991Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+other,1991-92,1991Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+other,1991-92,1991Q3,3,2,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1991
+other,1991-92,1991Q4,4,3,True,0.00217617,0.000182306,0.00419262,0.001711152,0.000182306,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1992Q1,1,4,True,-0.000400506,-0.00263951,0.00271652,0.0006468845,-0.00263951,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1992Q2,2,5,True,0.00627914,0.00301915,0.0101512,0.0092838425,0.00301915,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1992Q3,3,6,False,0.00778329,0.00381734,0.01213,0.01119291,0.00381734,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1992Q4,4,7,False,0.00198412,-0.000412018,0.00662776,0.0035477800000000004,-0.000412018,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1993Q1,1,8,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+other,1991-92,1993Q2,2,9,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1991
+agriculture,1993,1993Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+agriculture,1993,1993Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+agriculture,1993,1993Q3,3,2,False,0.00810576,0.00306316,0.0142594,0.008217005,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+agriculture,1993,1993Q4,4,3,False,0.00439009,-0.00196933,0.0139684,0.014854275,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+agriculture,1993,1994Q1,1,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+agriculture,1993,1994Q2,2,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+electricity,1993,1993Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+electricity,1993,1993Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+electricity,1993,1993Q3,3,2,False,0.000862335,0.000301268,0.00130588,0.00095634275,0.000301268,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+electricity,1993,1993Q4,4,3,False,0.000785202,-0.00011232,0.00229805,0.00225122,-0.00011232,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+electricity,1993,1994Q1,1,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+electricity,1993,1994Q2,2,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+other,1993,1993Q1,1,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+other,1993,1993Q2,2,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1993
+other,1993,1993Q3,3,2,False,0.00239337,0.000910771,0.00402461,0.00255596,0.000910771,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+other,1993,1993Q4,4,3,False,0.00133786,-0.000244074,0.00456835,0.004783145,-0.000244074,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+other,1993,1994Q1,1,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+other,1993,1994Q2,2,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1993
+agriculture,1994-95,1994Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1994
+agriculture,1994-95,1994Q4,4,1,True,0.00835991,-0.00153582,0.0134653,0.007485174999999999,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1994-95,1995Q1,1,2,True,0.00677959,0.0023078,0.0115717,0.010693132499999999,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1994-95,1995Q2,2,3,False,0.0188301,0.0110416,0.0302196,0.030188025,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1994-95,1995Q3,3,4,False,0.0119325,0.00549159,0.0175661,0.013208575,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1994-95,1995Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1994-95,1996Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1994Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1994
+electricity,1994-95,1994Q4,4,1,True,-0.000308113,-0.00101207,0.000360263,-0.000121433875,-0.00101207,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1995Q1,1,2,True,0.000109816,-0.000150514,0.000442046,0.00039734724999999997,-0.000150514,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1995Q2,2,3,False,0.00217201,0.000962552,0.00356989,0.0032447099999999996,0.000962552,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1995Q3,3,4,False,0.00120702,0.000516877,0.0017641,0.0015184425000000002,0.000516877,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1995Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+electricity,1994-95,1996Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1994Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1994
+other,1994-95,1994Q4,4,1,True,0.00103678,-0.00111925,0.00245796,0.0016089390000000002,-0.00111925,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1995Q1,1,2,True,0.00141667,0.000446875,0.00250359,0.0025179525,0.000446875,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1995Q2,2,3,False,0.00472178,0.00270186,0.00775187,0.007718235,0.00270186,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1995Q3,3,4,False,0.00357088,0.00178905,0.0051669,0.0035621225,0.00178905,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1995Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+other,1994-95,1996Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1994
+agriculture,1997-98,1997Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+agriculture,1997-98,1997Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+agriculture,1997-98,1997Q4,4,2,True,0.0213463,0.00675547,0.0347761,0.0232975,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,1997-98,1998Q1,1,3,True,0.0226619,0.0081746,0.0449707,0.0393672,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,1997-98,1998Q2,2,4,False,0.0366172,0.0206879,0.0564922,0.0544982,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,1997-98,1998Q3,3,5,False,0.0237769,0.0113329,0.0358643,0.029516525000000002,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,1997-98,1998Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,1997-98,1999Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1997Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+electricity,1997-98,1997Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+electricity,1997-98,1997Q4,4,2,True,0.000125811,-0.000721875,0.00127483,-0.0002149925,-0.000721875,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1998Q1,1,3,True,0.000977506,0.000154124,0.00265951,0.002348845,0.000154124,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1998Q2,2,4,False,0.00445785,0.00213179,0.00765216,0.0080347375,0.00213179,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1998Q3,3,5,False,0.00254828,0.00114972,0.00370628,0.0028651925,0.00114972,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1998Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+electricity,1997-98,1999Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1997Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+other,1997-98,1997Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",1997
+other,1997-98,1997Q4,4,2,True,0.00336574,0.00032702,0.00652152,0.0037453,0.00032702,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1998Q1,1,3,True,0.00506654,0.00195069,0.010342,0.0097945775,0.00195069,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1998Q2,2,4,False,0.00914555,0.00482367,0.0155986,0.014049774999999999,0.00482367,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1998Q3,3,5,False,0.00718637,0.00340513,0.0107249,0.008511915,0.00340513,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1998Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+other,1997-98,1999Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",1997
+agriculture,2002,2002Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2002
+agriculture,2002,2002Q4,4,1,True,0.00980112,-0.000785012,0.0158879,0.00990632,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+agriculture,2002,2003Q1,1,2,False,0.0142736,0.00478333,0.029511,0.02760045,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+agriculture,2002,2003Q2,2,3,False,0.0199196,0.0114973,0.0321978,0.02944995,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+agriculture,2002,2003Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+agriculture,2002,2003Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+electricity,2002,2002Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2002
+electricity,2002,2002Q4,4,1,True,-0.000373663,-0.00124667,0.000457613,-0.00049408475,-0.00124667,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+electricity,2002,2003Q1,1,2,False,0.00144159,0.000193289,0.00271063,0.002316685,0.000193289,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+electricity,2002,2003Q2,2,3,False,0.00251181,0.00103904,0.00424539,0.0043818125,0.00103904,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+electricity,2002,2003Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+electricity,2002,2003Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+other,2002,2002Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2002
+other,2002,2002Q4,4,1,True,0.00120981,-0.0011255,0.00289168,0.0016361935,-0.0011255,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+other,2002,2003Q1,1,2,False,0.00369263,0.00123416,0.00698775,0.006345700000000001,0.00123416,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+other,2002,2003Q2,2,3,False,0.00495224,0.00256117,0.00832605,0.007774945,0.00256117,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+other,2002,2003Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+other,2002,2003Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2002
+agriculture,2004,2004Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2004
+agriculture,2004,2004Q4,4,1,True,0.00558582,-0.000576098,0.00920669,0.00566109,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+agriculture,2004,2005Q1,1,2,False,0.0112053,0.00361514,0.0234668,0.022099025,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+agriculture,2004,2005Q2,2,3,False,0.0115381,0.00678936,0.0186382,0.0167842,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+agriculture,2004,2005Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+agriculture,2004,2005Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+electricity,2004,2004Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2004
+electricity,2004,2004Q4,4,1,True,-0.000231634,-0.000760162,0.000250795,-0.00042026879999999996,-0.000760162,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+electricity,2004,2005Q1,1,2,False,0.00115385,0.000120688,0.00215659,0.00215181,0.000120688,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+electricity,2004,2005Q2,2,3,False,0.00145011,0.000608318,0.00238759,0.0023752524999999997,0.000608318,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+electricity,2004,2005Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+electricity,2004,2005Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+other,2004,2004Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2004
+other,2004,2004Q4,4,1,True,0.00069299,-0.000697226,0.00164586,0.00092470525,-0.000697226,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+other,2004,2005Q1,1,2,False,0.00288255,0.000904547,0.00556508,0.0050013425,0.000904547,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+other,2004,2005Q2,2,3,False,0.00285507,0.00151639,0.00472609,0.0044072575,0.00151639,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+other,2004,2005Q3,3,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+other,2004,2005Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2004
+agriculture,2006,2006Q4,4,0,True,0.00690768,-0.000949951,0.0107947,0.008336055,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+agriculture,2006,2007Q1,1,1,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+agriculture,2006,2007Q2,2,2,False,0.0144484,0.00855329,0.0232249,0.0220212,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+agriculture,2006,2007Q3,3,3,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+agriculture,2006,2007Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+electricity,2006,2006Q4,4,0,True,-0.000267702,-0.000907303,0.00031779,-0.00015381265000000003,-0.000907303,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+electricity,2006,2007Q1,1,1,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+electricity,2006,2007Q2,2,2,False,0.00184758,0.000810178,0.0030068,0.0029566949999999996,0.000810178,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+electricity,2006,2007Q3,3,3,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+electricity,2006,2007Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+other,2006,2006Q4,4,0,True,0.000855353,-0.000891654,0.00197319,0.0014871410000000002,-0.000891654,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+other,2006,2007Q1,1,1,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+other,2006,2007Q2,2,2,False,0.00365572,0.00202793,0.00600677,0.0057362574999999996,0.00202793,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+other,2006,2007Q3,3,3,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+other,2006,2007Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2006
+agriculture,2009-10,2009Q4,4,0,True,0.0102969,-0.00199998,0.0154891,0.009886437500000001,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2009-10,2010Q1,1,1,True,-0.0048126,-0.016578,0.00553391,-0.0021860050000000004,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2009-10,2010Q2,2,2,False,0.02212,0.0130139,0.03518,0.031994675,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2009-10,2010Q3,3,3,False,0.0157354,0.00726638,0.0231766,0.022168775,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2009-10,2010Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2009-10,2011Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2009Q4,4,0,True,-0.000380377,-0.00131366,0.000465458,-4.570387499999999e-05,-0.00131366,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2010Q1,1,1,True,-0.00121847,-0.00213795,5.8854e-05,-0.0010001145,-0.00213795,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2010Q2,2,2,False,0.00290524,0.00130124,0.00476687,0.00396499,0.00130124,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2010Q3,3,3,False,0.00181356,0.000789874,0.00266477,0.0022069974999999998,0.000789874,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2010Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+electricity,2009-10,2011Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2009Q4,4,0,True,0.00129791,-0.00144773,0.00283044,0.00130179175,-0.00144773,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2010Q1,1,1,True,-0.00167,-0.00423551,0.000849163,-0.000883828,-0.00423551,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2010Q2,2,2,False,0.00577729,0.0034387,0.00924889,0.0085867775,0.0034387,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2010Q3,3,3,False,0.00477802,0.00236828,0.00695527,0.006776244999999999,0.00236828,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2010Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+other,2009-10,2011Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2009
+agriculture,2015-16,2015Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+agriculture,2015-16,2015Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+agriculture,2015-16,2015Q4,4,2,True,0.0249076,0.00866418,0.0380299,0.0226388,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2015-16,2016Q1,1,3,True,0.0213344,0.00784416,0.0420954,0.036562649999999995,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2015-16,2016Q2,2,4,False,0.0392749,0.022571,0.060194,0.05842585,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2015-16,2016Q3,3,5,False,0.0254637,0.0119056,0.0387137,0.035790075,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2015-16,2016Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2015-16,2017Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2015Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+electricity,2015-16,2015Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+electricity,2015-16,2015Q4,4,2,True,0.000297656,-0.000692616,0.00178801,0.00018390325,-0.000692616,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2016Q1,1,3,True,0.000694765,-0.000237526,0.0023392,0.0020602430000000002,-0.000237526,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2016Q2,2,4,False,0.00570051,0.00274693,0.00958122,0.01066343,0.00274693,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2016Q3,3,5,False,0.00323019,0.00148634,0.00475964,0.0028805424999999996,0.00148634,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2016Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+electricity,2015-16,2017Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2015Q2,2,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+other,2015-16,2015Q3,3,1,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2015
+other,2015-16,2015Q4,4,2,True,0.00406219,0.000680056,0.00740999,0.00339896,0.000680056,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2016Q1,1,3,True,0.00454531,0.00165505,0.00917851,0.008843032499999999,0.00165505,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2016Q2,2,4,False,0.0101825,0.00562938,0.0173536,0.01607635,0.00562938,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2016Q3,3,5,False,0.00784494,0.00377178,0.0119726,0.0105259275,0.00377178,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2016Q4,4,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+other,2015-16,2017Q1,1,7,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2015
+agriculture,2018-19,2018Q4,4,0,True,0.00711576,-0.00071332,0.0106097,0.0064741825,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2018-19,2019Q1,1,1,True,-0.00455339,-0.0126114,0.00219194,-0.0034773149999999995,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2018-19,2019Q2,2,2,False,0.0137954,0.00820281,0.0220831,0.021424825,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2018-19,2019Q3,3,3,False,0.00879818,0.00369139,0.0141445,0.0126687275,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2018-19,2019Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2018-19,2020Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2018Q4,4,0,True,-0.000283965,-0.001001,0.000362087,-5.4300125e-05,-0.001001,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2019Q1,1,1,True,-0.00105524,-0.00177526,-0.000205712,-0.00086898925,-0.00177526,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2019Q2,2,2,False,0.00202294,0.000860818,0.00330729,0.002710475,0.000860818,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2019Q3,3,3,False,0.00114065,0.000457331,0.00164161,0.0013604575,0.000457331,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2019Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+electricity,2018-19,2020Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2018Q4,4,0,True,0.000885556,-0.000906329,0.0019586,0.0008482627500000001,-0.000906329,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2019Q1,1,1,True,-0.00153844,-0.003392,0.000313559,-0.0010185221499999998,-0.003392,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2019Q2,2,2,False,0.00358488,0.00205671,0.00585472,0.005303115,0.00205671,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2019Q3,3,3,False,0.00268183,0.00127041,0.0041298,0.003917865,0.00127041,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2019Q4,4,4,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+other,2018-19,2020Q1,1,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2018
+agriculture,2023-24,2023Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2023
+agriculture,2023-24,2023Q4,4,1,True,0.014808,-0.000434504,0.0223499,0.0170465825,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+agriculture,2023-24,2024Q1,1,2,True,0.0150118,0.00716597,0.0241884,0.025067999999999997,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+agriculture,2023-24,2024Q2,2,3,False,0.0266802,0.0158147,0.0428505,0.040280275000000004,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+agriculture,2023-24,2024Q3,3,4,False,0.0124388,0.00589802,0.0181968,0.011291165,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+agriculture,2023-24,2024Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+agriculture,2023-24,2025Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2023Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2023
+electricity,2023-24,2023Q4,4,1,True,-0.000619646,-0.00208262,0.00079484,-0.000967143,-0.00208262,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2024Q1,1,2,True,0.000940856,0.000223017,0.00202265,0.0016067125,0.000223017,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2024Q2,2,3,False,0.00433431,0.001757,0.00723703,0.0073424499999999995,0.001757,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2024Q3,3,4,False,0.00169362,0.000779788,0.00244855,0.0023468075,0.000779788,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2024Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+electricity,2023-24,2025Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2023Q3,3,0,True,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026); set to zero: the model's onset-year cooling is not supported (Alper, 8 Dec 2026)",2023
+other,2023-24,2023Q4,4,1,True,0.00187447,-0.00170916,0.00407642,0.00312136625,-0.00170916,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2024Q1,1,2,True,0.00348873,0.00175604,0.00576698,0.0059618325,0.00175604,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2024Q2,2,3,False,0.00701944,0.0039977,0.0115469,0.01111227,0.0039977,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2024Q3,3,4,False,0.00385311,0.00192748,0.00558425,0.00419798,0.00192748,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2024Q4,4,5,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
+other,2023-24,2025Q1,1,6,False,0.0,0.0,0.0,0.0,0.0,"Hothaps capacity on hourly WBGT, RONI only (labour note in methodology v5, updated December 2026)",2023
