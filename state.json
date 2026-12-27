@@ -1,0 +1,257 @@
+{
+ "systems": {
+  "ukmo_610": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "c7262e5c-3cd2-4da6-a591-3d4769d87753",
+    "status": "successful",
+    "files": [
+     "ukmo_610_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "ecmwf_51": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "2e79239b-4942-4eaf-9e45-d6735d60dbae",
+    "status": "successful",
+    "files": [
+     "ecmwf_51_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "meteo_france_9": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "d7ee5d01-76c9-4696-9d46-e53d6955d518",
+    "status": "successful",
+    "files": [
+     "meteo_france_9_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "dwd_22": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "7b574849-6360-43b9-8daf-7723459ea12e",
+    "status": "successful",
+    "files": [
+     "dwd_22_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "cmcc_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "2547f2dc-3dec-4df6-87ca-fc834422cce8",
+    "status": "successful",
+    "files": [
+     "cmcc_4_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "ncep_2": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "f2de449f-d260-4109-92c1-3901e093db63",
+    "status": "successful",
+    "files": [
+     "ncep_2_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "jma_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "e3581a23-e19f-4830-9c47-8704f14d227c",
+    "status": "successful",
+    "files": [
+     "jma_4_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "eccc_4": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "4d8b6372-5731-48d0-816b-5eb728deb096",
+    "status": "successful",
+    "files": [
+     "eccc_4_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "eccc_5": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "ac5c6415-b630-4068-9265-8165f2371a2c",
+    "status": "successful",
+    "files": [
+     "eccc_5_c01-12.nc"
+    ],
+    "done": true
+   }
+  ],
+  "bom_2": [
+   {
+    "months": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12
+    ],
+    "tries": 1,
+    "id": "40065b68-5ed1-4668-9ba0-393f022782a1",
+    "status": "successful",
+    "files": [
+     "bom_2_c01-12.nc"
+    ],
+    "done": true
+   }
+  ]
+ },
+ "cleaned": true,
+ "deferred_ukmo_610": true,
+ "all_done": true
+}
