@@ -618,6 +618,48 @@ if HAS_PE:
           + [f"El Niño: labour, {SECT[s].lower()}" for s in ("agriculture", "electricity", "other")]
           + ["Observed, ALL causes: rice", "Observed, ALL causes: corn"],
           qrows, 5, [10, 10, 10] + [14] * 10, freeze="E3")
+    TAB = pathlib.Path(AGRI).resolve().parents[2] / "tables"
+    EVF, EVV = TAB / "direct_rice_national_effects.csv", TAB / "validation_strict_rice.csv"
+    HAS_EV = EVF.exists() and EVV.exists()
+    ev_rows, ev_txt = [], ""
+    if HAS_EV:
+        ef = pd.read_csv(EVF)
+        ef = ef[(ef.model == "ppml") & ef["index"].str.startswith("El Nino")]
+        ev_rows.append(["A. El Niño effect on rice production per unit of RONI (Poisson, national; methodology Section 3.5)"])
+        ev_rows.append(["Rice type", "Harvest season", "Before 2000", "t-statistic", "From 2000", "t-statistic"])
+        eff = {}
+        for (eco, sea), g in ef.groupby(["ecosystem", "harvest_season"], sort=False):
+            b0, b1 = g[g.period == "before 2000"].iloc[0], g[g.period == "from 2000"].iloc[0]
+            eff[(eco, sea)] = (b0["pct_effect_of_+1"], b1["pct_effect_of_+1"], b0.t, b1.t)
+            ev_rows.append([eco, sea, b0["pct_effect_of_+1"] / 100, round(float(b0.t), 2),
+                            b1["pct_effect_of_+1"] / 100, round(float(b1.t), 2)])
+        vv = pd.read_csv(EVV)
+        ev_rows += [[], ["B. 1997-98 predicted by the model estimated WITHOUT 1997-98 (leave-one-episode-out, RONI only; "
+                         "scripts/validate_strict.py): loss over the episode window"],
+                    ["Rice type", "Observed loss", "Model with the change of effect", "Break year chosen on the training data",
+                     "Model without the change (v5 as written)", ""]]
+        loo = {}
+        for eco in ("irrigated", "rainfed"):
+            a1 = vv[(vv.series == eco) & (vv.episode == "1997-98") & (vv.variant == "recommended, no DMI (nested break)")].iloc[0]
+            a0 = vv[(vv.series == eco) & (vv.episode == "1997-98") & (vv.variant == "v5 as written, no DMI")].iloc[0]
+            loo[eco] = (a1.observed_loss_pct, a1.predicted_loss_pct, a0.predicted_loss_pct, a1.chosen_break)
+            ev_rows.append([eco, a1.observed_loss_pct / 100, a1.predicted_loss_pct / 100, str(a1.chosen_break),
+                            a0.predicted_loss_pct / 100, ""])
+        ob = {e: po_[(po_.episode == e) & (po_.food_type == "Rice") & (po_.basis == "PSA quarterly")].observed_loss.sum() / 4
+              for e in EPS}
+        ev_rows += [[], ["C. Observed national rice loss, all causes (as in 'Past episodes totals')"],
+                    ["Episode", "Observed loss", "", "", "", ""]]
+        for e in EPS:
+            ev_rows.append([LAB(e), ob[e], "", "", "", ""])
+        i_d = eff[("irrigated", "dry (Q1-Q2)")]
+        ev_txt = (f" Evidence (sheet 'Past episodes evidence'): the El Niño effect on irrigated rice in the dry-season "
+                  f"harvest fell from {i_d[0]:.1f}% per unit of RONI before 2000 (t = {i_d[2]:.1f}) to {i_d[1]:.1f}% from "
+                  f"2000 (t = {i_d[3]:.1f}). Estimated without 1997-98, the model with this change predicts an irrigated "
+                  f"loss of {loo['irrigated'][1]:.1f}% in 1997-98 against {loo['irrigated'][0]:.1f}% observed (without the "
+                  f"change: {loo['irrigated'][2]:.1f}%). For rainfed rice it predicts {loo['rainfed'][1]:.1f}% against "
+                  f"{loo['rainfed'][0]:.1f}% observed: there, more than half of the 1997-98 loss is not explained by El Niño "
+                  "as the model sees it (other causes, or El Niño losses that the model misses). The model without the "
+                  "change (v5 as written) also differs in other respects (one El Niño effect, linear trends).")
     def _cmp(food, obs_name, e, qs=None):
         a = pf_[(pf_.episode == e) & (pf_.food_type == food)]
         b = po_[(po_.episode == e) & (po_.food_type == obs_name) & (po_.basis == "PSA quarterly")]
@@ -638,14 +680,15 @@ if HAS_PE:
     READ_DIFF = ("The gap between the observed loss and the El Niño shock is partly other causes and partly El Niño "
                  "losses that the model misses; the data cannot separate the two. Totals over the delivered quarters: "
                  + "; ".join(parts) + ". For rice in 1997-98 the El Niño shock of the time is close to the observed "
-                 f"loss ({r97q:.1%} against {o97q:.1%} in 1998Q1-Q3); most of the gap between the replay under "
-                 f"today's conditions ({_today('1997-98', 'Rice')}) and the observed loss comes from the higher "
-                 "sensitivity of rice before 2000, and the large loss of 1998Q4 came with the typhoons of October-"
-                 "November 1998. The 1998-type path of the 'Worst case' sheets applies the 1998 loss to today's "
-                 "forecast, that is, the sensitivity of 1998 to today's rice: it is the upper bound. In 2023-24 the largest "
-                 "observed rice loss falls in 2024Q3, after the El Niño quarters, and the trend rests on 2015-2022 "
-                 "only. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the "
-                 "observed losses as well would count them twice.")
+                 f"loss ({r97q:.1%} against {o97q:.1%} in 1998Q1-Q3). Most of the gap between the replay under "
+                 f"today's conditions ({_today('1997-98', 'Rice')}) and the observed loss comes, for irrigated rice, "
+                 "from its higher sensitivity to El Niño before 2000; for rainfed rice a large part of the gap is not "
+                 "explained. The large loss of 1998Q4 came with the typhoons of October-November 1998." + ev_txt +
+                 " The 1998-type path of the 'Worst case' sheets applies the 1998 loss to today's forecast, that is, "
+                 "the sensitivity of 1998 to today's rice: it is the upper bound. In 2023-24 the largest observed rice "
+                 "loss falls in 2024Q3, after the El Niño quarters, and the trend rests on 2015-2022 only. Typhoon and "
+                 "flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as "
+                 "well would count them twice.")
     notes("Past episodes notes", "Past El Niño episodes in the conditions of the time (January 2027 revision)", [
         ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños. The replayed episodes "
          "of the other sheets apply each past El Niño to today's conditions (today's El Niño sensitivity and today's "
@@ -832,6 +875,24 @@ if HAS_PE:
          "observed_episodes.py (branch forecast-auto); scripts/helpers/labour_past_episodes.py and the variants "
          "scen_*_then of config.yaml (branch alper-labour-fixes)."),
     ])
+    if HAS_EV:
+        ws = wb.create_sheet("Past episodes evidence")
+        ws.append(["Why rice lost more in 1997-98 than today's model gives: the El Niño effect before and after 2000"])
+        ws["A1"].font = BOLD
+        for r in ev_rows:
+            ws.append(r)
+            if len(r) == 1:
+                ws.cell(ws.max_row, 1).font = BOLD
+            elif r and r[0] in ("Rice type", "Episode"):
+                for c in ws[ws.max_row]:
+                    c.font, c.fill = BOLD, HEAD_FILL
+                    c.alignment = Alignment(wrap_text=True, vertical="top")
+        for row in ws.iter_rows(min_row=2):
+            for c in row:
+                if isinstance(c.value, float) and c.column in (2, 3, 5) and abs(c.value) < 1.5:
+                    c.number_format = PCT
+        for col, w in zip("ABCDEF", (22, 16, 22, 18, 22, 12)):
+            ws.column_dimensions[col].width = w
 
 # ---------------------------------------------------------------- contents and order
 order_sheets = ["Contents"] + (["Forecast correction"] if AMP else []) + ["Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
@@ -844,6 +905,8 @@ if HAS_WC:
     order_sheets += ["Worst case totals", "Worst case paths", "Worst case notes"]
 if HAS_PE:
     order_sheets += ["Past episodes totals", "Past episodes quarterly", "Past episodes notes"]
+    if HAS_EV:
+        order_sheets += ["Past episodes evidence"]
 cs = wb.create_sheet("Contents")
 cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
 cs["A1"].font = Font(bold=True, size=13)
@@ -883,6 +946,7 @@ desc = {
     "Past episodes totals": "Past El Niños for calibration: El Niño shocks in the conditions of the time, against today's replay and the observed loss from all causes",
     "Past episodes quarterly": "Past El Niños for calibration: quarterly El Niño shocks in the conditions of the time and observed rice and corn losses (all causes)",
     "Past episodes notes": "Past El Niños: purpose, method (conditions of the time), observed losses, how to read the difference",
+    "Past episodes evidence": "Why rice lost more in 1997-98: the El Niño effect before and after 2000, and 1997-98 predicted without 1997-98",
 }
 for s in order_sheets[1:]:
     cs.append([s, desc[s]])
