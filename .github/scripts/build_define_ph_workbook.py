@@ -763,10 +763,17 @@ if HAS_PE:
                  "them twice.")
     ep_list = "; ".join(f"{LAB(e)} ({pf_[pf_.episode == e].path.iloc[0].replace('-', ' to ')})" for e in EPS)
     notes("Past episodes notes", "Past El Niño episodes since 1986 in the conditions of the time (January 2027 revision)", [
-        ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños. The replayed episodes "
-         "of the other sheets apply each past El Niño to today's conditions (today's El Niño sensitivity and today's "
-         "climate), so they are smaller than the losses at the time, above all for rice before 2000. The shocks here "
-         "use the conditions of each episode's own time. They are not scenarios for the current El Niño."),
+        ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños: the shocks as they "
+         "happened, offered for this purpose in December 2026. The replayed episodes of the other sheets apply each "
+         "past El Niño to today's conditions (today's El Niño sensitivity and today's climate), so they are smaller "
+         "than the losses at the time, above all for rice before 2000. The shocks here use the conditions of each "
+         "episode's own time. They are not scenarios for the current El Niño."),
+        ("Relation to the validation", "These shocks come from the models estimated on all the data, the episode "
+         "included (in sample). The validation of the forecast model is a different test: each episode is predicted "
+         "by the model estimated without it (leave-one-episode-out, eight El Niño episodes, December 2026). Both "
+         "show the same picture: single episodes differ from the model by 10 points or more, in both directions "
+         "(1991-92 over-predicted; 1997-98 matched here in sample but under-predicted out of sample), while the "
+         "errors average close to zero. That is why the episodes are to be used together, not one by one."),
         ("Episodes", "All El Niño episodes since 1986, by one rule on quarterly RONI (mean of the three months): a run "
          "of consecutive quarters with RONI of 0.5 or more, kept if it lasts two quarters or more or peaks at 0.9 or "
          "more; its path is those quarters, and the shocks run to four quarters after it. Episodes (path): "
