@@ -1,6 +1,6 @@
 name: Fiji El Nino, copy data to Azure
 
-# Copies fiji/README.md and fiji/data/ of the fiji-elnino branch to Azure Blob Storage under fiji/.
+# Copies fiji/README.md, fiji/data/, fiji/results/ and fiji/docs/ of the fiji-elnino branch to Azure Blob Storage under fiji/.
 on:
   push:
     branches: [fiji-elnino]
@@ -17,6 +17,6 @@ jobs:
         env:
           AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
         run: |
-          mkdir -p up && cp fiji/README.md up/ && cp -r fiji/data up/
+          mkdir -p up && cp fiji/README.md up/ && cp -r fiji/data fiji/results fiji/docs up/
           python3 .github/scripts/azure_blob.py upload up fiji
           python3 .github/scripts/azure_blob.py count fiji
