@@ -1,0 +1,3 @@
+model,theta_R,deviance,oos_error_pct_reservoir regions,oos_error_pct_other regions,oos_error_pct_Philippines,W,W_t,RxW,RxW_t
+main,0.65,16231.5,1.8,9.1,5.9,,,,
+with reservoir terms,0.65,16227.5,1.7,9.2,5.9,-0.0216,-0.71,-0.0208,-0.29

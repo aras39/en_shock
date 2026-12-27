@@ -1,0 +1,1121 @@
+scenario_q,q,S,y0_q,S_D,path,crop,step,in_path,squared,dropped
+1997Q2,2,0.0,3605.02345,0.0,1997-98,irrigated,0,True,False,False
+1997Q3,3,0.00076,2365.05514,0.00048,1997-98,irrigated,1,True,False,False
+1997Q4,4,-0.00789,5514.11448,-0.01152,1997-98,irrigated,2,True,False,False
+1998Q1,1,0.07266,3620.78973,0.06967,1997-98,irrigated,3,True,False,False
+1998Q2,2,0.08427,3605.02345,0.08045,1997-98,irrigated,4,False,False,False
+1998Q3,3,0.00315,2365.05514,0.00197,1997-98,irrigated,5,False,False,False
+1998Q4,4,-0.00466,5514.11448,-0.00681,1997-98,irrigated,6,False,False,False
+1999Q1,1,0.00371,3620.78973,0.00356,1997-98,irrigated,7,False,False,False
+1997Q2,2,0.0,524.8148,0.0,1997-98,rainfed,0,True,False,False
+1997Q3,3,0.02109,953.49391,0.01788,1997-98,rainfed,1,True,False,False
+1997Q4,4,0.0518,2036.85351,0.09385,1997-98,rainfed,2,True,False,False
+1998Q1,1,0.23297,981.91969,0.20347,1997-98,rainfed,3,True,False,False
+1998Q2,2,0.28834,524.8148,0.1346,1997-98,rainfed,4,False,False,False
+1998Q3,3,0.06414,953.49391,0.05439,1997-98,rainfed,5,False,False,False
+1998Q4,4,0.01451,2036.85351,0.02628,1997-98,rainfed,6,False,False,False
+1999Q1,1,0.00433,981.91969,0.00378,1997-98,rainfed,7,False,False,False
+1997Q2,2,0.0,4129.83824,0.0,1997-98,palay,0,True,False,False
+1997Q3,3,0.0066,3318.54905,0.00447,1997-98,palay,1,True,False,False
+1997Q4,4,0.00821,7550.96799,0.01266,1997-98,palay,2,True,False,False
+1998Q1,1,0.10686,4602.70942,0.10036,1997-98,palay,3,True,False,False
+1998Q2,2,0.11021,4129.83824,0.09287,1997-98,palay,4,False,False,False
+1998Q3,3,0.02067,3318.54905,0.014,1997-98,palay,5,False,False,False
+1998Q4,4,0.00051,7550.96799,0.00078,1997-98,palay,6,False,False,False
+1999Q1,1,0.00384,4602.70942,0.00361,1997-98,palay,7,False,False,False
+2015Q2,2,0.0,3605.02345,0.0,2015-16,irrigated,0,True,False,False
+2015Q3,3,0.00082,2365.05514,0.00051,2015-16,irrigated,1,True,False,False
+2015Q4,4,-0.00737,5514.11448,-0.01076,2015-16,irrigated,2,True,False,False
+2016Q1,1,0.06698,3620.78973,0.06422,2015-16,irrigated,3,True,False,False
+2016Q2,2,0.08013,3605.02345,0.0765,2015-16,irrigated,4,False,False,False
+2016Q3,3,0.00312,2365.05514,0.00195,2015-16,irrigated,5,False,False,False
+2016Q4,4,-0.0046,5514.11448,-0.00671,2015-16,irrigated,6,False,False,False
+2017Q1,1,0.00368,3620.78973,0.00353,2015-16,irrigated,7,False,False,False
+2015Q2,2,0.0,524.8148,0.0,2015-16,rainfed,0,True,False,False
+2015Q3,3,0.02266,953.49391,0.01922,2015-16,rainfed,1,True,False,False
+2015Q4,4,0.0477,2036.85351,0.08641,2015-16,rainfed,2,True,False,False
+2016Q1,1,0.21751,981.91969,0.18997,2015-16,rainfed,3,True,False,False
+2016Q2,2,0.27948,524.8148,0.13046,2015-16,rainfed,4,False,False,False
+2016Q3,3,0.06298,953.49391,0.05342,2015-16,rainfed,5,False,False,False
+2016Q4,4,0.01434,2036.85351,0.02598,2015-16,rainfed,6,False,False,False
+2017Q1,1,0.00429,981.91969,0.00375,2015-16,rainfed,7,False,False,False
+2015Q2,2,0.0,4129.83824,0.0,2015-16,palay,0,True,False,False
+2015Q3,3,0.00709,3318.54905,0.0048,2015-16,palay,1,True,False,False
+2015Q4,4,0.00749,7550.96799,0.01153,2015-16,palay,2,True,False,False
+2016Q1,1,0.09909,4602.70942,0.09307,2015-16,palay,3,True,False,False
+2016Q2,2,0.10547,4129.83824,0.08888,2015-16,palay,4,False,False,False
+2016Q3,3,0.02032,3318.54905,0.01376,2015-16,palay,5,False,False,False
+2016Q4,4,0.00051,7550.96799,0.00079,2015-16,palay,6,False,False,False
+2017Q1,1,0.00381,4602.70942,0.00358,2015-16,palay,7,False,False,False
+2023Q3,3,0.0,2365.05514,0.0,2023-24,irrigated,0,True,False,False
+2023Q4,4,-0.00184,5514.11448,-0.00268,2023-24,irrigated,1,True,False,False
+2024Q1,1,0.03422,3620.78973,0.03281,2023-24,irrigated,2,True,False,False
+2024Q2,2,0.0457,3605.02345,0.04362,2023-24,irrigated,3,False,False,False
+2024Q3,3,0.00208,2365.05514,0.0013,2023-24,irrigated,4,False,False,False
+2024Q4,4,-0.0021,5514.11448,-0.00307,2023-24,irrigated,5,False,False,False
+2025Q1,1,0.00158,3620.78973,0.00152,2023-24,irrigated,6,False,False,False
+2023Q3,3,0.0,953.49391,0.0,2023-24,rainfed,0,True,False,False
+2023Q4,4,0.01645,2036.85351,0.02981,2023-24,rainfed,1,True,False,False
+2024Q1,1,0.12915,981.91969,0.11279,2023-24,rainfed,2,True,False,False
+2024Q2,2,0.16774,524.8148,0.0783,2023-24,rainfed,3,False,False,False
+2024Q3,3,0.03228,953.49391,0.02738,2023-24,rainfed,4,False,False,False
+2024Q4,4,0.00664,2036.85351,0.01204,2023-24,rainfed,5,False,False,False
+2025Q1,1,0.00185,981.91969,0.00161,2023-24,rainfed,6,False,False,False
+2023Q3,3,0.0,3318.54905,0.0,2023-24,palay,0,True,False,False
+2023Q4,4,0.0031,7550.96799,0.00477,2023-24,palay,1,True,False,False
+2024Q1,1,0.05447,4602.70942,0.05116,2023-24,palay,2,True,False,False
+2024Q2,2,0.06121,4129.83824,0.05158,2023-24,palay,3,False,False,False
+2024Q3,3,0.01075,3318.54905,0.00728,2023-24,palay,4,False,False,False
+2024Q4,4,0.00026,7550.96799,0.00039,2023-24,palay,5,False,False,False
+2025Q1,1,0.00164,4602.70942,0.00154,2023-24,palay,6,False,False,False
+2001Q3,3,0.0,2365.05514,0.0,unit RONI +1 (4 quarters from Q3),irrigated,0,True,False,False
+2001Q4,4,-0.00235,5514.11448,-0.00343,unit RONI +1 (4 quarters from Q3),irrigated,1,True,False,False
+2002Q1,1,0.03321,3620.78973,0.03184,unit RONI +1 (4 quarters from Q3),irrigated,2,True,False,False
+2002Q2,2,0.04241,3605.02345,0.04049,unit RONI +1 (4 quarters from Q3),irrigated,3,True,False,False
+2002Q3,3,0.00262,2365.05514,0.00164,unit RONI +1 (4 quarters from Q3),irrigated,4,False,False,False
+2002Q4,4,-0.00647,5514.11448,-0.00945,unit RONI +1 (4 quarters from Q3),irrigated,5,False,False,False
+2003Q1,1,0.01326,3620.78973,0.01272,unit RONI +1 (4 quarters from Q3),irrigated,6,False,False,False
+2003Q2,2,0.00196,3605.02345,0.00188,unit RONI +1 (4 quarters from Q3),irrigated,7,False,False,False
+2001Q3,3,0.0,953.49391,0.0,unit RONI +1 (4 quarters from Q3),rainfed,0,True,False,False
+2001Q4,4,0.02074,2036.85351,0.03757,unit RONI +1 (4 quarters from Q3),rainfed,1,True,False,False
+2002Q1,1,0.11776,981.91969,0.10285,unit RONI +1 (4 quarters from Q3),rainfed,2,True,False,False
+2002Q2,2,0.15977,524.8148,0.07458,unit RONI +1 (4 quarters from Q3),rainfed,3,True,False,False
+2002Q3,3,0.05799,953.49391,0.04918,unit RONI +1 (4 quarters from Q3),rainfed,4,False,False,False
+2002Q4,4,0.028,2036.85351,0.05073,unit RONI +1 (4 quarters from Q3),rainfed,5,False,False,False
+2003Q1,1,0.02342,981.91969,0.02045,unit RONI +1 (4 quarters from Q3),rainfed,6,False,False,False
+2003Q2,2,0.00285,524.8148,0.00133,unit RONI +1 (4 quarters from Q3),rainfed,7,False,False,False
+2001Q3,3,0.0,3318.54905,0.0,unit RONI +1 (4 quarters from Q3),palay,0,True,False,False
+2001Q4,4,0.00388,7550.96799,0.00598,unit RONI +1 (4 quarters from Q3),palay,1,True,False,False
+2002Q1,1,0.05125,4602.70942,0.04813,unit RONI +1 (4 quarters from Q3),palay,2,True,False,False
+2002Q2,2,0.05733,4129.83824,0.04831,unit RONI +1 (4 quarters from Q3),palay,3,True,False,False
+2002Q3,3,0.01853,3318.54905,0.01255,unit RONI +1 (4 quarters from Q3),palay,4,False,False,False
+2002Q4,4,0.00283,7550.96799,0.00436,unit RONI +1 (4 quarters from Q3),palay,5,False,False,False
+2003Q1,1,0.01543,4602.70942,0.01449,unit RONI +1 (4 quarters from Q3),palay,6,False,False,False
+2003Q2,2,0.00208,4129.83824,0.00175,unit RONI +1 (4 quarters from Q3),palay,7,False,False,False
+2026Q2,2,0.0,3605.02345,0.0,C3S forecast (Nov 2026),irrigated,0,True,False,False
+2026Q3,3,0.00045,2365.05514,0.00028,C3S forecast (Nov 2026),irrigated,1,True,False,False
+2026Q4,4,-0.00594,5514.11448,-0.00868,C3S forecast (Nov 2026),irrigated,2,True,False,False
+2027Q1,1,0.07248,3620.78973,0.0695,C3S forecast (Nov 2026),irrigated,3,True,False,False
+2027Q2,2,0.09883,3605.02345,0.09435,C3S forecast (Nov 2026),irrigated,4,True,False,False
+2027Q3,3,0.00329,2365.05514,0.00206,C3S forecast (Nov 2026),irrigated,5,False,False,False
+2027Q4,4,-0.01103,5514.11448,-0.0161,C3S forecast (Nov 2026),irrigated,6,False,False,False
+2028Q1,1,0.01698,3620.78973,0.01628,C3S forecast (Nov 2026),irrigated,7,False,False,False
+2028Q2,2,0.00211,3605.02345,0.00201,C3S forecast (Nov 2026),irrigated,8,False,False,False
+2026Q2,2,0.0,524.8148,0.0,C3S forecast (Nov 2026),rainfed,0,True,False,False
+2026Q3,3,0.01219,953.49391,0.01034,C3S forecast (Nov 2026),rainfed,1,True,False,False
+2026Q4,4,0.04255,2036.85351,0.07709,C3S forecast (Nov 2026),rainfed,2,True,False,False
+2027Q1,1,0.24503,981.91969,0.21401,C3S forecast (Nov 2026),rainfed,3,True,False,False
+2027Q2,2,0.34001,524.8148,0.15872,C3S forecast (Nov 2026),rainfed,4,True,False,False
+2027Q3,3,0.10491,953.49391,0.08897,C3S forecast (Nov 2026),rainfed,5,False,False,False
+2027Q4,4,0.03985,2036.85351,0.0722,C3S forecast (Nov 2026),rainfed,6,False,False,False
+2028Q1,1,0.02828,981.91969,0.0247,C3S forecast (Nov 2026),rainfed,7,False,False,False
+2028Q2,2,0.00305,524.8148,0.00143,C3S forecast (Nov 2026),rainfed,8,False,False,False
+2026Q2,2,0.0,4129.83824,0.0,C3S forecast (Nov 2026),palay,0,True,False,False
+2026Q3,3,0.00382,3318.54905,0.00259,C3S forecast (Nov 2026),palay,1,True,False,False
+2026Q4,4,0.00714,7550.96799,0.011,C3S forecast (Nov 2026),palay,2,True,False,False
+2027Q1,1,0.10929,4602.70942,0.10265,C3S forecast (Nov 2026),palay,3,True,False,False
+2027Q2,2,0.12948,4129.83824,0.10912,C3S forecast (Nov 2026),palay,4,True,False,False
+2027Q3,3,0.03248,3318.54905,0.022,C3S forecast (Nov 2026),palay,5,False,False,False
+2027Q4,4,0.0027,7550.96799,0.00415,C3S forecast (Nov 2026),palay,6,False,False,False
+2028Q1,1,0.01939,4602.70942,0.01821,C3S forecast (Nov 2026),palay,7,False,False,False
+2028Q2,2,0.00223,4129.83824,0.00188,C3S forecast (Nov 2026),palay,8,False,False,False
+1997Q2,2,0.0,3597.04862,0.0,1997-98,irrigated,0,True,False,True
+1997Q3,3,0.02067,2408.57755,0.01313,1997-98,irrigated,1,True,False,True
+1997Q4,4,0.03631,5544.6082,0.05311,1997-98,irrigated,2,True,False,True
+1998Q1,1,0.06941,3613.75172,0.06616,1997-98,irrigated,3,True,False,True
+1998Q2,2,0.06075,3597.04862,0.05764,1997-98,irrigated,4,False,False,True
+1998Q3,3,0.02942,2408.57755,0.01869,1997-98,irrigated,5,False,False,True
+1998Q4,4,0.00303,5544.6082,0.00443,1997-98,irrigated,6,False,False,True
+1999Q1,1,0.00022,3613.75172,0.00021,1997-98,irrigated,7,False,False,True
+1997Q2,2,0.0,526.36151,0.0,1997-98,rainfed,0,True,False,True
+1997Q3,3,0.02955,968.09111,0.02528,1997-98,rainfed,1,True,False,True
+1997Q4,4,0.09108,2054.67368,0.16537,1997-98,rainfed,2,True,False,True
+1998Q1,1,0.20691,977.34782,0.1787,1997-98,rainfed,3,True,False,True
+1998Q2,2,0.27222,526.36151,0.12662,1997-98,rainfed,4,False,False,True
+1998Q3,3,0.08987,968.09111,0.07688,1997-98,rainfed,5,False,False,True
+1998Q4,4,0.02521,2054.67368,0.04578,1997-98,rainfed,6,False,False,True
+1999Q1,1,0.00375,977.34782,0.00324,1997-98,rainfed,7,False,False,True
+1997Q2,2,0.0,4123.41013,0.0,1997-98,palay,0,True,False,True
+1997Q3,3,0.02321,3376.66866,0.01592,1997-98,palay,1,True,False,True
+1997Q4,4,0.05112,7599.28188,0.07892,1997-98,palay,2,True,False,True
+1998Q1,1,0.09868,4591.09954,0.09203,1997-98,palay,3,True,False,True
+1998Q2,2,0.08774,4123.41013,0.0735,1997-98,palay,4,False,False,True
+1998Q3,3,0.04675,3376.66866,0.03207,1997-98,palay,5,False,False,True
+1998Q4,4,0.00903,7599.28188,0.01394,1997-98,palay,6,False,False,True
+1999Q1,1,0.00098,4591.09954,0.00091,1997-98,palay,7,False,False,True
+2015Q2,2,0.0,3597.04862,0.0,2015-16,irrigated,0,True,False,True
+2015Q3,3,0.02222,2408.57755,0.01412,2015-16,irrigated,1,True,False,True
+2015Q4,4,0.03228,5544.6082,0.04721,2015-16,irrigated,2,True,False,True
+2016Q1,1,0.06503,3613.75172,0.06199,2015-16,irrigated,3,True,False,True
+2016Q2,2,0.05929,3597.04862,0.05626,2015-16,irrigated,4,False,False,True
+2016Q3,3,0.029,2408.57755,0.01843,2015-16,irrigated,5,False,False,True
+2016Q4,4,0.003,5544.6082,0.00439,2015-16,irrigated,6,False,False,True
+2017Q1,1,0.00022,3613.75172,0.00021,2015-16,irrigated,7,False,False,True
+2015Q2,2,0.0,526.36151,0.0,2015-16,rainfed,0,True,False,True
+2015Q3,3,0.03176,968.09111,0.02717,2015-16,rainfed,1,True,False,True
+2015Q4,4,0.08375,2054.67368,0.15206,2015-16,rainfed,2,True,False,True
+2016Q1,1,0.19284,977.34782,0.16655,2015-16,rainfed,3,True,False,True
+2016Q2,2,0.26373,526.36151,0.12267,2015-16,rainfed,4,False,False,True
+2016Q3,3,0.08825,968.09111,0.0755,2015-16,rainfed,5,False,False,True
+2016Q4,4,0.02492,2054.67368,0.04525,2015-16,rainfed,6,False,False,True
+2017Q1,1,0.00372,977.34782,0.00321,2015-16,rainfed,7,False,False,True
+2015Q2,2,0.0,4123.41013,0.0,2015-16,palay,0,True,False,True
+2015Q3,3,0.02496,3376.66866,0.01712,2015-16,palay,1,True,False,True
+2015Q4,4,0.04619,7599.28188,0.07131,2015-16,palay,2,True,False,True
+2016Q1,1,0.09223,4591.09954,0.08602,2015-16,palay,3,True,False,True
+2016Q2,2,0.08539,4123.41013,0.07152,2015-16,palay,4,False,False,True
+2016Q3,3,0.04599,3376.66866,0.03155,2015-16,palay,5,False,False,True
+2016Q4,4,0.00893,7599.28188,0.01378,2015-16,palay,6,False,False,True
+2017Q1,1,0.00097,4591.09954,0.0009,2015-16,palay,7,False,False,True
+2023Q3,3,0.0,2408.57755,0.0,2023-24,irrigated,0,True,False,True
+2023Q4,4,0.01291,5544.6082,0.01888,2023-24,irrigated,1,True,False,True
+2024Q1,1,0.03989,3613.75172,0.03802,2023-24,irrigated,2,True,False,True
+2024Q2,2,0.03147,3597.04862,0.02986,2023-24,irrigated,3,False,False,True
+2024Q3,3,0.0138,2408.57755,0.00877,2023-24,irrigated,4,False,False,True
+2024Q4,4,0.00134,5544.6082,0.00196,2023-24,irrigated,5,False,False,True
+2025Q1,1,0.0001,3613.75172,9e-05,2023-24,irrigated,6,False,False,True
+2023Q3,3,0.0,968.09111,0.0,2023-24,rainfed,0,True,False,True
+2023Q4,4,0.02861,2054.67368,0.05195,2023-24,rainfed,1,True,False,True
+2024Q1,1,0.11339,977.34782,0.09793,2023-24,rainfed,2,True,False,True
+2024Q2,2,0.15745,526.36151,0.07324,2023-24,rainfed,3,False,False,True
+2024Q3,3,0.04523,968.09111,0.0387,2023-24,rainfed,4,False,False,True
+2024Q4,4,0.01152,2054.67368,0.02092,2023-24,rainfed,5,False,False,True
+2025Q1,1,0.0016,977.34782,0.00138,2023-24,rainfed,6,False,False,True
+2023Q3,3,0.0,3376.66866,0.0,2023-24,palay,0,True,False,True
+2023Q4,4,0.01715,7599.28188,0.02648,2023-24,palay,1,True,False,True
+2024Q1,1,0.05553,4591.09954,0.05179,2023-24,palay,2,True,False,True
+2024Q2,2,0.04755,4123.41013,0.03983,2023-24,palay,3,False,False,True
+2024Q3,3,0.02281,3376.66866,0.01565,2023-24,palay,4,False,False,True
+2024Q4,4,0.00409,7599.28188,0.00632,2023-24,palay,5,False,False,True
+2025Q1,1,0.00042,4591.09954,0.00039,2023-24,palay,6,False,False,True
+2001Q3,3,0.0,2408.57755,0.0,unit RONI +1 (4 quarters from Q3),irrigated,0,True,False,True
+2001Q4,4,0.01634,5544.6082,0.0239,unit RONI +1 (4 quarters from Q3),irrigated,1,True,False,True
+2002Q1,1,0.0333,3613.75172,0.03174,unit RONI +1 (4 quarters from Q3),irrigated,2,True,False,True
+2002Q2,2,0.0318,3597.04862,0.03017,unit RONI +1 (4 quarters from Q3),irrigated,3,True,False,True
+2002Q3,3,0.04004,2408.57755,0.02544,unit RONI +1 (4 quarters from Q3),irrigated,4,False,False,True
+2002Q4,4,0.01034,5544.6082,0.01512,unit RONI +1 (4 quarters from Q3),irrigated,5,False,False,True
+2003Q1,1,0.00221,3613.75172,0.00211,unit RONI +1 (4 quarters from Q3),irrigated,6,False,False,True
+2003Q2,2,0.00011,3597.04862,0.00011,unit RONI +1 (4 quarters from Q3),irrigated,7,False,False,True
+2001Q3,3,0.0,968.09111,0.0,unit RONI +1 (4 quarters from Q3),rainfed,0,True,False,True
+2001Q4,4,0.0361,2054.67368,0.06555,unit RONI +1 (4 quarters from Q3),rainfed,1,True,False,True
+2002Q1,1,0.10327,977.34782,0.08919,unit RONI +1 (4 quarters from Q3),rainfed,2,True,False,True
+2002Q2,2,0.14992,526.36151,0.06973,unit RONI +1 (4 quarters from Q3),rainfed,3,True,False,True
+2002Q3,3,0.08126,968.09111,0.06951,unit RONI +1 (4 quarters from Q3),rainfed,4,False,False,True
+2002Q4,4,0.04886,2054.67368,0.08871,unit RONI +1 (4 quarters from Q3),rainfed,5,False,False,True
+2003Q1,1,0.02034,977.34782,0.01757,unit RONI +1 (4 quarters from Q3),rainfed,6,False,False,True
+2003Q2,2,0.00266,526.36151,0.00124,unit RONI +1 (4 quarters from Q3),rainfed,7,False,False,True
+2001Q3,3,0.0,3376.66866,0.0,unit RONI +1 (4 quarters from Q3),palay,0,True,False,True
+2001Q4,4,0.02168,7599.28188,0.03347,unit RONI +1 (4 quarters from Q3),palay,1,True,False,True
+2002Q1,1,0.04819,4591.09954,0.04495,unit RONI +1 (4 quarters from Q3),palay,2,True,False,True
+2002Q2,2,0.04688,4123.41013,0.03927,unit RONI +1 (4 quarters from Q3),palay,3,True,False,True
+2002Q3,3,0.05186,3376.66866,0.03557,unit RONI +1 (4 quarters from Q3),palay,4,False,False,True
+2002Q4,4,0.02075,7599.28188,0.03204,unit RONI +1 (4 quarters from Q3),palay,5,False,False,True
+2003Q1,1,0.00607,4591.09954,0.00566,unit RONI +1 (4 quarters from Q3),palay,6,False,False,True
+2003Q2,2,0.00044,4123.41013,0.00036,unit RONI +1 (4 quarters from Q3),palay,7,False,False,True
+2026Q2,2,0.0,3597.04862,0.0,C3S forecast (Nov 2026),irrigated,0,True,False,True
+2026Q3,3,0.01192,2408.57755,0.00757,C3S forecast (Nov 2026),irrigated,1,True,False,True
+2026Q4,4,0.03088,5544.6082,0.04517,C3S forecast (Nov 2026),irrigated,2,True,False,True
+2027Q1,1,0.07801,3613.75172,0.07436,C3S forecast (Nov 2026),irrigated,3,True,False,True
+2027Q2,2,0.07709,3597.04862,0.07315,C3S forecast (Nov 2026),irrigated,4,True,False,True
+2027Q3,3,0.06383,2408.57755,0.04056,C3S forecast (Nov 2026),irrigated,5,False,False,True
+2027Q4,4,0.01334,5544.6082,0.01951,C3S forecast (Nov 2026),irrigated,6,False,False,True
+2028Q1,1,0.00255,3613.75172,0.00243,C3S forecast (Nov 2026),irrigated,7,False,False,True
+2028Q2,2,0.00012,3597.04862,0.00011,C3S forecast (Nov 2026),irrigated,8,False,False,True
+2026Q2,2,0.0,526.36151,0.0,C3S forecast (Nov 2026),rainfed,0,True,False,True
+2026Q3,3,0.01709,968.09111,0.01462,C3S forecast (Nov 2026),rainfed,1,True,False,True
+2026Q4,4,0.07458,2054.67368,0.13541,C3S forecast (Nov 2026),rainfed,2,True,False,True
+2027Q1,1,0.21792,977.34782,0.18821,C3S forecast (Nov 2026),rainfed,3,True,False,True
+2027Q2,2,0.32187,526.36151,0.14971,C3S forecast (Nov 2026),rainfed,4,True,False,True
+2027Q3,3,0.14707,968.09111,0.12582,C3S forecast (Nov 2026),rainfed,5,False,False,True
+2027Q4,4,0.06979,2054.67368,0.12671,C3S forecast (Nov 2026),rainfed,6,False,False,True
+2028Q1,1,0.02457,977.34782,0.02122,C3S forecast (Nov 2026),rainfed,7,False,False,True
+2028Q2,2,0.00285,526.36151,0.00132,C3S forecast (Nov 2026),rainfed,8,False,False,True
+2026Q2,2,0.0,4123.41013,0.0,C3S forecast (Nov 2026),palay,0,True,False,True
+2026Q3,3,0.0134,3376.66866,0.00919,C3S forecast (Nov 2026),palay,1,True,False,True
+2026Q4,4,0.0427,7599.28188,0.06591,C3S forecast (Nov 2026),palay,2,True,False,True
+2027Q1,1,0.10779,4591.09954,0.10053,C3S forecast (Nov 2026),palay,3,True,False,True
+2027Q2,2,0.10834,4123.41013,0.09075,C3S forecast (Nov 2026),palay,4,True,False,True
+2027Q3,3,0.0877,3376.66866,0.06016,C3S forecast (Nov 2026),palay,5,False,False,True
+2027Q4,4,0.0286,7599.28188,0.04415,C3S forecast (Nov 2026),palay,6,False,False,True
+2028Q1,1,0.00723,4591.09954,0.00675,C3S forecast (Nov 2026),palay,7,False,False,True
+2028Q2,2,0.00047,4123.41013,0.00039,C3S forecast (Nov 2026),palay,8,False,False,True
+1997Q2,2,0.0,3538.95972,0.0,1997-98,irrigated,0,True,True,False
+1997Q3,3,-0.00904,2330.67797,-0.00567,1997-98,irrigated,1,True,True,False
+1997Q4,4,-0.01501,5436.83961,-0.02195,1997-98,irrigated,2,True,True,False
+1998Q1,1,0.09011,3560.57607,0.08632,1997-98,irrigated,3,True,True,False
+1998Q2,2,0.12022,3538.95972,0.11447,1997-98,irrigated,4,False,True,False
+1998Q3,3,0.0383,2330.67797,0.02402,1997-98,irrigated,5,False,True,False
+1998Q4,4,0.00628,5436.83961,0.00919,1997-98,irrigated,6,False,True,False
+1999Q1,1,0.0044,3560.57607,0.00421,1997-98,irrigated,7,False,True,False
+1997Q2,2,0.0,503.5167,0.0,1997-98,rainfed,0,True,True,False
+1997Q3,3,-0.01428,921.11581,-0.01211,1997-98,rainfed,1,True,True,False
+1997Q4,4,0.05318,1976.47147,0.09676,1997-98,rainfed,2,True,True,False
+1998Q1,1,0.29763,944.46557,0.25875,1997-98,rainfed,3,True,True,False
+1998Q2,2,0.38717,503.5167,0.17945,1997-98,rainfed,4,False,True,False
+1998Q3,3,0.15237,921.11581,0.12919,1997-98,rainfed,5,False,True,False
+1998Q4,4,0.04897,1976.47147,0.08908,1997-98,rainfed,6,False,True,False
+1999Q1,1,0.00958,944.46557,0.00833,1997-98,rainfed,7,False,True,False
+1997Q2,2,0.0,4042.47643,0.0,1997-98,palay,0,True,True,False
+1997Q3,3,-0.01053,3251.79378,-0.00713,1997-98,palay,1,True,True,False
+1997Q4,4,0.00317,7413.31107,0.0049,1997-98,palay,2,True,True,False
+1998Q1,1,0.13361,4505.04163,0.12532,1997-98,palay,3,True,True,False
+1998Q2,2,0.15347,4042.47643,0.12917,1997-98,palay,4,False,True,False
+1998Q3,3,0.07061,3251.79378,0.04781,1997-98,palay,5,False,True,False
+1998Q4,4,0.01766,7413.31107,0.02726,1997-98,palay,6,False,True,False
+1999Q1,1,0.00548,4505.04163,0.00514,1997-98,palay,7,False,True,False
+2015Q2,2,0.0,3538.95972,0.0,2015-16,irrigated,0,True,True,False
+2015Q3,3,-0.00882,2330.67797,-0.00553,2015-16,irrigated,1,True,True,False
+2015Q4,4,-0.02317,5436.83961,-0.0339,2015-16,irrigated,2,True,True,False
+2016Q1,1,0.06944,3560.57607,0.06652,2015-16,irrigated,3,True,True,False
+2016Q2,2,0.10498,3538.95972,0.09995,2015-16,irrigated,4,False,True,False
+2016Q3,3,0.03335,2330.67797,0.02091,2015-16,irrigated,5,False,True,False
+2016Q4,4,0.00536,5436.83961,0.00783,2015-16,irrigated,6,False,True,False
+2017Q1,1,0.00428,3560.57607,0.0041,2015-16,irrigated,7,False,True,False
+2015Q2,2,0.0,503.5167,0.0,2015-16,rainfed,0,True,True,False
+2015Q3,3,-0.01227,921.11581,-0.01041,2015-16,rainfed,1,True,True,False
+2015Q4,4,0.02065,1976.47147,0.03758,2015-16,rainfed,2,True,True,False
+2016Q1,1,0.24805,944.46557,0.21564,2015-16,rainfed,3,True,True,False
+2016Q2,2,0.35779,503.5167,0.16583,2015-16,rainfed,4,False,True,False
+2016Q3,3,0.14164,921.11581,0.12009,2015-16,rainfed,5,False,True,False
+2016Q4,4,0.04682,1976.47147,0.08517,2015-16,rainfed,6,False,True,False
+2017Q1,1,0.00936,944.46557,0.00814,2015-16,rainfed,7,False,True,False
+2015Q2,2,0.0,4042.47643,0.0,2015-16,palay,0,True,True,False
+2015Q3,3,-0.0098,3251.79378,-0.00663,2015-16,palay,1,True,True,False
+2015Q4,4,-0.01149,7413.31107,-0.01773,2015-16,palay,2,True,True,False
+2016Q1,1,0.10689,4505.04163,0.10025,2015-16,palay,3,True,True,False
+2016Q2,2,0.13647,4042.47643,0.11485,2015-16,palay,4,False,True,False
+2016Q3,3,0.06403,3251.79378,0.04335,2015-16,palay,5,False,True,False
+2016Q4,4,0.01641,7413.31107,0.02533,2015-16,palay,6,False,True,False
+2017Q1,1,0.00535,4505.04163,0.00502,2015-16,palay,7,False,True,False
+2023Q3,3,0.0,2330.67797,0.0,2023-24,irrigated,0,True,True,False
+2023Q4,4,-0.01164,5436.83961,-0.01702,2023-24,irrigated,1,True,True,False
+2024Q1,1,0.0108,3560.57607,0.01035,2023-24,irrigated,2,True,True,False
+2024Q2,2,0.01601,3538.95972,0.01524,2023-24,irrigated,3,False,True,False
+2024Q3,3,-0.01806,2330.67797,-0.01132,2023-24,irrigated,4,False,True,False
+2024Q4,4,-0.01108,5436.83961,-0.01621,2023-24,irrigated,5,False,True,False
+2025Q1,1,-0.00018,3560.57607,-0.00017,2023-24,irrigated,6,False,True,False
+2023Q3,3,0.0,921.11581,0.0,2023-24,rainfed,0,True,True,False
+2023Q4,4,-0.0139,1976.47147,-0.02529,2023-24,rainfed,1,True,True,False
+2024Q1,1,0.06892,944.46557,0.05991,2023-24,rainfed,2,True,True,False
+2024Q2,2,0.11401,503.5167,0.05284,2023-24,rainfed,3,False,True,False
+2024Q3,3,-0.00929,921.11581,-0.00788,2023-24,rainfed,4,False,True,False
+2024Q4,4,-0.00573,1976.47147,-0.01043,2023-24,rainfed,5,False,True,False
+2025Q1,1,0.0006,944.46557,0.00052,2023-24,rainfed,6,False,True,False
+2023Q3,3,0.0,3251.79378,0.0,2023-24,palay,0,True,True,False
+2023Q4,4,-0.01224,7413.31107,-0.01889,2023-24,palay,1,True,True,False
+2024Q1,1,0.02298,4505.04163,0.02156,2023-24,palay,2,True,True,False
+2024Q2,2,0.02822,4042.47643,0.02375,2023-24,palay,3,False,True,False
+2024Q3,3,-0.01558,3251.79378,-0.01054,2023-24,palay,4,False,True,False
+2024Q4,4,-0.00965,7413.31107,-0.0149,2023-24,palay,5,False,True,False
+2025Q1,1,-1e-05,4505.04163,-1e-05,2023-24,palay,6,False,True,False
+2001Q3,3,0.0,2330.67797,0.0,unit RONI +1 (4 quarters from Q3),irrigated,0,True,True,False
+2001Q4,4,-0.01133,5436.83961,-0.01657,unit RONI +1 (4 quarters from Q3),irrigated,1,True,True,False
+2002Q1,1,0.00523,3560.57607,0.00501,unit RONI +1 (4 quarters from Q3),irrigated,2,True,True,False
+2002Q2,2,0.00502,3538.95972,0.00478,unit RONI +1 (4 quarters from Q3),irrigated,3,True,True,False
+2002Q3,3,-0.03065,2330.67797,-0.01922,unit RONI +1 (4 quarters from Q3),irrigated,4,False,True,False
+2002Q4,4,-0.03047,5436.83961,-0.04457,unit RONI +1 (4 quarters from Q3),irrigated,5,False,True,False
+2003Q1,1,0.00216,3560.57607,0.00207,unit RONI +1 (4 quarters from Q3),irrigated,6,False,True,False
+2003Q2,2,0.00025,3538.95972,0.00024,unit RONI +1 (4 quarters from Q3),irrigated,7,False,True,False
+2001Q3,3,0.0,921.11581,0.0,unit RONI +1 (4 quarters from Q3),rainfed,0,True,True,False
+2001Q4,4,-0.00599,1976.47147,-0.01089,unit RONI +1 (4 quarters from Q3),rainfed,1,True,True,False
+2002Q1,1,0.04591,944.46557,0.03991,unit RONI +1 (4 quarters from Q3),rainfed,2,True,True,False
+2002Q2,2,0.08322,503.5167,0.03857,unit RONI +1 (4 quarters from Q3),rainfed,3,True,True,False
+2002Q3,3,-0.02432,921.11581,-0.02062,unit RONI +1 (4 quarters from Q3),rainfed,4,False,True,False
+2002Q4,4,-0.01233,1976.47147,-0.02244,unit RONI +1 (4 quarters from Q3),rainfed,5,False,True,False
+2003Q1,1,0.01354,944.46557,0.01177,unit RONI +1 (4 quarters from Q3),rainfed,6,False,True,False
+2003Q2,2,0.00258,503.5167,0.0012,unit RONI +1 (4 quarters from Q3),rainfed,7,False,True,False
+2001Q3,3,0.0,3251.79378,0.0,unit RONI +1 (4 quarters from Q3),palay,0,True,True,False
+2001Q4,4,-0.00991,7413.31107,-0.01529,unit RONI +1 (4 quarters from Q3),palay,1,True,True,False
+2002Q1,1,0.01376,4505.04163,0.0129,unit RONI +1 (4 quarters from Q3),palay,2,True,True,False
+2002Q2,2,0.01476,4042.47643,0.01242,unit RONI +1 (4 quarters from Q3),palay,3,True,True,False
+2002Q3,3,-0.02885,3251.79378,-0.01953,unit RONI +1 (4 quarters from Q3),palay,4,False,True,False
+2002Q4,4,-0.02563,7413.31107,-0.03956,unit RONI +1 (4 quarters from Q3),palay,5,False,True,False
+2003Q1,1,0.00454,4505.04163,0.00426,unit RONI +1 (4 quarters from Q3),palay,6,False,True,False
+2003Q2,2,0.00054,4042.47643,0.00046,unit RONI +1 (4 quarters from Q3),palay,7,False,True,False
+2026Q2,2,0.0,3538.95972,0.0,C3S forecast (Nov 2026),irrigated,0,True,True,False
+2026Q3,3,-0.00788,2330.67797,-0.00494,C3S forecast (Nov 2026),irrigated,1,True,True,False
+2026Q4,4,-0.01607,5436.83961,-0.02351,C3S forecast (Nov 2026),irrigated,2,True,True,False
+2027Q1,1,0.11201,3560.57607,0.1073,C3S forecast (Nov 2026),irrigated,3,True,True,False
+2027Q2,2,0.19506,3538.95972,0.18573,C3S forecast (Nov 2026),irrigated,4,True,True,False
+2027Q3,3,0.09857,2330.67797,0.06181,C3S forecast (Nov 2026),irrigated,5,False,True,False
+2027Q4,4,0.01632,5436.83961,0.02387,C3S forecast (Nov 2026),irrigated,6,False,True,False
+2028Q1,1,0.01292,3560.57607,0.01238,C3S forecast (Nov 2026),irrigated,7,False,True,False
+2028Q2,2,0.00046,3538.95972,0.00044,C3S forecast (Nov 2026),irrigated,8,False,True,False
+2026Q2,2,0.0,503.5167,0.0,C3S forecast (Nov 2026),rainfed,0,True,True,False
+2026Q3,3,-0.01738,921.11581,-0.01473,C3S forecast (Nov 2026),rainfed,1,True,True,False
+2026Q4,4,0.02873,1976.47147,0.05227,C3S forecast (Nov 2026),rainfed,2,True,True,False
+2027Q1,1,0.36081,944.46557,0.31367,C3S forecast (Nov 2026),rainfed,3,True,True,False
+2027Q2,2,0.54246,503.5167,0.25142,C3S forecast (Nov 2026),rainfed,4,True,True,False
+2027Q3,3,0.30506,921.11581,0.25865,C3S forecast (Nov 2026),rainfed,5,False,True,False
+2027Q4,4,0.10983,1976.47147,0.19982,C3S forecast (Nov 2026),rainfed,6,False,True,False
+2028Q1,1,0.03427,944.46557,0.02979,C3S forecast (Nov 2026),rainfed,7,False,True,False
+2028Q2,2,0.0031,503.5167,0.00144,C3S forecast (Nov 2026),rainfed,8,False,True,False
+2026Q2,2,0.0,4042.47643,0.0,C3S forecast (Nov 2026),palay,0,True,True,False
+2026Q3,3,-0.01057,3251.79378,-0.00716,C3S forecast (Nov 2026),palay,1,True,True,False
+2026Q4,4,-0.00413,7413.31107,-0.00637,C3S forecast (Nov 2026),palay,2,True,True,False
+2027Q1,1,0.16417,4505.04163,0.15398,C3S forecast (Nov 2026),palay,3,True,True,False
+2027Q2,2,0.23833,4042.47643,0.20059,C3S forecast (Nov 2026),palay,4,True,True,False
+2027Q3,3,0.15706,3251.79378,0.10633,C3S forecast (Nov 2026),palay,5,False,True,False
+2027Q4,4,0.04125,7413.31107,0.06367,C3S forecast (Nov 2026),palay,6,False,True,False
+2028Q1,1,0.0174,4505.04163,0.01632,C3S forecast (Nov 2026),palay,7,False,True,False
+2028Q2,2,0.00079,4042.47643,0.00067,C3S forecast (Nov 2026),palay,8,False,True,False
+1997Q2,2,0.0,3561.77977,0.0,1997-98,irrigated,0,True,True,True
+1997Q3,3,0.00571,2384.13128,0.00363,1997-98,irrigated,1,True,True,True
+1997Q4,4,0.02643,5489.57327,0.03866,1997-98,irrigated,2,True,True,True
+1998Q1,1,0.08674,3575.80112,0.08265,1997-98,irrigated,3,True,True,True
+1998Q2,2,0.08128,3561.77977,0.07714,1997-98,irrigated,4,False,True,True
+1998Q3,3,0.0408,2384.13128,0.02592,1997-98,irrigated,5,False,True,True
+1998Q4,4,0.00575,5489.57327,0.00841,1997-98,irrigated,6,False,True,True
+1999Q1,1,0.00061,3575.80112,0.00058,1997-98,irrigated,7,False,True,True
+1997Q2,2,0.0,509.0487,0.0,1997-98,rainfed,0,True,True,True
+1997Q3,3,0.00568,945.34927,0.00486,1997-98,rainfed,1,True,True,True
+1997Q4,4,0.10031,2011.24616,0.18286,1997-98,rainfed,2,True,True,True
+1998Q1,1,0.25528,947.32447,0.2192,1997-98,rainfed,3,True,True,True
+1998Q2,2,0.3247,509.0487,0.14982,1997-98,rainfed,4,False,True,True
+1998Q3,3,0.13597,945.34927,0.11651,1997-98,rainfed,5,False,True,True
+1998Q4,4,0.03805,2011.24616,0.06936,1997-98,rainfed,6,False,True,True
+1999Q1,1,0.00425,947.32447,0.00365,1997-98,rainfed,7,False,True,True
+1997Q2,2,0.0,4070.82847,0.0,1997-98,palay,0,True,True,True
+1997Q3,3,0.0057,3329.48055,0.00391,1997-98,palay,1,True,True,True
+1997Q4,4,0.04624,7500.81943,0.07142,1997-98,palay,2,True,True,True
+1998Q1,1,0.12204,4523.12559,0.11367,1997-98,palay,3,True,True,True
+1998Q2,2,0.11172,4070.82847,0.09365,1997-98,palay,4,False,True,True
+1998Q3,3,0.06782,3329.48055,0.0465,1997-98,palay,5,False,True,True
+1998Q4,4,0.01441,7500.81943,0.02225,1997-98,palay,6,False,True,True
+1999Q1,1,0.00137,4523.12559,0.00128,1997-98,palay,7,False,True,True
+2015Q2,2,0.0,3561.77977,0.0,2015-16,irrigated,0,True,True,True
+2015Q3,3,0.00696,2384.13128,0.00442,2015-16,irrigated,1,True,True,True
+2015Q4,4,0.01624,5489.57327,0.02375,2015-16,irrigated,2,True,True,True
+2016Q1,1,0.07431,3575.80112,0.0708,2015-16,irrigated,3,True,True,True
+2016Q2,2,0.07569,3561.77977,0.07184,2015-16,irrigated,4,False,True,True
+2016Q3,3,0.03928,2384.13128,0.02495,2015-16,irrigated,5,False,True,True
+2016Q4,4,0.00556,5489.57327,0.00813,2015-16,irrigated,6,False,True,True
+2017Q1,1,0.0006,3575.80112,0.00057,2015-16,irrigated,7,False,True,True
+2015Q2,2,0.0,509.0487,0.0,2015-16,rainfed,0,True,True,True
+2015Q3,3,0.00855,945.34927,0.00733,2015-16,rainfed,1,True,True,True
+2015Q4,4,0.07049,2011.24616,0.1285,2015-16,rainfed,2,True,True,True
+2016Q1,1,0.21826,947.32447,0.18742,2015-16,rainfed,3,True,True,True
+2016Q2,2,0.30483,509.0487,0.14065,2015-16,rainfed,4,False,True,True
+2016Q3,3,0.12968,945.34927,0.11112,2015-16,rainfed,5,False,True,True
+2016Q4,4,0.03692,2011.24616,0.0673,2015-16,rainfed,6,False,True,True
+2017Q1,1,0.00417,947.32447,0.00358,2015-16,rainfed,7,False,True,True
+2015Q2,2,0.0,4070.82847,0.0,2015-16,palay,0,True,True,True
+2015Q3,3,0.00741,3329.48055,0.00508,2015-16,palay,1,True,True,True
+2015Q4,4,0.03078,7500.81943,0.04755,2015-16,palay,2,True,True,True
+2016Q1,1,0.10446,4523.12559,0.0973,2015-16,palay,3,True,True,True
+2016Q2,2,0.10435,4070.82847,0.08747,2015-16,palay,4,False,True,True
+2016Q3,3,0.06495,3329.48055,0.04453,2015-16,palay,5,False,True,True
+2016Q4,4,0.01397,7500.81943,0.02158,2015-16,palay,6,False,True,True
+2017Q1,1,0.00134,4523.12559,0.00125,2015-16,palay,7,False,True,True
+2023Q3,3,0.0,2384.13128,0.0,2023-24,irrigated,0,True,True,True
+2023Q4,4,-0.00051,5489.57327,-0.00074,2023-24,irrigated,1,True,True,True
+2024Q1,1,0.02477,3575.80112,0.0236,2023-24,irrigated,2,True,True,True
+2024Q2,2,0.01818,3561.77977,0.01725,2023-24,irrigated,3,False,True,True
+2024Q3,3,0.00787,2384.13128,0.005,2023-24,irrigated,4,False,True,True
+2024Q4,4,0.0001,5489.57327,0.00014,2023-24,irrigated,5,False,True,True
+2025Q1,1,7e-05,3575.80112,7e-05,2023-24,irrigated,6,False,True,True
+2023Q3,3,0.0,945.34927,0.0,2023-24,rainfed,0,True,True,True
+2023Q4,4,0.00649,2011.24616,0.01183,2023-24,rainfed,1,True,True,True
+2024Q1,1,0.07313,947.32447,0.0628,2023-24,rainfed,2,True,True,True
+2024Q2,2,0.11012,509.0487,0.05081,2023-24,rainfed,3,False,True,True
+2024Q3,3,0.01921,945.34927,0.01646,2023-24,rainfed,4,False,True,True
+2024Q4,4,0.00404,2011.24616,0.00736,2023-24,rainfed,5,False,True,True
+2025Q1,1,0.00049,947.32447,0.00042,2023-24,rainfed,6,False,True,True
+2023Q3,3,0.0,3329.48055,0.0,2023-24,palay,0,True,True,True
+2023Q4,4,0.00137,7500.81943,0.00211,2023-24,palay,1,True,True,True
+2024Q1,1,0.0349,4523.12559,0.03251,2023-24,palay,2,True,True,True
+2024Q2,2,0.02968,4070.82847,0.02488,2023-24,palay,3,False,True,True
+2024Q3,3,0.01109,3329.48055,0.0076,2023-24,palay,4,False,True,True
+2024Q4,4,0.00115,7500.81943,0.00178,2023-24,palay,5,False,True,True
+2025Q1,1,0.00016,4523.12559,0.00015,2023-24,palay,6,False,True,True
+2001Q3,3,0.0,2384.13128,0.0,unit RONI +1 (4 quarters from Q3),irrigated,0,True,True,True
+2001Q4,4,0.00247,5489.57327,0.00361,unit RONI +1 (4 quarters from Q3),irrigated,1,True,True,True
+2002Q1,1,0.01553,3575.80112,0.0148,unit RONI +1 (4 quarters from Q3),irrigated,2,True,True,True
+2002Q2,2,0.01413,3561.77977,0.01341,unit RONI +1 (4 quarters from Q3),irrigated,3,True,True,True
+2002Q3,3,0.018,2384.13128,0.01144,unit RONI +1 (4 quarters from Q3),irrigated,4,False,True,True
+2002Q4,4,0.00236,5489.57327,0.00345,unit RONI +1 (4 quarters from Q3),irrigated,5,False,True,True
+2003Q1,1,0.00186,3575.80112,0.00177,unit RONI +1 (4 quarters from Q3),irrigated,6,False,True,True
+2003Q2,2,0.00012,3561.77977,0.00011,unit RONI +1 (4 quarters from Q3),irrigated,7,False,True,True
+2001Q3,3,0.0,945.34927,0.0,unit RONI +1 (4 quarters from Q3),rainfed,0,True,True,True
+2001Q4,4,0.01737,2011.24616,0.03166,unit RONI +1 (4 quarters from Q3),rainfed,1,True,True,True
+2002Q1,1,0.05008,947.32447,0.04301,unit RONI +1 (4 quarters from Q3),rainfed,2,True,True,True
+2002Q2,2,0.09056,509.0487,0.04179,unit RONI +1 (4 quarters from Q3),rainfed,3,True,True,True
+2002Q3,3,0.03255,945.34927,0.02789,unit RONI +1 (4 quarters from Q3),rainfed,4,False,True,True
+2002Q4,4,0.02342,2011.24616,0.0427,unit RONI +1 (4 quarters from Q3),rainfed,5,False,True,True
+2003Q1,1,0.00985,947.32447,0.00846,unit RONI +1 (4 quarters from Q3),rainfed,6,False,True,True
+2003Q2,2,0.00159,509.0487,0.00073,unit RONI +1 (4 quarters from Q3),rainfed,7,False,True,True
+2001Q3,3,0.0,3329.48055,0.0,unit RONI +1 (4 quarters from Q3),palay,0,True,True,True
+2001Q4,4,0.00646,7500.81943,0.00998,unit RONI +1 (4 quarters from Q3),palay,1,True,True,True
+2002Q1,1,0.02277,4523.12559,0.02121,unit RONI +1 (4 quarters from Q3),palay,2,True,True,True
+2002Q2,2,0.02369,4070.82847,0.01986,unit RONI +1 (4 quarters from Q3),palay,3,True,True,True
+2002Q3,3,0.02213,3329.48055,0.01518,unit RONI +1 (4 quarters from Q3),palay,4,False,True,True
+2002Q4,4,0.00801,7500.81943,0.01237,unit RONI +1 (4 quarters from Q3),palay,5,False,True,True
+2003Q1,1,0.00354,4523.12559,0.00329,unit RONI +1 (4 quarters from Q3),palay,6,False,True,True
+2003Q2,2,0.0003,4070.82847,0.00025,unit RONI +1 (4 quarters from Q3),palay,7,False,True,True
+2026Q2,2,0.0,3561.77977,0.0,C3S forecast (Nov 2026),irrigated,0,True,True,True
+2026Q3,3,0.00084,2384.13128,0.00053,C3S forecast (Nov 2026),irrigated,1,True,True,True
+2026Q4,4,0.01841,5489.57327,0.02693,C3S forecast (Nov 2026),irrigated,2,True,True,True
+2027Q1,1,0.11515,3575.80112,0.10972,C3S forecast (Nov 2026),irrigated,3,True,True,True
+2027Q2,2,0.13647,3561.77977,0.12952,C3S forecast (Nov 2026),irrigated,4,True,True,True
+2027Q3,3,0.08336,2384.13128,0.05296,C3S forecast (Nov 2026),irrigated,5,False,True,True
+2027Q4,4,0.01512,5489.57327,0.02212,C3S forecast (Nov 2026),irrigated,6,False,True,True
+2028Q1,1,0.00324,3575.80112,0.00309,C3S forecast (Nov 2026),irrigated,7,False,True,True
+2028Q2,2,0.00015,3561.77977,0.00014,C3S forecast (Nov 2026),irrigated,8,False,True,True
+2026Q2,2,0.0,509.0487,0.0,C3S forecast (Nov 2026),rainfed,0,True,True,True
+2026Q3,3,-0.00404,945.34927,-0.00346,C3S forecast (Nov 2026),rainfed,1,True,True,True
+2026Q4,4,0.07197,2011.24616,0.13121,C3S forecast (Nov 2026),rainfed,2,True,True,True
+2027Q1,1,0.31663,947.32447,0.27188,C3S forecast (Nov 2026),rainfed,3,True,True,True
+2027Q2,2,0.46053,509.0487,0.21249,C3S forecast (Nov 2026),rainfed,4,True,True,True
+2027Q3,3,0.25847,945.34927,0.22147,C3S forecast (Nov 2026),rainfed,5,False,True,True
+2027Q4,4,0.09389,2011.24616,0.17116,C3S forecast (Nov 2026),rainfed,6,False,True,True
+2028Q1,1,0.01883,947.32447,0.01617,C3S forecast (Nov 2026),rainfed,7,False,True,True
+2028Q2,2,0.00183,509.0487,0.00084,C3S forecast (Nov 2026),rainfed,8,False,True,True
+2026Q2,2,0.0,4070.82847,0.0,C3S forecast (Nov 2026),palay,0,True,True,True
+2026Q3,3,-0.00055,3329.48055,-0.00037,C3S forecast (Nov 2026),palay,1,True,True,True
+2026Q4,4,0.03277,7500.81943,0.05062,C3S forecast (Nov 2026),palay,2,True,True,True
+2027Q1,1,0.15735,4523.12559,0.14656,C3S forecast (Nov 2026),palay,3,True,True,True
+2027Q2,2,0.17699,4070.82847,0.14837,C3S forecast (Nov 2026),palay,4,True,True,True
+2027Q3,3,0.13308,3329.48055,0.09124,C3S forecast (Nov 2026),palay,5,False,True,True
+2027Q4,4,0.03624,7500.81943,0.05598,C3S forecast (Nov 2026),palay,6,False,True,True
+2028Q1,1,0.00651,4523.12559,0.00606,C3S forecast (Nov 2026),palay,7,False,True,True
+2028Q2,2,0.00036,4070.82847,0.0003,C3S forecast (Nov 2026),palay,8,False,True,True
+1997Q2,2,0.0,1429.32422,0.0,1997-98,corn,0,True,False,False
+1997Q3,3,-0.01101,2715.56845,-0.01422,1997-98,corn,1,True,False,False
+1997Q4,4,-0.04973,1784.09671,-0.04219,1997-98,corn,2,True,False,False
+1998Q1,1,0.30165,2481.86339,0.35605,1997-98,corn,3,True,False,False
+1998Q2,2,0.37546,1429.32422,0.25522,1997-98,corn,4,False,False,False
+1998Q3,3,-0.14705,2715.56845,-0.1899,1997-98,corn,5,False,False,False
+1998Q4,4,-0.06356,1784.09671,-0.05393,1997-98,corn,6,False,False,False
+1999Q1,1,0.0436,2481.86339,0.05147,1997-98,corn,7,False,False,False
+1997Q2,2,0.0,296.71607,0.0,1997-98,corn_white,0,True,False,False
+1997Q3,3,-0.01203,730.71873,-0.01754,1997-98,corn_white,1,True,False,False
+1997Q4,4,-0.05486,527.67979,-0.05775,1997-98,corn_white,2,True,False,False
+1998Q1,1,0.39225,450.1095,0.35219,1997-98,corn_white,3,True,False,False
+1998Q2,2,0.47245,296.71607,0.27964,1997-98,corn_white,4,False,False,False
+1998Q3,3,-0.11457,730.71873,-0.167,1997-98,corn_white,5,False,False,False
+1998Q4,4,-0.04833,527.67979,-0.05087,1997-98,corn_white,6,False,False,False
+1999Q1,1,0.03799,450.1095,0.03411,1997-98,corn_white,7,False,False,False
+1997Q2,2,0.0,1131.37269,0.0,1997-98,corn_yellow,0,True,False,False
+1997Q3,3,-0.01176,2026.87253,-0.01467,1997-98,corn_yellow,1,True,False,False
+1997Q4,4,-0.05405,1251.11302,-0.04163,1997-98,corn_yellow,2,True,False,False
+1998Q1,1,0.28268,2088.85344,0.36347,1997-98,corn_yellow,3,True,False,False
+1998Q2,2,0.33849,1131.37269,0.23573,1997-98,corn_yellow,4,False,False,False
+1998Q3,3,-0.15643,2026.87253,-0.19517,1997-98,corn_yellow,5,False,False,False
+1998Q4,4,-0.06902,1251.11302,-0.05315,1997-98,corn_yellow,6,False,False,False
+1999Q1,1,0.04088,2088.85344,0.05256,1997-98,corn_yellow,7,False,False,False
+1997Q2,2,0.0,1428.08876,0.0,1997-98,white + yellow,0,True,False,False
+1997Q3,3,-0.01183,2757.59126,-0.01535,1997-98,white + yellow,1,True,False,False
+1997Q4,4,-0.05429,1778.79281,-0.04543,1997-98,white + yellow,2,True,False,False
+1998Q1,1,0.3021,2538.96293,0.36081,1997-98,white + yellow,3,True,False,False
+1998Q2,2,0.36633,1428.08876,0.24609,1997-98,white + yellow,4,False,False,False
+1998Q3,3,-0.14534,2757.59126,-0.18852,1997-98,white + yellow,5,False,False,False
+1998Q4,4,-0.06288,1778.79281,-0.05262,1997-98,white + yellow,6,False,False,False
+1999Q1,1,0.04036,2538.96293,0.04821,1997-98,white + yellow,7,False,False,False
+2015Q2,2,0.0,1429.32422,0.0,2015-16,corn,0,True,False,False
+2015Q3,3,-0.01187,2715.56845,-0.01532,2015-16,corn,1,True,False,False
+2015Q4,4,-0.04784,1784.09671,-0.04059,2015-16,corn,2,True,False,False
+2016Q1,1,0.28246,2481.86339,0.33339,2015-16,corn,3,True,False,False
+2016Q2,2,0.35758,1429.32422,0.24307,2015-16,corn,4,False,False,False
+2016Q3,3,-0.14143,2715.56845,-0.18265,2015-16,corn,5,False,False,False
+2016Q4,4,-0.06258,1784.09671,-0.0531,2015-16,corn,6,False,False,False
+2017Q1,1,0.04322,2481.86339,0.05101,2015-16,corn,7,False,False,False
+2015Q2,2,0.0,296.71607,0.0,2015-16,corn_white,0,True,False,False
+2015Q3,3,-0.01297,730.71873,-0.0189,2015-16,corn_white,1,True,False,False
+2015Q4,4,-0.05205,527.67979,-0.05479,2015-16,corn_white,2,True,False,False
+2016Q1,1,0.36712,450.1095,0.32963,2015-16,corn_white,3,True,False,False
+2016Q2,2,0.45251,296.71607,0.26783,2015-16,corn_white,4,False,False,False
+2016Q3,3,-0.1108,730.71873,-0.1615,2015-16,corn_white,5,False,False,False
+2016Q4,4,-0.04762,527.67979,-0.05013,2015-16,corn_white,6,False,False,False
+2017Q1,1,0.03765,450.1095,0.0338,2015-16,corn_white,7,False,False,False
+2015Q2,2,0.0,1131.37269,0.0,2015-16,corn_yellow,0,True,False,False
+2015Q3,3,-0.01267,2026.87253,-0.0158,2015-16,corn_yellow,1,True,False,False
+2015Q4,4,-0.05201,1251.11302,-0.04005,2015-16,corn_yellow,2,True,False,False
+2016Q1,1,0.26471,2088.85344,0.34036,2015-16,corn_yellow,3,True,False,False
+2016Q2,2,0.32234,1131.37269,0.22449,2015-16,corn_yellow,4,False,False,False
+2016Q3,3,-0.15048,2026.87253,-0.18775,2015-16,corn_yellow,5,False,False,False
+2016Q4,4,-0.06796,1251.11302,-0.05234,2015-16,corn_yellow,6,False,False,False
+2017Q1,1,0.04051,2088.85344,0.05209,2015-16,corn_yellow,7,False,False,False
+2015Q2,2,0.0,1428.08876,0.0,2015-16,white + yellow,0,True,False,False
+2015Q3,3,-0.01275,2757.59126,-0.01653,2015-16,white + yellow,1,True,False,False
+2015Q4,4,-0.05202,1778.79281,-0.04353,2015-16,white + yellow,2,True,False,False
+2016Q1,1,0.28286,2538.96293,0.33783,2015-16,white + yellow,3,True,False,False
+2016Q2,2,0.34939,1428.08876,0.23471,2015-16,white + yellow,4,False,False,False
+2016Q3,3,-0.13996,2757.59126,-0.18156,2015-16,white + yellow,5,False,False,False
+2016Q4,4,-0.06193,1778.79281,-0.05182,2015-16,white + yellow,6,False,False,False
+2017Q1,1,0.04,2538.96293,0.04778,2015-16,white + yellow,7,False,False,False
+2023Q3,3,0.0,2715.56845,0.0,2023-24,corn,0,True,False,False
+2023Q4,4,-0.0098,1784.09671,-0.00831,2023-24,corn,1,True,False,False
+2024Q1,1,0.13742,2481.86339,0.1622,2023-24,corn,2,True,False,False
+2024Q2,2,0.22121,1429.32422,0.15037,2023-24,corn,3,False,False,False
+2024Q3,3,-0.07259,2715.56845,-0.09374,2023-24,corn,4,False,False,False
+2024Q4,4,-0.02962,1784.09671,-0.02513,2023-24,corn,5,False,False,False
+2025Q1,1,0.01887,2481.86339,0.02228,2023-24,corn,6,False,False,False
+2023Q3,3,0.0,730.71873,0.0,2023-24,corn_white,0,True,False,False
+2023Q4,4,-0.01184,527.67979,-0.01246,2023-24,corn_white,1,True,False,False
+2024Q1,1,0.19275,450.1095,0.17307,2023-24,corn_white,2,True,False,False
+2024Q2,2,0.28474,296.71607,0.16853,2023-24,corn_white,3,False,False,False
+2024Q3,3,-0.0559,730.71873,-0.08148,2023-24,corn_white,4,False,False,False
+2024Q4,4,-0.02218,527.67979,-0.02334,2023-24,corn_white,5,False,False,False
+2025Q1,1,0.01637,450.1095,0.0147,2023-24,corn_white,6,False,False,False
+2023Q3,3,0.0,2026.87253,0.0,2023-24,corn_yellow,0,True,False,False
+2023Q4,4,-0.01067,1251.11302,-0.00822,2023-24,corn_yellow,1,True,False,False
+2024Q1,1,0.12882,2088.85344,0.16563,2023-24,corn_yellow,2,True,False,False
+2024Q2,2,0.1992,1131.37269,0.13873,2023-24,corn_yellow,3,False,False,False
+2024Q3,3,-0.07737,2026.87253,-0.09653,2023-24,corn_yellow,4,False,False,False
+2024Q4,4,-0.03223,1251.11302,-0.02482,2023-24,corn_yellow,5,False,False,False
+2025Q1,1,0.01769,2088.85344,0.02275,2023-24,corn_yellow,6,False,False,False
+2023Q3,3,0.0,2757.59126,0.0,2023-24,white + yellow,0,True,False,False
+2023Q4,4,-0.01102,1778.79281,-0.00922,2023-24,white + yellow,1,True,False,False
+2024Q1,1,0.14015,2538.96293,0.16739,2023-24,white + yellow,2,True,False,False
+2024Q2,2,0.21697,1428.08876,0.14576,2023-24,white + yellow,3,False,False,False
+2024Q3,3,-0.07168,2757.59126,-0.09298,2023-24,white + yellow,4,False,False,False
+2024Q4,4,-0.02925,1778.79281,-0.02447,2023-24,white + yellow,5,False,False,False
+2025Q1,1,0.01746,2538.96293,0.02085,2023-24,white + yellow,6,False,False,False
+2001Q3,3,0.0,2715.56845,0.0,unit RONI +1 (4 quarters from Q3),corn,0,True,False,False
+2001Q4,4,-0.01248,1784.09671,-0.01059,unit RONI +1 (4 quarters from Q3),corn,1,True,False,False
+2002Q1,1,0.14102,2481.86339,0.16644,unit RONI +1 (4 quarters from Q3),corn,2,True,False,False
+2002Q2,2,0.20844,1429.32422,0.14169,unit RONI +1 (4 quarters from Q3),corn,3,True,False,False
+2002Q3,3,-0.0846,2715.56845,-0.10925,unit RONI +1 (4 quarters from Q3),corn,4,False,False,False
+2002Q4,4,-0.06518,1784.09671,-0.0553,unit RONI +1 (4 quarters from Q3),corn,5,False,False,False
+2003Q1,1,0.10692,2481.86339,0.12619,unit RONI +1 (4 quarters from Q3),corn,6,False,False,False
+2003Q2,2,0.02389,1429.32422,0.01624,unit RONI +1 (4 quarters from Q3),corn,7,False,False,False
+2001Q3,3,0.0,730.71873,0.0,unit RONI +1 (4 quarters from Q3),corn_white,0,True,False,False
+2001Q4,4,-0.0151,527.67979,-0.01589,unit RONI +1 (4 quarters from Q3),corn_white,1,True,False,False
+2002Q1,1,0.19275,450.1095,0.17307,unit RONI +1 (4 quarters from Q3),corn_white,2,True,False,False
+2002Q2,2,0.26698,296.71607,0.15802,unit RONI +1 (4 quarters from Q3),corn_white,3,True,False,False
+2002Q3,3,-0.07111,730.71873,-0.10365,unit RONI +1 (4 quarters from Q3),corn_white,4,False,False,False
+2002Q4,4,-0.05712,527.67979,-0.06013,unit RONI +1 (4 quarters from Q3),corn_white,5,False,False,False
+2003Q1,1,0.11005,450.1095,0.09881,unit RONI +1 (4 quarters from Q3),corn_white,6,False,False,False
+2003Q2,2,0.02118,296.71607,0.01254,unit RONI +1 (4 quarters from Q3),corn_white,7,False,False,False
+2001Q3,3,0.0,2026.87253,0.0,unit RONI +1 (4 quarters from Q3),corn_yellow,0,True,False,False
+2001Q4,4,-0.01359,1251.11302,-0.01047,unit RONI +1 (4 quarters from Q3),corn_yellow,1,True,False,False
+2002Q1,1,0.13219,2088.85344,0.16997,unit RONI +1 (4 quarters from Q3),corn_yellow,2,True,False,False
+2002Q2,2,0.18769,1131.37269,0.13071,unit RONI +1 (4 quarters from Q3),corn_yellow,3,True,False,False
+2002Q3,3,-0.09015,2026.87253,-0.11247,unit RONI +1 (4 quarters from Q3),corn_yellow,4,False,False,False
+2002Q4,4,-0.07077,1251.11302,-0.0545,unit RONI +1 (4 quarters from Q3),corn_yellow,5,False,False,False
+2003Q1,1,0.10023,2088.85344,0.12887,unit RONI +1 (4 quarters from Q3),corn_yellow,6,False,False,False
+2003Q2,2,0.02148,1131.37269,0.01496,unit RONI +1 (4 quarters from Q3),corn_yellow,7,False,False,False
+2001Q3,3,0.0,2757.59126,0.0,unit RONI +1 (4 quarters from Q3),white + yellow,0,True,False,False
+2001Q4,4,-0.01404,1778.79281,-0.01175,unit RONI +1 (4 quarters from Q3),white + yellow,1,True,False,False
+2002Q1,1,0.14293,2538.96293,0.1707,unit RONI +1 (4 quarters from Q3),white + yellow,2,True,False,False
+2002Q2,2,0.20416,1428.08876,0.13715,unit RONI +1 (4 quarters from Q3),white + yellow,3,True,False,False
+2002Q3,3,-0.0851,2757.59126,-0.11039,unit RONI +1 (4 quarters from Q3),white + yellow,4,False,False,False
+2002Q4,4,-0.06672,1778.79281,-0.05583,unit RONI +1 (4 quarters from Q3),white + yellow,5,False,False,False
+2003Q1,1,0.10197,2538.96293,0.12178,unit RONI +1 (4 quarters from Q3),white + yellow,6,False,False,False
+2003Q2,2,0.02142,1428.08876,0.01439,unit RONI +1 (4 quarters from Q3),white + yellow,7,False,False,False
+2026Q2,2,0.0,1429.32422,0.0,C3S forecast (Nov 2026),corn,0,True,False,False
+2026Q3,3,-0.00628,2715.56845,-0.00812,C3S forecast (Nov 2026),corn,1,True,False,False
+2026Q4,4,-0.03605,1784.09671,-0.03059,C3S forecast (Nov 2026),corn,2,True,False,False
+2027Q1,1,0.28575,2481.86339,0.33728,C3S forecast (Nov 2026),corn,3,True,False,False
+2027Q2,2,0.40898,1429.32422,0.27801,C3S forecast (Nov 2026),corn,4,True,False,False
+2027Q3,3,-0.21017,2715.56845,-0.27143,C3S forecast (Nov 2026),corn,5,False,False,False
+2027Q4,4,-0.12411,1784.09671,-0.1053,C3S forecast (Nov 2026),corn,6,False,False,False
+2028Q1,1,0.14288,2481.86339,0.16865,C3S forecast (Nov 2026),corn,7,False,False,False
+2028Q2,2,0.02559,1429.32422,0.01739,C3S forecast (Nov 2026),corn,8,False,False,False
+2026Q2,2,0.0,296.71607,0.0,C3S forecast (Nov 2026),corn_white,0,True,False,False
+2026Q3,3,-0.00686,730.71873,-0.00999,C3S forecast (Nov 2026),corn_white,1,True,False,False
+2026Q4,4,-0.04058,527.67979,-0.04271,C3S forecast (Nov 2026),corn_white,2,True,False,False
+2027Q1,1,0.38182,450.1095,0.34282,C3S forecast (Nov 2026),corn_white,3,True,False,False
+2027Q2,2,0.52252,296.71607,0.30927,C3S forecast (Nov 2026),corn_white,4,True,False,False
+2027Q3,3,-0.17096,730.71873,-0.2492,C3S forecast (Nov 2026),corn_white,5,False,False,False
+2027Q4,4,-0.10295,527.67979,-0.10836,C3S forecast (Nov 2026),corn_white,6,False,False,False
+2028Q1,1,0.14312,450.1095,0.1285,C3S forecast (Nov 2026),corn_white,7,False,False,False
+2028Q2,2,0.02269,296.71607,0.01343,C3S forecast (Nov 2026),corn_white,8,False,False,False
+2026Q2,2,0.0,1131.37269,0.0,C3S forecast (Nov 2026),corn_yellow,0,True,False,False
+2026Q3,3,-0.00671,2026.87253,-0.00837,C3S forecast (Nov 2026),corn_yellow,1,True,False,False
+2026Q4,4,-0.03922,1251.11302,-0.0302,C3S forecast (Nov 2026),corn_yellow,2,True,False,False
+2027Q1,1,0.26779,2088.85344,0.34433,C3S forecast (Nov 2026),corn_yellow,3,True,False,False
+2027Q2,2,0.36877,1131.37269,0.25682,C3S forecast (Nov 2026),corn_yellow,4,True,False,False
+2027Q3,3,-0.22317,2026.87253,-0.27844,C3S forecast (Nov 2026),corn_yellow,5,False,False,False
+2027Q4,4,-0.13425,1251.11302,-0.10339,C3S forecast (Nov 2026),corn_yellow,6,False,False,False
+2028Q1,1,0.13394,2088.85344,0.17222,C3S forecast (Nov 2026),corn_yellow,7,False,False,False
+2028Q2,2,0.023,1131.37269,0.01602,C3S forecast (Nov 2026),corn_yellow,8,False,False,False
+2026Q2,2,0.0,1428.08876,0.0,C3S forecast (Nov 2026),white + yellow,0,True,False,False
+2026Q3,3,-0.00675,2757.59126,-0.00875,C3S forecast (Nov 2026),white + yellow,1,True,False,False
+2026Q4,4,-0.03962,1778.79281,-0.03315,C3S forecast (Nov 2026),white + yellow,2,True,False,False
+2027Q1,1,0.28801,2538.96293,0.34397,C3S forecast (Nov 2026),white + yellow,3,True,False,False
+2027Q2,2,0.40071,1428.08876,0.26919,C3S forecast (Nov 2026),white + yellow,4,True,False,False
+2027Q3,3,-0.20934,2757.59126,-0.27155,C3S forecast (Nov 2026),white + yellow,5,False,False,False
+2027Q4,4,-0.12496,1778.79281,-0.10456,C3S forecast (Nov 2026),white + yellow,6,False,False,False
+2028Q1,1,0.13557,2538.96293,0.16191,C3S forecast (Nov 2026),white + yellow,7,False,False,False
+2028Q2,2,0.02293,1428.08876,0.01541,C3S forecast (Nov 2026),white + yellow,8,False,False,False
+1997Q2,2,0.0,1398.10026,0.0,1997-98,corn,0,True,False,True
+1997Q3,3,-0.01676,2697.20559,-0.02171,1997-98,corn,1,True,False,True
+1997Q4,4,-0.07247,1789.27331,-0.06227,1997-98,corn,2,True,False,True
+1998Q1,1,0.27583,2444.91183,0.32385,1997-98,corn,3,True,False,True
+1998Q2,2,0.33133,1398.10026,0.22245,1997-98,corn,4,False,False,True
+1998Q3,3,-0.15868,2697.20559,-0.20554,1997-98,corn,5,False,False,True
+1998Q4,4,-0.0639,1789.27331,-0.05491,1997-98,corn,6,False,False,True
+1999Q1,1,0.02522,2444.91183,0.02961,1997-98,corn,7,False,False,True
+1997Q2,2,0.0,286.17277,0.0,1997-98,corn_white,0,True,False,True
+1997Q3,3,-0.03518,728.10656,-0.0517,1997-98,corn_white,1,True,False,True
+1997Q4,4,-0.13357,528.1138,-0.14238,1997-98,corn_white,2,True,False,True
+1998Q1,1,0.35108,439.23874,0.31127,1997-98,corn_white,3,True,False,True
+1998Q2,2,0.3638,286.17277,0.21015,1997-98,corn_white,4,False,False,True
+1998Q3,3,-0.11943,728.10656,-0.17553,1997-98,corn_white,5,False,False,True
+1998Q4,4,-0.03218,528.1138,-0.0343,1997-98,corn_white,6,False,False,True
+1999Q1,1,0.00681,439.23874,0.00604,1997-98,corn_white,7,False,False,True
+1997Q2,2,0.0,1111.98019,0.0,1997-98,corn_yellow,0,True,False,True
+1997Q3,3,-0.01101,2012.98542,-0.01376,1997-98,corn_yellow,1,True,False,True
+1997Q4,4,-0.05165,1253.24598,-0.04019,1997-98,corn_yellow,2,True,False,True
+1998Q1,1,0.26106,2064.24134,0.33458,1997-98,corn_yellow,3,True,False,True
+1998Q2,2,0.32482,1111.98019,0.22426,1997-98,corn_yellow,4,False,False,True
+1998Q3,3,-0.1439,2012.98542,-0.17984,1997-98,corn_yellow,5,False,False,True
+1998Q4,4,-0.06585,1253.24598,-0.05124,1997-98,corn_yellow,6,False,False,True
+1999Q1,1,0.03627,2064.24134,0.04648,1997-98,corn_yellow,7,False,False,True
+1997Q2,2,0.0,1398.15296,0.0,1997-98,white + yellow,0,True,False,True
+1997Q3,3,-0.01743,2741.09198,-0.02268,1997-98,white + yellow,1,True,False,True
+1997Q4,4,-0.07593,1781.35978,-0.06423,1997-98,white + yellow,2,True,False,True
+1998Q1,1,0.27685,2503.48008,0.3291,1997-98,white + yellow,3,True,False,True
+1998Q2,2,0.3328,1398.15296,0.22094,1997-98,white + yellow,4,False,False,True
+1998Q3,3,-0.1374,2741.09198,-0.17883,1997-98,white + yellow,5,False,False,True
+1998Q4,4,-0.05587,1781.35978,-0.04726,1997-98,white + yellow,6,False,False,True
+1999Q1,1,0.0311,2503.48008,0.03697,1997-98,white + yellow,7,False,False,True
+2015Q2,2,0.0,1398.10026,0.0,2015-16,corn,0,True,False,True
+2015Q3,3,-0.01806,2697.20559,-0.02339,2015-16,corn,1,True,False,True
+2015Q4,4,-0.06879,1789.27331,-0.0591,2015-16,corn,2,True,False,True
+2016Q1,1,0.25693,2444.91183,0.30166,2015-16,corn,3,True,False,True
+2016Q2,2,0.31587,1398.10026,0.21208,2015-16,corn,4,False,False,True
+2016Q3,3,-0.15349,2697.20559,-0.19881,2015-16,corn,5,False,False,True
+2016Q4,4,-0.06298,1789.27331,-0.05411,2015-16,corn,6,False,False,True
+2017Q1,1,0.025,2444.91183,0.02935,2015-16,corn,7,False,False,True
+2015Q2,2,0.0,286.17277,0.0,2015-16,corn_white,0,True,False,True
+2015Q3,3,-0.03795,728.10656,-0.05578,2015-16,corn_white,1,True,False,True
+2015Q4,4,-0.12082,528.1138,-0.12879,2015-16,corn_white,2,True,False,True
+2016Q1,1,0.32892,439.23874,0.29162,2015-16,corn_white,3,True,False,True
+2016Q2,2,0.35282,286.17277,0.20381,2015-16,corn_white,4,False,False,True
+2016Q3,3,-0.11693,728.10656,-0.17185,2015-16,corn_white,5,False,False,True
+2016Q4,4,-0.03179,528.1138,-0.03389,2015-16,corn_white,6,False,False,True
+2017Q1,1,0.00675,439.23874,0.00598,2015-16,corn_white,7,False,False,True
+2015Q2,2,0.0,1111.98019,0.0,2015-16,corn_yellow,0,True,False,True
+2015Q3,3,-0.01186,2012.98542,-0.01482,2015-16,corn_yellow,1,True,False,True
+2015Q4,4,-0.0497,1253.24598,-0.03868,2015-16,corn_yellow,2,True,False,True
+2016Q1,1,0.24362,2064.24134,0.31223,2015-16,corn_yellow,3,True,False,True
+2016Q2,2,0.30809,1111.98019,0.21271,2015-16,corn_yellow,4,False,False,True
+2016Q3,3,-0.13853,2012.98542,-0.17314,2015-16,corn_yellow,5,False,False,True
+2016Q4,4,-0.06485,1253.24598,-0.05046,2015-16,corn_yellow,6,False,False,True
+2017Q1,1,0.03594,2064.24134,0.04606,2015-16,corn_yellow,7,False,False,True
+2015Q2,2,0.0,1398.15296,0.0,2015-16,white + yellow,0,True,False,True
+2015Q3,3,-0.01879,2741.09198,-0.02445,2015-16,white + yellow,1,True,False,True
+2015Q4,4,-0.07079,1781.35978,-0.05987,2015-16,white + yellow,2,True,False,True
+2016Q1,1,0.25858,2503.48008,0.30738,2015-16,white + yellow,3,True,False,True
+2016Q2,2,0.31725,1398.15296,0.21062,2015-16,white + yellow,4,False,False,True
+2016Q3,3,-0.13279,2741.09198,-0.17283,2015-16,white + yellow,5,False,False,True
+2016Q4,4,-0.05505,1781.35978,-0.04656,2015-16,white + yellow,6,False,False,True
+2017Q1,1,0.03082,2503.48008,0.03664,2015-16,white + yellow,7,False,False,True
+2023Q3,3,0.0,2697.20559,0.0,2023-24,corn,0,True,False,True
+2023Q4,4,-0.01574,1789.27331,-0.01352,2023-24,corn,1,True,False,True
+2024Q1,1,0.13093,2444.91183,0.15373,2023-24,corn,2,True,False,True
+2024Q2,2,0.19196,1398.10026,0.12888,2023-24,corn,3,False,False,True
+2024Q3,3,-0.07767,2697.20559,-0.1006,2023-24,corn,4,False,False,True
+2024Q4,4,-0.02943,1789.27331,-0.02529,2023-24,corn,5,False,False,True
+2025Q1,1,0.01084,2444.91183,0.01272,2023-24,corn,6,False,False,True
+2023Q3,3,0.0,728.10656,0.0,2023-24,corn_white,0,True,False,True
+2023Q4,4,-0.03676,528.1138,-0.03919,2023-24,corn_white,1,True,False,True
+2024Q1,1,0.19886,439.23874,0.17631,2023-24,corn_white,2,True,False,True
+2024Q2,2,0.21311,286.17277,0.1231,2023-24,corn_white,3,False,False,True
+2024Q3,3,-0.05536,728.10656,-0.08136,2023-24,corn_white,4,False,False,True
+2024Q4,4,-0.01432,528.1138,-0.01526,2023-24,corn_white,5,False,False,True
+2025Q1,1,0.00291,439.23874,0.00258,2023-24,corn_white,6,False,False,True
+2023Q3,3,0.0,2012.98542,0.0,2023-24,corn_yellow,0,True,False,True
+2023Q4,4,-0.01024,1253.24598,-0.00797,2023-24,corn_yellow,1,True,False,True
+2024Q1,1,0.1158,2064.24134,0.14842,2023-24,corn_yellow,2,True,False,True
+2024Q2,2,0.18537,1111.98019,0.12798,2023-24,corn_yellow,3,False,False,True
+2024Q3,3,-0.07187,2012.98542,-0.08982,2023-24,corn_yellow,4,False,False,True
+2024Q4,4,-0.03086,1253.24598,-0.02402,2023-24,corn_yellow,5,False,False,True
+2025Q1,1,0.01564,2064.24134,0.02005,2023-24,corn_yellow,6,False,False,True
+2023Q3,3,0.0,2741.09198,0.0,2023-24,white + yellow,0,True,False,True
+2023Q4,4,-0.0181,1781.35978,-0.01531,2023-24,white + yellow,1,True,False,True
+2024Q1,1,0.13038,2503.48008,0.15498,2023-24,white + yellow,2,True,False,True
+2024Q2,2,0.19105,1398.15296,0.12684,2023-24,white + yellow,3,False,False,True
+2024Q3,3,-0.06748,2741.09198,-0.08783,2023-24,white + yellow,4,False,False,True
+2024Q4,4,-0.02596,1781.35978,-0.02196,2023-24,white + yellow,5,False,False,True
+2025Q1,1,0.01341,2503.48008,0.01594,2023-24,white + yellow,6,False,False,True
+2001Q3,3,0.0,2697.20559,0.0,unit RONI +1 (4 quarters from Q3),corn,0,True,False,True
+2001Q4,4,-0.02006,1789.27331,-0.01724,unit RONI +1 (4 quarters from Q3),corn,1,True,False,True
+2002Q1,1,0.13093,2444.91183,0.15373,unit RONI +1 (4 quarters from Q3),corn,2,True,False,True
+2002Q2,2,0.17939,1398.10026,0.12044,unit RONI +1 (4 quarters from Q3),corn,3,True,False,True
+2002Q3,3,-0.09872,2697.20559,-0.12787,unit RONI +1 (4 quarters from Q3),corn,4,False,False,True
+2002Q4,4,-0.07544,1789.27331,-0.06482,unit RONI +1 (4 quarters from Q3),corn,5,False,False,True
+2003Q1,1,0.07383,2444.91183,0.08668,unit RONI +1 (4 quarters from Q3),corn,6,False,False,True
+2003Q2,2,0.01367,1398.10026,0.00918,unit RONI +1 (4 quarters from Q3),corn,7,False,False,True
+2001Q3,3,0.0,728.10656,0.0,unit RONI +1 (4 quarters from Q3),corn_white,0,True,False,True
+2001Q4,4,-0.04709,528.1138,-0.0502,unit RONI +1 (4 quarters from Q3),corn_white,1,True,False,True
+2002Q1,1,0.18172,439.23874,0.16112,unit RONI +1 (4 quarters from Q3),corn_white,2,True,False,True
+2002Q2,2,0.20307,286.17277,0.1173,unit RONI +1 (4 quarters from Q3),corn_white,3,True,False,True
+2002Q3,3,-0.10624,728.10656,-0.15614,unit RONI +1 (4 quarters from Q3),corn_white,4,False,False,True
+2002Q4,4,-0.06541,528.1138,-0.06973,unit RONI +1 (4 quarters from Q3),corn_white,5,False,False,True
+2003Q1,1,0.03674,439.23874,0.03257,unit RONI +1 (4 quarters from Q3),corn_white,6,False,False,True
+2003Q2,2,0.00364,286.17277,0.0021,unit RONI +1 (4 quarters from Q3),corn_white,7,False,False,True
+2001Q3,3,0.0,2012.98542,0.0,unit RONI +1 (4 quarters from Q3),corn_yellow,0,True,False,True
+2001Q4,4,-0.01304,1253.24598,-0.01015,unit RONI +1 (4 quarters from Q3),corn_yellow,1,True,False,True
+2002Q1,1,0.1189,2064.24134,0.15239,unit RONI +1 (4 quarters from Q3),corn_yellow,2,True,False,True
+2002Q2,2,0.17427,1111.98019,0.12032,unit RONI +1 (4 quarters from Q3),corn_yellow,3,True,False,True
+2002Q3,3,-0.08361,2012.98542,-0.1045,unit RONI +1 (4 quarters from Q3),corn_yellow,4,False,False,True
+2002Q4,4,-0.06751,1253.24598,-0.05253,unit RONI +1 (4 quarters from Q3),corn_yellow,5,False,False,True
+2003Q1,1,0.0897,2064.24134,0.11497,unit RONI +1 (4 quarters from Q3),corn_yellow,6,False,False,True
+2003Q2,2,0.01938,1111.98019,0.01338,unit RONI +1 (4 quarters from Q3),corn_yellow,7,False,False,True
+2001Q3,3,0.0,2741.09198,0.0,unit RONI +1 (4 quarters from Q3),white + yellow,0,True,False,True
+2001Q4,4,-0.02314,1781.35978,-0.01957,unit RONI +1 (4 quarters from Q3),white + yellow,1,True,False,True
+2002Q1,1,0.12992,2503.48008,0.15444,unit RONI +1 (4 quarters from Q3),white + yellow,2,True,False,True
+2002Q2,2,0.18016,1398.15296,0.11961,unit RONI +1 (4 quarters from Q3),white + yellow,3,True,False,True
+2002Q3,3,-0.08962,2741.09198,-0.11664,unit RONI +1 (4 quarters from Q3),white + yellow,4,False,False,True
+2002Q4,4,-0.06689,1781.35978,-0.05658,unit RONI +1 (4 quarters from Q3),white + yellow,5,False,False,True
+2003Q1,1,0.08041,2503.48008,0.09559,unit RONI +1 (4 quarters from Q3),white + yellow,6,False,False,True
+2003Q2,2,0.01616,1398.15296,0.01073,unit RONI +1 (4 quarters from Q3),white + yellow,7,False,False,True
+2026Q2,2,0.0,1398.10026,0.0,C3S forecast (Nov 2026),corn,0,True,False,True
+2026Q3,3,-0.00955,2697.20559,-0.01237,C3S forecast (Nov 2026),corn,1,True,False,True
+2026Q4,4,-0.05371,1789.27331,-0.04615,C3S forecast (Nov 2026),corn,2,True,False,True
+2027Q1,1,0.26795,2444.91183,0.31461,C3S forecast (Nov 2026),corn,3,True,False,True
+2027Q2,2,0.37095,1398.10026,0.24906,C3S forecast (Nov 2026),corn,4,True,False,True
+2027Q3,3,-0.2361,2697.20559,-0.30581,C3S forecast (Nov 2026),corn,5,False,False,True
+2027Q4,4,-0.13509,1789.27331,-0.11607,C3S forecast (Nov 2026),corn,6,False,False,True
+2028Q1,1,0.09648,2444.91183,0.11328,C3S forecast (Nov 2026),corn,7,False,False,True
+2028Q2,2,0.01464,1398.10026,0.00983,C3S forecast (Nov 2026),corn,8,False,False,True
+2026Q2,2,0.0,286.17277,0.0,C3S forecast (Nov 2026),corn_white,0,True,False,True
+2026Q3,3,-0.01991,728.10656,-0.02926,C3S forecast (Nov 2026),corn_white,1,True,False,True
+2026Q4,4,-0.10545,528.1138,-0.11241,C3S forecast (Nov 2026),corn_white,2,True,False,True
+2027Q1,1,0.36824,439.23874,0.32649,C3S forecast (Nov 2026),corn_white,3,True,False,True
+2027Q2,2,0.42741,286.17277,0.2469,C3S forecast (Nov 2026),corn_white,4,True,False,True
+2027Q3,3,-0.21923,728.10656,-0.3222,C3S forecast (Nov 2026),corn_white,5,False,False,True
+2027Q4,4,-0.09765,528.1138,-0.1041,C3S forecast (Nov 2026),corn_white,6,False,False,True
+2028Q1,1,0.04433,439.23874,0.0393,C3S forecast (Nov 2026),corn_white,7,False,False,True
+2028Q2,2,0.00391,286.17277,0.00226,C3S forecast (Nov 2026),corn_white,8,False,False,True
+2026Q2,2,0.0,1111.98019,0.0,C3S forecast (Nov 2026),corn_yellow,0,True,False,True
+2026Q3,3,-0.00628,2012.98542,-0.00785,C3S forecast (Nov 2026),corn_yellow,1,True,False,True
+2026Q4,4,-0.03753,1253.24598,-0.0292,C3S forecast (Nov 2026),corn_yellow,2,True,False,True
+2027Q1,1,0.2466,2064.24134,0.31606,C3S forecast (Nov 2026),corn_yellow,3,True,False,True
+2027Q2,2,0.35664,1111.98019,0.24623,C3S forecast (Nov 2026),corn_yellow,4,True,False,True
+2027Q3,3,-0.20355,2012.98542,-0.2544,C3S forecast (Nov 2026),corn_yellow,5,False,False,True
+2027Q4,4,-0.12726,1253.24598,-0.09902,C3S forecast (Nov 2026),corn_yellow,6,False,False,True
+2028Q1,1,0.12051,2064.24134,0.15445,C3S forecast (Nov 2026),corn_yellow,7,False,False,True
+2028Q2,2,0.02075,1111.98019,0.01433,C3S forecast (Nov 2026),corn_yellow,8,False,False,True
+2026Q2,2,0.0,1398.15296,0.0,C3S forecast (Nov 2026),white + yellow,0,True,False,True
+2026Q3,3,-0.0099,2741.09198,-0.01289,C3S forecast (Nov 2026),white + yellow,1,True,False,True
+2026Q4,4,-0.05766,1781.35978,-0.04877,C3S forecast (Nov 2026),white + yellow,2,True,False,True
+2027Q1,1,0.26794,2503.48008,0.31851,C3S forecast (Nov 2026),white + yellow,3,True,False,True
+2027Q2,2,0.37113,1398.15296,0.24639,C3S forecast (Nov 2026),white + yellow,4,True,False,True
+2027Q3,3,-0.20771,2741.09198,-0.27035,C3S forecast (Nov 2026),white + yellow,5,False,False,True
+2027Q4,4,-0.11848,1781.35978,-0.10022,C3S forecast (Nov 2026),white + yellow,6,False,False,True
+2028Q1,1,0.10714,2503.48008,0.12736,C3S forecast (Nov 2026),white + yellow,7,False,False,True
+2028Q2,2,0.01731,1398.15296,0.01149,C3S forecast (Nov 2026),white + yellow,8,False,False,True
+1997Q2,2,0.0,1399.19472,0.0,1997-98,corn,0,True,True,False
+1997Q3,3,-0.02513,2659.09367,-0.0324,1997-98,corn,1,True,True,False
+1997Q4,4,-0.08474,1750.97125,-0.07194,1997-98,corn,2,True,True,False
+1998Q1,1,0.30758,2441.36661,0.36405,1997-98,corn,3,True,True,False
+1998Q2,2,0.37576,1399.19472,0.25489,1997-98,corn,4,False,True,False
+1998Q3,3,-0.14005,2659.09367,-0.18055,1997-98,corn,5,False,True,False
+1998Q4,4,-0.05539,1750.97125,-0.04702,1997-98,corn,6,False,True,False
+1999Q1,1,0.02944,2441.36661,0.03485,1997-98,corn,7,False,True,False
+1997Q2,2,0.0,283.65564,0.0,1997-98,corn_white,0,True,True,False
+1997Q3,3,-0.0469,696.18331,-0.06812,1997-98,corn_white,1,True,True,False
+1997Q4,4,-0.12251,504.27093,-0.12889,1997-98,corn_white,2,True,True,False
+1998Q1,1,0.41504,433.19069,0.37509,1997-98,corn_white,3,True,True,False
+1998Q2,2,0.49687,283.65564,0.29404,1997-98,corn_white,4,False,True,False
+1998Q3,3,-0.08888,696.18331,-0.12909,1997-98,corn_white,5,False,True,False
+1998Q4,4,-0.03831,504.27093,-0.04031,1997-98,corn_white,6,False,True,False
+1999Q1,1,0.02528,433.19069,0.02285,1997-98,corn_white,7,False,True,False
+1997Q2,2,0.0,1133.71822,0.0,1997-98,corn_yellow,0,True,True,False
+1997Q3,3,-0.01083,2032.09115,-0.01352,1997-98,corn_yellow,1,True,True,False
+1997Q4,4,-0.05164,1253.97935,-0.03977,1997-98,corn_yellow,2,True,True,False
+1998Q1,1,0.28232,2092.58846,0.36286,1997-98,corn_yellow,3,True,True,False
+1998Q2,2,0.33617,1133.71822,0.23409,1997-98,corn_yellow,4,False,True,False
+1998Q3,3,-0.15816,2032.09115,-0.1974,1997-98,corn_yellow,5,False,True,False
+1998Q4,4,-0.06936,1253.97935,-0.05342,1997-98,corn_yellow,6,False,True,False
+1999Q1,1,0.04074,2092.58846,0.05236,1997-98,corn_yellow,7,False,True,False
+1997Q2,2,0.0,1417.37386,0.0,1997-98,white + yellow,0,True,True,False
+1997Q3,3,-0.02004,2728.27446,-0.02594,1997-98,white + yellow,1,True,True,False
+1997Q4,4,-0.07197,1758.25028,-0.06004,1997-98,white + yellow,2,True,True,False
+1998Q1,1,0.30508,2525.77915,0.36564,1997-98,white + yellow,3,True,True,False
+1998Q2,2,0.36833,1417.37386,0.24772,1997-98,white + yellow,4,False,True,False
+1998Q3,3,-0.14048,2728.27446,-0.18187,1997-98,white + yellow,5,False,True,False
+1998Q4,4,-0.06045,1758.25028,-0.05044,1997-98,white + yellow,6,False,True,False
+1999Q1,1,0.03809,2525.77915,0.04565,1997-98,white + yellow,7,False,True,False
+2015Q2,2,0.0,1399.19472,0.0,2015-16,corn,0,True,True,False
+2015Q3,3,-0.02648,2659.09367,-0.03413,2015-16,corn,1,True,True,False
+2015Q4,4,-0.08674,1750.97125,-0.07364,2015-16,corn,2,True,True,False
+2016Q1,1,0.27906,2441.36661,0.3303,2015-16,corn,3,True,True,False
+2016Q2,2,0.35338,1399.19472,0.23971,2015-16,corn,4,False,True,False
+2016Q3,3,-0.14025,2659.09367,-0.18081,2015-16,corn,5,False,True,False
+2016Q4,4,-0.05559,1750.97125,-0.04719,2015-16,corn,6,False,True,False
+2017Q1,1,0.02909,2441.36661,0.03443,2015-16,corn,7,False,True,False
+2015Q2,2,0.0,283.65564,0.0,2015-16,corn_white,0,True,True,False
+2015Q3,3,-0.04856,696.18331,-0.07053,2015-16,corn_white,1,True,True,False
+2015Q4,4,-0.13587,504.27093,-0.14294,2015-16,corn_white,2,True,True,False
+2016Q1,1,0.36927,433.19069,0.33373,2015-16,corn_white,3,True,True,False
+2016Q2,2,0.46691,283.65564,0.27631,2015-16,corn_white,4,False,True,False
+2016Q3,3,-0.09603,696.18331,-0.13947,2015-16,corn_white,5,False,True,False
+2016Q4,4,-0.03967,504.27093,-0.04173,2015-16,corn_white,6,False,True,False
+2017Q1,1,0.0249,433.19069,0.0225,2015-16,corn_white,7,False,True,False
+2015Q2,2,0.0,1133.71822,0.0,2015-16,corn_yellow,0,True,True,False
+2015Q3,3,-0.01173,2032.09115,-0.01464,2015-16,corn_yellow,1,True,True,False
+2015Q4,4,-0.04908,1253.97935,-0.0378,2015-16,corn_yellow,2,True,True,False
+2016Q1,1,0.26544,2092.58846,0.34116,2015-16,corn_yellow,3,True,True,False
+2016Q2,2,0.32102,1133.71822,0.22354,2015-16,corn_yellow,4,False,True,False
+2016Q3,3,-0.15138,2032.09115,-0.18895,2015-16,corn_yellow,5,False,True,False
+2016Q4,4,-0.06812,1253.97935,-0.05247,2015-16,corn_yellow,6,False,True,False
+2017Q1,1,0.04039,2092.58846,0.05191,2015-16,corn_yellow,7,False,True,False
+2015Q2,2,0.0,1417.37386,0.0,2015-16,white + yellow,0,True,True,False
+2015Q3,3,-0.02113,2728.27446,-0.02735,2015-16,white + yellow,1,True,True,False
+2015Q4,4,-0.07397,1758.25028,-0.06172,2015-16,white + yellow,2,True,True,False
+2016Q1,1,0.28324,2525.77915,0.33947,2015-16,white + yellow,3,True,True,False
+2016Q2,2,0.35022,1417.37386,0.23554,2015-16,white + yellow,4,False,True,False
+2016Q3,3,-0.13726,2728.27446,-0.17769,2015-16,white + yellow,5,False,True,False
+2016Q4,4,-0.05996,1758.25028,-0.05002,2015-16,white + yellow,6,False,True,False
+2017Q1,1,0.03773,2525.77915,0.04522,2015-16,white + yellow,7,False,True,False
+2023Q3,3,0.0,2659.09367,0.0,2023-24,corn,0,True,True,False
+2023Q4,4,-0.02315,1750.97125,-0.01965,2023-24,corn,1,True,True,False
+2024Q1,1,0.13031,2441.36661,0.15424,2023-24,corn,2,True,True,False
+2024Q2,2,0.19206,1399.19472,0.13028,2023-24,corn,3,False,True,False
+2024Q3,3,-0.10582,2659.09367,-0.13642,2023-24,corn,4,False,True,False
+2024Q4,4,-0.04057,1750.97125,-0.03444,2023-24,corn,5,False,True,False
+2025Q1,1,0.01017,2441.36661,0.01203,2023-24,corn,6,False,True,False
+2023Q3,3,0.0,696.18331,0.0,2023-24,corn_white,0,True,True,False
+2023Q4,4,-0.04624,504.27093,-0.04865,2023-24,corn_white,1,True,True,False
+2024Q1,1,0.16174,433.19069,0.14617,2023-24,corn_white,2,True,True,False
+2024Q2,2,0.22433,283.65564,0.13275,2023-24,corn_white,3,False,True,False
+2024Q3,3,-0.13056,696.18331,-0.18963,2023-24,corn_white,4,False,True,False
+2024Q4,4,-0.04809,504.27093,-0.05059,2023-24,corn_white,5,False,True,False
+2025Q1,1,0.00653,433.19069,0.0059,2023-24,corn_white,6,False,True,False
+2023Q3,3,0.0,2032.09115,0.0,2023-24,corn_yellow,0,True,True,False
+2023Q4,4,-0.00977,1253.97935,-0.00752,2023-24,corn_yellow,1,True,True,False
+2024Q1,1,0.13075,2092.58846,0.16806,2023-24,corn_yellow,2,True,True,False
+2024Q2,2,0.20181,1133.71822,0.14053,2023-24,corn_yellow,3,False,True,False
+2024Q3,3,-0.07301,2032.09115,-0.09113,2023-24,corn_yellow,4,False,True,False
+2024Q4,4,-0.03,1253.97935,-0.02311,2023-24,corn_yellow,5,False,True,False
+2025Q1,1,0.01809,2092.58846,0.02325,2023-24,corn_yellow,6,False,True,False
+2023Q3,3,0.0,2728.27446,0.0,2023-24,white + yellow,0,True,True,False
+2023Q4,4,-0.02023,1758.25028,-0.01688,2023-24,white + yellow,1,True,True,False
+2024Q1,1,0.13607,2525.77915,0.16308,2023-24,white + yellow,2,True,True,False
+2024Q2,2,0.20632,1417.37386,0.13876,2023-24,white + yellow,3,False,True,False
+2024Q3,3,-0.0877,2728.27446,-0.11353,2023-24,white + yellow,4,False,True,False
+2024Q4,4,-0.03519,1758.25028,-0.02936,2023-24,white + yellow,5,False,True,False
+2025Q1,1,0.01611,2525.77915,0.01931,2023-24,white + yellow,6,False,True,False
+2001Q3,3,0.0,2659.09367,0.0,unit RONI +1 (4 quarters from Q3),corn,0,True,True,False
+2001Q4,4,-0.02723,1750.97125,-0.02311,unit RONI +1 (4 quarters from Q3),corn,1,True,True,False
+2002Q1,1,0.1278,2441.36661,0.15127,unit RONI +1 (4 quarters from Q3),corn,2,True,True,False
+2002Q2,2,0.17322,1399.19472,0.1175,unit RONI +1 (4 quarters from Q3),corn,3,True,True,False
+2002Q3,3,-0.14128,2659.09367,-0.18213,unit RONI +1 (4 quarters from Q3),corn,4,False,True,False
+2002Q4,4,-0.10335,1750.97125,-0.08774,unit RONI +1 (4 quarters from Q3),corn,5,False,True,False
+2003Q1,1,0.07248,2441.36661,0.08579,unit RONI +1 (4 quarters from Q3),corn,6,False,True,False
+2003Q2,2,0.01346,1399.19472,0.00913,unit RONI +1 (4 quarters from Q3),corn,7,False,True,False
+2001Q3,3,0.0,696.18331,0.0,unit RONI +1 (4 quarters from Q3),corn_white,0,True,True,False
+2001Q4,4,-0.05145,504.27093,-0.05412,unit RONI +1 (4 quarters from Q3),corn_white,1,True,True,False
+2002Q1,1,0.14773,433.19069,0.13351,unit RONI +1 (4 quarters from Q3),corn_white,2,True,True,False
+2002Q2,2,0.19285,283.65564,0.11412,unit RONI +1 (4 quarters from Q3),corn_white,3,True,True,False
+2002Q3,3,-0.19959,696.18331,-0.28989,unit RONI +1 (4 quarters from Q3),corn_white,4,False,True,False
+2002Q4,4,-0.14274,504.27093,-0.15016,unit RONI +1 (4 quarters from Q3),corn_white,5,False,True,False
+2003Q1,1,0.06112,433.19069,0.05524,unit RONI +1 (4 quarters from Q3),corn_white,6,False,True,False
+2003Q2,2,0.00968,283.65564,0.00573,unit RONI +1 (4 quarters from Q3),corn_white,7,False,True,False
+2001Q3,3,0.0,2032.09115,0.0,unit RONI +1 (4 quarters from Q3),corn_yellow,0,True,True,False
+2001Q4,4,-0.01267,1253.97935,-0.00976,unit RONI +1 (4 quarters from Q3),corn_yellow,1,True,True,False
+2002Q1,1,0.13436,2092.58846,0.17269,unit RONI +1 (4 quarters from Q3),corn_yellow,2,True,True,False
+2002Q2,2,0.19094,1133.71822,0.13296,unit RONI +1 (4 quarters from Q3),corn_yellow,3,True,True,False
+2002Q3,3,-0.08412,2032.09115,-0.10499,unit RONI +1 (4 quarters from Q3),corn_yellow,4,False,True,False
+2002Q4,4,-0.06586,1253.97935,-0.05073,unit RONI +1 (4 quarters from Q3),corn_yellow,5,False,True,False
+2003Q1,1,0.10189,2092.58846,0.13096,unit RONI +1 (4 quarters from Q3),corn_yellow,6,False,True,False
+2003Q2,2,0.02187,1133.71822,0.01523,unit RONI +1 (4 quarters from Q3),corn_yellow,7,False,True,False
+2001Q3,3,0.0,2728.27446,0.0,unit RONI +1 (4 quarters from Q3),white + yellow,0,True,True,False
+2001Q4,4,-0.02379,1758.25028,-0.01985,unit RONI +1 (4 quarters from Q3),white + yellow,1,True,True,False
+2002Q1,1,0.13665,2525.77915,0.16378,unit RONI +1 (4 quarters from Q3),white + yellow,2,True,True,False
+2002Q2,2,0.19132,1417.37386,0.12867,unit RONI +1 (4 quarters from Q3),white + yellow,3,True,True,False
+2002Q3,3,-0.11359,2728.27446,-0.14705,unit RONI +1 (4 quarters from Q3),white + yellow,4,False,True,False
+2002Q4,4,-0.08791,1758.25028,-0.07334,unit RONI +1 (4 quarters from Q3),white + yellow,5,False,True,False
+2003Q1,1,0.0949,2525.77915,0.11374,unit RONI +1 (4 quarters from Q3),white + yellow,6,False,True,False
+2003Q2,2,0.01943,1417.37386,0.01307,unit RONI +1 (4 quarters from Q3),white + yellow,7,False,True,False
+2026Q2,2,0.0,1399.19472,0.0,C3S forecast (Nov 2026),corn,0,True,True,False
+2026Q3,3,-0.01609,2659.09367,-0.02074,C3S forecast (Nov 2026),corn,1,True,True,False
+2026Q4,4,-0.06623,1750.97125,-0.05623,C3S forecast (Nov 2026),corn,2,True,True,False
+2027Q1,1,0.3102,2441.36661,0.36716,C3S forecast (Nov 2026),corn,3,True,True,False
+2027Q2,2,0.44434,1399.19472,0.30141,C3S forecast (Nov 2026),corn,4,True,True,False
+2027Q3,3,-0.15735,2659.09367,-0.20285,C3S forecast (Nov 2026),corn,5,False,True,False
+2027Q4,4,-0.10842,1750.97125,-0.09204,C3S forecast (Nov 2026),corn,6,False,True,False
+2028Q1,1,0.10568,2441.36661,0.12508,C3S forecast (Nov 2026),corn,7,False,True,False
+2028Q2,2,0.01466,1399.19472,0.00994,C3S forecast (Nov 2026),corn,8,False,True,False
+2026Q2,2,0.0,283.65564,0.0,C3S forecast (Nov 2026),corn_white,0,True,True,False
+2026Q3,3,-0.03248,696.18331,-0.04718,C3S forecast (Nov 2026),corn_white,1,True,True,False
+2026Q4,4,-0.10312,504.27093,-0.10849,C3S forecast (Nov 2026),corn_white,2,True,True,False
+2027Q1,1,0.44406,433.19069,0.40132,C3S forecast (Nov 2026),corn_white,3,True,True,False
+2027Q2,2,0.61389,283.65564,0.36329,C3S forecast (Nov 2026),corn_white,4,True,True,False
+2027Q3,3,-0.03222,696.18331,-0.04679,C3S forecast (Nov 2026),corn_white,5,False,True,False
+2027Q4,4,-0.0829,504.27093,-0.08721,C3S forecast (Nov 2026),corn_white,6,False,True,False
+2028Q1,1,0.09761,433.19069,0.08822,C3S forecast (Nov 2026),corn_white,7,False,True,False
+2028Q2,2,0.01079,283.65564,0.00638,C3S forecast (Nov 2026),corn_white,8,False,True,False
+2026Q2,2,0.0,1133.71822,0.0,C3S forecast (Nov 2026),corn_yellow,0,True,True,False
+2026Q3,3,-0.006,2032.09115,-0.00749,C3S forecast (Nov 2026),corn_yellow,1,True,True,False
+2026Q4,4,-0.03708,1253.97935,-0.02856,C3S forecast (Nov 2026),corn_yellow,2,True,True,False
+2027Q1,1,0.26632,2092.58846,0.3423,C3S forecast (Nov 2026),corn_yellow,3,True,True,False
+2027Q2,2,0.3627,1133.71822,0.25257,C3S forecast (Nov 2026),corn_yellow,4,True,True,False
+2027Q3,3,-0.2333,2032.09115,-0.29119,C3S forecast (Nov 2026),corn_yellow,5,False,True,False
+2027Q4,4,-0.13702,1253.97935,-0.10553,C3S forecast (Nov 2026),corn_yellow,6,False,True,False
+2028Q1,1,0.13418,2092.58846,0.17246,C3S forecast (Nov 2026),corn_yellow,7,False,True,False
+2028Q2,2,0.02337,1133.71822,0.01628,C3S forecast (Nov 2026),corn_yellow,8,False,True,False
+2026Q2,2,0.0,1417.37386,0.0,C3S forecast (Nov 2026),white + yellow,0,True,True,False
+2026Q3,3,-0.01276,2728.27446,-0.01652,C3S forecast (Nov 2026),white + yellow,1,True,True,False
+2026Q4,4,-0.05602,1758.25028,-0.04674,C3S forecast (Nov 2026),white + yellow,2,True,True,False
+2027Q1,1,0.29681,2525.77915,0.35573,C3S forecast (Nov 2026),white + yellow,3,True,True,False
+2027Q2,2,0.41297,1417.37386,0.27775,C3S forecast (Nov 2026),white + yellow,4,True,True,False
+2027Q3,3,-0.18199,2728.27446,-0.2356,C3S forecast (Nov 2026),white + yellow,5,False,True,False
+2027Q4,4,-0.1215,1758.25028,-0.10137,C3S forecast (Nov 2026),white + yellow,6,False,True,False
+2028Q1,1,0.12791,2525.77915,0.1533,C3S forecast (Nov 2026),white + yellow,7,False,True,False
+2028Q2,2,0.02085,1417.37386,0.01403,C3S forecast (Nov 2026),white + yellow,8,False,True,False
+1997Q2,2,0.0,1371.39178,0.0,1997-98,corn,0,True,True,True
+1997Q3,3,-0.03379,2646.08483,-0.0437,1997-98,corn,1,True,True,True
+1997Q4,4,-0.10923,1758.45303,-0.09386,1997-98,corn,2,True,True,True
+1998Q1,1,0.28474,2409.53447,0.33527,1997-98,corn,3,True,True,True
+1998Q2,2,0.33377,1371.39178,0.22368,1997-98,corn,4,False,True,True
+1998Q3,3,-0.14731,2646.08483,-0.19049,1997-98,corn,5,False,True,True
+1998Q4,4,-0.05273,1758.45303,-0.04531,1997-98,corn,6,False,True,True
+1999Q1,1,0.01631,2409.53447,0.0192,1997-98,corn,7,False,True,True
+1997Q2,2,0.0,275.90879,0.0,1997-98,corn_white,0,True,True,True
+1997Q3,3,-0.0786,708.70733,-0.1158,1997-98,corn_white,1,True,True,True
+1997Q4,4,-0.16244,513.55531,-0.17342,1997-98,corn_white,2,True,True,True
+1998Q1,1,0.38837,426.01381,0.34394,1997-98,corn_white,3,True,True,True
+1998Q2,2,0.38253,275.90879,0.21941,1997-98,corn_white,4,False,True,True
+1998Q3,3,-0.07534,708.70733,-0.111,1997-98,corn_white,5,False,True,True
+1998Q4,4,-0.01747,513.55531,-0.01865,1997-98,corn_white,6,False,True,True
+1999Q1,1,0.00349,426.01381,0.00309,1997-98,corn_white,7,False,True,True
+1997Q2,2,0.0,1106.8302,0.0,1997-98,corn_yellow,0,True,True,True
+1997Q3,3,-0.01302,2001.34426,-0.01626,1997-98,corn_yellow,1,True,True,True
+1997Q4,4,-0.05645,1246.83164,-0.04392,1997-98,corn_yellow,2,True,True,True
+1998Q1,1,0.26335,2056.05854,0.33783,1997-98,corn_yellow,3,True,True,True
+1998Q2,2,0.33218,1106.8302,0.2294,1997-98,corn_yellow,4,False,True,True
+1998Q3,3,-0.13724,2001.34426,-0.17137,1997-98,corn_yellow,5,False,True,True
+1998Q4,4,-0.06386,1246.83164,-0.04968,1997-98,corn_yellow,6,False,True,True
+1999Q1,1,0.03681,2056.05854,0.04723,1997-98,corn_yellow,7,False,True,True
+1997Q2,2,0.0,1382.739,0.0,1997-98,white + yellow,0,True,True,True
+1997Q3,3,-0.03017,2710.05158,-0.03924,1997-98,white + yellow,1,True,True,True
+1997Q4,4,-0.08737,1760.38696,-0.07381,1997-98,white + yellow,2,True,True,True
+1998Q1,1,0.28481,2482.07234,0.33924,1997-98,white + yellow,3,True,True,True
+1998Q2,2,0.34223,1382.739,0.22709,1997-98,white + yellow,4,False,True,True
+1998Q3,3,-0.12105,2710.05158,-0.15743,1997-98,white + yellow,5,False,True,True
+1998Q4,4,-0.05033,1760.38696,-0.04251,1997-98,white + yellow,6,False,True,True
+1999Q1,1,0.03109,2482.07234,0.03704,1997-98,white + yellow,7,False,True,True
+2015Q2,2,0.0,1371.39178,0.0,2015-16,corn,0,True,True,True
+2015Q3,3,-0.03572,2646.08483,-0.04619,2015-16,corn,1,True,True,True
+2015Q4,4,-0.10964,1758.45303,-0.09422,2015-16,corn,2,True,True,True
+2016Q1,1,0.25693,2409.53447,0.30253,2015-16,corn,3,True,True,True
+2016Q2,2,0.3145,1371.39178,0.21077,2015-16,corn,4,False,True,True
+2016Q3,3,-0.14678,2646.08483,-0.18979,2015-16,corn,5,False,True,True
+2016Q4,4,-0.05269,1758.45303,-0.04528,2015-16,corn,6,False,True,True
+2017Q1,1,0.0161,2409.53447,0.01896,2015-16,corn,7,False,True,True
+2015Q2,2,0.0,275.90879,0.0,2015-16,corn_white,0,True,True,True
+2015Q3,3,-0.082,708.70733,-0.12081,2015-16,corn_white,1,True,True,True
+2015Q4,4,-0.1735,513.55531,-0.18522,2015-16,corn_white,2,True,True,True
+2016Q1,1,0.35174,426.01381,0.3115,2015-16,corn_white,3,True,True,True
+2016Q2,2,0.36622,275.90879,0.21005,2015-16,corn_white,4,False,True,True
+2016Q3,3,-0.07713,708.70733,-0.11364,2015-16,corn_white,5,False,True,True
+2016Q4,4,-0.01768,513.55531,-0.01887,2015-16,corn_white,6,False,True,True
+2017Q1,1,0.00343,426.01381,0.00304,2015-16,corn_white,7,False,True,True
+2015Q2,2,0.0,1106.8302,0.0,2015-16,corn_yellow,0,True,True,True
+2015Q3,3,-0.01388,2001.34426,-0.01733,2015-16,corn_yellow,1,True,True,True
+2015Q4,4,-0.05579,1246.83164,-0.0434,2015-16,corn_yellow,2,True,True,True
+2016Q1,1,0.24316,2056.05854,0.31193,2015-16,corn_yellow,3,True,True,True
+2016Q2,2,0.31295,1106.8302,0.21611,2015-16,corn_yellow,4,False,True,True
+2016Q3,3,-0.13391,2001.34426,-0.16722,2015-16,corn_yellow,5,False,True,True
+2016Q4,4,-0.06329,1246.83164,-0.04924,2015-16,corn_yellow,6,False,True,True
+2017Q1,1,0.03645,2056.05854,0.04675,2015-16,corn_yellow,7,False,True,True
+2015Q2,2,0.0,1382.739,0.0,2015-16,white + yellow,0,True,True,True
+2015Q3,3,-0.03169,2710.05158,-0.04122,2015-16,white + yellow,1,True,True,True
+2015Q4,4,-0.09013,1760.38696,-0.07614,2015-16,white + yellow,2,True,True,True
+2016Q1,1,0.2618,2482.07234,0.31183,2015-16,white + yellow,3,True,True,True
+2016Q2,2,0.32358,1382.739,0.21471,2015-16,white + yellow,4,False,True,True
+2016Q3,3,-0.11907,2710.05158,-0.15485,2015-16,white + yellow,5,False,True,True
+2016Q4,4,-0.04999,1760.38696,-0.04223,2015-16,white + yellow,6,False,True,True
+2017Q1,1,0.03078,2482.07234,0.03666,2015-16,white + yellow,7,False,True,True
+2023Q3,3,0.0,2646.08483,0.0,2023-24,corn,0,True,True,True
+2023Q4,4,-0.03201,1758.45303,-0.02751,2023-24,corn,1,True,True,True
+2024Q1,1,0.12237,2409.53447,0.14409,2023-24,corn,2,True,True,True
+2024Q2,2,0.16313,1371.39178,0.10932,2023-24,corn,3,False,True,True
+2024Q3,3,-0.1024,2646.08483,-0.13241,2023-24,corn,4,False,True,True
+2024Q4,4,-0.03492,1758.45303,-0.03001,2023-24,corn,5,False,True,True
+2025Q1,1,0.00544,2409.53447,0.0064,2023-24,corn,6,False,True,True
+2023Q3,3,0.0,708.70733,0.0,2023-24,corn_white,0,True,True,True
+2023Q4,4,-0.07997,513.55531,-0.08537,2023-24,corn_white,1,True,True,True
+2024Q1,1,0.17117,426.01381,0.15159,2023-24,corn_white,2,True,True,True
+2024Q2,2,0.15467,275.90879,0.08871,2023-24,corn_white,3,False,True,True
+2024Q3,3,-0.0754,708.70733,-0.11108,2023-24,corn_white,4,False,True,True
+2024Q4,4,-0.01584,513.55531,-0.01691,2023-24,corn_white,5,False,True,True
+2025Q1,1,0.00088,426.01381,0.00078,2023-24,corn_white,6,False,True,True
+2023Q3,3,0.0,2001.34426,0.0,2023-24,corn_yellow,0,True,True,True
+2023Q4,4,-0.01222,1246.83164,-0.00951,2023-24,corn_yellow,1,True,True,True
+2024Q1,1,0.11177,2056.05854,0.14338,2023-24,corn_yellow,2,True,True,True
+2024Q2,2,0.18006,1106.8302,0.12435,2023-24,corn_yellow,3,False,True,True
+2024Q3,3,-0.08099,2001.34426,-0.10114,2023-24,corn_yellow,4,False,True,True
+2024Q4,4,-0.03563,1246.83164,-0.02772,2023-24,corn_yellow,5,False,True,True
+2025Q1,1,0.01478,2056.05854,0.01896,2023-24,corn_yellow,6,False,True,True
+2023Q3,3,0.0,2710.05158,0.0,2023-24,white + yellow,0,True,True,True
+2023Q4,4,-0.03199,1760.38696,-0.02702,2023-24,white + yellow,1,True,True,True
+2024Q1,1,0.12196,2482.07234,0.14527,2023-24,white + yellow,2,True,True,True
+2024Q2,2,0.175,1382.739,0.11612,2023-24,white + yellow,3,False,True,True
+2024Q3,3,-0.07953,2710.05158,-0.10343,2023-24,white + yellow,4,False,True,True
+2024Q4,4,-0.02986,1760.38696,-0.02522,2023-24,white + yellow,5,False,True,True
+2025Q1,1,0.0124,2482.07234,0.01476,2023-24,white + yellow,6,False,True,True
+2001Q3,3,0.0,2646.08483,0.0,unit RONI +1 (4 quarters from Q3),corn,0,True,True,True
+2001Q4,4,-0.03817,1758.45303,-0.0328,unit RONI +1 (4 quarters from Q3),corn,1,True,True,True
+2002Q1,1,0.1154,2409.53447,0.13588,unit RONI +1 (4 quarters from Q3),corn,2,True,True,True
+2002Q2,2,0.14581,1371.39178,0.09772,unit RONI +1 (4 quarters from Q3),corn,3,True,True,True
+2002Q3,3,-0.15004,2646.08483,-0.19401,unit RONI +1 (4 quarters from Q3),corn,4,False,True,True
+2002Q4,4,-0.10459,1758.45303,-0.08987,unit RONI +1 (4 quarters from Q3),corn,5,False,True,True
+2003Q1,1,0.04748,2409.53447,0.05591,unit RONI +1 (4 quarters from Q3),corn,6,False,True,True
+2003Q2,2,0.0072,1371.39178,0.00483,unit RONI +1 (4 quarters from Q3),corn,7,False,True,True
+2001Q3,3,0.0,708.70733,0.0,unit RONI +1 (4 quarters from Q3),corn_white,0,True,True,True
+2001Q4,4,-0.09176,513.55531,-0.09796,unit RONI +1 (4 quarters from Q3),corn_white,1,True,True,True
+2002Q1,1,0.13345,426.01381,0.11818,unit RONI +1 (4 quarters from Q3),corn_white,2,True,True,True
+2002Q2,2,0.14072,275.90879,0.08071,unit RONI +1 (4 quarters from Q3),corn_white,3,True,True,True
+2002Q3,3,-0.17866,708.70733,-0.26321,unit RONI +1 (4 quarters from Q3),corn_white,4,False,True,True
+2002Q4,4,-0.08723,513.55531,-0.09312,unit RONI +1 (4 quarters from Q3),corn_white,5,False,True,True
+2003Q1,1,0.01673,426.01381,0.01481,unit RONI +1 (4 quarters from Q3),corn_white,6,False,True,True
+2003Q2,2,0.00125,275.90879,0.00072,unit RONI +1 (4 quarters from Q3),corn_white,7,False,True,True
+2001Q3,3,0.0,2001.34426,0.0,unit RONI +1 (4 quarters from Q3),corn_yellow,0,True,True,True
+2001Q4,4,-0.01502,1246.83164,-0.01169,unit RONI +1 (4 quarters from Q3),corn_yellow,1,True,True,True
+2002Q1,1,0.11431,2056.05854,0.14664,unit RONI +1 (4 quarters from Q3),corn_yellow,2,True,True,True
+2002Q2,2,0.16733,1106.8302,0.11556,unit RONI +1 (4 quarters from Q3),corn_yellow,3,True,True,True
+2002Q3,3,-0.09652,2001.34426,-0.12052,unit RONI +1 (4 quarters from Q3),corn_yellow,4,False,True,True
+2002Q4,4,-0.07802,1246.83164,-0.0607,unit RONI +1 (4 quarters from Q3),corn_yellow,5,False,True,True
+2003Q1,1,0.0862,2056.05854,0.11058,unit RONI +1 (4 quarters from Q3),corn_yellow,6,False,True,True
+2003Q2,2,0.01856,1106.8302,0.01282,unit RONI +1 (4 quarters from Q3),corn_yellow,7,False,True,True
+2001Q3,3,0.0,2710.05158,0.0,unit RONI +1 (4 quarters from Q3),white + yellow,0,True,True,True
+2001Q4,4,-0.03741,1760.38696,-0.0316,unit RONI +1 (4 quarters from Q3),white + yellow,1,True,True,True
+2002Q1,1,0.11759,2482.07234,0.14007,unit RONI +1 (4 quarters from Q3),white + yellow,2,True,True,True
+2002Q2,2,0.16202,1382.739,0.10751,unit RONI +1 (4 quarters from Q3),white + yellow,3,True,True,True
+2002Q3,3,-0.118,2710.05158,-0.15346,unit RONI +1 (4 quarters from Q3),white + yellow,4,False,True,True
+2002Q4,4,-0.08071,1760.38696,-0.06818,unit RONI +1 (4 quarters from Q3),white + yellow,5,False,True,True
+2003Q1,1,0.07428,2482.07234,0.08847,unit RONI +1 (4 quarters from Q3),white + yellow,6,False,True,True
+2003Q2,2,0.0151,1382.739,0.01002,unit RONI +1 (4 quarters from Q3),white + yellow,7,False,True,True
+2026Q2,2,0.0,1371.39178,0.0,C3S forecast (Nov 2026),corn,0,True,True,True
+2026Q3,3,-0.02129,2646.08483,-0.02752,C3S forecast (Nov 2026),corn,1,True,True,True
+2026Q4,4,-0.0864,1758.45303,-0.07424,C3S forecast (Nov 2026),corn,2,True,True,True
+2027Q1,1,0.29736,2409.53447,0.35013,C3S forecast (Nov 2026),corn,3,True,True,True
+2027Q2,2,0.41031,1371.39178,0.27497,C3S forecast (Nov 2026),corn,4,True,True,True
+2027Q3,3,-0.18828,2646.08483,-0.24346,C3S forecast (Nov 2026),corn,5,False,True,True
+2027Q4,4,-0.12021,1758.45303,-0.10329,C3S forecast (Nov 2026),corn,6,False,True,True
+2028Q1,1,0.06773,2409.53447,0.07974,C3S forecast (Nov 2026),corn,7,False,True,True
+2028Q2,2,0.00786,1371.39178,0.00527,C3S forecast (Nov 2026),corn,8,False,True,True
+2026Q2,2,0.0,275.90879,0.0,C3S forecast (Nov 2026),corn_white,0,True,True,True
+2026Q3,3,-0.05252,708.70733,-0.07737,C3S forecast (Nov 2026),corn_white,1,True,True,True
+2026Q4,4,-0.14461,513.55531,-0.15438,C3S forecast (Nov 2026),corn_white,2,True,True,True
+2027Q1,1,0.45824,426.01381,0.40581,C3S forecast (Nov 2026),corn_white,3,True,True,True
+2027Q2,2,0.52092,275.90879,0.29878,C3S forecast (Nov 2026),corn_white,4,True,True,True
+2027Q3,3,-0.12385,708.70733,-0.18246,C3S forecast (Nov 2026),corn_white,5,False,True,True
+2027Q4,4,-0.07937,513.55531,-0.08473,C3S forecast (Nov 2026),corn_white,6,False,True,True
+2028Q1,1,0.02302,426.01381,0.02039,C3S forecast (Nov 2026),corn_white,7,False,True,True
+2028Q2,2,0.0014,275.90879,0.0008,C3S forecast (Nov 2026),corn_white,8,False,True,True
+2026Q2,2,0.0,1106.8302,0.0,C3S forecast (Nov 2026),corn_yellow,0,True,True,True
+2026Q3,3,-0.00785,2001.34426,-0.00981,C3S forecast (Nov 2026),corn_yellow,1,True,True,True
+2026Q4,4,-0.04194,1246.83164,-0.03263,C3S forecast (Nov 2026),corn_yellow,2,True,True,True
+2027Q1,1,0.25153,2056.05854,0.32266,C3S forecast (Nov 2026),corn_yellow,3,True,True,True
+2027Q2,2,0.373,1106.8302,0.25758,C3S forecast (Nov 2026),corn_yellow,4,True,True,True
+2027Q3,3,-0.17646,2001.34426,-0.22034,C3S forecast (Nov 2026),corn_yellow,5,False,True,True
+2027Q4,4,-0.11836,1246.83164,-0.09208,C3S forecast (Nov 2026),corn_yellow,6,False,True,True
+2028Q1,1,0.1206,2056.05854,0.15471,C3S forecast (Nov 2026),corn_yellow,7,False,True,True
+2028Q2,2,0.01998,1106.8302,0.0138,C3S forecast (Nov 2026),corn_yellow,8,False,True,True
+2026Q2,2,0.0,1382.739,0.0,C3S forecast (Nov 2026),white + yellow,0,True,True,True
+2026Q3,3,-0.01953,2710.05158,-0.0254,C3S forecast (Nov 2026),white + yellow,1,True,True,True
+2026Q4,4,-0.07189,1760.38696,-0.06073,C3S forecast (Nov 2026),white + yellow,2,True,True,True
+2027Q1,1,0.28701,2482.07234,0.34186,C3S forecast (Nov 2026),white + yellow,3,True,True,True
+2027Q2,2,0.40251,1382.739,0.26709,C3S forecast (Nov 2026),white + yellow,4,True,True,True
+2027Q3,3,-0.1627,2710.05158,-0.2116,C3S forecast (Nov 2026),white + yellow,5,False,True,True
+2027Q4,4,-0.10699,1760.38696,-0.09038,C3S forecast (Nov 2026),white + yellow,6,False,True,True
+2028Q1,1,0.10386,2482.07234,0.1237,C3S forecast (Nov 2026),white + yellow,7,False,True,True
+2028Q2,2,0.01627,1382.739,0.0108,C3S forecast (Nov 2026),white + yellow,8,False,True,True
