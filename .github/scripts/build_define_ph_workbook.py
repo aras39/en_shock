@@ -827,7 +827,9 @@ if HAS_PE:
          "capacity(V + D). It contains every weather cause (El Niño, other heat, rain and cloud), not the economy; "
          "one realisation, no range; no quarters set to zero. It is the labour counterpart of the observed food loss "
          "and a check of the simulated El Niño weather: an El Niño shock well above it would mean the model "
-         "overstates the heat of the episode."),
+         "overstates the heat of the episode. The normal of a year includes the warming up to that year, so a year that "
+         "was hot against earlier decades can be close to its own normal: April-May 2024 was about half a degree above "
+         "the 1991-2020 mean in WBGT, but close to the normal of 2024 (labour supplementary report, Section 7.8)."),
         ("Reading the difference", READ_DIFF),
         ("Use in DEFINE-PH", "The shocks delivered for DEFINE-PH are the El Niño shocks only; the observed columns "
          "are context, not shocks. The two kinds of column answer different questions. The observed loss from all "
