@@ -123,7 +123,7 @@ def notes(title, heading, items):
 
 
 # ---------------------------------------------------------------- labour
-L = pd.concat([lab, ana], ignore_index=True)
+L = lab.copy()   # the analogue replays are in the labour supplementary report (January 2027 revision)
 L["scen"] = L["path"].map(NAMES)
 order = [FC] + [NAMES[k] for k in NAMES if k.startswith("observed")] + \
         [NAMES[k] for k in ("1997-98", "2015-16", "2023-24", "unit RONI +1 (4 quarters from Q3)")]
@@ -156,7 +156,7 @@ sheet("Labour quarterly ranges", "Quarterly labour productivity shocks with thei
       ["Scenario", "Quarter", "Quarters from start", "Sector", "Shock", "90% range, low", "90% range, high"],
       rng, 5, [10, 12, 14, 12, 14, 14], freeze="A3")
 
-T = pd.concat([labt, anat], ignore_index=True)
+T = labt.copy()
 T["scen"] = T["path"].map(NAMES)
 T["o"] = T["scen"].map({s: i for i, s in enumerate(order)})
 T = T.sort_values(["o", "sector"], key=lambda c: c.map({x: i for i, x in enumerate(sect)}) if c.name == "sector" else c)
@@ -197,19 +197,11 @@ for row in ws.iter_rows(min_row=3, min_col=7):
 
 # ---------------------------------------------------------------- scenarios: add the analogues
 sc = wb["Scenarios"]
-for y in [p.split(" ")[1] for p in ana["path"].unique()]:
-    name = NAMES[f"observed {y} on the forecast path"]
-    sc.append([name, "", f"Labour only. The observed heat (WBGT) of {y.replace('-', '–')}, month by month, as its "
-               f"departure from that year's neutral weather, added to today's neutral weather on the quarters of the "
-               f"{FC[14:]} forecast path (onset year aligned with 2026). It carries all the weather of those years, not "
-               f"only the El Niño effect, so only 2026Q4 to 2027Q4 are kept.", "Labour stress scenario"])
 for row in sc.iter_rows(min_row=3):
     for c in row:
         c.alignment = Alignment(wrap_text=True, vertical="top")
 
 ag, el, ot = (T[(T["scen"] == FC) & (T["sector"] == s)].iloc[0] for s in sect)
-a97 = T[(T["scen"] == NAMES["observed 1997-98 on the forecast path"])].set_index("sector")
-a15 = T[(T["scen"] == NAMES["observed 2015-16 on the forecast path"])].set_index("sector")
 # strong-episode check of the WBGT model (Van's repository, outputs/labour/strong_episodes_summary.csv)
 _se = pd.read_csv(pathlib.Path(DEL).resolve().parents[1] / "outputs/labour/strong_episodes_summary.csv")
 SE = _se[(_se["variable"] == "WBGTSUN_P50") & _se["episodes"].str.startswith("strong since 1970")].iloc[0]
@@ -248,20 +240,15 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      f"{el.total_loss_pct_of_annual:.2f}% ({el.p05:.2f} to {el.p95:.2f}, stress {el.stress_total_pct_of_annual:.2f}%), "
      f"other sectors {ot.total_loss_pct_of_annual:.2f}% ({ot.p05:.2f} to {ot.p95:.2f}, stress "
      f"{ot.stress_total_pct_of_annual:.2f}%)."),
-    ("Analogue stress scenarios", f"The WBGT model captures the average El Niño but underpredicts the strong ones: over "
+    ("Strong El Niños", f"The WBGT model captures the average El Niño but underpredicts the strong ones: over "
      f"the five strong El Niños since 1970 (RONI peak of 2 or more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) "
      f"the observed heat (outdoor WBGT, national) rose {SE.observed_degC:.2f} °C above that year's neutral weather "
      f"against {SE.predicted_degC:.2f} °C predicted by the model estimated without the episode. Tests of a stronger "
-     "response after 2000 and of a response that grows faster than RONI did not support a change to the model. The "
-     "analogue scenarios replay the observed heat of 1997–98 and 2015–16 on the forecast path in today's climate. A "
-     f"repeat of 1997–98 gives agriculture {a97.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, electricity "
-     f"{a97.loc['electricity', 'total_loss_pct_of_annual']:.2f}% and other sectors "
-     f"{a97.loc['other', 'total_loss_pct_of_annual']:.2f}%; a repeat of 2015–16 gives "
-     f"{a15.loc['agriculture', 'total_loss_pct_of_annual']:.2f}%, {a15.loc['electricity', 'total_loss_pct_of_annual']:.2f}% "
-     f"and {a15.loc['other', 'total_loss_pct_of_annual']:.2f}%. Use: 1997–98 as the upper stress scenario and "
-     "2015–16 as a middle one; 1972–73 and 1982–83 give almost the same losses. 2023–24, a moderate El Niño by RONI "
-     "(peak 1.55), is no longer used: measured against today's warmer neutral weather, most of its heat is warming, "
-     "not El Niño. They are stress scenarios, not forecasts."),
+     "response after 2000, of a response that grows faster than RONI and of a model without the same-month RONI did "
+     "not support a change to the model. For stress runs, use the 1998-type and worst-case paths ('Worst case' "
+     "sheets), which replay the observed heat of the El Niño months of 1997–98, scaled to the forecast El Niño. The "
+     "replays of all the observed heat of 1997–98 and 2015–16 on the forecast path, which also carry weather that was "
+     "not El Niño, are in the labour supplementary report."),
     ("Caveats", "The Hothaps functions allow no adaptation (shifting work to cooler hours, longer breaks), one reason S "
      "is an upper end. The outdoor shares of the services groups (Table 2a) are documented assumptions. The air-conditioned "
      "shares are calibrated to the 2025 Jobs and Skills Survey (PSA and ADB; Jandoc et al. 2026, Table 14: 35.7% of "
@@ -402,21 +389,29 @@ if HAS_WC:
     inpath.update({q: ("Yes" if v else "No") for q, v in zip(wl["quarter"], wl["in_path"]) if q not in inpath})
     fpiv = {c: wf.pivot(index="Quarter", columns="Food type", values=c) for c in ("central", "1998-type", "worst case")}
     lpiv = {c: wl.pivot(index="quarter", columns="sector", values=k)
-            for c, k in (("central", "S_central"), ("1998-type", "S_1998type"), ("worst case", "S_worst"))}
+            for c, k in (("central", "S_central"), ("1998-type", "S_1998type"), ("worst case", "S_worst"),
+                         ("total heat", "S_totalheat")) if k in wl}
+    fpiv["total heat"] = fpiv["central"] * float("nan")   # no food counterpart (see 'Worst case notes')
     CASES = [("1998-type", f"{FC}: 1998-type El Niño"),
              ("worst case", f"{FC}: worst case (upper C3S members, 1998-type)")]
+    if "total heat" in lpiv:
+        CASES.append(("total heat", f"For information only, labour: all observed heat of 1997–98, scaled to the {FC[14:]} forecast"))
 
     def val(piv, q, col):
         try:
             v = piv.loc[q, col]
         except KeyError:
             return 0.0
-        return 0.0 if pd.isna(v) else float(v)
+        return None if pd.isna(v) else float(v)
     rows = []
     for case, lab in CASES:
         for q in qs_all:
-            rows.append([lab, q, step[q], inpath.get(q, "No")] + [val(fpiv[case], q, f) for f in FOODS]
-                        + [val(lpiv[case], q, s) for s, _ in LSEC])
+            fv = [val(fpiv[case], q, f) for f in FOODS]
+            lv = [val(lpiv[case], q, s) for s, _ in LSEC]
+            if case != "total heat":
+                fv = [0.0 if v is None else v for v in fv]
+                lv = [0.0 if v is None else v for v in lv]
+            rows.append([lab, q, step[q], inpath.get(q, "No")] + fv + lv)
     sheet("Worst case paths", "1998-type and worst-case paths for DEFINE-PH stress runs: quarterly shocks, food S_D "
           "and labour S, as in the other sheets. Upper-bound scenarios, not forecasts (see 'Worst case notes').",
           ["Scenario", "Quarter", "Quarters from start", "In El Niño path"] + FOODS + [n for _, n in LSEC], rows, 5,
@@ -424,18 +419,21 @@ if HAS_WC:
     trows = []
     for f in FOODS:
         t = {c: fpiv[c][f].sum() / 4 for c in fpiv}
-        trows.append(["Food: " + f, t["central"], t["1998-type"], t["worst case"]])
+        trows.append(["Food: " + f, t["central"], t["1998-type"], t["worst case"]] + ([None] if "total heat" in lpiv else []))
     for s_, n in LSEC:
         t = {c: lpiv[c][s_].sum() / 4 for c in lpiv}
-        trows.append([n, t["central"], t["1998-type"], t["worst case"]])
+        trows.append([n, t["central"], t["1998-type"], t["worst case"]]
+                     + ([t["total heat"]] if "total heat" in t else []))
     sheet("Worst case totals", f"Total loss over the {FC} path, % of a year's production (food) or productivity "
           "(labour): the sum of the quarterly shocks divided by four. Summaries, not model inputs.",
-          ["Channel", "Central", "1998-type El Niño", "Worst case"], trows, 2, widths=[16, 16, 16], freeze="B3")
+          ["Channel", "Central", "1998-type El Niño", "Worst case"]
+          + (["For information: all 1997–98 heat, scaled (labour)"] if "total heat" in lpiv else []),
+          trows, 2, widths=[16, 16, 16, 22], freeze="B3")
     fac = wf.groupby("Food type")["factor"].first()
     nsys = wbd.groupby("system").size()
     band_txt = ", ".join(f"{n} from {s}" for s, n in nsys.items())
     smin, smax, smed = wbd["strength"].min(), wbd["strength"].max(), wbd["median_strength_all_members"].iloc[0]
-    tot = {r[0]: r[1:] for r in trows}
+    tot = {r[0]: r[1:4] for r in trows}
     notes("Worst case notes", "Notes on the 1998-type and worst-case paths", [
         ("Purpose", "Two upper-bound scenarios for stress runs of DEFINE-PH, added in the January 2027 revision. "
          "They are not forecasts. The central shocks, the 90% ranges and the stress paths of the other sheets are "
@@ -456,7 +454,7 @@ if HAS_WC:
          f"{len(wbd)} members between the 85th and 95th percentiles form the upper band ({band_txt}; strength "
          f"{smin:.1f} to {smax:.1f}, against {smed:.1f} for the median member). Each band member is run through the "
          "food model and the labour model, the shocks are averaged quarter by quarter, and the 1998 severity is "
-         "applied as above (food: the 1998 factors; labour: the 1997–98 analogue scaled to each member). Food and "
+         "applied as above (food: the 1998 factors; labour: the replay of the El Niño months of 1997–98, scaled to each member). Food and "
          "labour use the same members, so the two channels describe one El Niño."),
         ("Probability", "No probability can be given to the whole scenario. The El Niño strength part: about 10% of "
          "the C3S members are at least as strong as the band average. This uses the raw members and is not yet calibrated "
@@ -480,9 +478,10 @@ if HAS_WC:
         ("Food: no total-weather path", "No separate 'total weather' path is given for food. The 1998 factor is "
          "computed from the whole observed 1998 loss, so it already holds every part of the loss that the model does "
          "not explain; in the production data the El Niño part cannot be separated from other weather."),
-        ("Total heat of 1997–98", "For information, the 'Analogue: observed 1997–98 heat' rows of the labour sheets "
-         "replay all the observed heat of 1997–98, including the heat that was not El Niño (for example July–August "
-         "1998, after the El Niño had ended). They are not an El Niño shock."),
+        ("Total heat of 1997–98", "For information only, the last labour rows of 'Worst case paths' replay all the "
+         "observed heat of 1997–98, scaled to the forecast El Niño in the same way, including the heat that was not El "
+         "Niño (for example July–August 1998, after the El Niño had ended). They are not an El Niño shock and are not "
+         "for DEFINE-PH runs. Food has no such row (see 'Food: no total-weather path')."),
         ("Use in DEFINE-PH", "Run each path as a separate scenario, with every quarter entered as it is. Do not "
          "combine them with the 90% ranges or the stress paths of the other sheets, and do not add the food and "
          "labour paths of different scenarios."),
@@ -509,7 +508,7 @@ cs.append(["Sheet", "Contents"])
 for c in cs[4]:
     c.font, c.fill = BOLD, HEAD_FILL
 desc = {
-    "Scenarios": "The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path, the labour analogues",
+    "Scenarios": "The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path",
     "Food totals": "Food production: total loss by scenario and food type, with 90% range",
     "Food quarterly shocks": "Food production: quarterly shocks S_D (central)",
     "Food quarterly ranges": "Food production: quarterly shocks with 90% range",
@@ -517,11 +516,11 @@ desc = {
     "Food sensitivity paths": "Food production: sensitivity paths for additional runs",
     "Food notes": "Food production: method, entry into DEFINE-PH, caveats",
     "Labour totals": "Labour productivity: total loss by scenario and sector, range, stress and lower bound",
-    "Labour quarterly shocks": "Labour productivity: quarterly shocks S (central, upper bound), incl. analogues",
+    "Labour quarterly shocks": "Labour productivity: quarterly shocks S (central, upper bound)",
     "Labour lower bounds": "Labour productivity: quarterly lower bounds S_lower",
     "Labour stress paths": "Labour productivity: stress paths S_stress",
     "Labour quarterly ranges": "Labour productivity: quarterly shocks with 90% range",
-    "Labour notes": "Labour productivity: method, entry into DEFINE-PH, bounds, analogues, caveats",
+    "Labour notes": "Labour productivity: method, entry into DEFINE-PH, bounds, strong El Niños, caveats",
     "Rice price totals": "World rice price: totals without and with an export ban",
     "Rice price quarterly shocks": "World rice price: quarterly shocks, range and stress path, by case",
     "Rice price notes": "World rice price: method, entry into DEFINE-PH, the two cases",
