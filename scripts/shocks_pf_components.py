@@ -109,6 +109,26 @@ def fit_params(d, y, LR, LD, base, model, grid, spec):
 
 sd.fit_params = fit_params
 
+_boot = sd.boot
+
+
+def boot(job):
+    """As shocks_direct.boot, but a draw whose Poisson fit still fails (a resample in which a small crop has too
+    few non-zero years in a region, so a fixed effect or trend diverges) is replaced by a new resample of years,
+    up to 10 times. The replaced draws are counted in the output (column redraws)."""
+    rep, *rest = job
+    for k in range(11):
+        try:
+            out = _boot((rep + 100000 * k, *rest))
+            return out.assign(rep=rep, redraws=k)
+        except ValueError as e:
+            if "weights" not in str(e) or k == 10:
+                raise
+    raise RuntimeError("unreachable")
+
+
+sd.boot = boot
+
 SPEC = replace(m.RECOMMENDED_VRPF, name="recommended_vrpf_k6", K=6)
 m.RECOMMENDED_BY_CROP["pfc"] = SPEC
 sd.CONF["pfc"] = {"series": list(PARTS) + [K6], "main": "pf crop by crop",
