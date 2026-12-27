@@ -92,6 +92,7 @@ def main(path_csv, members_csv, hind_dir, out_json):
             p.loc[tail, "roni"] = [last * (n - j) / (n + 1) for j in range(n)]
         p.to_csv(path_csv, index=False, date_format="%Y-%m-%d")
         M.to_csv(members_csv, index=False, date_format="%Y-%m-%d")
+    pathlib.Path(out_json).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(out_json).write_text(json.dumps(info, indent=1))
     print(json.dumps({k_: v for k_, v in info.items() if k_ != "starts_used"}, indent=1))
 

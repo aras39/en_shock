@@ -52,6 +52,12 @@ jobs:
     timeout-minutes: 300
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # January 2027 revision: make_path.py corrects the El Nino amplitude of the forecast months from the C3S
+      # hindcasts each time it builds the path (here and in step 04 of the labour run); k = 1 when the forecast
+      # El Nino is not strong. The uncorrected path is kept as path_uncorrected.csv.
+      AMP_SCRIPT: ${{ github.workspace }}/tools/.github/scripts/amplitude_correction.py
+      AMP_HINDCAST_DIR: ${{ github.workspace }}/tools/.github/data/c3s_hindcast
+      AMP_JSON: ${{ github.workspace }}/van/outputs/delivery/amplitude_correction.json
     steps:
       - name: Forecast month
         id: month
@@ -126,16 +132,6 @@ jobs:
           fi
           set -o pipefail
           python scripts/helpers/make_path.py --forecast-start "$m" 2>&1 | tee "$RUNNER_TEMP/make_path.log"
-
-      # January 2027 revision: the El Nino amplitude of the forecast months is corrected from the C3S hindcasts
-      # (.github/scripts/amplitude_correction.py; k = 1 when the forecast El Nino is not strong). The path and the
-      # members are rewritten; the uncorrected files are kept as *_uncorrected.csv.
-      - name: Forecast amplitude correction
-        if: steps.month.outputs.done == 'false'
-        run: |
-          mkdir -p van/outputs/delivery
-          python3 tools/.github/scripts/amplitude_correction.py van/outputs/shared/path.csv van/outputs/shared/path_members.csv \
-            tools/.github/data/c3s_hindcast van/outputs/delivery/amplitude_correction.json
 
       # make_path.py downloads the observed RONI from NOAA's Climate Prediction Center (CPC) and, if the
       # download fails, carries on with the file in the repository. This step says in the pull request which
