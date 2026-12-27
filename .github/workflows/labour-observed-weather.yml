@@ -1,0 +1,70 @@
+# Heat-stress loss of labour productivity under the OBSERVED weather of each past El Nino episode (all weather causes;
+# January 2027 revision, Alper 27 Dec 2026): scripts/helpers/labour_observed_weather.py on branch alper-labour-fixes.
+# Computed once and stored in data/stored/labour_past_episodes/; the monthly update copies it into the workbook.
+name: Labour heat-stress loss under the observed weather of past episodes (once)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: labour-observed-weather
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          ref: alper-labour-fixes
+          path: van
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files for labour from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Observed-weather heat-stress loss
+        working-directory: van
+        run: |
+          python scripts/run_all.py --from 1 --to 1
+          python scripts/helpers/labour_observed_weather.py
+      - name: Store the results on alper-labour-fixes
+        working-directory: van
+        run: |
+          d=data/stored/labour_past_episodes
+          mkdir -p "$d"
+          cp outputs/delivery/labour_observed_weather_*.csv "$d/"
+          git config user.name "Alper Aras"
+          git config user.email "arasa@un.org"
+          for i in 1 2 3; do
+            git add "$d"
+            git diff --cached --quiet && { echo "No change"; exit 0; }
+            git commit -qm "Labour heat-stress loss under the observed weather of the past El Nino episodes (run ${{ github.run_id }})"
+            git pull -q --rebase origin alper-labour-fixes && git push origin HEAD:alper-labour-fixes && exit 0
+            sleep 20
+          done
+          exit 1
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: labour-observed-weather
+          path: van/outputs/delivery/labour_observed_weather_*
+          if-no-files-found: warn

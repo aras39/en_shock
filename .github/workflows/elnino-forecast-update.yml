@@ -212,7 +212,7 @@ jobs:
           # 1998-type and worst-case labour paths (upper band of C3S members; January 2027 revision)
           python scripts/helpers/labour_worst_case.py
           # past episodes in the climate of their own time: computed once (workflow labour-past-episodes) and stored
-          cp data/stored/labour_past_episodes/labour_shocks_then_*.csv outputs/delivery/ 2>/dev/null \
+          cp data/stored/labour_past_episodes/labour_shocks_then_*.csv data/stored/labour_past_episodes/labour_observed_weather_*.csv outputs/delivery/ 2>/dev/null \
             || echo "::warning::stored labour past-episode shocks missing: run the labour-past-episodes workflow"
           python scripts/10_deliver_world_rice_shocks.py
           # total El Nino food price response (benchmark for SOAS): latest PSA CPI if reachable, else the stored copy
