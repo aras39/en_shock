@@ -469,7 +469,7 @@ if HAS_WC:
          "although every loss quarter is larger. The timing-adjusted gross series shows the size of the loss."),
         ("Labour quarters below the central path", "In some quarters the labour 1998-type path is below the central "
          "path (for example 2026Q4 and 2027Q2): in those months the observed 1997–98 heat was lower than what the "
-         "model gives for the forecast El Niño. The paths replay an observed episode and are left as they are; "
+         "model gives for the forecast El Niño. The paths apply an observed episode and are left as they are; "
          "their totals are above the central path."),
         ("Rules applied", "As in the labour sheets: the onset quarters of the forecast are zero in every path, and "
          "in the first quarter of 2027 the band members whose January–March RONI is above the median path's take the "
