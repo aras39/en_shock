@@ -112,6 +112,12 @@ variants:
   scen_2015_16:     {models_from: main, path: {source: csv, csv: data/shared/paths/path_2015-16.csv, lead_in: zero}}
   scen_2023_24:     {models_from: main, path: {source: csv, csv: data/shared/paths/path_2023-24.csv, lead_in: zero}}
   scen_unit:        {models_from: main, path: {source: csv, csv: data/shared/paths/path_unit.csv, lead_in: zero}}
+  # The replayed episodes in the climate of their own time (t* = the episode's first year, not 2026), for calibrating
+  # DEFINE-PH against the economic outcomes of the episodes (January 2027 revision; Alper, 27 Dec 2026). The path files
+  # are copies of the episode paths, so that the outputs go to scenarios/<episode>_then/.
+  scen_1997_98_then: {models_from: main, period: {t_star: 1997}, path: {source: csv, csv: data/shared/paths/path_1997-98_then.csv, lead_in: zero}}
+  scen_2015_16_then: {models_from: main, period: {t_star: 2015}, path: {source: csv, csv: data/shared/paths/path_2015-16_then.csv, lead_in: zero}}
+  scen_2023_24_then: {models_from: main, period: {t_star: 2023}, path: {source: csv, csv: data/shared/paths/path_2023-24_then.csv, lead_in: zero}}
   scen_1997_98_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_1997-98.csv, lead_in: zero}}
   scen_2015_16_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_2015-16.csv, lead_in: zero}}
   scen_2023_24_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_2023-24.csv, lead_in: zero}}
