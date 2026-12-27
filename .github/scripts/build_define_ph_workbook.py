@@ -764,6 +764,12 @@ if HAS_PE:
                  "the sensitivity of 1998 to today's rice: it is the upper bound. Typhoon and flood losses enter "
                  "DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count "
                  "them twice.")
+    # observed rice losses here and in 'Food model check' (stored table), for the note on comparing the two
+    FMC = pd.read_csv(pathlib.Path(__file__).resolve().parents[1] / "data" / "food_model_check.csv")
+    _fm = FMC[FMC.food_type.str.startswith("Rice (palay)")].set_index("episode").observed_loss
+    _p1 = lambda v: f"{round(v * 100 + 1e-9, 1):.1f}%"        # rounded as Excel shows it
+    CMP_FMC = "; ".join(f"for {LAB(e)}, {_p1(obs_total(e, 'Rice')[0])} here against {_p1(_fm[LAB(e)])} there"
+                        for e in ("1997-98", "1991-92") if LAB(e) in _fm.index and obs_total(e, "Rice")[0] is not None)
     ep_list = "; ".join(f"{LAB(e)} ({pf_[pf_.episode == e].path.iloc[0].replace('-', ' to ')})" for e in EPS)
     notes("Past episodes notes", "Past El Niño episodes since 1986 in the conditions of the time (January 2027 revision)", [
         ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños: the shocks as they "
@@ -777,7 +783,12 @@ if HAS_PE:
          "episodes of 1991-92 to 2023-24). Both show the same picture: single episodes differ from the model by 10 points or more, in both directions "
          "(1991-92 over-predicted; 1997-98 matched here in sample but under-predicted out of sample, as is 2009-10), "
          "while the "
-         "errors average close to zero. That is why the episodes are to be used together, not one by one."),
+         "errors average close to zero. That is why the episodes are to be used together, not one by one. The "
+         "observed losses of the two sheets are not the same measure and cannot be compared one to one: here, the "
+         "loss against the trend of production, in % of a year's production, over the episode's path and the four "
+         "quarters after it; in 'Food model check', the loss against the model's path without El Niño, in % of the "
+         "production of the episode's window, which is longer (" + CMP_FMC + "). The episodes are also cut by different rules, so the same El Niño can carry "
+         "different names (here '2002', there '2002-03')."),
         ("Episodes", "All El Niño episodes since 1986, by one rule on quarterly RONI (mean of the three months): a run "
          "of consecutive quarters with RONI of 0.5 or more, kept if it lasts two quarters or more or peaks at 0.9 or "
          "more; its path is those quarters, and the shocks run to four quarters after it. Episodes (path): "
@@ -815,7 +826,8 @@ if HAS_PE:
          "capacity(V + D). It contains every weather cause (El Niño, other heat, rain and cloud), not the economy; "
          "one realisation, no range; no quarters set to zero. It is the labour counterpart of the observed food loss "
          "and a check of the simulated El Niño weather: an El Niño shock well above it would mean the model "
-         "overstates the heat of the episode."),
+         "overstates the heat of the episode. The normal weather of a year includes the warming trend up to that "
+         "year, so a hot year of a warm period can come out close to normal or below it (2023-24)."),
         ("Reading the difference", READ_DIFF),
         ("Use in DEFINE-PH", "The shocks delivered for DEFINE-PH are the El Niño shocks only; the observed columns "
          "are context, not shocks. The two kinds of column answer different questions. The observed loss from all "
