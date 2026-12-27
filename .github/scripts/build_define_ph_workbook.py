@@ -784,10 +784,11 @@ if HAS_PE:
          "(1991-92 over-predicted; 1997-98 matched here in sample but under-predicted out of sample, as is 2009-10), "
          "while the "
          "errors average close to zero. That is why the episodes are to be used together, not one by one. The "
-         "observed losses of the two sheets are not the same measure and cannot be compared one to one: here, the "
-         "loss against the trend of production, in % of a year's production, over the episode's path and the four "
-         "quarters after it; in 'Food model check', the loss against the model's path without El Niño, in % of the "
-         "production of the episode's window, which is longer (" + CMP_FMC + "). The episodes are also cut by different rules, so the same El Niño can carry "
+         "observed losses of the two sheets answer different questions and cannot be compared one to one. Here: how "
+         "much less was produced than the normal trend of production (in % of a year's production, over the "
+         "episode's path and the four quarters after it)? In 'Food model check': how much less than the production "
+         "the model expects without El Niño (in % of production, over the episode's window, which is longer)? ("
+         + CMP_FMC + "). The episodes are also cut by different rules, so the same El Niño can carry "
          "different names (here '2002', there '2002-03')."),
         ("Episodes", "All El Niño episodes since 1986, by one rule on quarterly RONI (mean of the three months): a run "
          "of consecutive quarters with RONI of 0.5 or more, kept if it lasts two quarters or more or peaks at 0.9 or "
@@ -826,8 +827,7 @@ if HAS_PE:
          "capacity(V + D). It contains every weather cause (El Niño, other heat, rain and cloud), not the economy; "
          "one realisation, no range; no quarters set to zero. It is the labour counterpart of the observed food loss "
          "and a check of the simulated El Niño weather: an El Niño shock well above it would mean the model "
-         "overstates the heat of the episode. The normal weather of a year includes the warming trend up to that "
-         "year, so a hot year of a warm period can come out close to normal or below it (2023-24)."),
+         "overstates the heat of the episode."),
         ("Reading the difference", READ_DIFF),
         ("Use in DEFINE-PH", "The shocks delivered for DEFINE-PH are the El Niño shocks only; the observed columns "
          "are context, not shocks. The two kinds of column answer different questions. The observed loss from all "
