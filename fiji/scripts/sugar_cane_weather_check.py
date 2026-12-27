@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fiji sugar cane: weather check of the El Nino effect (two stages), as the rice check for the Philippines.
 
-Stage A (weather -> cane), crop years 1979-2024 (satellite era):
+Stage A (weather -> cane), crop years 1979-2024 (satellite era); cane crushed: FSC mill records for 1997-2023,
+FAOSTAT for the other years (as in sugar_cane_direct_model.py):
     log(cane_t) = trend (natural spline, 5 df) + a1 * soil(Jun-Oct t-1) + a2 * soil(Nov t-1 - Apr t)
                   + a3 * soil(Jun-Nov t) + c * severe cyclone + e_t
   soil = ERA5 root-zone soil water (layer 2, 7-28 cm) anomaly against 1991-2020, in % volume, averaged over the cane
@@ -28,6 +29,8 @@ D, OUT = ROOT / "data", ROOT / "results"
 
 fa = pd.read_csv(D / "faostat/fiji_target_crops_long.csv")
 cane = fa[(fa.Element == "Production") & (fa.crop == "sugar_cane")].set_index("Year").Value.astype(float)
+fsc = pd.read_csv(D / "fsc/fsc_national_1997_2023.csv").set_index("season").cane_kt * 1000
+cane.loc[fsc.index] = fsc.values  # FSC mill records for 1997-2023, as in the direct model
 cane.loc[2025], cane.loc[2026] = 1467000.0, 1126599.0  # FSC seasons 2025 and 2026 (press reports), not in the fit
 ro = pd.read_csv(D / "enso/roni_nino34_monthly_ersst.csv")
 ro = pd.Series(ro.rel_ssta.values, index=pd.to_datetime(ro.month))
