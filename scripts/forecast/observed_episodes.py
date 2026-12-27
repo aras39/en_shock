@@ -18,6 +18,11 @@ Positive = production below trend.
     2015-16: W = 2007-2023, E = 2015-2017
     2023-24: W = 2015-2025, E = 2023-2025  (only 2015-2022 left: the least reliable trend)
 
+Sensitivity (column observed_loss_excl_moderate): the other moderate and strong El Nino years of the window (a quarter
+of RONI >= 1.0, and the year after) are also left out of the trend. Main and sensitivity differ by about 1.5 to 3.5
+points of a year's production (December 2026 data); the main measure keeps more trend years and matches the 1998
+stress factors.
+
 Data: PSA quarterly national production of palay and corn (tonnes, from 1987; sum of the regions of
 data/processed/crop_region_quarter.csv). Vegetables and fruits: only for 1997-98, the annual FAOSTAT calorie index
 against its 1990-2005 trend without 1997-1999 (outputs/tables/faostat_check_vrpf.csv, check_faostat_vrpf.py), for
@@ -61,8 +66,17 @@ def trend_by_quarter(d, years, exclude):
     return out, len(f)
 
 
+def moderate_el_nino_years():
+    """Years with a quarter of RONI >= 1.0 (moderate or strong El Nino) and the year after each."""
+    r = S.quarterly("roni")
+    r.index = pd.PeriodIndex(r.index, freq="Q")
+    y = {p.year for p, v in r.items() if v >= 1.0}
+    return y | {k + 1 for k in y}
+
+
 def main():
     rows = []
+    mod = moderate_el_nino_years()
     for ep, (a, b) in S.EPISODE_PATHS.items():
         years, exclude = WINDOWS[ep]
         grid = pd.period_range(pd.Period(a, "Q"), pd.Period(b, "Q") + K_AFTER, freq="Q")
@@ -71,16 +85,23 @@ def main():
             coef, n = trend_by_quarter(d, years, exclude)
             if coef is None:
                 continue
+            # sensitivity: the other moderate and strong El Nino years of the window also left out of the trend
+            ex2 = tuple(sorted(set(exclude) | {y for y in mod if y in years}))
+            coef2, _ = trend_by_quarter(d, years, ex2)
+            n2 = len([y for y in years if y not in ex2])
             used = sorted(y for y in years if y not in exclude and any(p.year == y for p in d.index))
             for p in grid:
                 T = {q: float(np.exp(np.polyval(coef[q], p.year))) for q in (1, 2, 3, 4)}
                 y = d.get(p)
                 if y is None:
                     continue
+                T2 = {q: float(np.exp(np.polyval(coef2[q], p.year))) for q in (1, 2, 3, 4)} if coef2 else None
                 rows.append({"episode": ep, "food_type": cat, "period": str(p), "basis": "PSA quarterly",
                              "observed_loss": (T[p.quarter] - y) / (sum(T.values()) / 4),
                              "trend_years": f"{used[0]}-{used[-1]} without {exclude[0]}-{exclude[-1]}",
-                             "n_trend_years": len(used)})
+                             "n_trend_years": len(used),
+                             "observed_loss_excl_moderate": ((T2[p.quarter] - y) / (sum(T2.values()) / 4)) if T2 else None,
+                             "n_trend_years_excl_moderate": n2})
     fao = pd.read_csv(ROOT / "outputs/tables/faostat_check_vrpf.csv").set_index("series")
     for cat, s in (("Vegetables", "vr"), ("Fruits", "pf")):
         for y in (1997, 1998):

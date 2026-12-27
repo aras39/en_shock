@@ -1,0 +1,19 @@
+episode,crop,variant,trend_years_left,total_pct,q1_q3_1998_pct
+1997-98,Rice,"A. same window, own years only (current)",13,23.314,15.809
+1997-98,Rice,"B. same window, + moderate/strong El Niño years",6,26.667,18.104
+1997-98,Rice,"C. 1987-2025, all moderate/strong El Niño years",19,32.226,19.32
+1997-98,Corn,"A. same window, own years only (current)",13,16.384,12.743
+1997-98,Corn,"B. same window, + moderate/strong El Niño years",6,18.505,14.164
+1997-98,Corn,"C. 1987-2025, all moderate/strong El Niño years",19,28.464,17.511
+2015-16,Rice,"A. same window, own years only (current)",14,4.395,
+2015-16,Rice,"B. same window, + moderate/strong El Niño years",10,7.016,
+2015-16,Rice,"C. 1987-2025, all moderate/strong El Niño years",19,2.807,
+2015-16,Corn,"A. same window, own years only (current)",14,6.224,
+2015-16,Corn,"B. same window, + moderate/strong El Niño years",10,7.991,
+2015-16,Corn,"C. 1987-2025, all moderate/strong El Niño years",19,0.595,
+2023-24,Rice,"A. same window, own years only (current)",8,9.453,
+2023-24,Rice,"B. same window, + moderate/strong El Niño years",5,7.756,
+2023-24,Rice,"C. 1987-2025, all moderate/strong El Niño years",18,23.125,
+2023-24,Corn,"A. same window, own years only (current)",8,8.369,
+2023-24,Corn,"B. same window, + moderate/strong El Niño years",5,6.798,
+2023-24,Corn,"C. 1987-2025, all moderate/strong El Niño years",18,19.176,
