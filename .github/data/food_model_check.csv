@@ -1,21 +1,39 @@
 food_type,episode,observed_loss,predicted_loss,error_pts
 "Rice (palay), irrigated and rainfed combined",1991–92,0.1185,0.1592,4.1
+"Rice (palay), irrigated and rainfed combined",1994–95,0.0429,0.0811,3.8
 "Rice (palay), irrigated and rainfed combined",1997–98,0.1708,0.111,-6.0
+"Rice (palay), irrigated and rainfed combined",2002–03,0.0354,0.0359,0.0
+"Rice (palay), irrigated and rainfed combined",2009–10,0.1082,0.0042,-10.4
 "Rice (palay), irrigated and rainfed combined",2015–16,0.0338,0.0465,1.3
+"Rice (palay), irrigated and rainfed combined",2018–19,0.0121,0.0061,-0.6
 "Rice (palay), irrigated and rainfed combined",2023–24,0.0072,0.0131,0.6
 "Rice, irrigated",1991–92,0.1014,0.135,3.4
+"Rice, irrigated",1994–95,0.052000000000000005,0.07400000000000001,2.2
 "Rice, irrigated",1997–98,0.1379,0.111,-2.7
+"Rice, irrigated",2002–03,0.042,0.015,-2.8
+"Rice, irrigated",2009–10,0.1,-0.002,-10.1
 "Rice, irrigated",2015–16,0.0197,0.0353,1.6
+"Rice, irrigated",2018–19,0.013999999999999999,0.002,-1.2
 "Rice, irrigated",2023–24,0.0089,0.0061,-0.3
 "Rice, rainfed",1991–92,0.1615,0.2198,5.8
+"Rice, rainfed",1994–95,0.02,0.099,7.9
 "Rice, rainfed",1997–98,0.2778,0.1111,-16.7
+"Rice, rainfed",2002–03,0.015,0.1,8.6
+"Rice, rainfed",2009–10,0.133,0.023,-10.9
 "Rice, rainfed",2015–16,0.0802,0.0835,0.3
+"Rice, rainfed",2018–19,0.006,0.019,1.3
 "Rice, rainfed",2023–24,0.0018,0.0358,3.4
 Corn,1991–92,-0.0443,0.0572,10.2
+Corn,1994–95,-0.023,0.004,2.7
 Corn,1997–98,0.0471,-0.0475,-9.5
+Corn,2002–03,0.185,0.048,-13.8
+Corn,2009–10,0.075,0.059000000000000004,-1.6
 Corn,2015–16,0.1193,0.136,1.7
+Corn,2018–19,0.03,0.031,0.1
 Corn,2023–24,-0.003,0.0194,2.2
 Vegetables,2015–16,-0.034,0.0069,4.1
+Vegetables,2018–19,0.026000000000000002,-0.002,-2.7
 Vegetables,2023–24,0.0382,0.0011,-3.7
 Fruits,2015–16,0.0039,0.0107,0.7
+Fruits,2018–19,-0.001,-0.0,0.1
 Fruits,2023–24,-0.0178,-0.0009,1.7

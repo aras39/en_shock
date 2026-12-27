@@ -2,7 +2,8 @@
 """Add the 'Food model check' sheet to the combined DEFINE-PH workbook: the leave-one-episode-out check of the direct
 food model on past El Ninos (.github/data/food_model_check.csv). The check does not change with the forecast, so the
 table is stored; it was added by hand to the workbook of 24 December 2026 and is now part of the monthly update
-(25 December 2026, with 1991-92, a strong El Nino by the RONI).
+(25 December 2026, with 1991-92, a strong El Nino by the RONI; 27 December 2026, all eight El Nino episodes of the
+validation of 6 December 2026).
 
   python add_food_model_check.py WORKBOOK
 """
@@ -26,21 +27,26 @@ NOTES = [
      "episode, and its predicted loss is compared with the loss observed in the data of the Philippine Statistics "
      "Authority (PSA). This is an out-of-sample check: the model has not seen the episode it predicts. The model is "
      "the one used for the shocks in this workbook (direct approach, RONI only)."),
-    ("Episodes", "By the RONI, the index of the model, an El Niño with a monthly peak of 2 or more is strong: inside the "
-     "production data (from 1987) these are 1991–92, 1997–98 and 2015–16. 2023–24 (peak 1.55) is a moderate El Niño. "
-     "1991–92 overlaps the eruption of Pinatubo (June 1991), which the model controls for."),
+    ("Episodes", "All eight El Niño episodes inside the production data (from 1987; quarters with quarterly RONI of "
+     "0.5 or more): 1991–92, 1994–95, 1997–98, 2002–03, 2009–10, 2015–16, 2018–19 and 2023–24. By the RONI, an El "
+     "Niño with a monthly peak of 2 or more is strong: 1991–92, 1997–98 and 2015–16. 1991–92 overlaps the eruption "
+     "of Pinatubo (June 1991), which the model controls for. (The 'Past episodes' sheets also give 2004 and 2006, "
+     "short episodes of one or two quarters, which this check does not use.)"),
     ("Unit", "Loss in % of production on the model's neutral path (RONI = 0) over the episode and the quarters after "
      "it, for all regions (1991–92: 1991Q1 to 1993Q1). This is not the same unit as the totals in 'Food totals' (% of "
      "a year's production), so the two cannot be compared directly."),
     ("Rice", "Rice is estimated separately for irrigated and rainfed palay. The combined rows weight them by their "
-     "share of national palay production in the two years of each episode (irrigated about 72 to 76%)."),
-    ("Vegetables and fruits", "Quarterly data start in 2010, so only 2015–16 and 2023–24 can be checked. The 1998 "
+     "share of national palay production in the two years of each episode (irrigated about 72 to 77%)."),
+    ("Vegetables and fruits", "Quarterly data start in 2010, so only 2015–16, 2018–19 and 2023–24 can be checked. The 1998 "
      "losses in the annual data of the Food and Agriculture Organization (FAOSTAT) are used for the stress paths "
      "instead (see 'Food sensitivity paths')."),
-    ("Result", "The errors go both ways. For 1997–98, the most severe drought, the model under-predicts the loss of "
-     "rainfed rice (11% against 28%) and of corn (a small gain against a 5% loss), while irrigated rice is close (11% "
-     "against 14%). For 1991–92 it over-predicts (rice 16% against 12%, corn a 6% loss against a 4% gain). For "
-     "2015–16 and 2023–24 the errors are about 4 percentage points or less. Against the FAOSTAT national data, the "
+    ("Result", "Over the eight episodes the errors go both ways and average about zero (mean error −1.2 points for "
+     "irrigated rice, 0.0 for rainfed rice, −1.0 for corn), so the model is not biased in one direction; but single "
+     "episodes differ by 10 points or more (mean absolute error 3.0, 6.9 and 5.2 points). For 1997–98, the most "
+     "severe drought, the model under-predicts the loss of rainfed rice (11% against 28%) and of corn (a small gain "
+     "against a 5% loss), while irrigated rice is close (11% against 14%). 2009–10 is also under-predicted (rice 0.4% "
+     "against 11%), and 2002–03 for corn (5% against 19%). 1991–92 is over-predicted (rice 16% against 12%, corn a "
+     "6% loss against a 4% gain). Against the FAOSTAT national data, the "
      "strong El Niños since 1965 cost more than the model gives in all but one case. The central shocks therefore "
      "describe an average strong El Niño; for a 1997–98-type drought, use the stress paths, including the rice and "
      "corn 1998 stress paths of 'Food sensitivity paths'."),
@@ -51,8 +57,10 @@ NOTES = [
      "loss in strong El Niño years. The stress paths describe a strong El Niño in which these channels act as in "
      "1997–98 (check of 26 December 2026)."),
     ("Source", "Leave-one-episode-out validation of the agricultural model (Supplementary Report on the agricultural "
-     "results, Table 2a and the corresponding tables for corn, vegetables and fruits; section 8.4 for 1991–92; update "
-     "of 25 December 2026)."),
+     "results, Table 2a and the corresponding tables for corn, vegetables and fruits; section 8.4 and Table 32 for all "
+     "eight episodes; scripts/alper_validate_more.py and outputs/alper_validation_more/ on branch "
+     "alper-agri-growing-window, 6 December 2026). The combined rice rows weight irrigated and rainfed palay by their "
+     "share of national production in the two years of each episode."),
 ]
 
 
