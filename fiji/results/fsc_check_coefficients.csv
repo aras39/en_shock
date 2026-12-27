@@ -1,0 +1,7 @@
+outcome,enso,t_enso,severe_cyclone,t_cyclone,n,loss_1998_obs_pct,loss_1998_model_pct
+cane crushed (FSC),-0.191,-3.615,-0.042,-0.993,27,-37.059,-28.589
+"cane (FAOSTAT, same years)",-0.163,-3.914,-0.04,-1.033,27,-32.445,-24.962
+cane per hectare,-0.124,-3.228,-0.061,-2.281,27,,
+active growers,-0.016,-2.687,0.013,1.556,27,,
+"sugar content, POCS %",0.422,1.062,-0.159,-0.456,27,,
+"crushing time, % of available",-0.786,-0.333,-1.019,-0.496,27,,
