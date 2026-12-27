@@ -59,7 +59,7 @@ jobs:
           for i in 1 2 3 4 5; do
             git push origin HEAD:alper-labour-fixes && exit 0
             sleep 15
-            git pull -q --rebase origin alper-labour-fixes
+            git pull -q --rebase --autostash origin alper-labour-fixes
           done
           exit 1
 
