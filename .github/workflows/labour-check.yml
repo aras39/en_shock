@@ -1,0 +1,56 @@
+# One-off checks of the labour model on the stored working files (Azure), without changing anything: runs a script
+# of scripts/helpers on branch alper-labour-fixes and keeps its output in the log and as an artifact.
+name: Labour check (no changes)
+
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "script under scripts/helpers"
+        default: "check_wbgt_normal.py"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+          fetch-depth: 1
+      - uses: actions/checkout@v4
+        with:
+          ref: alper-labour-fixes
+          path: van
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files for labour from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Run the check
+        working-directory: van
+        env:
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          case "$SCRIPT" in */*|*..*) echo "script name only"; exit 1;; esac
+          python scripts/run_all.py --from 1 --to 1
+          python "scripts/helpers/$SCRIPT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: labour-check
+          path: van/outputs/delivery/check_*
+          if-no-files-found: warn
