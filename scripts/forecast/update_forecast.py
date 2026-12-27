@@ -156,6 +156,12 @@ def main():
     info["central"] = dict(zip(tabs["Totals"]["Food type"], tabs["Totals"]["Total loss"]))
     for name in excel.DATA_SHEETS:
         tabs[name].to_csv(out / f"{name.lower().replace(' ', '_')}.csv", index=False)
+    if a.members:  # worst case and 1998-type paths (January 2027 revision)
+        import worst_case
+        _, wt, band = worst_case.write(out, fc, res, a.members, excel.STRESS_K)
+        print(f"worst case: band of {len(band)} members (strength {band.strength.min():.1f} to "
+              f"{band.strength.max():.1f}, median of all members {band.median_strength_all_members.iloc[0]:.1f})")
+        print((wt * 100).round(2).to_string())
     hist = pd.read_csv(HISTORY) if HISTORY.exists() else pd.DataFrame(columns=["issue", "food_type", "total"])
     prev_rows = hist[hist.issue < info["issue"]]
     prev = {}
