@@ -18,7 +18,7 @@ Alper Aras\\
 United Nations Office for Disaster Risk Reduction (UNDRR)
 \end{center}
 
-This update adds Section 7. It records the tests of 27 December 2026 of the two adjustments that the delivered labour shocks make to the output of the Wet Bulb Globe Temperature (WBGT) models: the onset quarters set to zero (Section 5) and the one-sided March correction of the C3S members (Section 5.3). The question was whether the model itself could be changed so that neither adjustment is needed. It cannot without a loss of skill; both adjustments stay, with the evidence of this section. The models and data are those of Section 6 (global-temperature trend). The code is on the branch \texttt{labour-nosync} of \texttt{aras39/en\_shock}, the results on \texttt{labour-nosync-results}, \texttt{labour-nosync-check} and \texttt{labour-nosync-history}.
+This update adds Section 7. Section~\ref{sec:labamp} adds the correction of the forecast amplitude of the January 2027 revision. It records the tests of 27 December 2026 of the two adjustments that the delivered labour shocks make to the output of the Wet Bulb Globe Temperature (WBGT) models: the onset quarters set to zero (Section 5) and the one-sided March correction of the C3S members (Section 5.3). The question was whether the model itself could be changed so that neither adjustment is needed. It cannot without a loss of skill; both adjustments stay, with the evidence of this section. The models and data are those of Section 6 (global-temperature trend). The code is on the branch \texttt{labour-nosync} of \texttt{aras39/en\_shock}, the results on \texttt{labour-nosync-results}, \texttt{labour-nosync-check} and \texttt{labour-nosync-history}.
 
 \section{Update of 27 December 2026}
 
@@ -98,6 +98,39 @@ The model is estimated on all years and carries the strong onset cooling of the 
 
 \subsection{Decision}
 The WBGT models keep the lag set of Section 6 (same month and lag 6). The two adjustments stay: the onset quarters are set to zero (Section 7.5) and the 2027Q1 shock of the members above the median path's January--March RONI is the median path's (Section 5.3). The January 2027 workbook will give the model's values without the adjustments next to the adjusted ones.
+
+\subsection{Correction of the forecast amplitude}\label{sec:labamp}
+From the January 2027 revision the C3S forecast is corrected for its El Niño amplitude before any shock is computed (agricultural supplementary report, update of 27 December 2026, Section 9; code \texttt{.github/scripts/amplitude\_correction.py} on \texttt{main}, applied inside \texttt{make\_path.py}, so the labour run, which rebuilds the path in step 04, uses the corrected path too). In the C3S hindcasts of 1993--2016 the multi-system median overstates the strength of a strong El Niño forecast near its peak: in the 20 starts of November to January with a median strength of 3 or more, the observed strength was 0.78 of the median (90\,\% interval 0.70--0.85) and below it in 17. With the strength of member $m$
+\begin{equation}
+S_m = \sum_{t=1}^{6} \max\left(\mathrm{RONI}_{m,t},\,0\right)
+\end{equation}
+over the six forecast months, and $H$ the comparable hindcast starts (start month within one month of the issue month, median strength of 3 or more), the factor and the corrected paths are
+\begin{equation}
+k = \frac{\sum_{h\in H} S_{\mathrm{obs},h}}{\sum_{h\in H} S_{\mathrm{med},h}}, \qquad
+\mathrm{RONI}'_{m,t} = k\,\mathrm{RONI}_{m,t} \quad \text{if } \mathrm{RONI}_{m,t} > 0 ,
+\end{equation}
+applied when the forecast's median strength is 3 or more and $H$ has at least ten starts (otherwise $k=1$). For the forecast of December 2026, $k = 0.78$. The median path, every member and hence the central shock, the range, the stress path, the 1998-type path and the worst case all use the corrected forecast; the March rule (Section 5.3) compares the corrected members with the corrected median path. The replayed episodes and the unit path do not depend on the forecast and are unchanged.
+
+\begin{table}[h]
+\centering
+\caption{C3S forecast of December 2026: total loss, \% of a year's labour productivity, without and with the amplitude correction.}
+\label{tab:labamp}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Agriculture} & \multicolumn{2}{c}{Electricity} & \multicolumn{2}{c}{Other sectors}\\
+ & raw & corrected & raw & corrected & raw & corrected\\
+\midrule
+Central & 3.80 & 3.43 & 0.38 & 0.35 & 0.92 & 0.82\\
+90\,\% range & 2.54--5.72 & 2.31--5.12 & 0.18--0.69 & 0.17--0.60 & 0.60--1.49 & 0.53--1.30\\
+1998-type & 4.26 & 3.59 & 0.64 & 0.52 & 1.18 & 0.98\\
+Worst case & 5.93 & 4.87 & 0.96 & 0.76 & 1.70 & 1.37\\
+All 1997--98 heat, scaled (information) & 7.09 & 6.15 & 1.76 & 1.48 & 2.91 & 2.50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The central losses fall by 8 to 10\,\%, about as much as the El Niño of the forecast months, since the onset quarters are zero and most of the labour loss falls in the forecast months. The 1998-type, worst-case and information paths fall more (13 to 21\,\%), because the 1997--98 heat is scaled to the strength of the forecast El Niño, which the correction lowers directly. Probability of the worst case: in the comparable hindcast starts the observed strength reached the band of the corrected members (85th to 95th percentile) in about one start in ten and never went beyond it.
 
 \subsection{Files}
 \texttt{labour-nosync-results/<lag set>/labour/} (refitted models: skill, configurations, model-path shocks), \texttt{labour-nosync-check/<lag set>/realised\_monthly.csv} (Section 7.3), \texttt{labour-nosync-history/<lag set>/realised\_monthly.csv} (Sections 7.4 and 7.5). The scripts are \texttt{.github/scripts/labour\_realised\_monthly.py} and \texttt{.github/scripts/elnino\_months.py} on the branch \texttt{labour-nosync}.
