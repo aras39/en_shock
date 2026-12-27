@@ -1,0 +1,6 @@
+group,starts,years,ratio,ratio_p5,ratio_p95,below_median,above_q85,above_q95
+All,288,24,0.951,0.835,1.067,112,0.083,0.014
+Median strength 3 or more,71,14,0.865,0.769,0.917,50,0.042,0.0
+"June to October, median 3 or more",32,9,0.886,0.795,0.981,21,0.031,0.0
+November to January,72,24,0.828,0.741,0.927,33,0.056,0.0
+"November to January, median 3 or more",20,12,0.78,0.703,0.847,17,0.0,0.0
