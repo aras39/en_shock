@@ -570,27 +570,31 @@ if HAS_PE:
             if o:
                 q = po_[(po_.episode == e) & (po_.food_type == o) & (po_.basis == "PSA quarterly")]
                 obs, basis = q.observed_loss.sum() / 4, f"PSA quarterly, trend {q.trend_years.iloc[0]}"
+                obs2 = (q.observed_loss_excl_moderate.sum() / 4) if "observed_loss_excl_moderate" in q else None
             elif e == "1997-98":
                 q = po_[(po_.episode == e) & (po_.food_type == f) & (po_.basis == "FAOSTAT annual")]
                 obs = q.set_index("period").observed_loss.to_dict()
+                obs2 = None
                 obs, basis = None, "FAOSTAT annual: 1997 " + f"{obs['1997']:.1%}" + ", 1998 " + f"{obs['1998']:.1%}" + " (trend 1990-2005 without 1997-1999)"
             else:
+                obs2 = None
                 obs, basis = None, "not given: quarterly data from 2010 too short for a reliable trend"
-            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, basis,
-                         int(t.conditions_year)])
+            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, obs2,
+                         basis, int(t.conditions_year)])
         for sct in ("agriculture", "electricity", "other"):
             t = plt_[(plt_.path == e) & (plt_.sector == sct)].iloc[0]
             tt = labt[(labt.path == e) & (labt.sector == sct)]
             rows.append([f"{LAB(e)}", f"Labour productivity, {SECT[sct].lower()}", t.total_loss_pct_of_annual / 100,
                          t.p05 / 100, t.p95 / 100, (tt.total_loss_pct_of_annual.iloc[0] / 100) if len(tt) else None,
-                         None, "no observed productivity data", int(t.climate_year)])
+                         None, None, "no observed productivity data", int(t.climate_year)])
     sheet("Past episodes totals", "Past El Niño episodes: El Niño shocks in the conditions of the time, the same "
           "episodes replayed today, and the observed change of production from ALL causes. For calibration only, "
           "not scenarios. Total loss, % of a year's production or productivity (sum of the quarterly values / 4).",
           ["Episode", "Series", "El Niño shock, conditions of the time", "90% range, low", "90% range, high",
            "El Niño shock, today's conditions (replayed)", "Observed loss, ALL causes (not an El Niño shock)",
+           "Observed loss, sensitivity: other moderate and strong El Niño years also left out of the trend",
            "Observed loss: basis", "Conditions of year"],
-          rows, 3, [44, 22, 14, 14, 22, 24, 60, 12])
+          rows, 3, [44, 22, 14, 14, 22, 24, 26, 60, 12])
     qrows = []
     for e in EPS:
         f0 = pf_[(pf_.episode == e)]
@@ -664,7 +668,10 @@ if HAS_PE:
          "(1997-98: 1990-2005 without 1997-1999, as for the 1998 stress factors; 2015-16: 2007-2023 without "
          "2015-2017; 2023-24: 2015-2025 without 2023-2025, the least reliable trend). Positive = below trend. Rice "
          "and corn: PSA quarterly national production. Vegetables and fruits: only the annual FAOSTAT comparison "
-         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend."),
+         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend. Sensitivity: "
+         "with the other moderate and strong El Niño years of the window (a quarter of RONI of 1.0 or more, and the "
+         "year after) also left out of the trend, the observed losses change by up to a few points (column "
+         "'sensitivity'); the main measure keeps more trend years and is the one behind the 1998 stress factors."),
         ("Reading the difference", READ_DIFF),
         ("Use in DEFINE-PH", "Run each path as a separate scenario, with every quarter entered as it is. Do not "
          "combine them with the 90% ranges or the stress paths of the other sheets, and do not add the food and "
@@ -740,27 +747,31 @@ if HAS_PE:
             if o:
                 q = po_[(po_.episode == e) & (po_.food_type == o) & (po_.basis == "PSA quarterly")]
                 obs, basis = q.observed_loss.sum() / 4, f"PSA quarterly, trend {q.trend_years.iloc[0]}"
+                obs2 = (q.observed_loss_excl_moderate.sum() / 4) if "observed_loss_excl_moderate" in q else None
             elif e == "1997-98":
                 q = po_[(po_.episode == e) & (po_.food_type == f) & (po_.basis == "FAOSTAT annual")]
                 obs = q.set_index("period").observed_loss.to_dict()
+                obs2 = None
                 obs, basis = None, "FAOSTAT annual: 1997 " + f"{obs['1997']:.1%}" + ", 1998 " + f"{obs['1998']:.1%}" + " (trend 1990-2005 without 1997-1999)"
             else:
+                obs2 = None
                 obs, basis = None, "not given: quarterly data from 2010 too short for a reliable trend"
-            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, basis,
-                         int(t.conditions_year)])
+            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, obs2,
+                         basis, int(t.conditions_year)])
         for sct in ("agriculture", "electricity", "other"):
             t = plt_[(plt_.path == e) & (plt_.sector == sct)].iloc[0]
             tt = labt[(labt.path == e) & (labt.sector == sct)]
             rows.append([f"{LAB(e)}", f"Labour productivity, {SECT[sct].lower()}", t.total_loss_pct_of_annual / 100,
                          t.p05 / 100, t.p95 / 100, (tt.total_loss_pct_of_annual.iloc[0] / 100) if len(tt) else None,
-                         None, "no observed productivity data", int(t.climate_year)])
+                         None, None, "no observed productivity data", int(t.climate_year)])
     sheet("Past episodes totals", "Past El Niño episodes: El Niño shocks in the conditions of the time, the same "
           "episodes replayed today, and the observed change of production from ALL causes. For calibration only, "
           "not scenarios. Total loss, % of a year's production or productivity (sum of the quarterly values / 4).",
           ["Episode", "Series", "El Niño shock, conditions of the time", "90% range, low", "90% range, high",
            "El Niño shock, today's conditions (replayed)", "Observed loss, ALL causes (not an El Niño shock)",
+           "Observed loss, sensitivity: other moderate and strong El Niño years also left out of the trend",
            "Observed loss: basis", "Conditions of year"],
-          rows, 3, [44, 22, 14, 14, 22, 24, 60, 12])
+          rows, 3, [44, 22, 14, 14, 22, 24, 26, 60, 12])
     qrows = []
     for e in EPS:
         f0 = pf_[(pf_.episode == e)]
@@ -806,7 +817,10 @@ if HAS_PE:
          "(1997-98: 1990-2005 without 1997-1999, as for the 1998 stress factors; 2015-16: 2007-2023 without "
          "2015-2017; 2023-24: 2015-2025 without 2023-2025, the least reliable trend). Positive = below trend. Rice "
          "and corn: PSA quarterly national production. Vegetables and fruits: only the annual FAOSTAT comparison "
-         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend."),
+         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend. Sensitivity: "
+         "with the other moderate and strong El Niño years of the window (a quarter of RONI of 1.0 or more, and the "
+         "year after) also left out of the trend, the observed losses change by up to a few points (column "
+         "'sensitivity'); the main measure keeps more trend years and is the one behind the 1998 stress factors."),
         ("Reading the difference", "The gap between the observed loss and the El Niño shock is partly other causes "
          "and partly El Niño losses that the model misses in strong years; the data cannot separate the two. The "
          "1998-type path of the 'Worst case' sheets counts the whole 1998 gap (1998Q1-Q3, without the typhoon "
