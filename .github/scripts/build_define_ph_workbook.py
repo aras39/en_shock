@@ -37,7 +37,8 @@ rict = pd.read_csv(f"{DEL}/world_rice_shocks_episode_totals.csv")
 fc = next(p for p in lab["path"].unique() if p.startswith("C3S forecast"))
 m = re.search(r"\((\w+) (\d{4})\)", fc)
 FC = f"C3S forecast, {m.group(1)} {m.group(2)}"
-NAMES = {fc: FC, "1997-98": "1997–98 replayed", "2015-16": "2015–16 replayed", "2023-24": "2023–24 replayed",
+NAMES = {fc: FC, "1997-98": "1997–98 El Niño under today's conditions", "2015-16": "2015–16 El Niño under today's conditions",
+         "2023-24": "2023–24 El Niño under today's conditions",
          "unit RONI +1 (4 quarters from Q3)": "Unit path (RONI +1, 4 quarters from Q3)"}
 for y in ("1997-98", "2015-16", "2023-24"):
     NAMES[f"observed {y} on the forecast path"] = f"Analogue: observed {y.replace('-', '–')} heat on the {FC[14:]} forecast path"
@@ -47,8 +48,10 @@ wb = openpyxl.load_workbook(AGRI)
 fc_agri = wb["Totals"]["A3"].value
 if fc_agri != FC:
     raise SystemExit(f"the agricultural workbook is for {fc_agri!r}, the labour and rice files for {FC!r}")
-REPLAY_NOTE = ("Replayed episodes and observed losses", "The replayed paths show what each past El Niño would "
-    "cost under today's conditions, not what it cost at the time. Rice has become less sensitive to El Niño since "
+REPLAY_NOTE = ("Past episodes under today's conditions", "The rows '... El Niño under today's conditions' (the "
+    "past episodes replayed) show what each past El Niño would cost under today's conditions, not what it cost at "
+    "the time; the same episodes in the conditions of their own time, for all El Niños since 1986, are in the "
+    "'Past episodes' sheets. Rice has become less sensitive to El Niño since "
     "2000, with wider irrigation, drought-tolerant varieties and early warning, and the model uses today's "
     "response. With the sensitivity of 1998, the model gives a loss of about 11% for irrigated palay in 1998, close "
     "to the El Niño-driven loss of about 14% in the data; with today's sensitivity, the same El Niño gives 5.7% of a "
@@ -611,7 +614,7 @@ if HAS_PE:
           "same episodes under today's conditions, and the observed change from ALL causes. For calibration only, "
           "not scenarios. Total loss, % of a year's production or productivity (sum of the quarterly values / 4).",
           ["Episode", "Series", "El Niño shock, conditions of the time", "90% range, low", "90% range, high",
-           "El Niño shock, today's conditions (replayed)",
+           "El Niño shock, today's conditions",
            "Observed, ALL causes (not an El Niño shock): food production loss; labour: heat-stress loss under the observed weather",
            "Observed loss, sensitivity: other moderate and strong El Niño years also left out of the trend",
            "Observed: basis", "Conditions of year"],
@@ -875,7 +878,7 @@ for c in cs[4]:
     c.font, c.fill = BOLD, HEAD_FILL
 desc = {
     "Forecast correction": "Correction of the El Niño amplitude of the C3S forecast from the C3S hindcasts: method, factor, reliability",
-    "Scenarios": "The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path",
+    "Scenarios": "The El Niño scenarios: the C3S forecast, past El Niños under today's conditions, the unit path",
     "Food totals": "Food production: total loss by scenario and food type, with 90% range",
     "Food quarterly shocks": "Food production: quarterly shocks S_D (central)",
     "Food quarterly ranges": "Food production: quarterly shocks with 90% range",
