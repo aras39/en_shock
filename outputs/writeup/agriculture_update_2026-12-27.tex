@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setcounter{section}{6}
+\setcounter{table}{4}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\sloppy
+\begin{center}
+{\Large\bfseries El Niño Agricultural Production Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 27 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update adds two sections. Section~\ref{sec:checks} records the checks of 26 and 27 December 2026 on why the direct model under-predicts the losses of strong El Niños, and whether a better model, or a correction of the model, is available. None of them changes the central shocks or their 90\,\% ranges. Section~\ref{sec:worst} describes the 1998-type and worst-case paths added to the DEFINE-PH workbook in the January 2027 revision. The code is on the branches \texttt{forecast-auto} (food), \texttt{ph-reservoirs} and \texttt{pf-components} of \texttt{aras39/en\_shock}.
+
+\section{Strong El Niño and process checks}\label{sec:checks}
+The direct model gives about a third of the observed 1998 rice loss (Section 5 of the update of 25 December: factor 3.05). The checks below ask where the rest comes from. Negative results are reported as they came.
+
+\subsection{Water deficit of rainfed crops}
+A crop water balance in the manner of the Food and Agriculture Organization (FAO) Irrigation and Drainage Papers 56 and 33 was built for each region and quarter: reference evapotranspiration by Penman--Monteith from ERA5 (wind set to 2\,m/s, the FAO default where wind is missing), a monthly soil-water bucket, and the relative water deficit of the growing season. Production of rainfed palay and of corn was regressed on the deficit, separately for yield and for harvested area. The slopes are far below the FAO yield response factors (rainfed rice $-0.118$ and corn $-0.252$ per unit deficit for yield; $-0.22$ and $-0.30$ with area), and the model explains little of 1998: in 1998Q1 it gives a loss of 6.8\,\% of rainfed rice against 25.6\,\% observed. For the C3S forecast of December 2026 it gives a rainfed-rice loss in 2027Q1 of 1.3\,\% of all rice (3.5\,\% with the area effect), against 10.9\,\% in the direct model. Weather alone does not explain the strong-El Niño loss.
+
+\subsection{Bananas}
+The same water balance was applied to bananas. Cavendish (mostly irrigated plantations in Mindanao) shows no effect. Other bananas lose $-0.107$ per unit deficit ($t=-2.1$); the check gives $-2.2$ and $-1.2$\,\% in 2016Q1 and Q2 against $-2.0$ and $-3.4$\,\% observed, and $-2.8$ and $-2.3$\,\% in 2027Q1 and Q2 for the forecast. This is consistent with the fruit shock and does not change it.
+
+\subsection{Fruit crop by crop}
+The fruit index was split into Cavendish, other bananas, mango and pineapple (calamansi, 0.2\,\% of fruit calories, was left out), each estimated with the direct model with up to six quarterly lags, and recombined with the calorie factors. The crops have different timing: other bananas lose two quarters after the El Niño ($-1.96$ per RONI unit, $t=-6.1$), mango gains in the first two quarters and loses five to six quarters later, pineapple loses five to six quarters later. Over an episode the total is close to that of the fruit index with the same six lags (Table~\ref{tab:pf}); the delivered fruit shock, with its own lag profile, is about a sixth lower. The crop split moves part of the loss from 2027Q2 to 2028 but gives no evidence of a better fit, so the delivered fruit shock is kept.
+
+\begin{table}[h]
+\centering
+\caption{Fruit shock, \% of a year's production (central, November 2026 forecast path of the check).}
+\label{tab:pf}
+\begin{tabular}{lccc}
+\toprule
+Path & Delivered index & Index, six lags & Crop by crop\\
+\midrule
+1997--98 & 1.62 & 2.01 & 1.93\\
+2015--16 & 1.54 & 1.91 & 1.84\\
+C3S forecast & 2.03 & 2.53 & 2.43\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A strong El Niño term}
+A squared El Niño term (the positive RONI, squared, with the same lag weights) was added to the rice and corn models. For rainfed palay it is negative ($t=-2.0$), for irrigated palay weaker ($t=-1.4$), and for corn not significant. With it the palay total of the forecast doubles (13.2 against 6.8\,\% of a year), and 1997--98 rises from 5.7 to 8.3\,\%. But the same model gives no loss in 2023--24 (0.0 against 2.9\,\%) and a gain for a unit El Niño ($-1.1$\,\%): the curve is fitted by two episodes and fails for moderate ones. It is not used for the central shock.
+
+\subsection{Long-run national data of the region}
+FAOSTAT annual production of rice and maize, 1961--2024, was pooled for the Philippines, Indonesia, Thailand, Viet Nam, Malaysia and Myanmar with country trends. Pooled, a strong El Niño lowers rice by about 7 to 9\,\% over two years, with no sign of a squared effect. For the Philippines alone the loss is about 20\,\% (19.7 in 1997--98), about three times the direct model's 1997--98 loss and close to the 1998 factor of 3.05. Maize: about 10\,\% in both the region and the Philippines, close to the direct model. The Philippines' rice is more sensitive than its neighbours'.
+
+\subsection{Process-based crop models}
+The crop model simulations of the Inter-Sectoral Impact Model Intercomparison Project (ISIMIP3a; 13 models, observed climate GSWP3-W5E5, 1961--2016, fixed 2015 management) were averaged over the Philippines. They hold the planted area fixed and assume full irrigation where irrigated. The median model shows no El Niño effect for main-season rice and maize, irrigated or not; only the dry-season rainfed rice crop loses (about 19\,\% in 1997--98 in the simulations). The losses of the production data therefore come mostly from area not planted and irrigation water not delivered, which these models leave out.
+
+\subsection{Reservoirs and irrigation}
+The catchments of the four large reservoirs of Luzon (Angat, Pantabangan, Magat, San Roque) were drawn as boxes on ERA5-Land runoff, 1950--2026. El Niño lowers their dry-season inflow by about 8\,\% ($t=-0.5$), which would lower irrigated palay by about 0.6\,\%. The dry-season irrigated area of the national irrigation systems (National Irrigation Administration, NIA, 1966--2012, read off Figure 1 of PIDS Policy Note 2014-20) falls by 3.0\,\% per RONI unit ($t=-2.2$): $-13.7$\,\% in 1998, $-9.9$\,\% in 1988, $-8.1$\,\% in 1983. So irrigation is reduced in strong El Niños, through area served rather than reservoir inflow alone.
+
+Two terms were then added to the irrigated-palay model: a storage anomaly of the four reservoirs and its interaction with the El Niño term; and, instead, each region's own ERA5 runoff and its interaction. Out of sample, over 1997Q3--1998Q4, the reservoir terms change the error little (reservoir regions 1.8 to 1.7\,\%, nationally 5.9 to 5.9\,\%; interaction $t=-0.3$); the regional runoff terms lower it somewhat (other regions 9.1 to 8.6\,\%, nationally 5.9 to 5.3\,\%; interaction $t=-1.9$). Neither is significant, and no correction is made. The model already captures much of the irrigation channel through the irrigated-palay series.
+
+\subsection{What the checks show}
+The strong-El Niño loss of 1997--98 is real and large in the long-run national data, but the weather and crop models explain only part of it. The rest goes through area not planted and irrigation water not delivered, which are not separately predictable from the RONI with the data available. The central shocks are therefore kept, and the size of a strong El Niño is carried by the 1998-type and worst-case paths, whose 1998 factors are supported by the FAOSTAT panel.
+
+\section{1998-type and worst-case paths}\label{sec:worst}
+Added to the DEFINE-PH workbook for the January 2027 revision (sheets `Worst case totals', `Worst case paths' and `Worst case notes'; code \texttt{scripts/forecast/worst\_case.py}, run with each monthly forecast).
+
+\textbf{1998-type El Niño.} The central shock of the median C3S path times the 1998 factor of each food type (rice 3.05, corn 1.21, vegetables 8.13, fruits 4.48; Section 5 of the update of 25 December). These are the 1998 stress paths of the `Food sensitivity paths' sheet.
+
+\textbf{Worst case.} The 100 C3S members are ranked by the strength of their El Niño, the sum of their positive monthly RONI over the forecast months. The ten members between the 85th and 95th percentiles form the upper band. Each band member's quarterly shock is computed with the central estimates, the band average is taken quarter by quarter, and the 1998 factor is applied. Labour productivity uses the same band (labour supplementary report), so the two channels describe one El Niño. For the December 2026 forecast the band is five members of DWD GCFS2.2, three of ECCC GEM5.2-NEMO and one each of ECMWF SEAS5 and JMA CPS4, with strengths of 16.9 to 24.3 against 12.6 for the median member.
+
+\begin{table}[h]
+\centering
+\caption{C3S forecast of December 2026: total loss, \% of a year's production.}
+\label{tab:wc}
+\begin{tabular}{lccc}
+\toprule
+Food type & Central & 1998-type & Worst case\\
+\midrule
+Rice & 6.7 & 20.5 & 25.6\\
+Corn (net) & 10.1 & 12.3 & 12.5\\
+Corn, gross (timing-adjusted) & 13.7 & 16.6 & 22.1\\
+Vegetables & 0.6 & 4.5 & 6.2\\
+Fruits & 2.0 & 9.0 & 12.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A stronger El Niño moves more of the corn harvest to the next quarter, so the net corn total of the worst case is close to that of the 1998-type path although every loss quarter is larger; the gross series shows the size of the loss. Probability: about 10\,\% of the C3S members are at least as strong as the band average (raw members, to be calibrated against the C3S hindcasts); the 1998 factors are a severity, not a probability, so the combined chance is below 10\,\% and is not quantified.
+
+No separate `total weather' path is given for food. The 1998 factor is computed from the whole observed 1998 loss, so it already holds every part of the loss that the model does not explain; in the production data the El Niño part cannot be separated from other weather. A second 1998 path would repeat the 1998-type path without the scaling to the forecast. (For labour, by contrast, the observed heat after the end of the El Niño can be separated, and is shown for information.)
+
+\end{document}
