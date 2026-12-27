@@ -1,4 +1,4 @@
-name: Labour shocks of the upper C3S band, 85-95th percentile of strength (one-off, 27 Dec 2026)
+name: Labour worst case, script test (one-off, 27 Dec 2026)
 
 # Worst case of the January 2027 revision: the 10 C3S members between the 85th and 95th percentile of El Nino
 # strength (sum of positive RONI, Nov 2026-Jun 2027), each run through the labour model (WBGT models with the
@@ -14,10 +14,6 @@ permissions:
 jobs:
   analog:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        m: [m00, m01, m02, m03, m04, m05, m06, m07, m08, m09]
     timeout-minutes: 330
     env:
       PYTHONUNBUFFERED: "1"
@@ -39,7 +35,7 @@ jobs:
           python3 tools/.github/scripts/azure_blob.py download work /mnt/work
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
           python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12-gmst/extras /tmp/extras
-          cp tools/.github/data/band/${{ matrix.m }}.csv van/outputs/shared/path.csv
+          cp /tmp/extras/path.csv van/outputs/shared/path.csv
       - name: Prepare
         working-directory: van
         run: |
@@ -55,20 +51,19 @@ jobs:
           g = {v: getattr(m.prep, "g", False) for (v, mo), m in M.items() if mo == 1}
           print(g); assert g["WBGTSUN_P50"] is True
           PY
-      - name: Analogues
+      - name: Worst case
         working-directory: van
         run: |
           set -o pipefail
-          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -10
-          mkdir -p /tmp/res/${{ matrix.m }}/model_path && cp outputs/labour/shocks_quarterly.csv outputs/labour/shocks_by_draw_quarterly.csv /tmp/res/${{ matrix.m }}/model_path/
-          for L in 0 2 3; do python scripts/helpers/labour_shocks_analog.py --analog-onset 1997 --enso-lag $L --scale-to-path 2>&1 | tail -8; done
+          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -5
+          time python scripts/helpers/labour_worst_case.py 2>&1 | tail -30
       - name: Keep the results
         if: always()
         run: |
-          cp -r van/outputs/labour/analog_* /tmp/res/${{ matrix.m }}/ 2>/dev/null || true
+          mkdir -p /tmp/res && cp van/outputs/delivery/labour_shocks_worst_case_define_ph.csv van/outputs/labour/worst_case_band.csv /tmp/res/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: "res-${{ matrix.m }}", path: /tmp/res, retention-days: 7}
+        with: {name: "res-wc", path: /tmp/res, retention-days: 7}
 
   collect:
     needs: analog
@@ -83,9 +78,9 @@ jobs:
         run: |
           cd tools
           git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
-          git switch --orphan labour-upper-results
+          git switch --orphan labour-worst-case-test
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r /tmp/dl/* . && cp ../tools/.github/data/band/band_members.csv . 2>/dev/null || git show origin/labour-upper:.github/data/band/band_members.csv > band_members.csv || true
+          cp -r /tmp/dl/* .
           printf 'Labour shocks of the 10 C3S members between the 85th and 95th percentile of El Nino strength (band_members.csv): model path and the 1997-98 El Nino part scaled to each member, lags 0, 2, 3.\n' > README.md
-          git add -A && git commit -qm "Labour shocks, upper C3S band" && git push -f origin labour-upper-results
+          git add -A && git commit -qm "Labour shocks, upper C3S band" && git push -f origin labour-worst-case-test
