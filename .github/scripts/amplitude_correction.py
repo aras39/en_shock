@@ -57,7 +57,7 @@ def main(path_csv, members_csv, hind_dir, out_json):
         g = df.groupby(df.start.dt.year)[["observed", "median"]].sum()
         r = np.random.default_rng(seed).integers(0, len(g), (n, len(g)))
         return g.observed.to_numpy()[r].sum(1) / g["median"].to_numpy()[r].sum(1)
-    ra = year_boot(allr, 7)
+    ra = year_boot(allr, 42)
     info = dict(all_starts=int(len(allr)), all_starts_ratio=round(float(allr.observed.sum() / allr["median"].sum()), 3),
                 all_starts_ratio_90pct=[round(float(v), 3) for v in np.percentile(ra, [5, 95])],
                 starts_below_median=int((sel.observed < sel["median"]).sum()), issue=f"{issue:%Y-%m}", median_strength=round(s_med, 3), threshold=THRESHOLD,
