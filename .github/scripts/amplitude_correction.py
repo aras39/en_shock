@@ -50,22 +50,21 @@ def main(path_csv, members_csv, hind_dir, out_json):
     applies = s_med >= THRESHOLD and len(sel) >= MIN_STARTS
     k = float(sel.observed.sum() / sel["median"].sum()) if applies else 1.0
     allr = E.dropna(subset=["observed"])
-    rng0 = np.random.default_rng(7)
-    ya = allr.start.dt.year.unique()
-    ra = [pd.concat([allr[allr.start.dt.year == y] for y in rng0.choice(ya, len(ya))]).pipe(
-        lambda z: z.observed.sum() / z["median"].sum()) for _ in range(2000)]
+    print(f"amplitude correction: issue {issue:%Y-%m}, {len(S)} members, median strength {s_med:.2f}", flush=True)
+
+    def year_boot(df, seed, n=2000):
+        """ratio of observed to median strength over 2,000 bootstrap draws of the years (vectorised)"""
+        g = df.groupby(df.start.dt.year)[["observed", "median"]].sum()
+        r = np.random.default_rng(seed).integers(0, len(g), (n, len(g)))
+        return g.observed.to_numpy()[r].sum(1) / g["median"].to_numpy()[r].sum(1)
+    ra = year_boot(allr, 7)
     info = dict(all_starts=int(len(allr)), all_starts_ratio=round(float(allr.observed.sum() / allr["median"].sum()), 3),
                 all_starts_ratio_90pct=[round(float(v), 3) for v in np.percentile(ra, [5, 95])],
                 starts_below_median=int((sel.observed < sel["median"]).sum()), issue=f"{issue:%Y-%m}", median_strength=round(s_med, 3), threshold=THRESHOLD,
                 hindcast_starts=int(len(sel)), hindcast_years=int(sel.start.dt.year.nunique()), applies=bool(applies),
                 k=round(k, 4), starts_used=[f"{t:%Y-%m}" for t in sel.start])
     if applies:
-        rng = np.random.default_rng(42)
-        yrs = sel.start.dt.year.unique()
-        ks = []
-        for _ in range(2000):
-            b = pd.concat([sel[sel.start.dt.year == y] for y in rng.choice(yrs, len(yrs))])
-            ks.append(b.observed.sum() / b["median"].sum())
+        ks = year_boot(sel, 42)
         info["k_90pct"] = [round(float(v), 3) for v in np.percentile(ks, [5, 95])]
         # reliability of the corrected upper band: k re-estimated without the year of each start
         hit85 = hit95 = 0
