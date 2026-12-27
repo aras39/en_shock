@@ -12,6 +12,7 @@ layout (scenario, quarter, quarters from start, in El Nino path; one column per 
 """
 from __future__ import annotations
 
+import json
 import os
 import pathlib
 import re
@@ -377,6 +378,8 @@ if HAS_FP:
 WCF = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "worst_case_food.csv")
 WCB = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "worst_case_band.csv")
 WCL = f"{DEL}/labour_shocks_worst_case_define_ph.csv"
+AMPF = f"{DEL}/amplitude_correction.json"
+AMP = json.load(open(AMPF)) if os.path.exists(AMPF) else None
 HAS_WC = all(os.path.exists(f) for f in (WCF, WCB, WCL))
 if HAS_WC:
     wf, wbd, wl = pd.read_csv(WCF), pd.read_csv(WCB), pd.read_csv(WCL)
@@ -456,11 +459,22 @@ if HAS_WC:
          "food model and the labour model, the shocks are averaged quarter by quarter, and the 1998 severity is "
          "applied as above (food: the 1998 factors; labour: the observed heat of the El Niño months of 1997–98, scaled to each member). Food and "
          "labour use the same members, so the two channels describe one El Niño."),
-        ("Probability", "No probability can be given to the whole scenario. The El Niño strength part: about 10% of "
-         "the C3S members are at least as strong as the band average. This uses the raw members and is not yet calibrated "
-         "against the C3S hindcasts. The severity part: the 1998 factors are what past strong El Niños did, not a "
-         "probability; for rice, the 1998 loss was about three times the model's. The combined chance of a stronger "
-         "El Niño that also hits as hard as 1998 is therefore below 10%."),
+        ("Probability", (
+            "No probability can be given to the whole scenario. The El Niño strength part: the members are "
+            f"corrected for the forecast's amplitude (sheet 'Forecast correction', k = {AMP['k']:.2f}). In the "
+            f"{AMP['hindcast_starts']} comparable C3S hindcast starts of 1993–2016, the observed strength was above "
+            f"the 85th percentile of the corrected members in {100 * AMP['share_observed_above_q85_corrected']:.0f}% "
+            f"of the starts and above the 95th percentile in {100 * AMP['share_observed_above_q95_corrected']:.0f}% "
+            "(k re-estimated without the year of each start; a reliable forecast gives 15% and 5%). Without the "
+            f"correction the shares were {100 * AMP['share_observed_above_q85_uncorrected']:.0f}% and "
+            f"{100 * AMP['share_observed_above_q95_uncorrected']:.0f}%. So about one comparable El Niño in ten "
+            "reached the band, and none went beyond it. "
+            if AMP and AMP.get("applies") else
+            "No probability can be given to the whole scenario. The El Niño strength part: about 10% of the C3S "
+            "members are at least as strong as the band average (raw members; no amplitude correction this month). ")
+         + "The severity part: the 1998 factors are what past strong El Niños did, not a probability; for rice, the "
+         "1998 loss was about three times the model's. The combined chance of a stronger El Niño that also hits as "
+         "hard as 1998 is therefore below 10%."),
         ("Results", "Total loss, % of a year's production or productivity (central, 1998-type, worst case): "
          + "; ".join(f"{k.replace('Food: ', '').lower()} {v[0] * 100:.1f}, {v[1] * 100:.1f}, {v[2] * 100:.1f}"
                      for k, v in tot.items()) + "."),
@@ -487,8 +501,49 @@ if HAS_WC:
          "labour paths of different scenarios."),
     ])
 
+# ---------------------------------------------------------------- forecast amplitude correction
+if AMP:
+    notes("Forecast correction", "Correction of the El Niño amplitude of the C3S forecast (January 2027 revision)", [
+        ("Why", "When a strong El Niño is forecast, the C3S multi-system median tends to overstate the El Niño of "
+         f"the next six months. Over the C3S hindcasts of 1993–2016 (ten systems, {AMP['all_starts']} starts), the "
+         f"observed strength was below the median strength in {AMP['starts_below_median']} of the "
+         f"{AMP['hindcast_starts']} comparable starts (defined below); in all starts together the ratio of observed "
+         f"to median strength is {AMP['all_starts_ratio']:.2f} (90% interval {AMP['all_starts_ratio_90pct'][0]:.2f} "
+         f"to {AMP['all_starts_ratio_90pct'][1]:.2f}), so outside strong El Niños there is no clear bias."),
+        ("Strength", "S_m = Σ_t max(RONI_m,t, 0), the sum over the six forecast months t of the positive RONI of "
+         "member m; S_med = the median of S_m over the forecast's members."),
+        ("Comparable starts", "H = the hindcast starts h whose start month is within one month of the issue month "
+         "and whose median strength S_med,h is 3 or more. Each hindcast member path is built as the forecast paths "
+         "are (10 members per system, anomalies against the system's 1993–2016 hindcast mean, RONI rescaling, "
+         "observed lead-in, centred 3-month mean)."),
+        ("Correction factor", "k = Σ_h∈H S_obs,h / Σ_h∈H S_med,h, applied when S_med ≥ 3 and H has at least 10 "
+         "starts; otherwise k = 1."),
+        ("Corrected paths", "RONI'_m,t = k × RONI_m,t for the forecast months where RONI_m,t > 0; observed months and "
+         "negative values are unchanged; the months after the forecast decay linearly from the corrected last "
+         "forecast month. The median path, its 10th and 90th percentiles and every member are corrected in the "
+         "same way, so the central shocks, the ranges, the stress paths and the worst case all use the corrected "
+         "forecast."),
+        ("This forecast", (f"Issue month {AMP['issue']}: S_med = {AMP['median_strength']:.1f}; "
+         + (f"H = {AMP['hindcast_starts']} starts in {AMP['hindcast_years']} years; k = {AMP['k']:.2f} "
+            f"(90% interval {AMP['k_90pct'][0]:.2f} to {AMP['k_90pct'][1]:.2f}, 2,000 bootstrap draws of the "
+            "hindcast years). The El Niño of the forecast months is therefore "
+            f"{100 * (1 - AMP['k']):.0f}% weaker than the raw C3S median."
+            if AMP["applies"] else "no correction (k = 1): the forecast El Niño is not strong enough, or too few "
+            "comparable hindcast starts.")) ),
+        ("Reliability after correction", ("In the comparable starts, the observed strength was above the 85th "
+         f"percentile of the corrected hindcast members in {100 * AMP['share_observed_above_q85_corrected']:.0f}% "
+         f"of the starts and above the 95th in {100 * AMP['share_observed_above_q95_corrected']:.0f}% (k "
+         f"re-estimated without the year of each start), against {100 * AMP['share_observed_above_q85_uncorrected']:.0f}% "
+         f"and {100 * AMP['share_observed_above_q95_uncorrected']:.0f}% without the correction."
+         if AMP["applies"] else "Not computed this month (no correction).")),
+        ("Code and data", "Hindcast strengths: .github/scripts/c3s/hindcast_strength.py (data in "
+         ".github/data/c3s_hindcast, from the hindcast files on Azure, c3s_hindcast/sst/); correction: "
+         ".github/scripts/amplitude_correction.py, run each month after the path is built. The uncorrected path "
+         "is kept as path_uncorrected.csv in extras/."),
+    ])
+
 # ---------------------------------------------------------------- contents and order
-order_sheets = ["Contents", "Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
+order_sheets = ["Contents"] + (["Forecast correction"] if AMP else []) + ["Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
                 "Food stress paths", "Food sensitivity paths", "Food notes", "Labour totals", "Labour quarterly shocks",
                 "Labour lower bounds", "Labour stress paths", "Labour quarterly ranges", "Labour notes",
                 "Rice price totals", "Rice price quarterly shocks", "Rice price notes", "Rice pass-through (F8)"]
@@ -508,6 +563,7 @@ cs.append(["Sheet", "Contents"])
 for c in cs[4]:
     c.font, c.fill = BOLD, HEAD_FILL
 desc = {
+    "Forecast correction": "Correction of the El Niño amplitude of the C3S forecast from the C3S hindcasts: method, factor, reliability",
     "Scenarios": "The El Niño scenarios: the C3S forecast, past episodes replayed today, the unit path",
     "Food totals": "Food production: total loss by scenario and food type, with 90% range",
     "Food quarterly shocks": "Food production: quarterly shocks S_D (central)",

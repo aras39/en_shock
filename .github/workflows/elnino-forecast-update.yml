@@ -127,6 +127,16 @@ jobs:
           set -o pipefail
           python scripts/helpers/make_path.py --forecast-start "$m" 2>&1 | tee "$RUNNER_TEMP/make_path.log"
 
+      # January 2027 revision: the El Nino amplitude of the forecast months is corrected from the C3S hindcasts
+      # (.github/scripts/amplitude_correction.py; k = 1 when the forecast El Nino is not strong). The path and the
+      # members are rewritten; the uncorrected files are kept as *_uncorrected.csv.
+      - name: Forecast amplitude correction
+        if: steps.month.outputs.done == 'false'
+        run: |
+          mkdir -p van/outputs/delivery
+          python3 tools/.github/scripts/amplitude_correction.py van/outputs/shared/path.csv van/outputs/shared/path_members.csv \
+            tools/.github/data/c3s_hindcast van/outputs/delivery/amplitude_correction.json
+
       # make_path.py downloads the observed RONI from NOAA's Climate Prediction Center (CPC) and, if the
       # download fails, carries on with the file in the repository. This step says in the pull request which
       # observed month the path ends with, and warns when it is older than expected (two months before the
@@ -214,6 +224,8 @@ jobs:
           mkdir -p "$out/extras"
           gzip -c van/outputs/agriculture/simulated_monthly_16regions.csv > "$out/extras/simulated_monthly_16regions.csv.gz"
           cp van/outputs/shared/path.csv "$out/extras/"
+          cp van/outputs/shared/path_uncorrected.csv van/outputs/shared/path_members_uncorrected.csv "$out/extras/" 2>/dev/null || true
+          cp van/outputs/delivery/amplitude_correction.json "$out/extras/" 2>/dev/null || true
           if [ "${{ github.event.inputs.extras }}" = "true" ]; then
             (cd van && tar czf - $(ls -d outputs/shared/scenarios/*/roni/labour outputs/shared/variants/scen_*/labour 2>/dev/null)) > "$out/extras/labour_scenarios.tgz"
             ls -la "$out/extras"
@@ -242,7 +254,8 @@ jobs:
           AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
         run: |
           m="${{ steps.month.outputs.issue }}"
-          python3 tools/.github/scripts/azure_upload.py "agri/outputs/forecast/$m" "outputs/forecast/$m"
+          dest="outputs/forecast/$m"; [ "${{ github.event.inputs.test }}" = "true" ] && dest="outputs/forecast-test/$m"
+          python3 tools/.github/scripts/azure_upload.py "agri/outputs/forecast/$m" "$dest"
 
       - name: Open a pull request
         if: steps.month.outputs.done == 'false'
