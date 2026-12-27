@@ -1,0 +1,107 @@
+name: C3S SST hindcasts, submit once and collect
+
+# Every hour: submits the C3S hindcast requests of sea surface temperature (one per system: 12 start months, 1993-2016,
+# leads 1-6, 20S-20N), checks the open ones and downloads what has finished to Azure (c3s_hindcast/sst/). The request
+# ids are kept on the branch c3s-sst-queue-state. When every system is complete it writes the Nino-3.4 and tropical
+# means of each member (branch c3s-sst-hindcast-results), for the calibration of the forecast probabilities
+# (January 2027 revision), then switches itself off.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: c3s-sst-hindcast-queue
+  cancel-in-progress: false
+
+jobs:
+  step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - name: State
+        run: |
+          mkdir -p state
+          if git -C tools ls-remote --exit-code origin c3s-sst-queue-state >/dev/null; then
+            git -C tools fetch -q --depth 1 origin c3s-sst-queue-state
+            git -C tools show FETCH_HEAD:state.json > state/state.json
+          fi
+          ls -la state
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas openpyxl
+      - name: Submit, check, download (every 10 minutes, for up to five hours)
+        env:
+          ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
+          ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          # GitHub starts scheduled runs late (hours), so each run keeps checking by itself and starts the next one
+          end=$(( $(date +%s) + 5*3600 ))
+          while :; do
+            python3 tools/.github/scripts/c3s/sst_hindcast_queue.py state/state.json nc
+            if ls nc/*.nc >/dev/null 2>&1; then
+              for f in nc/*.nc; do k=$(basename "$f" | sed -E 's/_c[0-9]{2}-[0-9]{2}.*//'); mkdir -p "nc/$k"; mv "$f" "nc/$k/"; done
+              python3 tools/.github/scripts/azure_blob.py upload nc c3s_hindcast/sst && rm -rf nc/*
+            fi
+            python3 -c "import json,sys;sys.exit(0 if json.load(open('state/state.json')).get('all_done') else 1)" && break
+            [ "$(date +%s)" -ge "$end" ] && break
+            sleep 600
+          done
+      - name: Save the state
+        if: always()
+        run: |
+          [ -f state/state.json ] || exit 0
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch -q --orphan c3s-sst-queue-state
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../state/state.json .
+          printf 'Request ids and progress of the C3S SST hindcast downloads (workflow c3s-sst-hindcast-queue).\n' > README.md
+          git add -A && git commit -qm "C3S hindcast queue state" && git push -q -f origin c3s-sst-queue-state
+      - name: All done?
+        id: done
+        run: python3 -c "import json;print('all=' + str(json.load(open('state/state.json')).get('all_done', False)).lower())" >> "$GITHUB_OUTPUT"
+      - name: Start the next run if not finished
+        if: steps.done.outputs.all != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run c3s-sst-hindcast-queue.yml --repo "${{ github.repository }}" --ref main
+      - uses: actions/checkout@v4
+        if: steps.done.outputs.all == 'true'
+        with: {path: code, fetch-depth: 1}       # tools/ now holds the queue-state branch
+      - name: Nino-3.4 and tropical means
+        if: steps.done.outputs.all == 'true'
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p res
+          for s in "ecmwf 51" "ukmo 610" "meteo_france 9" "dwd 22" "cmcc 4" "ncep 2" "jma 4" "eccc 4" "eccc 5" "bom 2"; do
+            set -- $s
+            python3 code/.github/scripts/azure_blob.py download "c3s_hindcast/sst/${1}_${2}" all_nc   # one system at a time (disk)
+            python3 code/.github/scripts/c3s/sst_hindcast_indices.py all_nc "$1" "$2" "res/${1}_${2}_sst_indices.csv" || echo "::warning::indices failed for $1 $2"
+            rm -rf all_nc
+          done
+          ls res
+      - name: Commit the results and switch off
+        if: steps.done.outputs.all == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd tools
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git switch -q --orphan c3s-sst-hindcast-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../res/*.csv . 2>/dev/null || true
+          printf 'C3S hindcasts 1993-2016: monthly Nino-3.4 and tropical mean SST per member, all start months, leads 1-6.\n' > README.md
+          git add -A && git commit -qm "C3S SST hindcasts: Nino-3.4 and tropical means" && git push -q -f origin c3s-sst-hindcast-results
+          gh workflow disable "C3S SST hindcasts, submit once and collect" --repo "${{ github.repository }}"
