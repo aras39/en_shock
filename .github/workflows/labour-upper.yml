@@ -1,4 +1,4 @@
-name: Labour worst case, script test (one-off, 27 Dec 2026)
+name: Labour central shocks, forecast amplitude correction test (one-off, 27 Dec 2026)
 
 # Worst case of the January 2027 revision: the 10 C3S members between the 85th and 95th percentile of El Nino
 # strength (sum of positive RONI, Nov 2026-Jun 2027), each run through the labour model (WBGT models with the
@@ -6,7 +6,7 @@ name: Labour worst case, script test (one-off, 27 Dec 2026)
 # One job per member; the shocks are averaged afterwards. Results: branch labour-upper-results.
 on:
   push:
-    branches: [labour-upper]
+    branches: [labour-calib-test]
 
 permissions:
   contents: write
@@ -52,16 +52,34 @@ jobs:
           g = {v: getattr(m.prep, "g", False) for (v, mo), m in M.items() if mo == 1}
           print(g); assert g["WBGTSUN_P50"] is True
           PY
-      - name: Worst case
+      - name: Central path, original and corrected (forecast months x 0.78)
         working-directory: van
         run: |
           set -o pipefail
-          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -5
-          time python scripts/helpers/labour_worst_case.py 2>&1 | tail -30
+          mkdir -p /tmp/res
+          cp outputs/shared/path.csv /tmp/res/path_original.csv
+          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -3
+          cp outputs/labour/shocks_quarterly.csv /tmp/res/shocks_quarterly_original.csv
+          python - <<'PY'
+          import pandas as pd
+          p = pd.read_csv("outputs/shared/path.csv")
+          m = p.roni_source.eq("forecast")
+          for c in ("roni", "roni_q10", "roni_q90"):
+              if c in p:
+                  p.loc[m, c] = p.loc[m, c].where(p.loc[m, c] <= 0, p.loc[m, c] * 0.78)
+          last = p.loc[m, "roni"].iloc[-1]
+          t = p.roni_source.eq("decay to zero (path.tail)"); n = int(t.sum())
+          p.loc[t, "roni"] = [last * (n - k) / (n + 1) for k in range(n)]
+          p.to_csv("outputs/shared/path.csv", index=False)
+          print(p[["date", "roni", "roni_source"]].iloc[14:26].to_string())
+          PY
+          cp outputs/shared/path.csv /tmp/res/path_corrected.csv
+          python scripts/helpers/labour_shocks_analog.py 2>&1 | tail -3
+          cp outputs/labour/shocks_quarterly.csv /tmp/res/shocks_quarterly_corrected.csv
       - name: Keep the results
         if: always()
         run: |
-          mkdir -p /tmp/res && cp van/outputs/delivery/labour_shocks_worst_case_define_ph.csv van/outputs/labour/worst_case_band.csv /tmp/res/ 2>/dev/null || true
+          ls /tmp/res
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "res-wc", path: /tmp/res, retention-days: 7}
@@ -79,9 +97,9 @@ jobs:
         run: |
           cd tools
           git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
-          git switch --orphan labour-worst-case-test
+          git switch --orphan labour-calib-test-results
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r /tmp/dl/* .
-          printf 'Labour shocks of the 10 C3S members between the 85th and 95th percentile of El Nino strength (band_members.csv): model path and the 1997-98 El Nino part scaled to each member, lags 0, 2, 3.\n' > README.md
-          git add -A && git commit -qm "Labour shocks, upper C3S band" && git push -f origin labour-worst-case-test
+          printf 'Labour central shocks on the December 2026 path, original and with the forecast months times 0.78 (hindcast amplitude correction test).\n' > README.md
+          git add -A && git commit -qm "Labour central shocks, amplitude correction test" && git push -f origin labour-calib-test-results
