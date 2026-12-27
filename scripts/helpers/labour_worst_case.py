@@ -20,8 +20,12 @@ The delivered rules apply: the onset quarters (delivery.labour_zero of config.ya
 Each run overwrites outputs/labour/shocks_quarterly.csv and its companions; they are restored at the end, and
 outputs/shared/path.csv too.
 
+For information only (not an El Nino shock): all the observed heat of 1997-98, El Nino months or not, scaled to the
+strength of the forecast in the same way (labour_shocks_analog.py --analog-onset 1997 --scale-to-path), as
+S_totalheat.
+
 Writes outputs/delivery/labour_shocks_worst_case_define_ph.csv (sector, quarter: S_central, S_1998type,
-S_band_model, S_worst) and outputs/labour/worst_case_band.csv.
+S_band_model, S_worst, S_totalheat) and outputs/labour/worst_case_band.csv.
 
   python scripts/helpers/labour_worst_case.py       # after 09_deliver_labour_shocks.py
 """
@@ -112,6 +116,8 @@ def main():
         med_model = central(keep)                                    # the main run of the median path
         run(["--analog-onset", "1997", "--enso-lag", str(LAG), "--scale-to-path"])
         med_98 = central(ana)
+        run(["--analog-onset", "1997", "--scale-to-path"])
+        med_tot = central(lab / "analog_1997_scaled")
         mod, wc = [], []
         for _, m in b.iterrows():
             p = member_path(base, members, m.system, int(m.member))
@@ -134,19 +140,19 @@ def main():
     run(["--analog-onset", "1997", "--enso-lag", str(LAG), "--scale-to-path"])   # leave the median path's analogue
     out = pd.DataFrame({"S_central": med_model, "S_1998type": med_98,
                         "S_band_model": pd.concat(mod, axis=1).mean(axis=1),
-                        "S_worst": pd.concat(wc, axis=1).mean(axis=1)}).reset_index()
+                        "S_worst": pd.concat(wc, axis=1).mean(axis=1), "S_totalheat": med_tot}).reset_index()
     out = out[out["quarter"].isin(grid)].copy()
-    out.loc[out["quarter"].isin(zero), ["S_central", "S_1998type", "S_band_model", "S_worst"]] = 0.0
+    cols = ["S_central", "S_1998type", "S_band_model", "S_worst", "S_totalheat"]
+    out.loc[out["quarter"].isin(zero), cols] = 0.0
     out["step"] = out["quarter"].map({q: i for i, q in enumerate(grid)})
     out["in_path"] = out["step"] < fp["in_path"]
     out["path"] = DL.forecast_label(cfg)
-    out = out.sort_values(["sector", "step"])[["sector", "path", "quarter", "step", "in_path", "S_central",
-                                               "S_1998type", "S_band_model", "S_worst"]]
+    out = out.sort_values(["sector", "step"])[["sector", "path", "quarter", "step", "in_path"] + cols]
     dd = C.path(cfg, "outputs_dir") / "delivery"
     dd.mkdir(parents=True, exist_ok=True)
     out.round(6).to_csv(dd / "labour_shocks_worst_case_define_ph.csv", index=False)
     b.to_csv(lab / "worst_case_band.csv", index=False)
-    tot = out.groupby("sector")[["S_central", "S_1998type", "S_band_model", "S_worst"]].sum() / 4
+    tot = out.groupby("sector")[cols].sum() / 4
     print((tot * 100).round(2).to_string())
 
 
