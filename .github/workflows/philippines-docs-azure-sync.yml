@@ -1,0 +1,38 @@
+name: Philippines El Nino, copy documents to Azure
+
+# Copies the Philippines El Nino documents to Azure Blob Storage under docs/philippines/:
+#   methodology/, reports/, changes/  <- docs/ of branch alper-labour-fixes
+#   agriculture/                      <- outputs/writeup/ of branch forecast-auto
+# The same file is kept on main, alper-labour-fixes and forecast-auto, so a push to either document branch
+# runs it. It always takes both branches as they are on GitHub, whichever push started it. Uploads replace blobs
+# of the same name; nothing is deleted. The SAS URL comes only from the repository secret.
+on:
+  push:
+    branches: [alper-labour-fixes, forecast-auto]
+    paths: ["docs/**", "outputs/writeup/**", ".github/workflows/philippines-docs-azure-sync.yml"]
+  workflow_dispatch:
+
+concurrency: {group: philippines-docs-azure-sync, cancel-in-progress: false}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, path: tools}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, sparse-checkout: docs}
+      - uses: actions/checkout@v4
+        with: {ref: forecast-auto, path: agri, sparse-checkout: outputs/writeup}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Upload
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p up
+          for d in methodology reports changes; do [ -d "van/docs/$d" ] && cp -r "van/docs/$d" up/; done
+          mkdir -p up/agriculture && cp agri/outputs/writeup/*.pdf agri/outputs/writeup/*.tex agri/outputs/writeup/*.docx up/agriculture/ 2>/dev/null || true
+          find up -type f | sort
+          python3 tools/.github/scripts/azure_blob.py upload up docs/philippines
+          python3 tools/.github/scripts/azure_blob.py count docs/philippines
