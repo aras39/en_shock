@@ -1,0 +1,44 @@
+name: C3S SST hindcasts, indices for chosen systems
+
+# Recomputes the Nino-3.4 and tropical means of the chosen systems from the hindcast files on Azure
+# (c3s_hindcast/sst/) and adds them to the branch c3s-sst-hindcast-results, keeping the other systems' files.
+on:
+  workflow_dispatch:
+    inputs:
+      systems:
+        description: "centre_system list, space separated"
+        default: "ukmo_610 ncep_2 jma_4 bom_2"
+
+permissions:
+  contents: write
+
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: code, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -q xarray netCDF4 h5netcdf pandas
+      - name: Nino-3.4 and tropical means
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          mkdir -p res
+          for k in ${{ github.event.inputs.systems }}; do
+            c=${k%_*}; s=${k##*_}
+            python3 code/.github/scripts/azure_blob.py download "c3s_hindcast/sst/${k}" all_nc
+            python3 code/.github/scripts/c3s/sst_hindcast_indices.py all_nc "$c" "$s" "res/${k}_sst_indices.csv" || echo "::warning::indices failed for $k"
+            rm -rf all_nc
+          done
+          ls res
+      - name: Add to the results branch
+        run: |
+          git clone -q --depth 1 -b c3s-sst-hindcast-results "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" out
+          cp res/*.csv out/ 2>/dev/null || true
+          cd out
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git add -A && git commit -qm "C3S SST hindcasts: indices for ${{ github.event.inputs.systems }}" && git push -q origin c3s-sst-hindcast-results || echo "nothing new"

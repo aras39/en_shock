@@ -35,7 +35,11 @@ d = pd.concat(rows, ignore_index=True)
 for c in ("nino34", "tropics"):
     if d[c].mean() > 100:
         d[c] -= 273.15
-init = [c for c in d.columns if "forecast_reference_time" in c or c == "time"][0]
+# lagged-start systems (UK Met Office, NCEP, JMA, BoM) carry the nominal start as indexing_time
+init = [c for c in d.columns if "forecast_reference_time" in c or "indexing_time" in c or c == "time"]
+if not init:
+    raise SystemExit(f"no start-time column among {list(d.columns)}")
+init = init[0]
 d["start"] = pd.to_datetime(d[init])
 lead = [c for c in d.columns if "forecastMonth" in c or "leadtime" in c.lower() or c == "forecast_period"]
 if lead:
@@ -46,6 +50,7 @@ mem = [c for c in d.columns if c in ("number", "realization", "member")][0]
 d = d.rename(columns={mem: "member"})
 d["valid"] = (d["start"].dt.to_period("M") + d["lead"].astype(int) - 1).astype(str)
 d["centre"], d["system"] = centre, system
-d[["centre", "system", "start", "lead", "valid", "member", "nino34", "tropics"]].round(4).to_csv(out, index=False)
+d = d.dropna(subset=["nino34"])
+d[["centre", "system", "start", "lead", "valid", "member", "nino34", "tropics"]].round({"nino34": 4, "tropics": 4}).to_csv(out, index=False)
 print(f"{centre} {system}: {len(d)} rows, starts {d.start.min():%Y-%m} to {d.start.max():%Y-%m}, "
       f"{d.member.nunique()} members, leads {sorted(d['lead'].unique())}")
