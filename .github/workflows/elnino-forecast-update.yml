@@ -179,7 +179,8 @@ jobs:
             --expect "${{ steps.month.outputs.issue }}"
           # past episodes in the conditions of the time and their observed losses, all causes (for calibration;
           # January 2027 revision)
-          (cd scripts/forecast && python past_episodes.py && python observed_episodes.py)
+          # past episodes (all El Nino episodes since 1986): computed once and stored on forecast-auto
+          # (scripts/forecast/past_episodes.py, observed_episodes.py); copied here, not recomputed
           cp data/processed/forecast/past_episodes_then.csv data/processed/forecast/past_episodes_observed.csv \
             "outputs/forecast/${{ steps.month.outputs.issue }}/"
 
@@ -204,14 +205,15 @@ jobs:
           # the replayed episodes and the unit path are recomputed every month, so that they always use the current
           # WBGT models (the stored scenario shocks can be older than the models)
           scen=""
-          python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks $scen --no-dmi
+          python scripts/run_all.py --from 4 --to 6 --forecast-start "$m" --labour-from shocks $scen --no-dmi --then exclude
           python scripts/helpers/labour_march_fix.py
           python scripts/08_prices.py --reps 1000
           python scripts/09_deliver_labour_shocks.py
           # 1998-type and worst-case labour paths (upper band of C3S members; January 2027 revision)
           python scripts/helpers/labour_worst_case.py
-          # past episodes in the climate of their own time (variants scen_*_then; for calibration)
-          python scripts/helpers/labour_past_episodes.py
+          # past episodes in the climate of their own time: computed once (workflow labour-past-episodes) and stored
+          cp data/stored/labour_past_episodes/labour_shocks_then_*.csv outputs/delivery/ 2>/dev/null \
+            || echo "::warning::stored labour past-episode shocks missing: run the labour-past-episodes workflow"
           python scripts/10_deliver_world_rice_shocks.py
           # total El Nino food price response (benchmark for SOAS): latest PSA CPI if reachable, else the stored copy
           python scripts/helpers/food_price_response.py --refresh || python scripts/helpers/food_price_response.py

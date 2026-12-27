@@ -1,0 +1,83 @@
+# Labour-productivity shocks of all El Nino episodes since 1986 in the climate of their own time (January 2027
+# revision; Alper, 27 Dec 2026). These results do not depend on the monthly C3S forecast, so they are computed once
+# here and stored on branch alper-labour-fixes (data/stored/labour_past_episodes/); the monthly update
+# (elnino-forecast-update.yml) only copies them into the workbook. Rerun when the WBGT models or the episode list change.
+#
+# Steps: the scenario paths of the variants scen_<episode>_then (step 04 --then only), their labour shocks (step 06
+# --then only, from the stored WBGT models on Azure), then scripts/helpers/labour_past_episodes.py.
+name: Labour shocks of the past El Nino episodes (once)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: labour-past-episodes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Check out the helper scripts (main)
+        uses: actions/checkout@v4
+        with:
+          path: tools
+          fetch-depth: 1
+
+      - name: Check out Van's code with the labour fixes (alper-labour-fixes)
+        uses: actions/checkout@v4
+        with:
+          ref: alper-labour-fixes
+          path: van
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+
+      - name: Working files for labour from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+
+      - name: Past episodes, climate of the time
+        working-directory: van
+        run: |
+          python scripts/run_all.py --from 1 --to 1
+          python scripts/run_all.py --from 4 --to 4 --then only --no-dmi
+          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi
+          python scripts/helpers/labour_past_episodes.py
+
+      - name: Store the results on alper-labour-fixes
+        working-directory: van
+        run: |
+          d=data/stored/labour_past_episodes
+          mkdir -p "$d"
+          cp outputs/delivery/labour_shocks_then_define_ph.csv outputs/delivery/labour_shocks_then_episode_totals.csv "$d/"
+          git config user.name "Alper Aras"
+          git config user.email "arasa@un.org"
+          git add "$d"
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -m "Labour shocks of the past El Nino episodes in the climate of their own time (run ${{ github.run_id }})"
+          git push origin HEAD:alper-labour-fixes
+
+      - name: Upload the results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: labour-past-episodes
+          path: |
+            van/outputs/delivery/labour_shocks_then_*
+            van/outputs/shared/scenarios/*_then/roni/labour/shocks_quarterly.csv
+          if-no-files-found: warn
