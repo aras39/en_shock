@@ -773,8 +773,8 @@ if HAS_PE:
          "episode's own time. They are not scenarios for the current El Niño."),
         ("Relation to the validation", "These shocks come from the models estimated on all the data, the episode "
          "included (in sample). The validation of the forecast model is a different test: each episode is predicted "
-         "by the model estimated without it (leave-one-episode-out, eight El Niño episodes, December 2026). Both "
-         "show the same picture: single episodes differ from the model by 10 points or more, in both directions "
+         "by the model estimated without it (leave-one-episode-out; sheet 'Food model check': 1991-92, 1997-98, "
+         "2015-16 and 2023-24). Both show the same picture: single episodes differ from the model by 10 points or more, in both directions "
          "(1991-92 over-predicted; 1997-98 matched here in sample but under-predicted out of sample), while the "
          "errors average close to zero. That is why the episodes are to be used together, not one by one."),
         ("Episodes", "All El Niño episodes since 1986, by one rule on quarterly RONI (mean of the three months): a run "
