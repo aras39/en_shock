@@ -36,6 +36,7 @@ jobs:
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
           python3 tools/.github/scripts/azure_blob.py download outputs/forecast/2026-12-gmst/extras /tmp/extras
           cp /tmp/extras/path.csv van/outputs/shared/path.csv
+          cp tools/.github/data/path_members_2026-12.csv van/outputs/shared/path_members.csv
       - name: Prepare
         working-directory: van
         run: |
