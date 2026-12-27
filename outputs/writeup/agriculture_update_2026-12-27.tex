@@ -165,76 +165,130 @@ The correction lowers the central rice loss by 9\,\% and the vegetables and frui
 
 
 \section{Past episodes in the conditions of the time}\label{sec:then}
-The replayed episodes of the workbook apply each past El Niño to today's conditions: the El Niño effect of today (for rice, the effect since 2000) and neutral production of 2025. For calibrating DEFINE-PH against the economic outcomes of the episodes, the workbook of the January 2027 revision also gives, in the sheets ``Past episodes'', the shocks in the conditions of each episode's own time, and beside them the observed change of rice and corn production from all causes. These are for calibration only, not scenarios.
+The replayed episodes of the workbook apply each past El Niño to today's conditions: the El Niño effect of today (for rice, the effect since 2000) and neutral production of 2025. For calibrating DEFINE-PH against the economic outcomes of the episodes, the workbook of the January 2027 revision also gives, in the sheets ``Past episodes'', the shocks in the conditions of each episode's own time for all El Niño episodes since 1986, and beside them the observed change of production from all causes. These are for calibration only, not scenarios. They do not depend on the forecast: they are computed once and stored, and each monthly workbook copies them.
+
+\paragraph{Episodes.} One rule on quarterly RONI (the mean of the three months): an episode is a run of consecutive quarters with RONI $\geq 0.5$, kept if it lasts two quarters or more or peaks at 0.9 or more; its path is those quarters, and the shocks run to four quarters after it. This gives 12 episodes (path): 1986--87 (1986Q3--1987Q4); 1991--92 (1991Q1--1992Q2); 1993 (1993Q1--1993Q2); 1994--95 (1994Q3--1995Q1); 1997--98 (1997Q2--1998Q1); 2002 (2002Q3--2002Q4); 2004 (2004Q3--2004Q4); 2006 (2006Q4--2006Q4); 2009--10 (2009Q4--2010Q1); 2015--16 (2015Q2--2016Q1); 2018--19 (2018Q4--2019Q1); 2023--24 (2023Q3--2024Q1). The rule reproduces the three replayed paths of the delivery (code \texttt{scripts/forecast/episodes.py}).
 
 \paragraph{El Niño shocks in the conditions of the time.} With the same estimates (central and the 200 block-bootstrap draws), the scenario rows are set in the episode's first year $Y_e$ instead of 2025:
 \begin{equation}
 S^{\mathrm{then}}_{q} = 1 - \exp\Big(\sum_k \beta_k(Y_e)\, x_{q,k}\Big), \qquad y_0 = \hat y\,(x=0;\,Y_e),
 \end{equation}
-seasonally scaled as $S^D$. For rice in 1997--98 this is the effect before 2000. Vegetables and fruits have data only from 2010, so for 1997--98 their neutral production is that of 2010 and their effect is the one estimated on 2010 onward (code \texttt{scripts/forecast/past\_episodes.py}).
+seasonally scaled as $S^D$. For rice up to 1999 this is the effect before 2000; for 1986--87 neutral production is that of 1987, the first data year. Vegetables and fruits have data only from 2010, so before 2010 their neutral production is that of 2010 and their effect the one estimated on 2010 onward: for them the conditions of the time differ little from today's (Table~\ref{tab:thenvf}). The same episodes under today's conditions are computed with the delivery's replay method (code \texttt{scripts/forecast/past\_episodes.py}).
 
 \paragraph{Observed losses from all causes.} These are not El Niño shocks. For quarter $q$ of year $y$,
 \begin{equation}
 L_{q,y} = \frac{T_{q,y} - Y_{q,y}}{\tfrac14 \sum_{q'=1}^{4} T_{q',y}}, \qquad T_{q,y} = \exp(a_q + b_q\, y),
 \end{equation}
-with $Y$ national PSA production and $T$ a log-linear trend of each quarter fitted on the trend years without the episode's years: 1990--2005 without 1997--1999 (as for the 1998 factors), 2007--2023 without 2015--2017, and 2015--2025 without 2023--2025 (only 2015--2022 left, the least reliable trend). Vegetables and fruits are left out: over 2010--2025 the vegetable index rises to 2017 and falls after it, and a log-linear trend on so few years turns that hump into an apparent gain of about 19\% of a year's production in 2015--16 (code \texttt{scripts/forecast/observed\_episodes.py}).
+with $Y$ national PSA production of palay and corn and $T$ a log-linear trend of each quarter fitted on the years $Y_e-7$ to $Y_e+8$ within 1987--2025, without the episode's years ($Y_e$ to the year after its last path quarter). For 1997--98 this is 1990--2005 without 1997--1999, as for the 1998 stress factors. PSA quarterly data start in 1987, so 1986--87 lacks its two 1986 quarters. Vegetables and fruits are compared by calendar year only, with the FAOSTAT calorie index of their crops (1990--2024; the items and FNRI calorie factors of \texttt{scripts/check\_faostat\_vrpf.py}; bananas include plantains and cooking bananas, which FAOSTAT reports apart from 2015), the same trend rule and $L_y = (T_y - Y_y)/T_y$; their quarterly PSA data (from 2010) are too short for a reliable trend (code \texttt{scripts/forecast/observed\_episodes.py}).
 
-\begin{table}[h]
+\begin{table}[p]
 \centering
-\caption{Past episodes: total over the delivered quarters, \% of a year's production. ``Then'': in the conditions of the time; ``today'': the replay under today's conditions.}
+\caption{Past episodes, rice and corn: total over the quarters of each episode, \% of a year's production. ``Then'': the El Niño shock in the conditions of the time; ``today'': the same episode replayed under today's conditions; ``observed'': the loss from all causes (positive = below trend); ``sensitivity'': the observed loss with the other moderate and strong El Niño years also left out of the trend (empty where fewer than five trend years remain).}
 \label{tab:then}
-\small
-\begin{tabular}{llccc}
+\footnotesize
+\begin{tabular}{llcccc}
 \toprule
-Episode & Food type & El Niño, then (90\% range) & El Niño, today & Observed, all causes\\
+Episode & Food & El Niño, then (90\% range) & El Niño, today & Observed & Sensitivity\\
 \midrule
-1997--98 & Rice & 22.4 (-3.2 to 32.8) & 5.7 & 23.3\\
-1997--98 & Corn (net) & 9.5 (-5.4 to 17.1) & 9.1 & 16.4\\
-1997--98 & Corn, gross & 12.2 (6.7 to 17.9) & 11.8 & 16.4\\
-1997--98 & Vegetables & 0.4 (-2.3 to 3.0) & 0.4 & --\\
-1997--98 & Fruits & 1.6 (0.8 to 2.8) & 1.6 & --\\
-2015--16 & Rice & 5.4 (-0.5 to 13.1) & 5.4 & 4.4\\
-2015--16 & Corn (net) & 8.7 (-5.7 to 16.1) & 8.4 & 6.2\\
-2015--16 & Corn, gross & 11.3 (5.9 to 17.4) & 11.1 & 6.2\\
-2015--16 & Vegetables & 0.4 (-2.2 to 2.8) & 0.4 & --\\
-2015--16 & Fruits & 1.5 (0.8 to 2.6) & 1.5 & --\\
-2023--24 & Rice & 2.9 (0.6 to 5.7) & 2.9 & 9.5\\
-2023--24 & Corn (net) & 5.2 (1.4 to 8.3) & 5.2 & 8.4\\
-2023--24 & Corn, gross & 6.0 (3.8 to 9.4) & 6.0 & 8.4\\
-2023--24 & Vegetables & 0.2 (-1.0 to 1.3) & 0.2 & --\\
-2023--24 & Fruits & 0.7 (0.4 to 1.2) & 0.7 & --\\
+1986--87 & Rice & 23.0 (-1.7 to 34.8) & 5.7 & 7.4 & --\\
+1986--87 & Corn (net) & 12.8 (-2.1 to 23.1) & 11.1 & 16.5 & --\\[2pt]
+1991--92 & Rice & 24.1 (-2.6 to 37.5) & 5.3 & 5.5 & --\\
+1991--92 & Corn (net) & 8.7 (-12.3 to 20.9) & 7.4 & -15.1 & --\\[2pt]
+1993 & Rice & 6.2 (-0.5 to 10.5) & 1.0 & 2.6 & 8.2\\
+1993 & Corn (net) & 1.8 (-5.9 to 6.3) & 1.6 & -15.5 & -11.3\\[2pt]
+1994--95 & Rice & 9.3 (-1.2 to 13.9) & 2.6 & -5.0 & --\\
+1994--95 & Corn (net) & 4.6 (1.2 to 8.5) & 4.3 & 4.0 & --\\[2pt]
+1997--98 & Rice & 22.4 (-3.2 to 32.8) & 5.7 & 23.3 & 26.7\\
+1997--98 & Corn (net) & 9.5 (-5.4 to 17.1) & 9.1 & 16.4 & 18.5\\[2pt]
+2002 & Rice & 2.4 (0.7 to 4.8) & 2.4 & -2.1 & 4.2\\
+2002 & Corn (net) & 5.4 (2.0 to 8.1) & 5.4 & 23.1 & 22.2\\[2pt]
+2004 & Rice & 1.6 (0.5 to 3.6) & 1.6 & -8.1 & -0.4\\
+2004 & Corn (net) & 4.1 (0.7 to 6.0) & 4.1 & 4.0 & 8.2\\[2pt]
+2006 & Rice & 1.0 (0.3 to 1.7) & 1.1 & -6.7 & -4.3\\
+2006 & Corn (net) & 1.8 (1.0 to 3.6) & 1.8 & -15.1 & -14.1\\[2pt]
+2009--10 & Rice & 2.1 (0.1 to 4.3) & 2.1 & 10.2 & 13.9\\
+2009--10 & Corn (net) & 2.2 (0.2 to 5.3) & 2.1 & 0.1 & 7.5\\[2pt]
+2015--16 & Rice & 5.4 (-0.5 to 13.1) & 5.4 & 4.4 & 7.9\\
+2015--16 & Corn (net) & 8.7 (-5.7 to 16.1) & 8.4 & 6.1 & 8.3\\[2pt]
+2018--19 & Rice & 1.3 (0.2 to 2.7) & 1.3 & 1.5 & 3.2\\
+2018--19 & Corn (net) & 1.6 (0.4 to 3.5) & 1.5 & -1.0 & 0.5\\[2pt]
+2023--24 & Rice & 2.9 (0.6 to 5.7) & 2.9 & 9.6 & 7.8\\
+2023--24 & Corn (net) & 5.2 (1.4 to 8.3) & 5.2 & 10.6 & 6.8\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Reading the difference.} The gap between the observed loss and the El Niño shock is partly other causes and partly El Niño losses that the model misses; the data cannot separate the two. For rice in 1997--98, the El Niño shock of the time (22.4\%) is close to the observed loss (23.3\%), and in 1998Q1--Q3, without the typhoon quarter, 14.6\% against 15.8\%. For irrigated rice, most of the gap between the replay under today's conditions (5.7\%) and the observed loss comes from its higher sensitivity to El Niño before 2000; for rainfed rice a large part of the gap is not explained (Table~\ref{tab:evidence}). The large loss of 1998Q4 (42\% of a quarter's trend production) came with the typhoons of October--November 1998. The 1998-type path of Section~\ref{sec:worst} therefore applies the 1998 sensitivity to today's rice: it is an upper bound. For corn in 1997--98 the observed loss (16.4\%) is well above the El Niño shock (9.5\%). In 2015--16 both are close; in 2023--24 the observed rice loss (9.5\%) is well above the El Niño shock (2.9\%), with its largest quarter in 2024Q3, after the El Niño quarters, and a trend resting on eight years. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice.
+\begin{table}[h]
+\centering
+\caption{Past episodes, vegetables and fruits: El Niño shock in the conditions of the time, total over the quarters of each episode, \% of a year's production, and the year whose conditions are used.}
+\label{tab:thenvf}
+\small
+\begin{tabular}{lccc}
+\toprule
+Episode & Vegetables & Fruits & Conditions of year\\
+\midrule
+1986--87 & 0.4 & 1.5 & 2010\\
+1991--92 & 0.5 & 1.7 & 2010\\
+1993 & 0.1 & 0.4 & 2010\\
+1994--95 & 0.2 & 0.6 & 2010\\
+1997--98 & 0.4 & 1.6 & 2010\\
+2002 & 0.1 & 0.5 & 2010\\
+2004 & 0.1 & 0.3 & 2010\\
+2006 & 0.1 & 0.2 & 2010\\
+2009--10 & 0.2 & 0.6 & 2010\\
+2015--16 & 0.4 & 1.5 & 2015\\
+2018--19 & 0.1 & 0.3 & 2018\\
+2023--24 & 0.2 & 0.7 & 2023\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Vegetables and fruits, observed.} By calendar year, the observed deviations from trend range from -10.7\% to 10.2\% for vegetables and from -17.3\% to 7.9\% for fruits (negative = above trend), with a noise (standard deviation of the yearly deviations on the trend years) of 1.3 to 7.0\% and 1.3 to 7.8\%. The El Niño shocks of a calendar year are at most 0.4\% and 1.4\%. The annual data therefore cannot confirm or reject shocks of this size; the workbook gives them year by year with their noise (sheet ``Past episodes annual'').
+
+\paragraph{Reading the difference.} The gap between the observed loss and the El Niño shock is partly other causes and partly El Niño losses that the model misses; the data cannot separate the two. In the weak episodes the observed losses are dominated by other causes and are often of the other sign. For rice in 1997--98 the El Niño shock of the time (22.4\%) is close to the observed loss (23.3\%), and in 1998Q1--Q3, without the typhoon quarter, 14.6\% against 15.8\%. For irrigated rice in 1997--98, most of the gap between the replay under today's conditions (5.7\%) and the observed loss comes from its higher sensitivity to El Niño before 2000; for rainfed rice a large part of the gap is not explained (Table~\ref{tab:evidence}, panels A and B). Across all episodes, however (panel C), the same sensitivity overstates the other El Niños before 2000: for 1986--87, 1991--92, 1993, 1994--95 the rice El Niño shocks of the time add to 62.6\% against 10.5\% observed, while the same episodes under today's conditions add to 14.6\%. From 2000 the shocks add to 16.8\% against 8.8\% observed. The observed loss is inside the 90\% range in 6 of 12 episodes. The high sensitivity of rice before 2000 should therefore be read as largely specific to 1997--98 (the severity of that drought, irrigation at the time, or an estimate resting mainly on that episode), not as a general feature of the years before 2000, and DEFINE-PH should be calibrated on all episodes together, not on 1997--98 alone. The 1998-type path of Section~\ref{sec:worst} applies the 1998 sensitivity to today's rice: it is an upper bound, and this comparison supports that reading. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice.
 
 \begin{table}[h]
 \centering
-\caption{Evidence on the 1997--98 rice gap. A: El Niño effect per unit of RONI on national rice production (Poisson; \texttt{outputs/tables/direct\_rice\_national\_effects.csv}). B: 1997--98 predicted by the model estimated without 1997--98 (leave-one-episode-out, RONI only, break year chosen on the training data; \texttt{scripts/validate\_strict.py}), loss over the episode window.}
+\caption{Rice evidence. A: El Niño effect per unit of RONI on national rice production (Poisson; \texttt{outputs/tables/direct\_rice\_national\_effects.csv}). B: 1997--98 predicted by the model estimated without 1997--98 (leave-one-episode-out, RONI only, break year chosen on the training data; \texttt{scripts/validate\_strict.py}), loss over the episode window. C: every episode, El Niño shock in the conditions of the time against the observed loss from all causes, \% of a year's production.}
 \label{tab:evidence}
 \small
-\begin{tabular}{llcc}
+\begin{tabular}{lcccc}
 \toprule
-\multicolumn{4}{l}{A. Effect per unit of RONI, \% (t-statistic)}\\
-Rice & Harvest & Before 2000 & From 2000\\
+\multicolumn{5}{l}{A. Effect per unit of RONI, \% (t-statistic)}\\
+Rice & Harvest & Before 2000 & From 2000 & \\
 \midrule
-Irrigated & dry (Q1--Q2) & $-14.7$ ($-4.5$) & $-4.5$ ($-2.4$)\\
-Irrigated & wet (Q3--Q4) & $-10.3$ ($-2.0$) & $+0.5$ ($0.1$)\\
-Rainfed & dry (Q1--Q2) & $-22.9$ ($-3.4$) & $-13.4$ ($-3.4$)\\
-Rainfed & wet (Q3--Q4) & $-15.8$ ($-2.6$) & $-5.4$ ($-1.4$)\\
+Irrigated & dry (Q1--Q2) & $-14.7$ ($-4.5$) & $-4.5$ ($-2.4$) & \\
+Irrigated & wet (Q3--Q4) & $-10.3$ ($-2.0$) & $+0.5$ ($0.1$) & \\
+Rainfed & dry (Q1--Q2) & $-22.9$ ($-3.4$) & $-13.4$ ($-3.4$) & \\
+Rainfed & wet (Q3--Q4) & $-15.8$ ($-2.6$) & $-5.4$ ($-1.3$) & \\
 \midrule
-\multicolumn{4}{l}{B. 1997--98 out of sample, \% of production}\\
-Rice & Observed & With the change (break) & Without (v5 as written)\\
+\multicolumn{5}{l}{B. 1997--98 out of sample, \% of production}\\
+Rice & Observed & With the change (break) & Without (v5 as written) & \\
 \midrule
-Irrigated & 13.8 & 11.1 (2000) & 2.6\\
-Rainfed & 27.8 & 11.1 (2005) & 4.4\\
+Irrigated & 13.8 & 11.1 (2000) & 2.6 & \\
+Rainfed & 27.8 & 11.1 (2005) & 4.4 & \\
+\midrule
+\multicolumn{5}{l}{C. All episodes}\\
+Episode & El Niño, then & Observed & Inside 90\% range & El Niño, today\\
+\midrule
+1986--87 & 23.0 & 7.4 & yes & 5.7\\
+1991--92 & 24.1 & 5.5 & yes & 5.3\\
+1993 & 6.2 & 2.6 & yes & 1.0\\
+1994--95 & 9.3 & -5.0 & no & 2.6\\
+1997--98 & 22.4 & 23.3 & yes & 5.7\\
+2002 & 2.4 & -2.1 & no & 2.4\\
+2004 & 1.6 & -8.1 & no & 1.6\\
+2006 & 1.0 & -6.7 & no & 1.1\\
+2009--10 & 2.1 & 10.2 & no & 2.1\\
+2015--16 & 5.4 & 4.4 & yes & 5.4\\
+2018--19 & 1.3 & 1.5 & yes & 1.3\\
+2023--24 & 2.9 & 9.6 & no & 2.9\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 The model without the change (v5 as written) also differs in other respects (one El Niño effect, linear trends), so the comparison in panel B is not only about the change of effect.
 
-\paragraph{Sensitivity of the observed losses to the trend years.} With the other moderate and strong El Niño years of each window (a quarter of RONI of 1.0 or more, and the year after) also left out of the trend, the observed losses change by 1.5 to 3.5 points: rice 26.7\% instead of 23.3\% in 1997--98 (18.1\% instead of 15.8\% in 1998Q1--Q3), 7.0\% instead of 4.4\% in 2015--16 and 7.8\% instead of 9.5\% in 2023--24; corn 18.5\%, 8.0\% and 6.8\% instead of 16.4\%, 6.2\% and 8.4\%. These rest on fewer trend years (six for 1997--98, five for 2023--24). The main measure keeps more trend years and is the one behind the 1998 stress factors; the workbook gives both (\texttt{outputs/tables/observed\_losses\_trend\_exclusion\_check.csv}).
+\paragraph{Sensitivity of the observed losses to the trend years.} With the other moderate and strong El Niño years of each window (a quarter of RONI of 1.0 or more, and the year after) also left out of the trend, the observed rice and corn losses change by 0.9 to 7.6 points (Table~\ref{tab:then}, last column); for rice in 1997--98, 26.7\% instead of 23.3\%. These rest on fewer trend years. The main measure keeps more trend years and is the one behind the 1998 stress factors; the workbook gives both.
 
 \end{document}
