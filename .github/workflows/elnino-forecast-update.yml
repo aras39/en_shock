@@ -177,6 +177,11 @@ jobs:
           python scripts/forecast/update_forecast.py --path ../van/outputs/shared/path.csv \
             --systems ../van/outputs/shared/path_systems.csv --members ../van/outputs/shared/path_members.csv \
             --expect "${{ steps.month.outputs.issue }}"
+          # past episodes in the conditions of the time and their observed losses, all causes (for calibration;
+          # January 2027 revision)
+          (cd scripts/forecast && python past_episodes.py && python observed_episodes.py)
+          cp data/processed/forecast/past_episodes_then.csv data/processed/forecast/past_episodes_observed.csv \
+            "outputs/forecast/${{ steps.month.outputs.issue }}/"
 
       - name: Working files for labour from Azure
         if: steps.month.outputs.done == 'false'
@@ -205,6 +210,8 @@ jobs:
           python scripts/09_deliver_labour_shocks.py
           # 1998-type and worst-case labour paths (upper band of C3S members; January 2027 revision)
           python scripts/helpers/labour_worst_case.py
+          # past episodes in the climate of their own time (variants scen_*_then; for calibration)
+          python scripts/helpers/labour_past_episodes.py
           python scripts/10_deliver_world_rice_shocks.py
           # total El Nino food price response (benchmark for SOAS): latest PSA CPI if reachable, else the stored copy
           python scripts/helpers/food_price_response.py --refresh || python scripts/helpers/food_price_response.py

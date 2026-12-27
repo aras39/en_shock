@@ -542,6 +542,283 @@ if AMP:
          "is kept as path_uncorrected.csv in extras/."),
     ])
 
+# ---------------------------------------------------------------- past episodes in the conditions of the time
+# (January 2027 revision; Alper, 27 Dec 2026): for calibrating DEFINE-PH against the economic outcomes of the episodes.
+PEF = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "past_episodes_then.csv")
+PEO = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "past_episodes_observed.csv")
+PEL = f"{DEL}/labour_shocks_then_define_ph.csv"
+PELT = f"{DEL}/labour_shocks_then_episode_totals.csv"
+HAS_PE = all(os.path.exists(f) for f in (PEF, PEO, PEL, PELT))
+if HAS_PE:
+    pf_ = pd.read_csv(PEF)
+    po_ = pd.read_csv(PEO)
+    pl_ = pd.read_csv(PEL)
+    plt_ = pd.read_csv(PELT)
+    EPS = ["1997-98", "2015-16", "2023-24"]
+    LAB = lambda e: e.replace("-", "\u2013")
+    FOODS = ["Rice", "Corn (net)", "Corn, gross (timing-adjusted)", "Vegetables", "Fruits"]
+    OBS_OF = {"Rice": "Rice", "Corn (net)": "Corn", "Corn, gross (timing-adjusted)": "Corn"}
+    today = {}
+    for r in wb["Food totals"].iter_rows(min_row=3, values_only=True):
+        if r[0] and r[1] is not None:
+            today[(r[0], r[1])] = r[2]
+    rows = []
+    for e in EPS:
+        for f in FOODS:
+            t = pf_[(pf_.episode == e) & (pf_.food_type == f)].iloc[0]
+            o = OBS_OF.get(f)
+            if o:
+                q = po_[(po_.episode == e) & (po_.food_type == o) & (po_.basis == "PSA quarterly")]
+                obs, basis = q.observed_loss.sum() / 4, f"PSA quarterly, trend {q.trend_years.iloc[0]}"
+            elif e == "1997-98":
+                q = po_[(po_.episode == e) & (po_.food_type == f) & (po_.basis == "FAOSTAT annual")]
+                obs = q.set_index("period").observed_loss.to_dict()
+                obs, basis = None, "FAOSTAT annual: 1997 " + f"{obs['1997']:.1%}" + ", 1998 " + f"{obs['1998']:.1%}" + " (trend 1990-2005 without 1997-1999)"
+            else:
+                obs, basis = None, "not given: quarterly data from 2010 too short for a reliable trend"
+            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, basis,
+                         int(t.conditions_year)])
+        for sct in ("agriculture", "electricity", "other"):
+            t = plt_[(plt_.path == e) & (plt_.sector == sct)].iloc[0]
+            tt = labt[(labt.path == e) & (labt.sector == sct)]
+            rows.append([f"{LAB(e)}", f"Labour productivity, {SECT[sct].lower()}", t.total_loss_pct_of_annual / 100,
+                         t.p05 / 100, t.p95 / 100, (tt.total_loss_pct_of_annual.iloc[0] / 100) if len(tt) else None,
+                         None, "no observed productivity data", int(t.climate_year)])
+    sheet("Past episodes totals", "Past El Niño episodes: El Niño shocks in the conditions of the time, the same "
+          "episodes replayed today, and the observed change of production from ALL causes. For calibration only, "
+          "not scenarios. Total loss, % of a year's production or productivity (sum of the quarterly values / 4).",
+          ["Episode", "Series", "El Niño shock, conditions of the time", "90% range, low", "90% range, high",
+           "El Niño shock, today's conditions (replayed)", "Observed loss, ALL causes (not an El Niño shock)",
+           "Observed loss: basis", "Conditions of year"],
+          rows, 3, [44, 22, 14, 14, 22, 24, 60, 12])
+    qrows = []
+    for e in EPS:
+        f0 = pf_[(pf_.episode == e)]
+        quarters = list(dict.fromkeys(f0.sort_values("step").quarter))
+        lab_e = pl_[pl_.path == e]
+        for qq in quarters:
+            fr = f0[f0.quarter == qq]
+            row = [LAB(e), qq, int(fr.step.iloc[0]), fr.in_path.iloc[0]]
+            row += [fr[fr.food_type == f].shock.iloc[0] for f in FOODS]
+            for sct in ("agriculture", "electricity", "other"):
+                x = lab_e[(lab_e.sector == sct) & (lab_e.scenario_q == qq)]
+                row.append(x.S.iloc[0] if len(x) else None)
+            for o in ("Rice", "Corn"):
+                x = po_[(po_.episode == e) & (po_.food_type == o) & (po_.period == qq)]
+                row.append(x.observed_loss.iloc[0] if len(x) else None)
+            qrows.append(row)
+    sheet("Past episodes quarterly", "Past El Niño episodes, quarterly: El Niño shocks in the conditions of the time "
+          "(food and labour) and the observed change of rice and corn production from ALL causes (not El Niño shocks). "
+          "For calibration only.",
+          ["Episode", "Quarter", "Quarters from start", "In El Niño path"] + [f"El Niño: {f}" for f in FOODS]
+          + [f"El Niño: labour, {SECT[s].lower()}" for s in ("agriculture", "electricity", "other")]
+          + ["Observed, ALL causes: rice", "Observed, ALL causes: corn"],
+          qrows, 5, [10, 10, 10] + [14] * 10, freeze="E3")
+    def _cmp(food, obs_name, e, qs=None):
+        a = pf_[(pf_.episode == e) & (pf_.food_type == food)]
+        b = po_[(po_.episode == e) & (po_.food_type == obs_name) & (po_.basis == "PSA quarterly")]
+        if qs:
+            a, b = a[a.quarter.isin(qs)], b[b.period.isin(qs)]
+        return a.shock.sum() / 4, b.observed_loss.sum() / 4
+    def _today(e, f):
+        v = today.get((NAMES[e], f))
+        return f"{v:.1%}" if isinstance(v, (int, float)) else "n/a"
+    r97, o97 = _cmp("Rice", "Rice", "1997-98")
+    r97q, o97q = _cmp("Rice", "Rice", "1997-98", ["1998Q1", "1998Q2", "1998Q3"])
+    parts = []
+    for e in EPS:
+        rr, ro = _cmp("Rice", "Rice", e)
+        cr, co = _cmp("Corn (net)", "Corn", e)
+        parts.append(f"{LAB(e)}: rice {rr:.1%} (El Niño, conditions of the time) against {ro:.1%} observed, corn "
+                     f"{cr:.1%} against {co:.1%}")
+    READ_DIFF = ("The gap between the observed loss and the El Niño shock is partly other causes and partly El Niño "
+                 "losses that the model misses; the data cannot separate the two. Totals over the delivered quarters: "
+                 + "; ".join(parts) + ". For rice in 1997-98 the El Niño shock of the time is close to the observed "
+                 f"loss ({r97q:.1%} against {o97q:.1%} in 1998Q1-Q3); most of the gap between the replay under "
+                 f"today's conditions ({_today('1997-98', 'Rice')}) and the observed loss comes from the higher "
+                 "sensitivity of rice before 2000, and the large loss of 1998Q4 came with the typhoons of October-"
+                 "November 1998. The 1998-type path of the 'Worst case' sheets applies the 1998 loss to today's "
+                 "forecast, that is, the sensitivity of 1998 to today's rice: it is the upper bound. In 2023-24 the largest "
+                 "observed rice loss falls in 2024Q3, after the El Niño quarters, and the trend rests on 2015-2022 "
+                 "only. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the "
+                 "observed losses as well would count them twice.")
+    notes("Past episodes notes", "Past El Niño episodes in the conditions of the time (January 2027 revision)", [
+        ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños. The replayed episodes "
+         "of the other sheets apply each past El Niño to today's conditions (today's El Niño sensitivity and today's "
+         "climate), so they are smaller than the losses at the time, above all for rice in 1997-98. The shocks here "
+         "use the conditions of each episode's own time. They are not scenarios for the current El Niño."),
+        ("Food: conditions of the time", "The same model and stored estimates as the other food sheets (central and "
+         "200 block-bootstrap draws for the 90% range), with the scenario set in the episode's first year Y_e instead "
+         "of 2025: the El Niño effect of that year (for rice, the effect before 2000 in 1997-98) and the production "
+         "expected without El Niño in Y_e. For quarter q: S_q = 1 - exp(sum_k beta_k(Y_e) x_{q,k}), seasonally scaled "
+         "as S^D (Eq. 13b). Vegetables and fruits have data only from 2010: for 1997-98 their expected production is "
+         "that of 2010 and their effect the one estimated on 2010 onward (no change over time is estimated for them)."),
+        ("Labour: climate of the time", "The same draws and Hothaps functions as the replayed episodes, with the "
+         "WBGT models evaluated in the climate of the episode's first year (t* = 1997, 2015 or 2023, through the "
+         "global-temperature trend) instead of 2026: S_q = 1 - capacity(x^S; t_e) / capacity(0; t_e). The onset "
+         "quarters set to zero for the replayed episodes are set to zero here too."),
+        ("Observed loss, all causes", "NOT an El Niño shock. The deviation of national production from its trend, "
+         "whatever the cause: El Niño, typhoons (for example Babs and Loleng in October-November 1998), prices, "
+         "inputs and policy. For quarter q of year y: L_q = (T_q - Y_q) / (sum of the four quarters' T of year y / 4), "
+         "with T_q a log-linear trend of each quarter fitted on the trend years without the episode's years "
+         "(1997-98: 1990-2005 without 1997-1999, as for the 1998 stress factors; 2015-16: 2007-2023 without "
+         "2015-2017; 2023-24: 2015-2025 without 2023-2025, the least reliable trend). Positive = below trend. Rice "
+         "and corn: PSA quarterly national production. Vegetables and fruits: only the annual FAOSTAT comparison "
+         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend."),
+        ("Reading the difference", READ_DIFF),
+        ("Use in DEFINE-PH", "Run each path as a separate scenario, with every quarter entered as it is. Do not "
+         "combine them with the 90% ranges or the stress paths of the other sheets, and do not add the food and "
+         "labour paths of different scenarios."),
+    ])
+
+# ---------------------------------------------------------------- forecast amplitude correction
+if AMP:
+    notes("Forecast correction", "Correction of the El Niño amplitude of the C3S forecast (January 2027 revision)", [
+        ("Why", "When a strong El Niño is forecast, the C3S multi-system median tends to overstate the El Niño of "
+         f"the next six months. Over the C3S hindcasts of 1993–2016 (ten systems, {AMP['all_starts']} starts), the "
+         f"observed strength was below the median strength in {AMP['starts_below_median']} of the "
+         f"{AMP['hindcast_starts']} comparable starts (defined below); in all starts together the ratio of observed "
+         f"to median strength is {AMP['all_starts_ratio']:.2f} (90% interval {AMP['all_starts_ratio_90pct'][0]:.2f} "
+         f"to {AMP['all_starts_ratio_90pct'][1]:.2f}), so outside strong El Niños there is no clear bias."),
+        ("Strength", "S_m = Σ_t max(RONI_m,t, 0), the sum over the six forecast months t of the positive RONI of "
+         "member m; S_med = the median of S_m over the forecast's members."),
+        ("Comparable starts", "H = the hindcast starts h whose start month is within one month of the issue month "
+         "and whose median strength S_med,h is 3 or more. Each hindcast member path is built as the forecast paths "
+         "are (10 members per system, anomalies against the system's 1993–2016 hindcast mean, RONI rescaling, "
+         "observed lead-in, centred 3-month mean)."),
+        ("Correction factor", "k = Σ_h∈H S_obs,h / Σ_h∈H S_med,h, applied when S_med ≥ 3 and H has at least 10 "
+         "starts; otherwise k = 1."),
+        ("Corrected paths", "RONI'_m,t = k × RONI_m,t for the forecast months where RONI_m,t > 0; observed months and "
+         "negative values are unchanged; the months after the forecast decay linearly from the corrected last "
+         "forecast month. The median path, its 10th and 90th percentiles and every member are corrected in the "
+         "same way, so the central shocks, the ranges, the stress paths and the worst case all use the corrected "
+         "forecast."),
+        ("This forecast", (f"Issue month {AMP['issue']}: S_med = {AMP['median_strength']:.1f}; "
+         + (f"H = {AMP['hindcast_starts']} starts in {AMP['hindcast_years']} years; k = {AMP['k']:.2f} "
+            f"(90% interval {AMP['k_90pct'][0]:.2f} to {AMP['k_90pct'][1]:.2f}, 2,000 bootstrap draws of the "
+            "hindcast years). The El Niño of the forecast months is therefore "
+            f"{100 * (1 - AMP['k']):.0f}% weaker than the raw C3S median."
+            if AMP["applies"] else "no correction (k = 1): the forecast El Niño is not strong enough, or too few "
+            "comparable hindcast starts.")) ),
+        ("Reliability after correction", ("In the comparable starts, the observed strength was above the 85th "
+         f"percentile of the corrected hindcast members in {100 * AMP['share_observed_above_q85_corrected']:.0f}% "
+         f"of the starts and above the 95th in {100 * AMP['share_observed_above_q95_corrected']:.0f}% (k "
+         f"re-estimated without the year of each start), against {100 * AMP['share_observed_above_q85_uncorrected']:.0f}% "
+         f"and {100 * AMP['share_observed_above_q95_uncorrected']:.0f}% without the correction."
+         if AMP["applies"] else "Not computed this month (no correction).")),
+        ("Code and data", "Hindcast strengths: .github/scripts/c3s/hindcast_strength.py (data in "
+         ".github/data/c3s_hindcast, from the hindcast files on Azure, c3s_hindcast/sst/); correction: "
+         ".github/scripts/amplitude_correction.py, run each month after the path is built. The uncorrected path "
+         "is kept as path_uncorrected.csv in extras/."),
+    ])
+
+# ---------------------------------------------------------------- past episodes in the conditions of the time
+# (January 2027 revision; Alper, 27 Dec 2026): for calibrating DEFINE-PH against the economic outcomes of the episodes.
+PEF = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "past_episodes_then.csv")
+PEO = os.path.join(os.path.dirname(os.path.abspath(AGRI)), "past_episodes_observed.csv")
+PEL = f"{DEL}/labour_shocks_then_define_ph.csv"
+PELT = f"{DEL}/labour_shocks_then_episode_totals.csv"
+HAS_PE = all(os.path.exists(f) for f in (PEF, PEO, PEL, PELT))
+if HAS_PE:
+    pf_ = pd.read_csv(PEF)
+    po_ = pd.read_csv(PEO)
+    pl_ = pd.read_csv(PEL)
+    plt_ = pd.read_csv(PELT)
+    EPS = ["1997-98", "2015-16", "2023-24"]
+    LAB = lambda e: e.replace("-", "\u2013")
+    FOODS = ["Rice", "Corn (net)", "Corn, gross (timing-adjusted)", "Vegetables", "Fruits"]
+    OBS_OF = {"Rice": "Rice", "Corn (net)": "Corn", "Corn, gross (timing-adjusted)": "Corn"}
+    today = {}
+    for r in wb["Food totals"].iter_rows(min_row=3, values_only=True):
+        if r[0] and r[1] is not None:
+            today[(r[0], r[1])] = r[2]
+    rows = []
+    for e in EPS:
+        for f in FOODS:
+            t = pf_[(pf_.episode == e) & (pf_.food_type == f)].iloc[0]
+            o = OBS_OF.get(f)
+            if o:
+                q = po_[(po_.episode == e) & (po_.food_type == o) & (po_.basis == "PSA quarterly")]
+                obs, basis = q.observed_loss.sum() / 4, f"PSA quarterly, trend {q.trend_years.iloc[0]}"
+            elif e == "1997-98":
+                q = po_[(po_.episode == e) & (po_.food_type == f) & (po_.basis == "FAOSTAT annual")]
+                obs = q.set_index("period").observed_loss.to_dict()
+                obs, basis = None, "FAOSTAT annual: 1997 " + f"{obs['1997']:.1%}" + ", 1998 " + f"{obs['1998']:.1%}" + " (trend 1990-2005 without 1997-1999)"
+            else:
+                obs, basis = None, "not given: quarterly data from 2010 too short for a reliable trend"
+            rows.append([f"{LAB(e)}", f, t.total, t.total_p05, t.total_p95, today.get((NAMES[e], f)), obs, basis,
+                         int(t.conditions_year)])
+        for sct in ("agriculture", "electricity", "other"):
+            t = plt_[(plt_.path == e) & (plt_.sector == sct)].iloc[0]
+            tt = labt[(labt.path == e) & (labt.sector == sct)]
+            rows.append([f"{LAB(e)}", f"Labour productivity, {SECT[sct].lower()}", t.total_loss_pct_of_annual / 100,
+                         t.p05 / 100, t.p95 / 100, (tt.total_loss_pct_of_annual.iloc[0] / 100) if len(tt) else None,
+                         None, "no observed productivity data", int(t.climate_year)])
+    sheet("Past episodes totals", "Past El Niño episodes: El Niño shocks in the conditions of the time, the same "
+          "episodes replayed today, and the observed change of production from ALL causes. For calibration only, "
+          "not scenarios. Total loss, % of a year's production or productivity (sum of the quarterly values / 4).",
+          ["Episode", "Series", "El Niño shock, conditions of the time", "90% range, low", "90% range, high",
+           "El Niño shock, today's conditions (replayed)", "Observed loss, ALL causes (not an El Niño shock)",
+           "Observed loss: basis", "Conditions of year"],
+          rows, 3, [44, 22, 14, 14, 22, 24, 60, 12])
+    qrows = []
+    for e in EPS:
+        f0 = pf_[(pf_.episode == e)]
+        quarters = list(dict.fromkeys(f0.sort_values("step").quarter))
+        lab_e = pl_[pl_.path == e]
+        for qq in quarters:
+            fr = f0[f0.quarter == qq]
+            row = [LAB(e), qq, int(fr.step.iloc[0]), fr.in_path.iloc[0]]
+            row += [fr[fr.food_type == f].shock.iloc[0] for f in FOODS]
+            for sct in ("agriculture", "electricity", "other"):
+                x = lab_e[(lab_e.sector == sct) & (lab_e.scenario_q == qq)]
+                row.append(x.S.iloc[0] if len(x) else None)
+            for o in ("Rice", "Corn"):
+                x = po_[(po_.episode == e) & (po_.food_type == o) & (po_.period == qq)]
+                row.append(x.observed_loss.iloc[0] if len(x) else None)
+            qrows.append(row)
+    sheet("Past episodes quarterly", "Past El Niño episodes, quarterly: El Niño shocks in the conditions of the time "
+          "(food and labour) and the observed change of rice and corn production from ALL causes (not El Niño shocks). "
+          "For calibration only.",
+          ["Episode", "Quarter", "Quarters from start", "In El Niño path"] + [f"El Niño: {f}" for f in FOODS]
+          + [f"El Niño: labour, {SECT[s].lower()}" for s in ("agriculture", "electricity", "other")]
+          + ["Observed, ALL causes: rice", "Observed, ALL causes: corn"],
+          qrows, 5, [10, 10, 10] + [14] * 10, freeze="E3")
+    notes("Past episodes notes", "Past El Niño episodes in the conditions of the time (January 2027 revision)", [
+        ("Purpose", "For calibrating DEFINE-PH against the economic outcomes of past El Niños. The replayed episodes "
+         "of the other sheets apply each past El Niño to today's conditions (today's El Niño sensitivity and today's "
+         "climate), so they are smaller than the losses at the time, above all for rice in 1997-98. The shocks here "
+         "use the conditions of each episode's own time. They are not scenarios for the current El Niño."),
+        ("Food: conditions of the time", "The same model and stored estimates as the other food sheets (central and "
+         "200 block-bootstrap draws for the 90% range), with the scenario set in the episode's first year Y_e instead "
+         "of 2025: the El Niño effect of that year (for rice, the effect before 2000 in 1997-98) and the production "
+         "expected without El Niño in Y_e. For quarter q: S_q = 1 - exp(sum_k beta_k(Y_e) x_{q,k}), seasonally scaled "
+         "as S^D (Eq. 13b). Vegetables and fruits have data only from 2010: for 1997-98 their expected production is "
+         "that of 2010 and their effect the one estimated on 2010 onward (no change over time is estimated for them)."),
+        ("Labour: climate of the time", "The same draws and Hothaps functions as the replayed episodes, with the "
+         "WBGT models evaluated in the climate of the episode's first year (t* = 1997, 2015 or 2023, through the "
+         "global-temperature trend) instead of 2026: S_q = 1 - capacity(x^S; t_e) / capacity(0; t_e). The onset "
+         "quarters set to zero for the replayed episodes are set to zero here too."),
+        ("Observed loss, all causes", "NOT an El Niño shock. The deviation of national production from its trend, "
+         "whatever the cause: El Niño, typhoons (for example Babs and Loleng in October-November 1998), prices, "
+         "inputs and policy. For quarter q of year y: L_q = (T_q - Y_q) / (sum of the four quarters' T of year y / 4), "
+         "with T_q a log-linear trend of each quarter fitted on the trend years without the episode's years "
+         "(1997-98: 1990-2005 without 1997-1999, as for the 1998 stress factors; 2015-16: 2007-2023 without "
+         "2015-2017; 2023-24: 2015-2025 without 2023-2025, the least reliable trend). Positive = below trend. Rice "
+         "and corn: PSA quarterly national production. Vegetables and fruits: only the annual FAOSTAT comparison "
+         "for 1997 and 1998; their quarterly data (from 2010) are too short for a reliable trend."),
+        ("Reading the difference", "The gap between the observed loss and the El Niño shock is partly other causes "
+         "and partly El Niño losses that the model misses in strong years; the data cannot separate the two. The "
+         "1998-type path of the 'Worst case' sheets counts the whole 1998 gap (1998Q1-Q3, without the typhoon "
+         "quarter) as El Niño: it is the upper bound. Typhoon and flood losses enter DEFINE-PH through the "
+         "catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice."),
+        ("Use in DEFINE-PH", "Run the El Niño shocks of the conditions of the time for each past episode and compare "
+         "the model's economic outcomes with those observed; the observed losses show how much of the production "
+         "fall of the time the El Niño shock covers. Code: scripts/forecast/past_episodes.py and "
+         "observed_episodes.py (branch forecast-auto); scripts/helpers/labour_past_episodes.py and the variants "
+         "scen_*_then of config.yaml (branch alper-labour-fixes)."),
+    ])
+
 # ---------------------------------------------------------------- contents and order
 order_sheets = ["Contents"] + (["Forecast correction"] if AMP else []) + ["Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
                 "Food stress paths", "Food sensitivity paths", "Food notes", "Labour totals", "Labour quarterly shocks",
@@ -551,6 +828,8 @@ if HAS_FP:
     order_sheets += ["Food price response", "Food price estimates", "Food price notes"]
 if HAS_WC:
     order_sheets += ["Worst case totals", "Worst case paths", "Worst case notes"]
+if HAS_PE:
+    order_sheets += ["Past episodes totals", "Past episodes quarterly", "Past episodes notes"]
 cs = wb.create_sheet("Contents")
 cs.append([f"El Niño shocks for DEFINE-PH: {FC}"])
 cs["A1"].font = Font(bold=True, size=13)
@@ -587,6 +866,9 @@ desc = {
     "Worst case totals": "Food and labour: total loss of the central, 1998-type and worst-case paths",
     "Worst case paths": "Food and labour: quarterly 1998-type and worst-case paths for stress runs",
     "Worst case notes": "1998-type and worst-case paths: definition, C3S members used, probability, use",
+    "Past episodes totals": "Past El Niños for calibration: El Niño shocks in the conditions of the time, against today's replay and the observed loss from all causes",
+    "Past episodes quarterly": "Past El Niños for calibration: quarterly El Niño shocks in the conditions of the time and observed rice and corn losses (all causes)",
+    "Past episodes notes": "Past El Niños: purpose, method (conditions of the time), observed losses, how to read the difference",
 }
 for s in order_sheets[1:]:
     cs.append([s, desc[s]])
