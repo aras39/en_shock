@@ -115,8 +115,17 @@ variants:
   # The replayed episodes in the climate of their own time (t* = the episode's first year, not 2026), for calibrating
   # DEFINE-PH against the economic outcomes of the episodes (January 2027 revision; Alper, 27 Dec 2026). The path files
   # are copies of the episode paths, so that the outputs go to scenarios/<episode>_then/.
+  scen_1986_87_then: {models_from: main, period: {t_star: 1986}, path: {source: csv, csv: data/shared/paths/path_1986-87_then.csv, lead_in: zero}}
+  scen_1991_92_then: {models_from: main, period: {t_star: 1991}, path: {source: csv, csv: data/shared/paths/path_1991-92_then.csv, lead_in: zero}}
+  scen_1993_then: {models_from: main, period: {t_star: 1993}, path: {source: csv, csv: data/shared/paths/path_1993_then.csv, lead_in: zero}}
+  scen_1994_95_then: {models_from: main, period: {t_star: 1994}, path: {source: csv, csv: data/shared/paths/path_1994-95_then.csv, lead_in: zero}}
   scen_1997_98_then: {models_from: main, period: {t_star: 1997}, path: {source: csv, csv: data/shared/paths/path_1997-98_then.csv, lead_in: zero}}
+  scen_2002_then: {models_from: main, period: {t_star: 2002}, path: {source: csv, csv: data/shared/paths/path_2002_then.csv, lead_in: zero}}
+  scen_2004_then: {models_from: main, period: {t_star: 2004}, path: {source: csv, csv: data/shared/paths/path_2004_then.csv, lead_in: zero}}
+  scen_2006_then: {models_from: main, period: {t_star: 2006}, path: {source: csv, csv: data/shared/paths/path_2006_then.csv, lead_in: zero}}
+  scen_2009_10_then: {models_from: main, period: {t_star: 2009}, path: {source: csv, csv: data/shared/paths/path_2009-10_then.csv, lead_in: zero}}
   scen_2015_16_then: {models_from: main, period: {t_star: 2015}, path: {source: csv, csv: data/shared/paths/path_2015-16_then.csv, lead_in: zero}}
+  scen_2018_19_then: {models_from: main, period: {t_star: 2018}, path: {source: csv, csv: data/shared/paths/path_2018-19_then.csv, lead_in: zero}}
   scen_2023_24_then: {models_from: main, period: {t_star: 2023}, path: {source: csv, csv: data/shared/paths/path_2023-24_then.csv, lead_in: zero}}
   scen_1997_98_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_1997-98.csv, lead_in: zero}}
   scen_2015_16_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_2015-16.csv, lead_in: zero}}
@@ -232,6 +241,24 @@ delivery:
   # The same applies to the onset-quarter gains of the replayed episodes and the unit path (Alper, 23 Dec 2026).
   labour_zero: {forecast: ["2026Q2", "2026Q3"], "1997-98": ["1997Q2", "1997Q3"], "2015-16": ["2015Q2", "2015Q3"],
                 "2023-24": ["2023Q3"], unit: ["2001Q3"]}
+  # Past episodes in the climate of their own time (variants scen_<episode>_then, scripts/helpers/make_episode_paths.py;
+  # January 2027 revision, Alper 27 Dec 2026): all El Nino episodes since 1986 (runs of quarterly RONI >= 0.5, two
+  # quarters or more or a peak of 0.9 or more). Computed once and stored (scripts/helpers/labour_past_episodes.py,
+  # workflow labour-past-episodes), not in the monthly update. labour_zero: the path quarters of the onset year up to
+  # July-September, as for the replayed episodes and the forecast (the onset-year cooling of the model).
+  then_paths:
+    - {name: "1986-87", first: "1986Q3", quarters: 10, in_path: 6, climate_year: 1986, labour_zero: ["1986Q3"]}
+    - {name: "1991-92", first: "1991Q1", quarters: 10, in_path: 6, climate_year: 1991, labour_zero: ["1991Q1", "1991Q2", "1991Q3"]}
+    - {name: "1993", first: "1993Q1", quarters: 6, in_path: 2, climate_year: 1993, labour_zero: ["1993Q1", "1993Q2"]}
+    - {name: "1994-95", first: "1994Q3", quarters: 7, in_path: 3, climate_year: 1994, labour_zero: ["1994Q3"]}
+    - {name: "1997-98", first: "1997Q2", quarters: 8, in_path: 4, climate_year: 1997, labour_zero: ["1997Q2", "1997Q3"]}
+    - {name: "2002", first: "2002Q3", quarters: 6, in_path: 2, climate_year: 2002, labour_zero: ["2002Q3"]}
+    - {name: "2004", first: "2004Q3", quarters: 6, in_path: 2, climate_year: 2004, labour_zero: ["2004Q3"]}
+    - {name: "2006", first: "2006Q4", quarters: 5, in_path: 1, climate_year: 2006, labour_zero: []}
+    - {name: "2009-10", first: "2009Q4", quarters: 6, in_path: 2, climate_year: 2009, labour_zero: []}
+    - {name: "2015-16", first: "2015Q2", quarters: 8, in_path: 4, climate_year: 2015, labour_zero: ["2015Q2", "2015Q3"]}
+    - {name: "2018-19", first: "2018Q4", quarters: 6, in_path: 2, climate_year: 2018, labour_zero: []}
+    - {name: "2023-24", first: "2023Q3", quarters: 7, in_path: 3, climate_year: 2023, labour_zero: ["2023Q3"]}
   # name (forecast: the C3S forecast path; otherwise the scenario folder and the world rice path), first quarter,
   # quarters delivered, of which inside the El Nino path. In this order in the delivery files.
   paths:

@@ -78,6 +78,9 @@ def main(argv=None):
                     help="shocks: without the paired weather + parameter draws (then no members stage)")
     ap.add_argument("--no-scenarios", action="store_true",
                     help="shocks: without the scenarios of the direct approach (outputs/shared/scenarios/<name>/<model>/labour/)")
+    ap.add_argument("--then", choices=("include", "exclude", "only"), default="include",
+                    help="shocks: the past episodes in the climate of their time (scen_*_then): with the other "
+                         "scenarios, left out (monthly update: they are stored), or alone (no path, no members)")
     ap.add_argument("--bootstrap", action="store_true", help=argparse.SUPPRESS)   # the default now; kept for old commands
     ap.add_argument("--scenarios", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
@@ -106,19 +109,21 @@ def main(argv=None):
                                      + (["--no-refresh"] if a.no_refresh else []))
     if "shocks" in run:
         cfg = C.load(a.config)
-        if not C.out(cfg, "shared", "path.csv").exists():
+        if a.then != "only" and not C.out(cfg, "shared", "path.csv").exists():
             raise SystemExit("outputs/shared/path.csv is missing: run python scripts/04_simulate.py first")
         extra = [] if a.no_bootstrap else ["--bootstrap"]
-        for v in models:
+        for v in (models if a.then != "only" else []):
             banner(f"4/5  labour-productivity shocks with {'RONI + DMI' if v else 'RONI'}")
             script("labour_shocks.py")(common + (["--variant", v] if v else []) + extra)
         if not a.no_scenarios:
             scen = [v for v in (cfg.get("variants") or {}) if v.startswith("scen_")
                     and (not a.no_dmi or not v.endswith("_dmi"))]
+            scen = [v for v in scen if {"include": True, "exclude": not v.endswith("_then"),
+                                        "only": v.endswith("_then")}[a.then]]
             for v in scen:
                 banner(f"4/5  labour-productivity shocks, scenario {v}")
                 script("labour_shocks.py")(common + ["--variant", v] + extra)
-    if "members" in run:
+    if "members" in run and a.then != "only":
         if a.no_bootstrap:
             print("\n(members skipped: they need the paired draws of the shocks; leave out --no-bootstrap)")
         else:

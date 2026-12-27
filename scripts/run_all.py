@@ -103,12 +103,15 @@ def plan(a) -> list[tuple[int, pathlib.Path, list[str]]]:
             if dmi and not a.quick:
                 add(3, ["--variant", DMI])
         elif k == 4:
-            add(4, fs)
-            if dmi:
-                add(4, ["--variant", DMI, "--skip-path"])     # the RONI + DMI models on the main run's path
+            if a.then != "only":
+                add(4, fs)
+                if dmi:
+                    add(4, ["--variant", DMI, "--skip-path"])     # the RONI + DMI models on the main run's path
             if not a.no_scenarios:
                 scen = [v for v in (C.load(a.config).get("variants") or {}) if v.startswith("scen_")
                         and (dmi or not v.endswith("_dmi"))]
+                scen = [v for v in scen if {"include": True, "exclude": not v.endswith("_then"),
+                                            "only": v.endswith("_then")}[a.then]]
                 add(4, ["--scenarios-only", "--only", *scen])
         elif k == 5:
             add(5, [])
@@ -117,7 +120,8 @@ def plan(a) -> list[tuple[int, pathlib.Path, list[str]]]:
         elif k == 6:
             add(6, ["--from", a.labour_from] + ([] if a.azure else ["--local"])
                 + (["--delete-raw"] if a.delete_raw else []) + (["--allow-incomplete"] if a.allow_incomplete else [])
-                + (["--no-dmi"] if not dmi else []) + (["--no-scenarios"] if a.no_scenarios else []))
+                + (["--no-dmi"] if not dmi else []) + (["--no-scenarios"] if a.no_scenarios else [])
+                + ["--then", a.then])
         elif k == 7:
             flags = ["--no-dmi"] if not dmi else []
             if a.no_hourly:
@@ -149,6 +153,9 @@ def main(argv=None):
     ap.add_argument("--no-hourly", action="store_true", help="leave out step 02, step 06 and the daily tables of 07")
     ap.add_argument("--no-dmi", action="store_true", help="the RONI-alone model only (no roni_dmi variant)")
     ap.add_argument("--no-scenarios", action="store_true", help="without the scenarios of the direct approach")
+    ap.add_argument("--then", choices=("include", "exclude", "only"), default="include",
+                    help="steps 04 and 06: the past episodes in the climate of their time (scen_*_then): with the "
+                         "other scenarios, left out (monthly update), or alone (scripts/helpers/labour_past_episodes.py)")
     ap.add_argument("--labour-from", choices=LABOUR_STAGES, default="hourly",
                     help="step 06: start at this stage (e.g. shocks, after a new forecast: no refit of the WBGT models)")
     ap.add_argument("--quick", action="store_true", help="step 03 on 3 months x 3 variables (the run stops after it)")
