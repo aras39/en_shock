@@ -40,6 +40,13 @@ def main():
     b = O[O.sector == "agriculture"].set_index("path").total_loss_pct_of_annual.reindex(a.index)
     corr = float(np.corrcoef(a, b)[0, 1])
     neg = [D(e) for e in b.index if b[e] < 0]
+    ck = pd.read_csv(S / "check_wbgt_normal.csv")
+    ck = ck[ck.variable == "WBGTSUN_P50"]
+    am = lambda y: ck[ck.month.isin([f"{y}-04", f"{y}-05"])]
+    a24 = am(2024).obs_minus_clim.mean()
+    b24 = am(2024).obs_minus_normal.mean()
+    c24 = (am(2024).normal - am(2024).normal_trend_to_2022).mean()
+    b98 = am(1998).obs_minus_normal.mean()
     sec = rf"""{HEAD}
 For calibrating DEFINE-PH against the economic outcomes of past El Niños, the workbook of the January 2027 revision gives, in the sheets ``Past episodes'', the labour shocks of all El Niño episodes since 1986 in the climate of their own time. The episodes are those of the agricultural side (runs of quarterly RONI $\geq 0.5$, two quarters or more or a peak of 0.9 or more; \texttt{{scripts/helpers/make\_episode\_paths.py}}). The variants \texttt{{scen\_<episode>\_then}} of \texttt{{config.yaml}} evaluate the WBGT models in the climate of the episode's first year $t_e$ instead of 2026, with the same draws and Hothaps functions as the replayed episodes:
 \begin{{equation}}
@@ -71,6 +78,8 @@ Sum & & {tot['agriculture'][0]:.2f} & {tot['agriculture'][1]:.2f} & {tot['other'
 \end{{table}}
 
 Summed over the episodes, the heat-stress loss under the observed weather in agriculture ({tot['agriculture'][1]:.1f}\% of a year) is larger than the El Niño shock of the time ({tot['agriculture'][0]:.1f}\%): the observed weather carries other heat besides El Niño, and the model does not overstate the El Niño heat of the episodes as a whole. Episode by episode the two differ widely (correlation {corr:.2f}); the observed weather is above the 90\% range of the El Niño shock in {above} of {len(eps)} episodes and below normal (negative) in {", ".join(neg) if neg else "none"}. As for food, one episode tells little, and the comparison is for calibration, not a test of the model.
+
+\paragraph{{Check of the normal weather (28 December 2026).}} The heat-stress loss of 2023--24 under the observed weather is close to zero, although April--May 2024 was very hot. A check of the national WBGT in the sun (median of the working hours; \texttt{{scripts/helpers/check\_wbgt\_normal.py}}, workflow \texttt{{labour-check}}, stored in \texttt{{check\_wbgt\_normal.csv}}) shows why: in April--May 2024 it was {a24:.2f}~$^\circ$C above its 1991--2020 mean, but the normal of 2024 already includes the warming since then, and the observed values were {b24:+.2f}~$^\circ$C from it. Fitting the global-temperature trend only on data up to 2022 lowers the normal of 2024 by {c24:.2f}~$^\circ$C, so the end of the trend is not the cause. In April--May 1998 the WBGT was {b98:+.2f}~$^\circ$C from its normal: the 1998 losses came from drought, not heat.
 
 """
     s = TEX.read_text()
