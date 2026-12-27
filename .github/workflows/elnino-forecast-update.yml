@@ -195,6 +195,8 @@ jobs:
           python scripts/helpers/labour_march_fix.py
           python scripts/08_prices.py --reps 1000
           python scripts/09_deliver_labour_shocks.py
+          # 1998-type and worst-case labour paths (upper band of C3S members; January 2027 revision)
+          python scripts/helpers/labour_worst_case.py
           python scripts/10_deliver_world_rice_shocks.py
           # total El Nino food price response (benchmark for SOAS): latest PSA CPI if reachable, else the stored copy
           python scripts/helpers/food_price_response.py --refresh || python scripts/helpers/food_price_response.py
