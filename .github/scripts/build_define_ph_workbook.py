@@ -806,10 +806,18 @@ if HAS_PE:
          "and a check of the simulated El Niño weather: an El Niño shock well above it would mean the model "
          "overstates the heat of the episode."),
         ("Reading the difference", READ_DIFF),
-        ("Use in DEFINE-PH", "Run the El Niño shocks of the conditions of the time for each past episode as a "
-         "separate scenario and compare the model's economic outcomes with those observed; the observed columns show "
-         "how much of the change of the time the El Niño shock covers. Do not combine them with the 90% ranges or "
-         "the stress paths of the other sheets, and do not add the paths of different scenarios. Code: "
+        ("Use in DEFINE-PH", "The shocks delivered for DEFINE-PH are the El Niño shocks only; the observed columns "
+         "are context for calibration, not shocks. Two calibration questions need different columns. (1) How the "
+         "economy responds to a fall in production (DEFINE-PH's own transmission parameters, for example from food "
+         "supply to food prices): use the OBSERVED loss from all causes, since the economy of the time responded to "
+         "the whole fall, whatever its cause; in 1998 part of the rice fall came with the typhoons. (2) Whether the "
+         "whole chain from El Niño to the economy works: run the El Niño shocks of the conditions of the time as "
+         "separate scenarios and compare the model's outcomes with those observed; part of the gap is causes other "
+         "than El Niño. In both, fit the parameters on all the episodes together (for example the smallest total "
+         "error over the episodes, with more weight on the strong ones), not on one episode: tuned on 1997-98 alone, "
+         "the model would also expect a crisis after 1991-92, when the rice shock of the time is as large but the "
+         "observed loss was much smaller. Do not combine these paths with the 90% ranges or the stress paths of the "
+         "other sheets, and do not add the paths of different scenarios. Code: "
          "scripts/forecast/episodes.py, past_episodes.py and observed_episodes.py (branch forecast-auto); "
          "scripts/helpers/make_episode_paths.py, labour_past_episodes.py and labour_observed_weather.py (branch "
          "alper-labour-fixes; workflows labour-past-episodes and labour-observed-weather)."),
