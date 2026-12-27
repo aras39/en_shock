@@ -127,8 +127,23 @@ def _sensitivity(ws, label, tabs):
         ws.delete_rows(3 + len(rows), ws.max_row - 2 - len(rows))
 
 
+# Names of the past episodes under today's conditions (January 2027 revision, Alper 27 Dec 2026): the template's
+# "1997–98 replayed" did not say which of the two versions of an episode it is, now that the workbook also gives the
+# episodes in the conditions of their own time.
+EPISODE_NAMES = {f"{y} replayed": f"{y} El Niño under today's conditions" for y in ("1997–98", "2015–16", "2023–24")}
+
+
+def rename_episodes(wb):
+    for ws in wb:
+        for row in ws.iter_rows():
+            for c in row:
+                if isinstance(c.value, str) and c.value in EPISODE_NAMES:
+                    c.value = EPISODE_NAMES[c.value]
+
+
 def write(template, out, label, tabs, info, version):
     wb = openpyxl.load_workbook(template)
+    rename_episodes(wb)
     block = _cut_block(wb["Totals"])
     for name in DATA_SHEETS:
         _replace_rows(wb[name], label, tabs[name].to_dict("records"))
