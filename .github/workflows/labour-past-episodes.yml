@@ -33,7 +33,7 @@ jobs:
         with:
           ref: alper-labour-fixes
           path: van
-          fetch-depth: 1
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -69,8 +69,13 @@ jobs:
           git config user.email "arasa@un.org"
           git add "$d"
           git diff --cached --quiet && { echo "No change"; exit 0; }
-          git commit -m "Labour shocks of the past El Nino episodes in the climate of their own time (run ${{ github.run_id }})"
-          git push origin HEAD:alper-labour-fixes
+          git commit -qm "Labour shocks of the past El Nino episodes in the climate of their own time (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:alper-labour-fixes && exit 0
+            sleep 15
+            git pull -q --rebase origin alper-labour-fixes
+          done
+          exit 1
 
       - name: Upload the results
         if: always()

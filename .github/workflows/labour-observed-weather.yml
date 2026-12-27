@@ -26,7 +26,7 @@ jobs:
         with:
           ref: alper-labour-fixes
           path: van
-          fetch-depth: 1
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,14 +53,16 @@ jobs:
           cp outputs/delivery/labour_observed_weather_*.csv "$d/"
           git config user.name "Alper Aras"
           git config user.email "arasa@un.org"
-          for i in 1 2 3; do
-            git add "$d"
-            git diff --cached --quiet && { echo "No change"; exit 0; }
-            git commit -qm "Labour heat-stress loss under the observed weather of the past El Nino episodes (run ${{ github.run_id }})"
-            git pull -q --rebase origin alper-labour-fixes && git push origin HEAD:alper-labour-fixes && exit 0
-            sleep 20
+          git add "$d"
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -qm "Labour heat-stress loss under the observed weather of the past El Nino episodes (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:alper-labour-fixes && exit 0
+            sleep 15
+            git pull -q --rebase origin alper-labour-fixes
           done
           exit 1
+
       - name: Upload the results
         if: always()
         uses: actions/upload-artifact@v4
