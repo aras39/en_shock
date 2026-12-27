@@ -1,0 +1,105 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setcounter{section}{6}
+\setcounter{table}{21}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\sloppy
+\begin{center}
+{\Large\bfseries Labour Productivity Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 27 December 2026}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update adds Section 7. It records the tests of 27 December 2026 of the two adjustments that the delivered labour shocks make to the output of the Wet Bulb Globe Temperature (WBGT) models: the onset quarters set to zero (Section 5) and the one-sided March correction of the C3S members (Section 5.3). The question was whether the model itself could be changed so that neither adjustment is needed. It cannot without a loss of skill; both adjustments stay, with the evidence of this section. The models and data are those of Section 6 (global-temperature trend). The code is on the branch \texttt{labour-nosync} of \texttt{aras39/en\_shock}, the results on \texttt{labour-nosync-results}, \texttt{labour-nosync-check} and \texttt{labour-nosync-history}.
+
+\section{Update of 27 December 2026}
+
+\subsection{Where the two adjustments come from}
+Each WBGT model uses the Relative Oceanic Niño Index (RONI) of the target month and of six months earlier (lag set \texttt{sync+lag6}). In the historical data the two move together, and the model gives most of the El Niño warming to the lag-6 term and a smaller, often negative, coefficient to the same-month term. Two situations of the December 2026 forecast separate the two terms:
+\begin{itemize}
+\item \textbf{The onset quarters (2026Q2--Q3).} The same-month RONI is already positive while the lag-6 RONI is zero (the path sets the indices before the onset to zero). The negative same-month coefficient then acts alone, and the model gives a cooling and a gain in work capacity (agriculture $-4.0$\,\% in 2026Q3).
+\item \textbf{2027Q1 across the C3S members.} The lag-6 RONI (July--September 2026) is observed and the same in every member, so the members differ only through the same-month RONI. In March its coefficient is negative, and the strongest members lose less than the median path (Section 5.3).
+\end{itemize}
+
+\subsection{A model without the same-month RONI}
+The WBGT models were refitted, with the same nested cross-validation, with two lag sets that leave out the same-month RONI: lag 6 alone, and lags 3 and 6. Table~\ref{tab:lags} compares them with the current lag set (four WBGT variables, 17 regions, population weights).
+
+\begin{table}[h]
+\centering
+\caption{WBGT models with and without the same-month RONI: nested hindcast skill, mean of the four WBGT variables.}
+\label{tab:lags}
+\begin{tabular}{lccc}
+\toprule
+Lag set & Rank correlation & Region-months significant (\%) & RMSE (°C)\\
+\midrule
+Same month and lag 6 (current) & 0.140 & 44.0 & 0.409\\
+Lag 6 alone & 0.130 & 35.5 & 0.409\\
+Lags 3 and 6 & 0.142 & 42.9 & 0.410\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With lag 6 alone both adjustments disappear by construction: the onset quarters give zero and the members are the same in 2027Q1. With lags 3 and 6 the onset cooling remains ($-1.5$\,\% in agriculture in 2026Q3) and the 2027Q1 member slopes stay negative, so this lag set does not remove the problem. Lag 6 alone keeps the error but loses rank correlation and significance, mainly in March, September and November; it is better in January, February and April to June.
+
+\subsection{Check against the observed months of 2026}
+For January to November 2026 the observed hourly WBGT was compared, month by month, with each model's El Niño effect for the observed RONI (\texttt{labour\_realised\_monthly.py}, central case of Table 2a). The observed shock includes all weather, not only El Niño. In July to September the observed shock in agriculture averages $-0.9$\,\%, the current model $-5.4$\,\% and the model with lag 6 alone $-1.0$\,\%. In October and November the two models do equally well (summed absolute error over July--November: 20.7 points for the current model, 14.9 for lag 6 alone).
+
+\subsection{Check on every El Niño since 1951}
+The same comparison was made for every month from June of the onset year to December of the next year, for the 17 El Niños since 1951 (onset when the monthly RONI is 0.5 or more for five months, starting March to September), 116 quarters in all. The model values are in sample, which favours the model with more terms. Table~\ref{tab:hist} gives the agriculture sector.
+
+\begin{table}[h]
+\centering
+\caption{Observed and modelled heat shock in agriculture, 17 El Niños since 1951, quarterly (\%): correlation and root mean square error (RMSE).}
+\label{tab:hist}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Correlation} & \multicolumn{2}{c}{RMSE}\\
+Quarters & Current & Lag 6 alone & Current & Lag 6 alone\\
+\midrule
+All El Niño quarters (116) & 0.39 & 0.30 & 3.43 & 3.56\\
+Onset year, Q3--Q4 (34) & 0.54 & 0.20 & 2.70 & 3.07\\
+Peak and decay, Q1--Q2 (34) & 0.18 & 0.20 & 3.45 & 3.42\\
+After the peak, Q3--Q4 (32) & 0.47 & 0.39 & 3.15 & 3.31\\
+Strong El Niños, onset Q3 to Q2 (32) & 0.48 & 0.40 & 3.14 & 3.33\\
+Since 1997 (42) & 0.46 & 0.36 & 3.29 & 3.40\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The current model is better over all El Niño quarters, in the recent period and in the strong El Niños. Lag 6 alone is not adopted.
+
+\subsection{The onset quarter}
+In the third quarter of the onset year, 12 of the 17 El Niños gave a gain in work capacity: $-1.65$\,\% in agriculture on average ($t = -2.4$). The gain does not come from a preceding La Niña: it is $-2.0$\,\% after a La Niña and $-1.5$\,\% without one. A likely cause is the stronger southwest monsoon and cloud cover of a developing El Niño summer; this was not tested here. The gain has however become small (Table~\ref{tab:onset}).
+
+\begin{table}[h]
+\centering
+\caption{Onset year, third quarter: heat shock in agriculture (\%; negative values are gains).}
+\label{tab:onset}
+\begin{tabular}{lcc}
+\toprule
+Onsets & Observed & Current model\\
+\midrule
+1951--1994 (11) & $-2.27$ & $-1.80$\\
+1997--2023 (6: 1997, 2002, 2004, 2006, 2015, 2023) & $-0.53$ & $-2.39$\\
+2026 (July--September) & $-0.9$ & $-4.0$ (forecast path)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model is estimated on all years and carries the strong onset cooling of the period before 1997. In the six onsets since 1997 and in 2026 the gain is small and not significantly different from zero (1997--2023: mean $-0.53$\,\%, $t = -0.7$). This is the reason the onset quarters 2026Q2--Q3 are set to zero, in place of the model's gain. It also explains why the onset check of 4 December 2026 (all onsets since 1951) found the model right on average while 1997, 2015, 2023 and 2026 were warmer than the model.
+
+\subsection{Decision}
+The WBGT models keep the lag set of Section 6 (same month and lag 6). The two adjustments stay: the onset quarters are set to zero (Section 7.5) and the 2027Q1 shock of the members above the median path's January--March RONI is the median path's (Section 5.3). The January 2027 workbook will give the model's values without the adjustments next to the adjusted ones.
+
+\subsection{Files}
+\texttt{labour-nosync-results/<lag set>/labour/} (refitted models: skill, configurations, model-path shocks), \texttt{labour-nosync-check/<lag set>/realised\_monthly.csv} (Section 7.3), \texttt{labour-nosync-history/<lag set>/realised\_monthly.csv} (Sections 7.4 and 7.5). The scripts are \texttt{.github/scripts/labour\_realised\_monthly.py} and \texttt{.github/scripts/elnino\_months.py} on the branch \texttt{labour-nosync}.
+
+\end{document}
