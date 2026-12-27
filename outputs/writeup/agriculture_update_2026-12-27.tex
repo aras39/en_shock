@@ -207,6 +207,34 @@ Episode & Food type & El Niño, then (90\% range) & El Niño, today & Observed, 
 \end{tabular}
 \end{table}
 
-\paragraph{Reading the difference.} For rice in 1997--98, the El Niño shock of the time (22.4\%) is close to the observed loss (23.3\%), and in 1998Q1--Q3, without the typhoon quarter, 14.6\% against 15.8\%. Most of the gap between the replay under today's conditions (5.7\%) and the observed loss therefore comes from the higher sensitivity of rice before 2000, not from other causes; the large loss of 1998Q4 (42\% of a quarter's trend production) came with the typhoons of October--November 1998. This also means that the 1998-type path of Section~\ref{sec:worst} applies the 1998 sensitivity to today's rice: it is an upper bound, since rice has become less sensitive since 2000. For corn in 1997--98 the observed loss (16.4\%) is well above the El Niño shock (9.5\%). In 2015--16 both are close; in 2023--24 the observed rice loss (9.5\%) is well above the El Niño shock (2.9\%), with its largest quarter in 2024Q3, after the El Niño quarters, and a trend resting on eight years. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice.
+\paragraph{Reading the difference.} The gap between the observed loss and the El Niño shock is partly other causes and partly El Niño losses that the model misses; the data cannot separate the two. For rice in 1997--98, the El Niño shock of the time (22.4\%) is close to the observed loss (23.3\%), and in 1998Q1--Q3, without the typhoon quarter, 14.6\% against 15.8\%. For irrigated rice, most of the gap between the replay under today's conditions (5.7\%) and the observed loss comes from its higher sensitivity to El Niño before 2000; for rainfed rice a large part of the gap is not explained (Table~\ref{tab:evidence}). The large loss of 1998Q4 (42\% of a quarter's trend production) came with the typhoons of October--November 1998. The 1998-type path of Section~\ref{sec:worst} therefore applies the 1998 sensitivity to today's rice: it is an upper bound. For corn in 1997--98 the observed loss (16.4\%) is well above the El Niño shock (9.5\%). In 2015--16 both are close; in 2023--24 the observed rice loss (9.5\%) is well above the El Niño shock (2.9\%), with its largest quarter in 2024Q3, after the El Niño quarters, and a trend resting on eight years. Typhoon and flood losses enter DEFINE-PH through the catastrophe (CAT) shocks, so feeding the observed losses as well would count them twice.
+
+\begin{table}[h]
+\centering
+\caption{Evidence on the 1997--98 rice gap. A: El Niño effect per unit of RONI on national rice production (Poisson; \texttt{outputs/tables/direct\_rice\_national\_effects.csv}). B: 1997--98 predicted by the model estimated without 1997--98 (leave-one-episode-out, RONI only, break year chosen on the training data; \texttt{scripts/validate\_strict.py}), loss over the episode window.}
+\label{tab:evidence}
+\small
+\begin{tabular}{llcc}
+\toprule
+\multicolumn{4}{l}{A. Effect per unit of RONI, \% (t-statistic)}\\
+Rice & Harvest & Before 2000 & From 2000\\
+\midrule
+Irrigated & dry (Q1--Q2) & $-14.7$ ($-4.5$) & $-4.5$ ($-2.4$)\\
+Irrigated & wet (Q3--Q4) & $-10.3$ ($-2.0$) & $+0.5$ ($0.1$)\\
+Rainfed & dry (Q1--Q2) & $-22.9$ ($-3.4$) & $-13.4$ ($-3.4$)\\
+Rainfed & wet (Q3--Q4) & $-15.8$ ($-2.6$) & $-5.4$ ($-1.4$)\\
+\midrule
+\multicolumn{4}{l}{B. 1997--98 out of sample, \% of production}\\
+Rice & Observed & With the change (break) & Without (v5 as written)\\
+\midrule
+Irrigated & 13.8 & 11.1 (2000) & 2.6\\
+Rainfed & 27.8 & 11.1 (2005) & 4.4\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The model without the change (v5 as written) also differs in other respects (one El Niño effect, linear trends), so the comparison in panel B is not only about the change of effect.
+
+\paragraph{Sensitivity of the observed losses to the trend years.} With the other moderate and strong El Niño years of each window (a quarter of RONI of 1.0 or more, and the year after) also left out of the trend, the observed losses change by 1.5 to 3.5 points: rice 26.7\% instead of 23.3\% in 1997--98 (18.1\% instead of 15.8\% in 1998Q1--Q3), 7.0\% instead of 4.4\% in 2015--16 and 7.8\% instead of 9.5\% in 2023--24; corn 18.5\%, 8.0\% and 6.8\% instead of 16.4\%, 6.2\% and 8.4\%. These rest on fewer trend years (six for 1997--98, five for 2023--24). The main measure keeps more trend years and is the one behind the 1998 stress factors; the workbook gives both (\texttt{outputs/tables/observed\_losses\_trend\_exclusion\_check.csv}).
 
 \end{document}
