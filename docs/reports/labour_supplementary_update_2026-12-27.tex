@@ -13,7 +13,7 @@
 \sloppy
 \begin{center}
 {\Large\bfseries Labour Productivity Shocks: Supplementary Report}\\[0.6em]
-{\large Update of 27 December 2026}\\[0.6em]
+{\large Update of 27 December 2026, revised 28 December 2026}\\[0.6em]
 Alper Aras\\
 United Nations Office for Disaster Risk Reduction (UNDRR)
 \end{center}
@@ -176,6 +176,45 @@ Sum & & 16.03 & 32.49 & 3.75 & 9.36\\
 Summed over the episodes, the heat-stress loss under the observed weather in agriculture (32.5\% of a year) is larger than the El Niño shock of the time (16.0\%): the observed weather carries other heat besides El Niño, and the model does not overstate the El Niño heat of the episodes as a whole. Episode by episode the two differ widely (correlation 0.23); the observed weather is above the 90\% range of the El Niño shock in 6 of 12 episodes and below normal (negative) in 1994--95, 2018--19, 2023--24. As for food, one episode tells little, and the comparison is for calibration, not a test of the model.
 
 \paragraph{Check of the normal weather (28 December 2026).} The heat-stress loss of 2023--24 under the observed weather is close to zero, although April--May 2024 was very hot. A check of the national WBGT in the sun (median of the working hours; \texttt{scripts/helpers/check\_wbgt\_normal.py}, workflow \texttt{labour-check}, stored in \texttt{check\_wbgt\_normal.csv}) shows why: in April--May 2024 it was 0.52~$^\circ$C above its 1991--2020 mean, but that rise is the warming of the climate: the normal of 2024 already includes it, and El Niño added little above it (the observed values were -0.03~$^\circ$C from the normal). Fitting the global-temperature trend only on data up to 2022 lowers the normal of 2024 by 0.09~$^\circ$C, so the end of the trend is not the cause. In April--May 1998 the WBGT was -0.08~$^\circ$C from its normal: the 1998 losses came from drought, not heat.
+
+\subsection{The labour paths of the workbook: formulas}\label{sec:labformulas}
+Added on 28 December 2026. This section sets out how each labour sheet of the January 2027 workbook is computed, in the order of the sheets. All values are shares of a quarter's labour productivity lost, against the neutral path ($\mathrm{RONI}=0$) in today's climate ($t^{*}=2026$), national, for sector $j$ (agriculture, electricity, other sectors), and every path of the C3S forecast uses the corrected forecast of Section~\ref{sec:labamp}.
+
+\textbf{Shock of a draw.} A draw $d=(y,m)$ pairs a historical weather year $y$ (73 years, each with its own refit of the WBGT models) with a C3S member $m$ (100 members), 7,300 draws in all. Its shock in quarter $q$ is
+\begin{equation}
+S_{j,q,d} = 1 - \frac{C^{1}_{j,q,d}}{C^{0}_{j,q,d}},
+\end{equation}
+with $C^{1}$ and $C^{0}$ the work capacity of sector $j$ under the member's path and the neutral path (Hothaps functions, Equations (8) to (19a) of the methodology). The central shock (sheet ``Labour quarterly shocks'') is the mean over the 73 years on the corrected median path, $S_{j,q} = \frac{1}{73}\sum_{y} S_{j,q,(y,\mathrm{med})}$.
+
+\textbf{Onset quarters.} For the forecast, $S_{j,q}=0$ for $q\in\{2026\mathrm{Q}2, 2026\mathrm{Q}3\}$ in the central shock, the range, the stress path and every other path; the replayed episodes and the unit path set their onset-quarter gains to zero in the same way.
+
+\textbf{March rule.} In 2027Q1, a member whose mean RONI over January to March 2027 is above that of the median path takes the median path's value of the same weather year:
+\begin{equation}
+S_{j,2027\mathrm{Q}1,(y,m)} \leftarrow S_{j,2027\mathrm{Q}1,(y,\mathrm{med})} \quad \text{if } \bar R^{m}_{\mathrm{JFM}} > \bar R^{\mathrm{med}}_{\mathrm{JFM}} ,
+\end{equation}
+and keeps its own value otherwise.
+
+\textbf{Totals, range and stress path.} The total of a path is $T = \frac{1}{4}\sum_{q} S_{q}$ over its quarters (sheet ``Labour totals''). The 90\,\% range (sheet ``Labour quarterly ranges'') is the 5th to 95th percentile of $S_{j,q,d}$ over the draws in each quarter, and of $T_{j,d}$ for the totals. The stress path (sheet ``Labour stress paths'') is the mean path of the draws whose total lies between the 92.5th and 97.5th percentiles,
+\begin{equation}
+S^{\mathrm{stress}}_{j,q} = \frac{1}{|D_{s}|}\sum_{d\in D_{s}} S_{j,q,d}, \qquad D_{s} = \{d : P_{92.5}(T_{j}) \le T_{j,d} \le P_{97.5}(T_{j})\}.
+\end{equation}
+
+\textbf{Lower bound.} Sheet ``Labour lower bounds'': $S^{\mathrm{low}}_{\mathrm{agr},q}=0$, since the heat effect on farm work may already be in the food production shock; for electricity and the other sectors $S^{\mathrm{low}}_{j,q} = P_{5}(S_{j,q,d})$, the lower end of the range, and zero in the onset quarters and outside the El Niño path.
+
+\textbf{1998-type path.} In the El Niño months of 1997--98 (monthly RONI of 0.5 or more), the observed WBGT of 1997--98, as its departure from that year's neutral weather, is scaled to the strength of the forecast and placed on the forecast path in today's climate; the other months take the model's response $\hat W_{p}(x^{S};t^{*})$, which carries the lagged effect of the El Niño. For WBGT percentile $p$ (50 and 90, in the sun and in the shade) of month $t$ of the path, with $t'$ the same calendar month of 1997--98,
+\begin{equation}
+W^{1998\text{-type}}_{p,t} = \hat W_{p}(0;t^{*}) + \lambda\left[W^{\mathrm{obs}}_{p,t'} - \hat W_{p}(0;t')\right], \qquad \lambda = \frac{\sum_{t}\max(R^{S}_{t},0)}{\sum_{t'}\max(R_{t'},0)},
+\end{equation}
+where $\hat W_{p}(x;t)$ is the Stage~1 response to the climate-mode path $x$ in the climate of year $t$, $R^{S}_{t}$ the corrected RONI of the forecast path and $R_{t'}$ that of 1997--98, both sums over the months of the path. The hourly WBGT is shifted to these percentiles as for the model response, and the shock is $1-C^{1}/C^{0}$ as above, with the onset quarters and the March rule applied (sheet ``Worst case paths'').
+
+\textbf{Worst case.} The members are ranked by their strength $S_{m}=\sum_{t}\max(\mathrm{RONI}'_{m,t},0)$ over the six forecast months, and the band is $B=\{m: P_{85}(S)\le S_{m}\le P_{95}(S)\}$ (10 members for the forecast of December 2026, strength 13.2 to 19.0 against 9.8 for the median member; the same members as for food). For each $m\in B$ the 1998-type path is built on the member's own path, with $\lambda_{m}=\sum_{t}\max(\mathrm{RONI}'_{m,t},0)/\sum_{t'}\max(R_{t'},0)$, and the worst case is the mean over the band,
+\begin{equation}
+S^{\mathrm{worst}}_{j,q} = \frac{1}{|B|}\sum_{m\in B} S^{1998\text{-type},m}_{j,q}.
+\end{equation}
+
+\textbf{All 1997--98 heat (information).} The last labour rows of ``Worst case paths'' apply the same formula to every month of the path, El Niño months of 1997--98 or not, so they include heat that was not El Niño (for example July--August 1998). They are given for information and are not an El Niño shock.
+
+\textbf{Results.} For the forecast of December 2026 the totals (central, 1998-type, worst case, information) are agriculture 3.43, 3.59, 4.87 and 6.15\,\%, electricity 0.35, 0.52, 0.76 and 1.48\,\%, and the other sectors 0.82, 0.98, 1.37 and 2.50\,\% of a year's productivity (Table~25); the central ranges are 2.31--5.12, 0.17--0.60 and 0.53--1.30\,\%, and the stress paths 5.15, 0.60 and 1.30\,\%.
 
 \subsection{Files}
 \texttt{labour-nosync-results/<lag set>/labour/} (refitted models: skill, configurations, model-path shocks), \texttt{labour-nosync-check/<lag set>/realised\_monthly.csv} (Section 7.3), \texttt{labour-nosync-history/<lag set>/realised\_monthly.csv} (Sections 7.4 and 7.5). The scripts are \texttt{.github/scripts/labour\_realised\_monthly.py} and \texttt{.github/scripts/elnino\_months.py} on the branch \texttt{labour-nosync}.
