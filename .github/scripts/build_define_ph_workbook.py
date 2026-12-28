@@ -21,6 +21,12 @@ import sys
 import openpyxl
 import pandas as pd
 from openpyxl.styles import Alignment, Font, PatternFill
+from decimal import ROUND_HALF_UP, Decimal
+
+
+def r2(x: float) -> str:
+    """Two decimals rounded half up, as Excel shows the cell (5.145 -> 5.15), not Python's binary rounding."""
+    return str(Decimal(repr(float(x))).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
 
 AGRI, DEL, OUT = sys.argv[1:4]
 HEAD_FILL = PatternFill("solid", fgColor="FFF3F3F3")
@@ -228,7 +234,9 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      "already be in the food production shock, and the 5th percentile of the range for electricity and other "
      "sectors, where heat enters DEFINE-PH only through this shock, so a zero lower bound would leave it out "
      "altogether. SOAS run both bounds. In the 'Labour lower bounds' sheet, electricity and the other sectors are also "
-     "zero in the quarters set to zero (the onset quarters of the forecast) and outside the El Niño path. The food "
+     "zero in the quarters set to zero (the onset quarters of the forecast). After the end of the El Niño path they are "
+     "not set to zero: like the central shock, they keep the 5th percentile of the range while the lagged heat effect "
+     "of the episode fades out. The food "
      "production and rice price shocks have no separate lower bound: they come with their 90% range and stress paths."),
     ("Onset quarters", "For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and "
      "the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by "
@@ -239,11 +247,11 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      "paths (7,300 draws). The stress path is the mean path of the draws whose total lies between the 92.5th and "
      "97.5th percentiles. For January to March 2027, members whose RONI is above the median path's take the median "
      "path's response, since the model's smaller loss at higher RONI in those months is not supported by the data."),
-    ("Results, C3S forecast", f"Total loss, % of a year's productivity: agriculture {ag.total_loss_pct_of_annual:.2f}% "
-     f"(90% range {ag.p05:.2f} to {ag.p95:.2f}, stress path {ag.stress_total_pct_of_annual:.2f}%), electricity "
-     f"{el.total_loss_pct_of_annual:.2f}% ({el.p05:.2f} to {el.p95:.2f}, stress {el.stress_total_pct_of_annual:.2f}%), "
-     f"other sectors {ot.total_loss_pct_of_annual:.2f}% ({ot.p05:.2f} to {ot.p95:.2f}, stress "
-     f"{ot.stress_total_pct_of_annual:.2f}%)."),
+    ("Results, C3S forecast", f"Total loss, % of a year's productivity: agriculture {r2(ag.total_loss_pct_of_annual)}% "
+     f"(90% range {r2(ag.p05)} to {r2(ag.p95)}, stress path {r2(ag.stress_total_pct_of_annual)}%), electricity "
+     f"{r2(el.total_loss_pct_of_annual)}% ({r2(el.p05)} to {r2(el.p95)}, stress {r2(el.stress_total_pct_of_annual)}%), "
+     f"other sectors {r2(ot.total_loss_pct_of_annual)}% ({r2(ot.p05)} to {r2(ot.p95)}, stress "
+     f"{r2(ot.stress_total_pct_of_annual)}%)."),
     ("Strong El Niños", f"The WBGT model captures the average El Niño but underpredicts the strong ones: over "
      f"the five strong El Niños since 1970 (RONI peak of 2 or more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) "
      f"the observed heat (outdoor WBGT, national) rose {SE.observed_degC:.2f} °C above that year's neutral weather "
