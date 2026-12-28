@@ -1,6 +1,6 @@
 # December 2026 workbook: changes from the 24 December 2026 delivery to the 27 December 2026 rebuild
 
-Compared files: `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx` as delivered on 24 December 2026 (branch `ft`, commit 5300481) and the rebuild of 27 December 2026 (workflow run 52157655245, branch `forecast-test/2026-12`, Azure `outputs/forecast-test/2026-12`). The same C3S forecast of December 2026 is used in both. Every changed cell is listed in `December_2026_workbook_cell_differences_24Dec_vs_27Dec.csv`. The 24 December file is kept unchanged for the record.
+Compared files: `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx` as delivered on 24 December 2026 (branch `ft`, commit 5300481) and the rebuild of 27 December 2026 (workflow run 52182722658, branch `forecast-test/2026-12`, Azure `outputs/forecast-test/2026-12`). The same C3S forecast of December 2026 is used in both. Every changed cell is listed in `December_2026_workbook_cell_differences_24Dec_vs_27Dec.csv`. The 24 December file is kept unchanged for the record.
 
 ## New sheets
 
