@@ -2,6 +2,8 @@
 
 Compared files: `ElNino_shocks_DEFINE-PH_C3S_2026-12.xlsx` as delivered on 24 December 2026 (branch `ft`, commit 5300481) and the rebuild of 27 December 2026 (workflow run 52182722658, branch `forecast-test/2026-12`, Azure `outputs/forecast-test/2026-12`). The same C3S forecast of December 2026 is used in both. Every changed cell is listed in `December_2026_workbook_cell_differences_24Dec_vs_27Dec.csv`. The 24 December file is kept unchanged for the record.
 
+Rebuild of 28 December 2026 (workflow run 52277598984, branch `forecast-test/2026-12`, commit a78e65e, same Azure folder): only three text cells differ from the 27 December rebuild, and no number or formula. In 'Labour notes', the results line now rounds as the Excel cells show the values (stress path 5.15% for agriculture and 0.61% for electricity, previously written 5.14% and 0.60%), and the lower-bound note now says that after the end of the El Niño path the lower bounds of electricity and the other sectors are not set to zero but keep the 5th percentile of the range while the lagged effect fades out. In 'Food notes', the build date reads 28 December 2026. The 28 December file is the current one.
+
 ## New sheets
 
 Forecast correction; Food model check; Rice pass-through (F8); Food price response; Food price estimates; Food price notes; Worst case totals; Worst case paths; Worst case notes; Past episodes totals; Past episodes quarterly; Past episodes annual; Past episodes notes; Past episodes evidence. Contents lists them.
