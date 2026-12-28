@@ -41,6 +41,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: elnino-forecast
@@ -280,5 +281,16 @@ jobs:
           cat "outputs/forecast/$m/summary.md" > "$RUNNER_TEMP/pr_body.md"
           if [ -f "$RUNNER_TEMP/labour_note.md" ]; then cat "$RUNNER_TEMP/labour_note.md" >> "$RUNNER_TEMP/pr_body.md"; fi
           if [ -f "$RUNNER_TEMP/roni_note.md" ]; then cat "$RUNNER_TEMP/roni_note.md" >> "$RUNNER_TEMP/pr_body.md"; fi
+          # The mention sends an email notification to the project owner only; nothing goes to anyone else.
+          printf '\n\n@aras39 the workbook for the C3S forecast of %s is ready for review (Azure: outputs/forecast/%s/).\n' "$m" "$m" >> "$RUNNER_TEMP/pr_body.md"
           gh pr create --base forecast-auto --head "forecast/$m" \
             --title "El Nino shocks for the C3S forecast of $m" --body-file "$RUNNER_TEMP/pr_body.md"
+
+      - name: Notify the project owner if the run failed
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --repo "${{ github.repository }}" \
+            --title "El Nino forecast update failed ($(date -u +%Y-%m-%d))" \
+            --body "@aras39 the monthly El Nino forecast update failed. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
