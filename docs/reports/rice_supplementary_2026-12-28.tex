@@ -1,0 +1,254 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}
+\usepackage{booktabs}\usepackage{tabularx}\usepackage{parskip}\usepackage{caption}\usepackage{graphicx}\usepackage{adjustbox}\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelsep=colon}
+\begin{document}
+\begin{center}
+{\LARGE World Rice Price Shock: Supplementary Report}\\[0.8em]
+{\large Van Tran}\\
+United Nations Office for Disaster Risk Reduction (UNDRR)\\[0.6em]
+8 December 2026; edition of 28 December 2026
+\end{center}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Edition of 28 December 2026.} The shocks are those of the DEFINE-PH workbook of the January 2027 revision, for the forecast of the Copernicus Climate Change Service (C3S) of December 2026 after the amplitude correction ($k=0.78$). The estimates, checks and pass-through of 8 December 2026 do not depend on the forecast and are unchanged. Section 5 (update of 23 December 2026, revised on 28 December 2026) follows this part: the start of the ban scenario of a forecast, the corrected forecast path and the totals.}}
+\tableofcontents
+\section{Introduction}
+The price note of the methodology of the Dynamic Ecological Finance Model for the Philippines (DEFINE-PH) adds a world rice price shock to the El Niño block of the model. DEFINE-PH takes it as the El Niño rice import price shock, which raises the food import bill (Eq. D99) and reduces the importers' margin (Eq. D224). The shock is estimated with the direct approach of the agricultural note: the real export price of Thai 5\,\% broken rice is regressed on the lagged Relative Oceanic Niño Index (RONI), with controls for production costs and for export bans by the largest exporters, and the shock of a climate-mode path is the price change it implies against the neutral path.
+
+The estimates led to two decisions on how the shock is delivered, agreed in December 2026:
+\begin{enumerate}
+\item the central shock is zero: the RONI coefficient is set to zero, because the effect of RONI is not statistically significant and its sign depends on the timing of the response;
+\item the price effect of an export ban is delivered as a separate stress scenario, $e^{\lambda_b}-1$ in each quarter of the ban, which can be combined with the El Niño scenario but is not an effect of El Niño.
+\end{enumerate}
+This report sets out the evidence behind both decisions, the checks that were run, and the estimates of the pass-through from world to domestic rice prices that SOAS uses to calibrate the model's import elasticity.
+
+\paragraph{Summary of findings}
+\begin{itemize}
+\item \textbf{No robust effect of El Niño on the world rice price apart from export bans.} A sustained one-unit rise in RONI changes the real price by $-3.0$\,\% (90\,\% interval $-7.2$ to 1.3, $p=0.25$). The interval rules out a large direct effect: for a strong El Niño with RONI near 2, the upper bound is a rise of about 2.6\,\%.
+\item \textbf{The sign depends on the timing.} The profile over the timing parameter has two optima of almost equal fit: a negative effect concentrated in the first quarter ($\theta_R=0.95$) and a positive one spread over longer lags ($\theta_R=0.10$, $+1.9$\,\%; residual sum of squares 0.7\,\% higher). The year-on-year and lagged-price forms are positive.
+\item \textbf{The checks do not settle the sign either.} Across the 13 checks the RONI effect ranges from $-5.1$ to 18.0\,\%. It is negative in all 7 checks in which the timing stays at the first lag, and positive in 5 of the 6 in which it moves to longer lags. Three are significant at the 10\,\% level: two positive (year-on-year changes, $+3.8$\,\%; the long-run effect of the lagged-price form, $+18.0$\,\%) and one negative (with the DMI, $-5.1$\,\%). The FAO All Rice Price Index gives the same picture as the Thai price at annual frequency (3.0 against 4.2\,\%, neither significant).
+\item \textbf{Export bans raise the price.} A quarter with a ban by India, Thailand or Viet Nam raises the real price by 21.9\,\% (90\,\% bootstrap interval 2.6 to 39.9\,\%; $p=0.003$). The effect comes from bans by India alone (34.6\,\%) and by several exporters at once (29.0\,\%); short bans by Thailand or Viet Nam alone show none (3.3\,\%, $p=0.74$).
+\item \textbf{El Niño does not trigger bans.} A ban was in force in 11.1\,\% of El Niño quarters and 11.4\,\% of other quarters. New bans have followed some strong El Niño years, but with 8 onsets since 1960 this is not significant.
+\item \textbf{Pass-through after the Rice Tariffication Law.} A sustained 1\,\% rise in the import price raises the rice CPI by 0.44\,\% after six months (0.30 to 0.58), against 0.04\,\% before the law. In quarters: 0.08, 0.28 and 0.44. From the Thai world price to the rice CPI: 0.25.
+\item \textbf{The forecast (C3S, December 2026, corrected).} The central shock is zero. The ban scenario covers 2027Q1 and 2027Q2, 21.9\,\% in each quarter: a total of 11.0\,\% of a year's rice import bill (90\,\% range 1.3 to 19.9\,\%, stress path 20.1\,\%).
+\end{itemize}
+Section 2 describes the model, the shock, the checks and the pass-through equations. Section 3 gives the results, and Section 4 draws the conclusions.
+
+\section{Methodology}
+\subsection{Data}
+\textbf{Price and controls.} The main series is the monthly export price of Thai 5\,\% broken white rice from the World Bank commodity price data (Pink Sheet), 1960--2025, converted to quarterly means and deflated by the World Bank manufactures unit value (MUV) index. The controls are the real prices of urea and crude oil, deflated the same way. DAP, which starts only in 1967, is added as a check.
+
+\textbf{Export bans.} A ban indicator $b_q$ is 1 in any quarter in which India, Thailand or Viet Nam had a ban in force on exports of its main traded rice (for India, non-basmati white rice). Bans from 2007 are from the IFPRI Food and Fertilizer Export Restrictions Tracker; bans before 2007 are compiled from the literature and contemporary reports. Quotas, export taxes and minimum export prices are not coded. The indicator equals one in 30 quarters between 1960 and 2025.
+
+\textbf{Climate index.} The RONI of NOAA CPC, as calendar-quarter means of the monthly index. The forecast path is that of the DEFINE-PH workbook: for December 2026, the observed RONI to October 2026, then the median of the 100 C3S members after the amplitude correction, $\mathrm{RONI}'_t = k\,\mathrm{RONI}_t$ where $\mathrm{RONI}_t>0$ in the forecast months ($k=0.78$; methodology, Section 3.5), and a linear decay to zero by August 2027.
+
+\subsection{Estimating equation}
+The world rice price is related to RONI with the direct approach of the agricultural note:
+\begin{equation}\ln p_q = \alpha + B^R\sum_{j=1}^{K} w_j(\theta_R)\,\mathrm{RONI}_{q-j} + \lambda_u \ln u_q + \lambda_o \ln o_q + \lambda_b b_q + s_{\mathrm{qtr}(q)} + \tau t_q + \varepsilon_q,\end{equation}
+where $p_q$, $u_q$ and $o_q$ are the real prices of rice, urea and oil, $s$ are quarter-of-year effects and $t_q$ a linear trend. The lag weights follow the binomial profile of the agricultural note,
+\begin{equation}w_j(\theta) = \binom{K-1}{j-1}\theta^{K-j}(1-\theta)^{j-1}, \qquad j=1,\dots,K,\quad K=6,\end{equation}
+so that $B^R$ is the effect of a sustained one-unit rise in RONI, and $\theta$ near one puts the weight on the first lag (mean lag $1+(K-1)(1-\theta)$ quarters). $\theta_R$ is chosen on a grid from 0.05 to 0.95 by the residual sum of squares (profile estimation); standard errors are Newey--West.
+
+\subsection{The shock}
+For a climate-mode path $\mathrm{RONI}^S$, Equation (1) gives the relative change of the price against the neutral path, with the controls held at their neutral values:
+\begin{equation}S_q = \exp\Bigl(B^R\sum_j w_j(\theta_R)\,\mathrm{RONI}^S_{q-j}\Bigr) - 1.\end{equation}
+\textbf{Central shock.} Since $B^R$ is not significant and its sign is not robust (Section 3.1), the central shock sets $B^R=0$, so that $S_q=0$ for every path. Equation (3) with the estimated $B^R$ is reported as a sensitivity, $S^{\mathrm{est}}_q$.
+
+\textbf{Export ban scenario.} The ban scenario adds the price effect of a ban to the central shock,
+\begin{equation}S^{\mathrm{ban}}_q = (1+S_q)\,e^{\lambda_b b^S_q} - 1 = e^{\lambda_b b^S_q} - 1,\end{equation}
+where $b^S_q$ is 1 in the quarters of the path with RONI of at least 0.5; for a forecast, from the first quarter after the forecast is issued (Section 5.1). With $S_q=0$, the ban scenario depends only on the ban coefficient: in each ban quarter it is $e^{\lambda_b}-1$, and the insignificant RONI effect does not enter it. Its range is the 5th to 95th percentile of $e^{\lambda_b}-1$ over a moving-block bootstrap of whole years (blocks of 5 years, 1000 replications, with $\theta_R$ re-chosen in each). The total over a path is $\sum_q S^{\mathrm{ban}}_q/4$, the extra cost of rice imports in \% of one year's import bill at the neutral price.
+
+\textbf{Paths.} The three strong El Niño episodes since 1990, replayed with their quarters of RONI of at least 0.5 (1997Q2--1998Q1, 2015Q2--2016Q1, 2023Q3--2024Q1), a unit path (RONI $=1$ for four quarters) and the C3S forecast path. The shocks are delivered for the quarters of the path and the six quarters after it.
+
+\subsection{Do El Niño episodes trigger export bans?}
+If El Niño made bans more likely, part of the ban effect would belong in the El Niño shock. This is tested with logit models of the ban indicator on RONI,
+\begin{equation}\Pr(b_q=1) = \Lambda\bigl(a + c\,\mathrm{RONI}_q\bigr) \quad\text{and}\quad \Pr(b_q=1) = \Lambda\Bigl(a + c\,\tfrac14\textstyle\sum_{j=1}^{4}\mathrm{RONI}_{q-j}\Bigr),\end{equation}
+for bans in force and for ban onsets (the first quarter of a ban), with probit models and a trend as checks, Newey--West standard errors, likelihood-ratio tests, and a permutation test that shifts the RONI series in a circle against the ban series, which keeps the persistence of both. The share of El Niño quarters (RONI of at least 0.5) with a ban is compared with that of other quarters.
+
+\subsection{Checks}
+Table 1 lists the checks. They test whether the RONI effect depends on the form of the equation, the price series, the sample, the controls and the ban indicator.
+\begin{table}[h]\centering\small\caption{Checks of Equation (1).}
+\begin{tabularx}{\linewidth}{lX}\toprule Check & Definition\\\midrule
+Year-on-year changes & four-quarter changes of all variables; seasonal effects and trend become a constant\\
+Lagged price & $\ln p_{q-1}$ added; long-run effect $B^R/(1-\rho)$\\
+Viet Nam 5\,\% & the Viet Nam 5\,\% broken price (from 2004), the main source of Philippine rice imports\\
+FAO All Rice Price Index & annual, 1990--2025: the same annual equation on the FAO index and on the Thai price (FAO shows the index monthly only from 2022)\\
+From 1990; break test & sample from 1990; RONI effect allowed to change from 1990\\
+DAP added; from 1967 & DAP as a second fertiliser price, with the main model on the same years\\
+4 lags & $K=4$\\
+US CPI deflator & the US CPI in place of the MUV\\
+No ban control & $b_q$ left out\\
+India from Sep 2022 & India's restriction starts with the broken-rice ban of September 2022\\
+All countries and rice types & every ban in the IFPRI tracker\\
+Share of days & $b_q$ replaced by the share of the quarter's days under a ban\\
+Ban by exporter & $b_q$ split into India alone, Thailand or Viet Nam alone, and several at once\\
+DMI added & the Dipole Mode Index with its own lag profile (the variant)\\\bottomrule\end{tabularx}\end{table}
+
+\textbf{Validation.} Each strong episode (1997--98, 2015--16, 2023--24) is left out in turn, from the first quarter of its path to six quarters after it; Equation (1) is re-estimated without it, and the predicted El Niño effect is compared with the observed deviation of the price from the model's non-climate part, for 2023--24 with and without the effect of the ban indicator.
+
+\subsection{Pass-through to domestic rice prices}
+The pass-through is estimated on monthly data, January 1995 to September 2026:
+\begin{equation}\Delta\ln P^r_t = \alpha + \delta D_t + B^R\sum_{j=1}^{12} w_j(\theta_R)\,\mathrm{RONI}_{t-j} + \sum_{k=0}^{6}\bigl[\chi^{\mathrm{pre}}_k(1-D_t) + \chi^{\mathrm{post}}_k D_t\bigr]\Delta\ln P^M_{t-k} + \lambda^{\top} Z_t + s_{m(t)} + e_t,\end{equation}
+where $P^r$ is the rice CPI, $P^M$ the unit value of rice imports in pesos, $D_t=1$ from March 2019 (the Rice Tariffication Law), and $Z_t$ holds the change in the log oil price in pesos and the share of the month under a retail price ceiling. The pass-through after six months is $\bar\chi = \sum_k \chi_k$. A second equation links the world price to the import price in US dollars after the law:
+\begin{equation}\Delta\ln P^{M,\$}_t = a + \sum_{j=0}^{4}\beta_j\,\Delta\ln P^W_{t-j} + s_{m(t)} + u_t,\end{equation}
+and the pass-through from the world price to the rice CPI is $\bar\beta\,\bar\chi^{\mathrm{post}}$, with $\bar\beta=\sum_j\beta_j$ and a delta-method standard error. For quarterly DEFINE-PH, the cumulative pass-through of quarter $n$ after a sustained 1\,\% rise from the first month of quarter 0 is the mean of the cumulative monthly pass-through over its three months,
+\begin{equation}\bar\chi^Q_n = \frac13\sum_{h=3n}^{3n+2}\sum_{k=0}^{\min(h,6)}\chi_k,\end{equation}
+and $\bar\chi^Q_n - \bar\chi^Q_{n-1}$ is the coefficient of the quarterly change in the import price lagged $n$ quarters.
+\section{Results}
+\subsection{Main estimate}
+Table 2 gives the estimates of Equation (1). The RONI effect is small, negative and not significant: $B^R=-0.0307$ (standard error 0.0266), so a sustained one-unit rise in RONI changes the real price by $-3.0$\,\%, with a 90\,\% interval from $-7.2$ to 1.3\,\%. The ban indicator is large and significant: $\lambda_b=0.198$, a rise of 21.9\,\% in a quarter with a ban. Urea moves with the rice price, as expected from production costs, and the fit is $R^2=0.64$ over 264 quarters.
+\begin{table}[h]\centering\small
+\caption{Estimates of Equation (1), Thai 5\,\% real price, 1960Q1--2025Q4. Newey--West standard errors. Quarter effects not shown.}
+\begin{tabular}{lrrrr}\toprule Term & Coefficient & s.e. & $p$ & Effect (\%)\\\midrule
+RONI, sustained $+1$ ($B^R$) & $-0.0307$ & 0.0266 & 0.248 & $-3.0$\\
+ln urea price & 0.5051 & 0.0675 & $<0.001$ & --\\
+ln oil price & $-0.1661$ & 0.0599 & 0.006 & --\\
+Export ban ($\lambda_b$) & 0.1984 & 0.0670 & 0.003 & 21.9\\
+$\theta_R$ & 0.95 & & & \\\bottomrule\end{tabular}\end{table}
+
+\textbf{Timing.} Figure 1 shows the profile over $\theta_R$. It has two optima of almost equal fit. At $\theta_R=0.95$, most of the weight is on the first lag and the effect is negative ($-3.0$\,\%). At $\theta_R=0.10$, the weight is spread over the six lags (mean lag 5.5 quarters) and the effect is positive ($+1.9$\,\%), with a residual sum of squares only 0.7\,\% higher. The data cannot tell the two apart, so they cannot tell the sign of the effect. The bootstrap reflects this: $\theta_R$ falls at the edge of the grid in most replications but moves to the second optimum in others, which widens the range of the estimated shock in both directions.
+\begin{figure}[h]\centering
+\includegraphics[viewport=100 277 492 568,clip,width=0.8\linewidth]{rice_fig1_profile.pdf}
+\caption{Profile over the timing parameter. Top: residual sum of squares of Equation (1) relative to its minimum. Bottom: the effect of a sustained one-unit rise in RONI at each $\theta_R$, with its 90\,\% Newey--West interval.}\end{figure}
+
+\subsection{Checks}
+Table 3 gives the RONI effect in every check. The sign follows the timing. In the 7 checks in which $\theta_R$ stays at the first lag (0.9 or 0.95), the effect is negative; in 5 of the 6 in which it moves to longer lags, it is positive. Three checks are significant at the 10\,\% level, with opposite signs. Year-on-year changes ($+3.8$\,\%, $p=0.10$) and the lagged-price form ($+18.0$\,\%, $p=0.09$) are positive. Both move the timing to longer lags, and the second is a long-run effect, $B^R/(1-\rho)$ with a persistent price, so a small short-run coefficient is multiplied several times. The specification with the DMI is negative ($-5.1$\,\%, $p=0.07$). With 13 checks, one or two significant results at the 10\,\% level are expected by chance, and here they point both ways. The effect of RONI is therefore not robust to the specification. The ban coefficient is significant in every check that includes it; it is smaller when the bans of all countries and rice types are included, most of which do not move the world price, and larger when the share of the quarter under a ban is used.
+
+\textbf{FAO All Rice Price Index.} FAO's public dashboard shows its index of 21 export quotations of all rice types monthly only from 2022, and as annual averages from 1990. Table 4 therefore estimates the same annual version of Equation (1), with the RONI of the year and of the year before, on the FAO index and on the Thai price over the same years. The two agree: small positive effects that are not significant, and a significant ban effect, smaller for the FAO index. Annual changes of the FAO index move 0.70 for each 1 of the Thai price ($R^2=0.82$), so the broad index moves less than the Thai price, as expected from the aromatic and japonica prices it includes.
+\begin{table}[h]\centering\footnotesize
+\caption{RONI effect (\% rise of the real price for a sustained one-unit rise in RONI) and ban effect in the checks of Table 1. 90\,\% Newey--West intervals; $^*$: interval excludes zero. Lagged price: long-run effect $B^R/(1-\rho)$.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrlrr}\toprule Check & Sample & $\theta_R$ & RONI effect & 90\,\% interval & $p$ & Ban (\%)\\\midrule
+main & 1960Q1--2025Q4 & 0.95 & $-3.0$ & $-7.2$ to 1.3 & 0.248 & 21.9\\
+year-on-year changes$^*$ & 1961Q1--2025Q4 & 0.10 & 3.8 & 0.0 to 7.8 & 0.098 & 18.9\\
+lagged price$^*$ & 1960Q2--2025Q4 & 0.55 & 18.0 & 0.4 to 38.6 & 0.092 & 7.7\\
+Viet Nam 5\,\% & 2004Q1--2025Q4 & 0.45 & $-3.3$ & $-7.0$ to 0.6 & 0.161 & 23.6\\
+from 1990 & 1990Q1--2025Q4 & 0.60 & 2.0 & $-3.9$ to 8.2 & 0.591 & 24.9\\
+test: RONI effect after 1990 & 1960Q1--2025Q4 & 0.95 & $-4.5$ & $-11.8$ to 3.3 & 0.334 & 22.1\\
+from 1967 (main controls) & 1967Q1--2025Q4 & 0.95 & $-2.1$ & $-6.2$ to 2.2 & 0.416 & 21.7\\
+DAP added (from 1967) & 1967Q1--2025Q4 & 0.40 & 4.1 & $-1.0$ to 9.3 & 0.187 & 14.9\\
+4 lags & 1960Q1--2025Q4 & 0.95 & $-3.1$ & $-7.2$ to 1.2 & 0.231 & 21.9\\
+US CPI deflator & 1960Q1--2025Q3 & 0.20 & 3.0 & $-2.7$ to 9.1 & 0.391 & 18.3\\
+no export ban control & 1960Q1--2025Q4 & 0.95 & $-2.9$ & $-7.2$ to 1.7 & 0.296 & --\\
+India's restriction from Sep 2022 & 1960Q1--2025Q4 & 0.95 & $-2.7$ & $-7.0$ to 1.8 & 0.316 & 18.7\\
+bans of all countries and rice types & 1960Q1--2025Q4 & 0.95 & $-2.7$ & $-7.1$ to 2.0 & 0.340 & 9.4\\
+DMI added (variant)$^*$ & 1960Q1--2025Q4 & 0.90 & $-5.1$ & $-9.6$ to $-0.5$ & 0.071 & 15.3\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\begin{table}[h]\centering\small
+\caption{FAO All Rice Price Index check, annual, 1990--2025. Effects in \%; 90\,\% Newey--West intervals.}
+\begin{tabular}{lrlrr}\toprule Series & RONI effect & 90\,\% interval & $p$ & Ban (\%)\\\midrule
+Thai 5\,\% & 4.2 & $-5.1$ to 14.3 & 0.470 & 41.7\\
+FAO All Rice Price Index & 3.0 & $-5.3$ to 12.1 & 0.558 & 27.0\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Which export bans move the price}
+Table 5 splits the ban quarters by who had a ban in force. Bans by India alone (the long ban of 2010--11 and that of 2023--24) raise the price by 34.6\,\%, and the quarters when several exporters had bans at once, all in 2007--09, by 29.0\,\%. Short bans by Thailand or Viet Nam alone (1973, 1998, 2004--06 and 2020) show no effect. This is what the literature on export restrictions predicts: India is the largest exporter, and restrictions by several exporters at once amplify one another (Martin and Anderson, 2012; Giordani et al., 2016). The ban coefficient of the main model, 21.9\,\%, is the average over the 30 ban quarters, and the ban scenario therefore represents a ban by India or by several large exporters at once.
+\begin{table}[h]\centering\small
+\caption{Ban effect by exporter: $b_q$ split into three indicators in Equation (1). Effects in \% for a quarter with a ban; 90\,\% Newey--West intervals.}
+\begin{tabular}{lrrlr}\toprule Ban quarters & Quarters & Effect (\%) & 90\,\% interval & $p$\\\midrule
+India alone & 12 & 34.6 & 18.1 to 53.5 & $<0.001$\\
+Thailand or Viet Nam alone & 9 & 3.3 & $-11.9$ to 21.2 & 0.738\\
+Several at once (2007--09) & 9 & 29.0 & 10.2 to 51.1 & 0.008\\
+Any ban (main) & 30 & 21.9 & 9.2 to 36.2 & 0.003\\\bottomrule\end{tabular}\end{table}
+
+\subsection{Do El Niño episodes trigger export bans?}
+Bans in force are no more common in El Niño quarters than in others (Table 6): 11.1\,\% against 11.4\,\% since 1960. The long Indian ban of 2007--11 fell mostly in La Niña years, which makes the logit coefficient for bans in force negative. New bans have followed some strong El Niño years (1973, 1998), and the onset model with the RONI of the previous four quarters has a positive coefficient, but with 8 onsets since 1960 it is not significant ($p=0.16$ by the permutation test). India's ban of July 2023 was partly a response to expected El Niño losses, so the two can coincide, but the data give no basis for counting bans as an effect of El Niño. The ban scenario is therefore a separate stress scenario, which can be run on its own or with the El Niño scenario.
+\begin{table}[h]\centering\footnotesize
+\caption{Export bans and El Niño. Top: share of quarters with a ban in force or a ban onset, El Niño quarters (RONI $\ge 0.5$) and others, with a one-sided Fisher test. Bottom: logit models, Newey--West ($p_{\mathrm{HAC}}$) and one-sided permutation ($p_{\mathrm{perm}}$) tests.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrrrrr}\toprule Sample & Outcome & El Niño quarters & \% & Other quarters & \% & Fisher $p$\\\midrule
+1960Q1--2025Q4 & in force & 7/63 & 11.1 & 23/201 & 11.4 & 0.61\\
+1960Q1--2025Q4 & onset & 3/58 & 5.2 & 5/176 & 2.8 & 0.31\\
+1990Q1--2025Q4 & in force & 7/32 & 21.9 & 21/112 & 18.8 & 0.43\\
+1990Q1--2025Q4 & onset & 3/27 & 11.1 & 4/89 & 4.5 & 0.20\\\midrule
+Sample & Outcome & Predictor & $n$ & Events & Coefficient & $p_{\mathrm{HAC}}$ / $p_{\mathrm{perm}}$\\\midrule
+1960Q1--2025Q4 & in force & RONI, same quarter & 264 & 30 & $-0.64$ & 0.12 / 0.92\\
+1960Q1--2025Q4 & onset & RONI, same quarter & 234 & 8 & $-0.39$ & 0.38 / 0.80\\
+1960Q1--2025Q4 & in force & RONI, previous 4 quarters & 264 & 30 & $-0.20$ & 0.66 / 0.72\\
+1960Q1--2025Q4 & onset & RONI, previous 4 quarters & 234 & 8 & 0.71 & 0.18 / 0.16\\
+1990Q1--2025Q4 & in force & RONI, same quarter & 144 & 28 & $-0.45$ & 0.29 / 0.81\\
+1990Q1--2025Q4 & onset & RONI, same quarter & 116 & 7 & $-0.16$ & 0.72 / 0.65\\
+1990Q1--2025Q4 & in force & RONI, previous 4 quarters & 144 & 28 & $-0.26$ & 0.56 / 0.71\\
+1990Q1--2025Q4 & onset & RONI, previous 4 quarters & 116 & 7 & 0.47 & 0.29 / 0.26\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Validation on past episodes}
+Table 7 compares, for each strong episode left out of the estimation, the predicted El Niño effect with the observed deviation of the price from the model's non-climate part, which includes the ban term. The predicted effects are small, between $-1.8$ and 0.1\,\%, as the RONI coefficient is small. The observed deviations are larger. In 1997--98 and 2015--16 the price rose by 15.9 and 14.2\,\% against the model, rises that it does not reproduce. In 2023--24 the deviation is 0.9\,\% when India's ban is counted as part of it, and $-8.6$\,\% once the ban's effect is removed. The two earlier rises are consistent with a positive El Niño effect, but with two episodes they cannot be told apart from the other shocks of those years, and the full sample, which includes them, gives no significant effect.
+\begin{table}[h]\centering\small
+\caption{Validation: each episode left out in turn. Means over the path and the six quarters after it, \%, measured against the quarter before the path. Observed: deviation of the price from the model's non-climate part, which includes the ban term; ban effect kept: the ban's estimated effect counted as part of the deviation.}
+\begin{tabular}{lrrrr}\toprule Episode & Predicted & Observed & Observed, ban effect kept & Predicted in sample\\\midrule
+1997--98 & $-0.6$ & 15.9 & 18.3 & $-0.6$\\
+2015--16 & $-1.8$ & 14.2 & 14.2 & $-1.4$\\
+2023--24 & 0.1 & $-8.6$ & 0.9 & 0.1\\\bottomrule\end{tabular}\end{table}
+
+\subsection{The shocks delivered}
+Table 8 gives the shocks for each path of the workbook of the January 2027 revision. The central shock is zero. The ban scenario is 21.9\,\% in each ban quarter (2.6 to 39.9\,\%): for two quarters in the C3S forecast of December 2026 (2027Q1 and 2027Q2; with the corrected path both have RONI of at least 0.5, 1.89 and 0.87), four in the 1997--98 and 2015--16 paths, and three in the 2023--24 path. Over the forecast path the ban scenario totals 11.0\,\% of a year's rice import bill (90\,\% range 1.3 to 19.9\,\%, stress path 20.1\,\%). India's bans lasted longer (16 quarters in 2007--11, five in 2023--24); since the shock is the same in every ban quarter, a longer or shorter ban only changes the number of quarters in which it applies. The estimated RONI effect, shown as a sensitivity, is negative and its range spans zero.
+\begin{table}[h]\centering\footnotesize
+\caption{Shocks by path. Ban scenario: $e^{\lambda_b}-1$ in each ban quarter, 90\,\% bootstrap range, and the total over the path ($\sum_q S_q/4$). Sensitivity: the largest shock with the estimated $B^R$ over the path and the six quarters after it, with its 90\,\% bootstrap range. C3S forecast of December 2026, corrected: path 2026Q2 to 2027Q3.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrlll}\toprule Path & Ban quarters & Central (\%) & Ban scenario (\%) & Ban total (\%) & Sensitivity (\%)\\\midrule
+C3S forecast, Dec 2026 & 2: 2027Q1--2027Q2 & 0.0 & 21.9 (2.6 to 39.9) & 11.0 (1.3 to 19.9) & $-6.4$$^a$\\
+1997--98 & 4: 1997Q2--1998Q1 & 0.0 & 21.9 (2.6 to 39.9) & 21.9 (2.6 to 39.9) & $-6.3$ ($-17.0$ to 1.5)\\
+2015--16 & 4: 2015Q2--2016Q1 & 0.0 & 21.9 (2.6 to 39.9) & 21.9 (2.6 to 39.9) & $-6.0$ ($-16.1$ to 1.5)\\
+2023--24 & 3: 2023Q3--2024Q1 & 0.0 & 21.9 (2.6 to 39.9) & 16.5 (2.0 to 29.9) & $-3.8$ ($-10.3$ to 0.4)\\
+Unit path (RONI $=1$) & 4: 2001Q3--2002Q2 & 0.0 & 21.9 (2.6 to 39.9) & 21.9 (2.6 to 39.9) & $-3.0$ ($-8.5$ to 3.0)\\\bottomrule\end{tabular}\end{adjustbox}
+\par\smallskip\raggedright\footnotesize $^a$ Equation (3) with the estimated $B^R$ on the corrected path of December 2026 (2027Q1); its bootstrap range was computed only for the path of November 2026 ($-7.4$, range $-19.4$ to 0.9).\end{table}
+
+\subsection{Pass-through to domestic rice prices}
+Table 9 gives the pass-through of Equation (6). Before the Rice Tariffication Law, import prices hardly reached the rice CPI (0.04, $p=0.24$). After it, a sustained 1\,\% rise in the import price raises the rice CPI by 0.44\,\% after six months, building up from 0.04 in the first month. Converted to quarters with Equation (8), the cumulative pass-through is 0.08 in the first quarter, 0.28 in the second and 0.44 from the third. The world price reaches the import unit value in dollars only in part: $\bar\beta=0.56$ for the Thai price and 0.71 for the Viet Nam price, so the pass-through from the world price to the rice CPI is 0.25 with the Thai price, the price of the shock, and 0.32 with the Viet Nam price. Applied to the ban scenario, a rise of 21.9\,\% in the world price would raise the rice CPI by about 5.1\,\% after six months.
+\begin{table}[h]\centering\small
+\caption{Pass-through of import prices to the rice CPI (Equation (6)) and of the world price to the import price (Equation (7)). 90\,\% Newey--West intervals; products by the delta method.}
+\begin{tabular}{lrl}\toprule & Estimate & 90\,\% interval\\\midrule
+$\bar\chi^{\mathrm{pre}}$, before the law, after six months & 0.040 & $-0.015$ to 0.095\\
+$\bar\chi^{\mathrm{post}}$, after the law, after six months & 0.442 & 0.302 to 0.583\\
+\multicolumn{3}{l}{After the law, cumulative by month}\\
+\quad month 0 & 0.044 & 0.000 to 0.087\\
+\quad month 1 & 0.081 & 0.024 to 0.139\\
+\quad month 2 & 0.119 & 0.038 to 0.200\\
+\quad month 3 & 0.189 & 0.064 to 0.315\\
+\quad month 4 & 0.298 & 0.169 to 0.427\\
+\quad month 5 & 0.361 & 0.228 to 0.495\\
+\quad month 6 & 0.442 & 0.302 to 0.583\\
+\multicolumn{3}{l}{After the law, in quarters (Equation (8))}\\
+\quad quarter 0: cumulative (coefficient 0.081) & 0.081 & 0.025 to 0.138\\
+\quad quarter 1: cumulative (coefficient 0.201) & 0.283 & 0.156 to 0.409\\
+\quad quarter 2: cumulative (coefficient 0.160) & 0.442 & 0.302 to 0.583\\
+$\bar\beta$, Thai 5\,\% to import unit value & 0.564 & 0.257 to 0.871\\
+$\bar\beta\,\bar\chi^{\mathrm{post}}$, Thai 5\,\% to rice CPI & 0.249 & 0.092 to 0.407\\
+$\bar\beta$, Viet Nam 5\,\% to import unit value & 0.714 & 0.412 to 1.015\\
+$\bar\beta\,\bar\chi^{\mathrm{post}}$, Viet Nam 5\,\% to rice CPI & 0.316 & 0.149 to 0.482\\\bottomrule\end{tabular}\end{table}
+
+Table 10 gives the checks. The pass-through after the law lies between 0.30 and 0.48 in all but two of them. The exceptions are the check with only three lags of the import price, which cuts the response off before it is complete, and the one with the food CPI as the dependent variable, in which rice has a weight of about a quarter. The last row, a reduced form that takes the Viet Nam price in pesos directly into the rice CPI, measures the pass-through from the world price, and is close to $\bar\beta\,\bar\chi^{\mathrm{post}}=0.32$.
+\begin{table}[h]\centering\footnotesize
+\caption{Checks of the pass-through: $\bar\chi$ before and after the Rice Tariffication Law.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}\toprule Check & Before & After & $n$\\\midrule
+main: pooled 1995--2026, rice CPI, CIF unit value, lags 0--6 & 0.040 & 0.442 & 381\\
+post-RTL sample alone (Mar 2019 -- Sep 2026) & -- & 0.368 & 91\\
+pooled from Jul 2005 (HS-era trade data from 2007, QR extension) & 0.068 & 0.434 & 255\\
+pooled from Jan 2011 (after the NFA contract years 2008--10) & $-0.001$ & 0.405 & 189\\
+flagged unit values dropped, not interpolated & 0.080 & 0.409 & 173\\
+landed cost with the tariff (post-RTL only) & -- & 0.370 & 84\\
+prices relative to the all-items CPI & 0.022 & 0.405 & 381\\
+food CPI as the dependent variable (F8 as written) & 0.027 & 0.074 & 381\\
+DMI added (own binomial profile) & 0.038 & 0.442 & 380\\
+import-price lags 0--3 & 0.022 & 0.143 & 381\\
+import-price lags 0--9 & 0.065 & 0.477 & 381\\
+no oil or price-ceiling controls & 0.036 & 0.470 & 381\\
+trade-policy dummies added (suspension, SPSIC, volume cap, grade) & 0.040 & 0.440 & 381\\
+India's 2023--24 ban period left out (Aug 2023 -- Jun 2024) & 0.041 & 0.302 & 370\\
+sample ends Aug 2025 (before the import suspension) & 0.040 & 0.448 & 368\\
+lagged rice inflation added (ARDL; long run = sum / (1 -- rho)) & 0.019 & 0.306 & 381\\
+Newey--West bandwidth 12 & 0.040 & 0.442 & 381\\
+reduced form: Viet Nam 5\,\% in pesos $\to$ rice CPI, lags 0--9, post-RTL & -- & 0.294 & 91\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\section{Conclusion}
+\subsection{Why the central shock is zero}
+\begin{enumerate}
+\item \textbf{The effect of RONI is not significant} in the main specification, and its 90\,\% interval excludes a large positive effect. Setting $B^R=0$ uses the one statement the data support: apart from export bans, El Niño has no robust effect on the world rice price.
+\item \textbf{The sign of the estimate is not identified.} Two timings fit almost equally well and give opposite signs. Delivering the estimate would hand DEFINE-PH a negative El Niño import price shock, which contradicts the expected mechanism, in which lower harvests in exporting countries raise the world price, and which the data do not support either.
+\item \textbf{No specification gives a robust effect.} The sign follows the timing across the checks. The two checks that are significantly positive at the 10\,\% level are forms that move the timing to longer lags, and the DMI variant is significantly negative. The FAO index gives the same picture as the Thai price.
+\end{enumerate}
+\subsection{Why the export ban is a separate stress scenario}
+\begin{enumerate}
+\item \textbf{Bans have a large and robust effect}, 21.9\,\% per ban quarter, significant in every check.
+\item \textbf{They are not an effect of El Niño}: they are no more frequent in El Niño quarters, and the onsets that followed strong El Niño years are too few to be significant. Counting them in the El Niño shock would attribute to ENSO what is a policy decision.
+\item \textbf{They can coincide with El Niño}, as in 2023, so the scenario is built to be combined with the El Niño scenario: with $S_q=0$ it is $e^{\lambda_b}-1$ in each ban quarter and does not depend on the insignificant RONI effect.
+\end{enumerate}
+\begin{thebibliography}{9}\small
+\bibitem{} Giordani, P. E., Rocha, N. and Ruta, M. (2016). Food prices and the multiplier effect of trade policy. \emph{Journal of International Economics}, 101, 102--122.
+\bibitem{} Martin, W. and Anderson, K. (2012). Export restrictions and price insulation during commodity price booms. \emph{American Journal of Agricultural Economics}, 94(2), 422--427.
+\end{thebibliography}
+\end{document}
