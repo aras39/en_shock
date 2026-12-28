@@ -18,7 +18,7 @@ Ginevra Ferraioli\\
 United Nations Office for Disaster Risk Reduction (UNDRR)
 \end{center}
 
-This update adds four sections. Section~\ref{sec:checks} records the checks of 26 and 27 December 2026 on why the direct model under-predicts the losses of strong El Niños, and whether a better model, or a correction of the model, is available. None of them changes the central shocks or their 90\,\% ranges. Section~\ref{sec:worst} describes the 1998-type and worst-case paths added to the DEFINE-PH workbook in the January 2027 revision, and Section~\ref{sec:amp} the correction of the forecast amplitude from the C3S hindcasts, which all the shocks of the forecast now use, and Section~\ref{sec:then} the past episodes in the conditions of the time, for calibration. The code is on the branches \texttt{forecast-auto} (food), \texttt{ph-reservoirs} and \texttt{pf-components} of \texttt{aras39/en\_shock}.
+This update adds five sections. Section~\ref{sec:checks} records the checks of 26 and 27 December 2026 on why the direct model under-predicts the losses of strong El Niños, and whether a better model, or a correction of the model, is available. None of them changes the central shocks or their 90\,\% ranges. Section~\ref{sec:worst} describes the 1998-type and worst-case paths added to the DEFINE-PH workbook in the January 2027 revision, and Section~\ref{sec:amp} the correction of the forecast amplitude from the C3S hindcasts, which all the shocks of the forecast now use, Section~\ref{sec:then} the past episodes in the conditions of the time, for calibration, and Section~\ref{sec:obs} the first observed quarter of the current episode, 2026Q3, separated into the El Ni\~no part and the other causes. The code is on the branches \texttt{forecast-auto} (food), \texttt{ph-reservoirs} and \texttt{pf-components} of \texttt{aras39/en\_shock}.
 
 \section{Strong El Niño and process checks}\label{sec:checks}
 The direct model gives about a third of the observed 1998 rice loss (Section 5 of the update of 25 December: factor 3.05). The checks below ask where the rest comes from. Negative results are reported as they came.
@@ -301,5 +301,37 @@ The model without the change (v5 as written) also differs in other respects (one
 \paragraph{Use in DEFINE-PH.} The shocks as they happened were offered to SOAS in December 2026 for calibrating DEFINE-PH against past outcomes; these are they. The shocks delivered for DEFINE-PH are the El Niño shocks only; the observed losses are context, not shocks. The two answer different questions. The observed loss from all causes is the relevant input where the economy's response to the whole fall in production matters, since the economy of the time responded to the whole fall, whatever its cause. The El Niño shocks of the conditions of the time are the relevant input for checking the chain from El Niño to the economy, run as separate scenarios against the outcomes observed, part of the gap being other causes. Single episodes differ widely, so the episodes are more informative together than one by one: 1991--92 had a rice shock of the time as large as 1997--98, but a much smaller observed loss.
 
 \paragraph{Sensitivity of the observed losses to the trend years.} With the other moderate and strong El Niño years of each window (a quarter of RONI of 1.0 or more, and the year after) also left out of the trend, the observed rice and corn losses change by 0.9 to 7.6 points (Table~\ref{tab:then}, last column); for rice in 1997--98, 26.7\% instead of 23.3\%. These rest on fewer trend years. The main measure keeps more trend years and is the one behind the 1998 stress factors; the workbook gives both.
+
+
+\section{First observed quarter of the current episode: 2026Q3}\label{sec:obs}
+
+The Philippine Statistics Authority (PSA) has published production for 2026Q3, the second quarter of the current El Ni\~no. The monitoring workbook (\texttt{ElNino\_monitoring\_PH\_2026-12.xlsx}, sheet `Food', produced each month by the GitHub pipeline) compares the delivered shocks with what happened and separates the observed change into its sources. All values are in the unit of the delivered shocks: the share of a quarter-average of a year's production lost, positive for a loss.
+
+\paragraph{Observed loss.} For quarter $q$ of year $y$, the PSA loss against the same quarter of the previous year is
+\begin{equation*}
+L_{y,q} = \frac{P_{y-1,q} - P_{y,q}}{A_{y-1}/4},
+\end{equation*}
+where $P$ is quarterly production and $A_{y-1}$ the annual production of the previous year. The same measure against the average of the last five years replaces $P_{y-1,q}$ and $A_{y-1}$ by their five-year averages. Both comparisons also carry the weather and conditions of the base years.
+
+\paragraph{Weather part.} $W$ is the two-stage food model (Stage 2: weather to production, gradient boosting, response since 2000) run with the observed weather (ERA5 and ERA5T reanalysis, regional, cropland weights, months to November 2026) against its neutral year (RONI $=0$). It covers all weather, not only El Ni\~no. The El Ni\~no part $E$ is the observed weather against the same weather minus the El Ni\~no effect that the model expects for each month and region (the forecast's El Ni\~no weather less its neutral weather); the other weather is $O = W - E$. The part not explained by the weather is $U = L - W$: non-weather causes (planted area, irrigation water, input costs, timing of planting and harvest), the previous year's own weather and the model's error. The El Ni\~no part of the loss lies between $\max(E,0)$, if the model's El Ni\~no link holds, and $W$, if all of the observed weather departure came from El Ni\~no.
+
+\begin{table}[h]
+\centering
+\caption{First observed quarters: delivered shock and the observed change by source, \% of a quarter-average of a year's production (monitoring workbook of December 2026, sheet `Food').}\label{tab:obs}
+\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+Food & Quarter & Shock & $L$, last year & $L$, 5-yr avg & $W$ & $E$ & $O$ & $U$\\
+\midrule
+Rice & 2026Q3 & 0.3 & 13.5 & 12.2 & 6.8 & $-1.4$ & 8.0 & 6.8\\
+Corn (net) & 2026Q2 & 0.0 & $-0.6$ & $-4.7$ & 7.7 & 0.0 & 7.7 & $-8.3$\\
+Corn (net) & 2026Q3 & $-0.8$ & 20.3 & 19.5 & 15.0 & 1.0 & 14.1 & 5.3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reading.} Of the 13.5\,\% fall in rice, the observed weather accounts for 6.8 points, of which almost none comes from El Ni\~no by the model's link and about 8 points from other weather; the remaining 6.8 points are not explained by the weather. The El Ni\~no part of the rice loss therefore lies between about 0 and 6.8 points. For corn, the 2026Q3 fall of 20.3\,\% comes mostly from other weather (14.1 points), with about 1 point from El Ni\~no. Both agree with the small delivered shocks in the first quarters of the episode, which come from the lags of the direct model: losses peak one to two quarters after the peak of RONI, in the dry-season harvests of 2027.
+
+\paragraph{Use in DEFINE-PH and in validation.} The observed changes include all causes and should not be compared directly with the El Ni\~no shocks. The other weather and the non-weather causes belong in the baseline of DEFINE-PH; only the El Ni\~no part enters as a shock. The monitoring workbook adds each quarter once its weather has been observed and PSA has published it, and keeps every month's results in its `History' sheet. Vegetables and fruits are not included: the weather does not predict their production out of sample, so no El Ni\~no part can be separated from their observed changes.
 
 \end{document}
