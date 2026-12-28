@@ -10,7 +10,7 @@
 \begin{document}
 \begin{center}
 {\Large\bfseries El Niño Agricultural Production Shocks: Supplementary Report}\\[0.6em]
-{\large Update of 25 December 2026, with an addition of 26 December 2026}\\[0.6em]
+{\large Update of 25 December 2026, with an addition of 26 December 2026, revised 28 December 2026}\\[0.6em]
 Ginevra Ferraioli\\
 United Nations Office for Disaster Risk Reduction (UNDRR)
 \end{center}
@@ -20,9 +20,9 @@ This update records five changes to the agricultural results of December 2026. F
 \section{Stage 1 with the global-temperature trend}
 Stage 1 removes a trend from each weather variable before it estimates the El Niño effect. For the temperature variables (mean, maximum and minimum temperature, extreme-degree days and hot-day counts) the trend is now proportional to the smoothed global mean temperature instead of a straight line in time; rainfall, soil moisture, runoff and the other water variables keep the straight line. The reasons and the tests are in the Stage 1 supplementary report of 25 December 2026. In short, the straight line placed today's temperatures too low (mean error of 2016--2025 $+0.23$\,°C, against $+0.02$\,°C with the new trend) and the new trend predicts the temperatures better out of sample.
 
-\textbf{Two-stage timing paths.} With the stage-1 weather of the C3S forecast of December 2026 simulated by the refitted models, the two-stage totals are rice 8.3\,\% (7.8\,\% before) and corn 11.6\,\% (11.2\,\%) of a year's production. Both stay inside the 90\,\% range of the direct approach (rice $-1.8$ to 17.7\,\%, corn $-17.3$ to 20.0\,\%), so by the rule of Section 3.5 of the methodology only the direct shocks are delivered, and the two-stage paths remain timing sensitivities. From January 2027 the monthly forecast update recomputes the two-stage paths with each new forecast.
+\textbf{Two-stage timing paths.} With the stage-1 weather of the C3S forecast of December 2026 simulated by the refitted models, after the amplitude correction of the forecast ($k=0.78$; update of 27 December 2026, Section~9), the two-stage totals are rice 7.4\,\% and corn 10.3\,\% of a year's production (8.3\,\% and 11.6\,\% without the correction; 7.8\,\% and 11.2\,\% with the earlier straight-line trend). Both stay inside the 90\,\% range of the direct approach (rice $-1.1$ to 15.7\,\%, corn $-12.0$ to 18.5\,\%), so by the rule of Section 3.5 of the methodology only the direct shocks are delivered, and the two-stage paths remain timing sensitivities. From January 2027 the monthly forecast update recomputes the two-stage paths with each new forecast.
 
-\textbf{Rainfall check.} In 10 region-months Stage 1 gives a drying effect where observed rainfall is higher under El Niño (June in Region XII and BARMM, July from Region VII to BARMM). Rainfall keeps its straight-line trend, so these region-months do not change. Giving the scenario the neutral run's values in them changes the two-stage totals of the December forecast by at most 0.11 percentage points (rice 8.26 to 8.25\,\% with rainfall neutralised and 8.15\,\% with all water variables; corn 11.56 to 11.55 and 11.50\,\%), and every total stays inside the direct 90\,\% range.
+\textbf{Rainfall check.} In 10 region-months Stage 1 gives a drying effect where observed rainfall is higher under El Niño (June in Region XII and BARMM, July from Region VII to BARMM). Rainfall keeps its straight-line trend, so these region-months do not change. Giving the scenario the neutral run's values in them changes the two-stage totals of the December forecast (computed before the amplitude correction) by at most 0.11 percentage points (rice 8.26 to 8.25\,\% with rainfall neutralised and 8.15\,\% with all water variables; corn 11.56 to 11.55 and 11.50\,\%), and every total stays inside the direct 90\,\% range.
 
 \section{Validation of the two-stage chain}
 Each episode is left out of Stage 2 with the four quarters after it, and Stage 1 enters through its nested hindcast, estimated without the episode (\texttt{scripts/validate\_two\_stage.py}). The hindcast is now that of the global-temperature trend, and 1991--92 is added. Table~\ref{tab:v2s} gives the loss over the episode window.
@@ -95,7 +95,7 @@ Corn & 1998Q1--Q3 (used) & 12.7 & 10.5 & 1.21\\
 \end{tabular}
 \end{table}
 
-For the C3S forecast of December 2026 the 1998 stress paths give rice 20.5\,\% of a year's production (central 6.7\,\%) and corn 12.3\,\% (central 10.1\,\%). They are delivered in the `Food sensitivity paths' sheet of the DEFINE-PH workbook, for the C3S forecast and 1997--98, and their totals in `Food totals'. Like the vegetable and fruit stress paths, they describe a 1998-type outcome for stress runs, not the expected one: in 1998 other shocks also lowered production, and 2015--16 shows no such loss.
+For the C3S forecast of December 2026, after the amplitude correction, the 1998 stress paths give rice 18.7\,\% of a year's production (central 6.1\,\%) and corn 12.3\,\% (central 10.1\,\%). They are delivered in the `Food sensitivity paths' sheet of the DEFINE-PH workbook, for the C3S forecast and 1997--98, and their totals in `Food totals'. Like the vegetable and fruit stress paths, they describe a 1998-type outcome for stress runs, not the expected one: in 1998 other shocks also lowered production, and 2015--16 shows no such loss.
 
 \section{The El Niño part of the observed rice loss}
 \label{sec:part}
