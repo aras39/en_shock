@@ -12,6 +12,8 @@ Requests, one per month:
 - era5_YYYY_MM.nc from Aug 2026: whole months, except the latest month, which runs from day 1
   to the latest day available. ERA5 runs about 5 days behind, so that request ends at
   today - 5 days and, if the CDS refuses it, steps back one day at a time (up to 5 times).
+- With --start YYYY-MM (e.g. 2026-02, for the IEMOP files available from 17 Feb 2026): whole months from that
+  month, with no separate 31 Jul file (the 8-hour era5_2026_07.nc is then kept as .old.nc and July downloaded whole).
 Resumable: a month file is skipped when it already holds every hour requested; a shorter file
 (a month downloaded before it was complete) is renamed to era5_YYYY_MM.old.nc, kept, and
 downloaded again. Each file is written to a .part file and renamed when complete.
@@ -21,7 +23,7 @@ hours requested, with no gaps; first and last UTC time stamp; whether the file h
 dimension or variable (recent ERA5T data); and whether latitude and longitude are identical to
 a 1950-1969 file (default ~/era5_tmp/era5_wbgt/era5_1950_01.nc).
 
-Run:  python3 scripts/download_era5_hourly_t2m_2026.py [--out ~/data_tmp/era5_2026] [--verify-only]
+Run:  python3 scripts/download_era5_hourly_t2m_2026.py [--start 2026-02] [--out ~/data_tmp/era5_2026] [--verify-only]
 Needs cdsapi (>= 0.7.7) and ~/.cdsapirc; xarray and netCDF4 for the verification.
 """
 import argparse
@@ -45,12 +47,15 @@ def request(year, month, days, hours):
             "data_format": "netcdf", "download_format": "unarchived"}
 
 
-def jobs(today):
+def jobs(today, start=None):
     """(file name, year, month, days, hours, latest) for each request: whole months from Aug
-    2026, the latest month up to the latest day that can be available (today - LAG_DAYS)."""
-    out = [("era5_2026_07.nc", 2026, 7, [31], range(16, 24), False)]
+    2026 (after 31 Jul 16-23 UTC), or from the start month; the latest month up to the latest day
+    that can be available (today - LAG_DAYS)."""
+    if start:
+        out, (y, m) = [], map(int, start.split("-"))
+    else:
+        out, y, m = [("era5_2026_07.nc", 2026, 7, [31], range(16, 24), False)], 2026, 8
     last = today - timedelta(days=LAG_DAYS)
-    y, m = 2026, 8
     while date(y, m, 1) <= last:
         end = calendar.monthrange(y, m)[1]
         latest = (y, m) == (last.year, last.month)
@@ -72,11 +77,11 @@ def looks_like_zip(path):
         return f.read(2) == b"PK"
 
 
-def download(out, today):
+def download(out, today, start=None):
     import cdsapi
     client = None
     failed = []
-    for name, y, m, days, hours, latest in jobs(today):
+    for name, y, m, days, hours, latest in jobs(today, start):
         dest = out / name
         days = list(days)
         if dest.exists() and dest.stat().st_size > 0:
@@ -112,12 +117,12 @@ def download(out, today):
     return failed
 
 
-def verify(out, reference, today):
+def verify(out, reference, today, start=None):
     import numpy as np
     import pandas as pd
     import xarray as xr
     ref = xr.open_dataset(reference) if reference.exists() else None
-    jl = jobs(today)
+    jl = jobs(today, start)
     expected = {name: len(list(days)) * len(list(hours)) for name, _, _, days, hours, _ in jl}
     latest_name = jl[-1][0]
     print(f"\nVerification (reference grid: {reference if ref is not None else 'not found'})")
@@ -151,12 +156,13 @@ def main():
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--reference", default=str(REFERENCE))
     ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--start", help="first month, YYYY-MM (default: 31 Jul 2026 16 UTC, then Aug 2026)")
     a = ap.parse_args()
     out = Path(a.out).expanduser()
     out.mkdir(parents=True, exist_ok=True)
     today = date.today()
-    failed = [] if a.verify_only else download(out, today)
-    verify(out, Path(a.reference).expanduser(), today)
+    failed = [] if a.verify_only else download(out, today, a.start)
+    verify(out, Path(a.reference).expanduser(), today, a.start)
     if failed:
         print("\nFailed (re-run to retry):", *failed, sep="\n  ")
         sys.exit(1)
