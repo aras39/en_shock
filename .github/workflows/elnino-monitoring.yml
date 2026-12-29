@@ -130,9 +130,11 @@ jobs:
           mkdir -p out/monitoring
           [ -f history.csv ] && cp history.csv out/monitoring/history.csv
           [ -s psa_national.csv ] && cp psa_national.csv out/monitoring/psa_national.csv
+          mkdir -p logs; [ -f food.csv ] && cp food.csv out/monitoring/; [ -f labour.csv ] && cp labour.csv out/monitoring/
           python3 tools/.github/scripts/monitoring/build_monitoring.py "$m" "fc/ElNino_shocks_DEFINE-PH_C3S_$m.xlsx" "$f" "$l" \
             van/outputs/shared/analysis/wbgt_episodes/quarters_strong.csv out/monitoring/history.csv \
-            "out/monitoring/ElNino_monitoring_PH_$m.xlsx"
+            "out/monitoring/ElNino_monitoring_PH_$m.xlsx" > logs/build.txt 2>&1 || echo "::warning::workbook failed"
+          cat logs/build.txt
           [ "${{ steps.weather.outcome }}" = "success" ] || echo "::warning::Observed weather could not be prepared: food and labour keep last month's results"
           [ "$f" = "-" ] && echo "::warning::Food part not updated this month (see the Food step)"
           [ "$l" = "-" ] && echo "::warning::Labour part not updated this month (see the Labour step)"
@@ -160,7 +162,7 @@ jobs:
         if: always()
         run: |
           m="${{ steps.month.outputs.m }}"
-          [ -f "out/monitoring/ElNino_monitoring_PH_$m.xlsx" ] || exit 0
+          mkdir -p out/monitoring
           cd tools
           git config user.name "elnino-forecast-bot"
           git config user.email "github-actions[bot]@users.noreply.github.com"
