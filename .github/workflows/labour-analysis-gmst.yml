@@ -1,0 +1,57 @@
+name: Labour report checks with the global-temperature trend
+
+# Re-runs the four validation analyses of the labour supplementary report (onset months, July-September 2026,
+# March response, episodes left out of the fit) on the current Stage 1 and WBGT models on Azure (global-temperature
+# trend, rebuilt 25 Dec 2026), and commits outputs/shared/analysis/{onset_check,jas2026,march_response,wbgt_episodes}
+# to the branch labour-analysis-gmst-results. Runs on a push to labour-analysis-gmst.
+on:
+  push:
+    branches: [labour-analysis-gmst]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r van/requirements.txt
+      - name: Inputs from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          B=tools/.github/scripts/azure_blob.py
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 $B download work /mnt/work
+          python3 $B download monthly van/data/shared/era5/monthly
+          python3 $B download observed/era5_hourly van/data/shared/era5/hourly || true
+          df -h /mnt | tail -1
+      - name: Analyses
+        working-directory: van
+        run: |
+          mkdir -p ../logs
+          for s in wbgt_episodes onset_check march_response jas2026_check; do
+            echo "== $s"; python scripts/helpers/analysis/$s.py 2>&1 | tee ../logs/$s.txt || echo "FAILED $s"
+          done
+      - name: Commit to labour-analysis-gmst-results
+        if: always()
+        working-directory: tools
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch -q --orphan labour-analysis-gmst-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          mkdir -p analysis logs
+          for d in onset_check jas2026 march_response wbgt_episodes; do cp -r ../van/outputs/shared/analysis/$d analysis/ 2>/dev/null || true; done
+          cp ../logs/* logs/ 2>/dev/null || true
+          printf 'Labour report validation analyses re-run with the global-temperature trend (models on Azure, rebuilt 25 Dec 2026).\n' > README.md
+          git add -A && git commit -qm "Labour report checks re-run with the global-temperature trend" && git push -q -f origin labour-analysis-gmst-results
