@@ -1,0 +1,777 @@
+
+====================================================================================================
+scripts/06_labour.py --from shocks --local --no-dmi --then only
+====================================================================================================
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_1986_87_then
+====================================================================================================
+labour shocks, variant 'scen_1986_87_then' (RACC)
+path 1986-01 to 1988-12 (36 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 1986
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  1986-04
+  1986-08
+  1986-12
+  1987-04
+  1987-08
+  1987-12
+  1988-04
+  1988-08
+  1988-12
+simulating the hourly WBGT and the work capacity: done in 130 s
+  wrote racc/labour/shocks_quarterly.csv (720 rows)
+  wrote racc/labour/shocks_monthly.csv (216 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (5,256 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (720 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (216 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (5,256 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (3,672 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (1,224 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       1986Q1  1986Q2  1986Q3  1986Q4  1987Q1  1987Q2  1987Q3  1987Q4  1988Q1  1988Q2  1988Q3  1988Q4
+sector                                                                                                      
+agriculture      0.0     0.0   0.110   0.726   1.140   2.388   2.536   2.614   1.792   1.466   0.916   0.143
+electricity      0.0     0.0   0.008   0.021   0.035   0.236   0.155   0.077   0.057   0.144   0.052   0.004
+other            0.0     0.0   0.030   0.138   0.247   0.605   0.692   0.515   0.384   0.359   0.246   0.031
+construction     0.0     0.0   0.135   0.706   1.313   2.769   3.118   2.578   2.025   1.662   1.127   0.146
+industry         0.0     0.0   0.008   0.022   0.036   0.243   0.158   0.077   0.058   0.149   0.053   0.004
+services         0.0     0.0   0.020   0.078   0.126   0.407   0.469   0.299   0.198   0.239   0.164   0.019
+
+Other sector, by case (per cent):
+quarter                  1986Q1  1986Q2  1986Q3  1986Q4  1987Q1  1987Q2  1987Q3  1987Q4  1988Q1  1988Q2  1988Q3  1988Q4
+case                                                                                                                   
+aircon_all_indoor           0.0     0.0   0.028   0.133   0.239   0.546   0.654   0.496   0.371   0.323   0.233   0.030
+aircon_high                 0.0     0.0   0.029   0.134   0.240   0.557   0.660   0.500   0.373   0.330   0.235   0.030
+aircon_low                  0.0     0.0   0.032   0.142   0.254   0.653   0.724   0.530   0.395   0.388   0.256   0.032
+aircon_none                 0.0     0.0   0.032   0.143   0.255   0.663   0.730   0.533   0.397   0.395   0.258   0.032
+area_weights_in_regions     0.0     0.0   0.029   0.126   0.224   0.566   0.649   0.472   0.348   0.337   0.230   0.028
+central                     0.0     0.0   0.030   0.138   0.247   0.605   0.692   0.515   0.384   0.359   0.246   0.031
+data_2021                   0.0     0.0   0.030   0.137   0.245   0.597   0.682   0.511   0.382   0.355   0.242   0.030
+national_area_average       0.0     0.0   0.023   0.119   0.169   0.461   0.523   0.440   0.272   0.275   0.185   0.026
+outdoor_high                0.0     0.0   0.034   0.153   0.270   0.672   0.778   0.572   0.421   0.398   0.276   0.034
+outdoor_low                 0.0     0.0   0.025   0.116   0.212   0.507   0.567   0.431   0.330   0.302   0.201   0.025
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+1986Q1   0.000        0.000        0.000       0.000       0.000
+1986Q2   0.000        0.000        0.000       0.000       0.000
+1986Q3   0.030        0.025        0.035      -0.010       0.076
+1986Q4   0.138        0.101        0.165       0.065       0.238
+1987Q1   0.247        0.169        0.331       0.050       0.477
+1987Q2   0.605        0.486        0.700       0.232       1.151
+1987Q3   0.692        0.582        0.777       0.131       1.212
+1987Q4   0.515        0.398        0.596       0.124       0.936
+1988Q1   0.384        0.254        0.525       0.130       0.841
+1988Q2   0.359        0.290        0.417       0.109       0.730
+1988Q3   0.246        0.204        0.280       0.052       0.440
+1988Q4   0.031        0.025        0.036      -0.005       0.062
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_1991_92_then
+====================================================================================================
+labour shocks, variant 'scen_1991_92_then' (RACC)
+path 1990-07 to 1993-06 (36 months); 72 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 1991
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  1990-10
+  1991-02
+  1991-06
+  1991-10
+  1992-02
+  1992-06
+  1992-10
+  1993-02
+  1993-06
+simulating the hourly WBGT and the work capacity: done in 115 s
+  wrote racc/labour/shocks_quarterly.csv (720 rows)
+  wrote racc/labour/shocks_monthly.csv (216 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (5,184 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (720 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (216 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (5,184 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (3,672 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (1,224 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       1990Q3  1990Q4  1991Q1  1991Q2  1991Q3  1991Q4  1992Q1  1992Q2  1992Q3  1992Q4  1993Q1  1993Q2
+sector                                                                                                      
+agriculture      0.0     0.0   0.126   0.593   0.862   1.716   2.205   3.760   3.202   2.264   1.082   0.096
+electricity      0.0     0.0   0.004   0.057   0.055   0.052   0.070   0.389   0.198   0.067   0.036   0.010
+other            0.0     0.0   0.028   0.151   0.233   0.331   0.479   0.961   0.877   0.450   0.228   0.017
+construction     0.0     0.0   0.149   0.698   1.060   1.678   2.522   4.340   3.932   2.238   1.207   0.082
+industry         0.0     0.0   0.004   0.059   0.056   0.052   0.072   0.401   0.201   0.068   0.036   0.011
+services         0.0     0.0   0.014   0.101   0.157   0.189   0.248   0.654   0.598   0.264   0.118   0.010
+
+Other sector, by case (per cent):
+quarter                  1990Q3  1990Q4  1991Q1  1991Q2  1991Q3  1991Q4  1992Q1  1992Q2  1992Q3  1992Q4  1993Q1  1993Q2
+case                                                                                                                   
+aircon_all_indoor           0.0     0.0   0.027   0.136   0.220   0.318   0.462   0.864   0.828   0.434   0.220   0.014
+aircon_high                 0.0     0.0   0.027   0.139   0.222   0.320   0.465   0.882   0.837   0.436   0.222   0.014
+aircon_low                  0.0     0.0   0.028   0.162   0.245   0.341   0.492   1.041   0.917   0.464   0.235   0.019
+aircon_none                 0.0     0.0   0.028   0.165   0.247   0.343   0.495   1.057   0.925   0.466   0.237   0.019
+area_weights_in_regions     0.0     0.0   0.025   0.141   0.219   0.302   0.436   0.901   0.822   0.413   0.206   0.016
+central                     0.0     0.0   0.028   0.151   0.233   0.331   0.479   0.961   0.877   0.450   0.228   0.017
+data_2021                   0.0     0.0   0.027   0.149   0.230   0.329   0.476   0.948   0.864   0.446   0.227   0.016
+national_area_average       0.0     0.0   0.018   0.114   0.177   0.284   0.334   0.734   0.663   0.385   0.164   0.013
+outdoor_high                0.0     0.0   0.030   0.167   0.262   0.367   0.525   1.068   0.987   0.501   0.250   0.018
+outdoor_low                 0.0     0.0   0.024   0.126   0.192   0.278   0.411   0.806   0.718   0.376   0.197   0.015
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+1990Q3   0.000        0.000        0.000       0.000       0.000
+1990Q4   0.000        0.000        0.000       0.000       0.000
+1991Q1   0.028        0.019        0.037       0.005       0.054
+1991Q2   0.151        0.120        0.176       0.064       0.273
+1991Q3   0.233        0.195        0.263       0.021       0.413
+1991Q4   0.331        0.247        0.390       0.120       0.592
+1992Q1   0.479        0.327        0.641       0.150       1.068
+1992Q2   0.961        0.779        1.107       0.347       1.877
+1992Q3   0.877        0.740        0.984       0.131       1.615
+1992Q4   0.450        0.354        0.518       0.092       0.764
+1993Q1   0.228        0.149        0.319       0.080       0.426
+1993Q2   0.017        0.012        0.021      -0.029       0.072
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_1993_then
+====================================================================================================
+labour shocks, variant 'scen_1993_then' (RACC)
+path 1992-07 to 1994-06 (24 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 1993
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  1992-10
+  1993-02
+  1993-06
+  1993-10
+  1994-02
+  1994-06
+simulating the hourly WBGT and the work capacity: done in 83 s
+  wrote racc/labour/shocks_quarterly.csv (480 rows)
+  wrote racc/labour/shocks_monthly.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,504 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (480 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,504 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,448 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (816 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       1992Q3  1992Q4  1993Q1  1993Q2  1993Q3  1993Q4  1994Q1  1994Q2
+sector                                                                      
+agriculture      0.0     0.0   0.147   0.951   0.946   0.923   0.604   0.078
+electricity      0.0     0.0   0.004   0.094   0.059   0.028   0.020   0.009
+other            0.0     0.0   0.033   0.242   0.255   0.181   0.128   0.014
+construction     0.0     0.0   0.176   1.118   1.162   0.908   0.680   0.068
+industry         0.0     0.0   0.004   0.097   0.060   0.028   0.020   0.009
+services         0.0     0.0   0.016   0.163   0.172   0.105   0.066   0.008
+
+Other sector, by case (per cent):
+quarter                  1992Q3  1992Q4  1993Q1  1993Q2  1993Q3  1993Q4  1994Q1  1994Q2
+case                                                                                   
+aircon_all_indoor           0.0     0.0   0.032   0.219   0.241   0.174   0.123   0.012
+aircon_high                 0.0     0.0   0.032   0.223   0.243   0.175   0.124   0.012
+aircon_low                  0.0     0.0   0.033   0.262   0.267   0.186   0.132   0.016
+aircon_none                 0.0     0.0   0.034   0.266   0.270   0.187   0.133   0.016
+area_weights_in_regions     0.0     0.0   0.030   0.226   0.239   0.165   0.116   0.014
+central                     0.0     0.0   0.033   0.242   0.255   0.181   0.128   0.014
+data_2021                   0.0     0.0   0.032   0.239   0.252   0.179   0.127   0.014
+national_area_average       0.0     0.0   0.021   0.184   0.193   0.155   0.090   0.011
+outdoor_high                0.0     0.0   0.036   0.269   0.287   0.201   0.140   0.015
+outdoor_low                 0.0     0.0   0.028   0.203   0.209   0.152   0.110   0.012
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+1992Q3   0.000        0.000        0.000       0.000       0.000
+1992Q4   0.000        0.000        0.000       0.000       0.000
+1993Q1   0.033        0.022        0.044       0.004       0.065
+1993Q2   0.242        0.194        0.281       0.100       0.444
+1993Q3   0.255        0.213        0.288       0.048       0.434
+1993Q4   0.181        0.139        0.210       0.039       0.324
+1994Q1   0.128        0.084        0.176       0.044       0.277
+1994Q2   0.014        0.010        0.017      -0.021       0.055
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_1994_95_then
+====================================================================================================
+labour shocks, variant 'scen_1994_95_then' (RACC)
+path 1994-01 to 1996-03 (27 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 1994
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  1994-04
+  1994-08
+  1994-12
+  1995-04
+  1995-08
+  1995-12
+  1996-03
+simulating the hourly WBGT and the work capacity: done in 91 s
+  wrote racc/labour/shocks_quarterly.csv (540 rows)
+  wrote racc/labour/shocks_monthly.csv (162 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,942 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (540 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (162 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,942 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,754 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (918 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       1994Q1  1994Q2  1994Q3  1994Q4  1995Q1  1995Q2  1995Q3  1995Q4  1996Q1
+sector                                                                              
+agriculture      0.0     0.0   0.167   0.803   1.124   1.688   1.371   0.697   0.141
+electricity      0.0     0.0   0.012   0.025   0.036   0.173   0.084   0.021   0.005
+other            0.0     0.0   0.046   0.153   0.242   0.423   0.370   0.140   0.029
+construction     0.0     0.0   0.205   0.783   1.287   1.945   1.683   0.694   0.153
+industry         0.0     0.0   0.012   0.025   0.037   0.178   0.086   0.021   0.005
+services         0.0     0.0   0.031   0.087   0.125   0.285   0.250   0.083   0.015
+
+Other sector, by case (per cent):
+quarter                  1994Q1  1994Q2  1994Q3  1994Q4  1995Q1  1995Q2  1995Q3  1995Q4  1996Q1
+case                                                                                           
+aircon_all_indoor           0.0     0.0   0.043   0.147   0.234   0.380   0.349   0.135   0.028
+aircon_high                 0.0     0.0   0.043   0.148   0.235   0.388   0.353   0.136   0.028
+aircon_low                  0.0     0.0   0.048   0.158   0.249   0.459   0.388   0.145   0.030
+aircon_none                 0.0     0.0   0.049   0.159   0.251   0.466   0.391   0.145   0.030
+area_weights_in_regions     0.0     0.0   0.043   0.140   0.220   0.397   0.347   0.129   0.026
+central                     0.0     0.0   0.046   0.153   0.242   0.423   0.370   0.140   0.029
+data_2021                   0.0     0.0   0.045   0.152   0.241   0.418   0.365   0.139   0.029
+national_area_average       0.0     0.0   0.035   0.132   0.167   0.323   0.280   0.120   0.022
+outdoor_high                0.0     0.0   0.051   0.170   0.265   0.470   0.416   0.156   0.032
+outdoor_low                 0.0     0.0   0.038   0.129   0.208   0.355   0.304   0.117   0.025
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+1994Q1   0.000        0.000        0.000       0.000       0.000
+1994Q2   0.000        0.000        0.000       0.000       0.000
+1994Q3   0.046        0.038        0.052      -0.008       0.105
+1994Q4   0.153        0.113        0.182       0.072       0.265
+1995Q1   0.242        0.165        0.325       0.050       0.456
+1995Q2   0.423        0.342        0.489       0.150       0.825
+1995Q3   0.370        0.310        0.418       0.084       0.620
+1995Q4   0.140        0.110        0.160       0.020       0.252
+1996Q1   0.029        0.018        0.043       0.015       0.059
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_1997_98_then
+====================================================================================================
+labour shocks, variant 'scen_1997_98_then' (RACC)
+path 1996-10 to 1999-03 (30 months); 72 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 1997
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  1997-01
+  1997-05
+  1997-09
+  1998-01
+  1998-05
+  1998-09
+  1999-01
+  1999-03
+simulating the hourly WBGT and the work capacity: done in 99 s
+  wrote racc/labour/shocks_quarterly.csv (600 rows)
+  wrote racc/labour/shocks_monthly.csv (180 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (4,320 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (600 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (180 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (4,320 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (3,060 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (1,020 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       1996Q4  1997Q1  1997Q2  1997Q3  1997Q4  1998Q1  1998Q2  1998Q3  1998Q4  1999Q1
+sector                                                                                      
+agriculture      0.0     0.0   0.417   0.985   2.564   3.330   3.938   2.925   1.404   0.323
+electricity      0.0     0.0   0.041   0.067   0.081   0.111   0.429   0.186   0.044   0.012
+other            0.0     0.0   0.110   0.269   0.499   0.725   1.002   0.800   0.283   0.066
+construction     0.0     0.0   0.507   1.208   2.518   3.786   4.508   3.586   1.395   0.348
+industry         0.0     0.0   0.042   0.069   0.082   0.114   0.443   0.189   0.044   0.012
+services         0.0     0.0   0.075   0.183   0.289   0.383   0.686   0.548   0.168   0.034
+
+Other sector, by case (per cent):
+quarter                  1996Q4  1997Q1  1997Q2  1997Q3  1997Q4  1998Q1  1998Q2  1998Q3  1998Q4  1999Q1
+case                                                                                                   
+aircon_all_indoor           0.0     0.0   0.099   0.252   0.479   0.699   0.895   0.754   0.272   0.064
+aircon_high                 0.0     0.0   0.101   0.255   0.482   0.703   0.914   0.762   0.274   0.064
+aircon_low                  0.0     0.0   0.118   0.282   0.515   0.747   1.091   0.838   0.291   0.069
+aircon_none                 0.0     0.0   0.120   0.285   0.518   0.751   1.109   0.846   0.293   0.069
+area_weights_in_regions     0.0     0.0   0.102   0.253   0.456   0.662   0.941   0.750   0.260   0.059
+central                     0.0     0.0   0.110   0.269   0.499   0.725   1.002   0.800   0.283   0.066
+data_2021                   0.0     0.0   0.108   0.265   0.495   0.721   0.989   0.789   0.280   0.066
+national_area_average       0.0     0.0   0.083   0.204   0.427   0.514   0.767   0.606   0.241   0.050
+outdoor_high                0.0     0.0   0.122   0.301   0.554   0.796   1.113   0.900   0.315   0.073
+outdoor_low                 0.0     0.0   0.092   0.221   0.419   0.621   0.841   0.655   0.236   0.057
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+1996Q4   0.000        0.000        0.000       0.000       0.000
+1997Q1   0.000        0.000        0.000       0.000       0.000
+1997Q2   0.110        0.087        0.129       0.059       0.183
+1997Q3   0.269        0.226        0.303       0.003       0.499
+1997Q4   0.499        0.375        0.586       0.187       0.886
+1998Q1   0.725        0.497        0.966       0.231       1.616
+1998Q2   1.002        0.816        1.150       0.335       2.005
+1998Q3   0.800        0.676        0.899       0.139       1.464
+1998Q4   0.283        0.222        0.322       0.039       0.479
+1999Q1   0.066        0.040        0.098       0.032       0.120
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2002_then
+====================================================================================================
+labour shocks, variant 'scen_2002_then' (RACC)
+path 2002-01 to 2003-12 (24 months); 74 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2002
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2002-04
+  2002-08
+  2002-12
+  2003-04
+  2003-08
+  2003-12
+simulating the hourly WBGT and the work capacity: done in 85 s
+  wrote racc/labour/shocks_quarterly.csv (480 rows)
+  wrote racc/labour/shocks_monthly.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,552 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (480 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,552 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,448 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (816 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2002Q1  2002Q2  2002Q3  2002Q4  2003Q1  2003Q2  2003Q3  2003Q4
+sector                                                                      
+agriculture      0.0     0.0   0.218   1.020   1.056   1.339   0.982   0.217
+electricity      0.0     0.0   0.017   0.034   0.037   0.147   0.064   0.007
+other            0.0     0.0   0.060   0.197   0.226   0.338   0.265   0.046
+construction     0.0     0.0   0.267   0.999   1.197   1.549   1.202   0.221
+industry         0.0     0.0   0.017   0.034   0.038   0.151   0.065   0.007
+services         0.0     0.0   0.041   0.114   0.118   0.230   0.181   0.029
+
+Other sector, by case (per cent):
+quarter                  2002Q1  2002Q2  2002Q3  2002Q4  2003Q1  2003Q2  2003Q3  2003Q4
+case                                                                                   
+aircon_all_indoor           0.0     0.0   0.056   0.189   0.217   0.301   0.249   0.045
+aircon_high                 0.0     0.0   0.057   0.190   0.219   0.308   0.252   0.045
+aircon_low                  0.0     0.0   0.063   0.204   0.233   0.368   0.278   0.048
+aircon_none                 0.0     0.0   0.064   0.205   0.235   0.375   0.281   0.048
+area_weights_in_regions     0.0     0.0   0.057   0.180   0.205   0.317   0.248   0.043
+central                     0.0     0.0   0.060   0.197   0.226   0.338   0.265   0.046
+data_2021                   0.0     0.0   0.059   0.195   0.225   0.334   0.261   0.046
+national_area_average       0.0     0.0   0.046   0.169   0.157   0.257   0.201   0.039
+outdoor_high                0.0     0.0   0.067   0.219   0.248   0.375   0.298   0.052
+outdoor_low                 0.0     0.0   0.049   0.165   0.194   0.284   0.217   0.038
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2002Q1   0.000        0.000        0.000       0.000       0.000
+2002Q2   0.000        0.000        0.000       0.000       0.000
+2002Q3   0.060        0.050        0.068      -0.008       0.135
+2002Q4   0.197        0.147        0.233       0.088       0.337
+2003Q1   0.226        0.154        0.304       0.049       0.425
+2003Q2   0.338        0.276        0.389       0.115       0.657
+2003Q3   0.265        0.223        0.300       0.070       0.433
+2003Q4   0.046        0.038        0.054      -0.007       0.097
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2004_then
+====================================================================================================
+labour shocks, variant 'scen_2004_then' (RACC)
+path 2004-01 to 2005-12 (24 months); 74 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2004
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2004-04
+  2004-08
+  2004-12
+  2005-04
+  2005-08
+  2005-12
+simulating the hourly WBGT and the work capacity: done in 85 s
+  wrote racc/labour/shocks_quarterly.csv (480 rows)
+  wrote racc/labour/shocks_monthly.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,552 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (480 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,552 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,448 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (816 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2004Q1  2004Q2  2004Q3  2004Q4  2005Q1  2005Q2  2005Q3  2005Q4
+sector                                                                      
+agriculture      0.0     0.0   0.187   0.704   0.701   0.897   0.615   0.126
+electricity      0.0     0.0   0.014   0.024   0.025   0.099   0.040   0.004
+other            0.0     0.0   0.051   0.136   0.150   0.226   0.166   0.027
+construction     0.0     0.0   0.229   0.691   0.794   1.038   0.753   0.128
+industry         0.0     0.0   0.015   0.024   0.025   0.102   0.041   0.004
+services         0.0     0.0   0.035   0.080   0.078   0.154   0.113   0.017
+
+Other sector, by case (per cent):
+quarter                  2004Q1  2004Q2  2004Q3  2004Q4  2005Q1  2005Q2  2005Q3  2005Q4
+case                                                                                   
+aircon_all_indoor           0.0     0.0   0.048   0.131   0.144   0.201   0.156   0.026
+aircon_high                 0.0     0.0   0.048   0.132   0.145   0.205   0.158   0.026
+aircon_low                  0.0     0.0   0.054   0.141   0.155   0.247   0.174   0.028
+aircon_none                 0.0     0.0   0.055   0.142   0.156   0.251   0.176   0.028
+area_weights_in_regions     0.0     0.0   0.048   0.125   0.136   0.212   0.155   0.025
+central                     0.0     0.0   0.051   0.136   0.150   0.226   0.166   0.027
+data_2021                   0.0     0.0   0.051   0.135   0.149   0.223   0.163   0.027
+national_area_average       0.0     0.0   0.039   0.117   0.104   0.172   0.126   0.023
+outdoor_high                0.0     0.0   0.058   0.152   0.164   0.251   0.186   0.030
+outdoor_low                 0.0     0.0   0.042   0.114   0.129   0.190   0.136   0.022
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2004Q1   0.000        0.000        0.000       0.000       0.000
+2004Q2   0.000        0.000        0.000       0.000       0.000
+2004Q3   0.051        0.043        0.059      -0.006       0.113
+2004Q4   0.136        0.103        0.160       0.060       0.234
+2005Q1   0.150        0.102        0.201       0.032       0.281
+2005Q2   0.226        0.185        0.260       0.077       0.439
+2005Q3   0.166        0.139        0.188       0.045       0.269
+2005Q4   0.027        0.022        0.031      -0.004       0.055
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2006_then
+====================================================================================================
+labour shocks, variant 'scen_2006_then' (RACC)
+path 2006-04 to 2007-12 (21 months); 74 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2006
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2006-07
+  2006-11
+  2007-03
+  2007-07
+  2007-11
+  2007-12
+simulating the hourly WBGT and the work capacity: done in 75 s
+  wrote racc/labour/shocks_quarterly.csv (420 rows)
+  wrote racc/labour/shocks_monthly.csv (126 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,108 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (420 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (126 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,108 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,142 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (714 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2006Q2  2006Q3  2006Q4  2007Q1  2007Q2  2007Q3  2007Q4
+sector                                                              
+agriculture      0.0     0.0   0.360   0.440   0.566   0.506   0.164
+electricity      0.0     0.0   0.012   0.016   0.063   0.035   0.005
+other            0.0     0.0   0.068   0.094   0.142   0.137   0.035
+construction     0.0     0.0   0.350   0.498   0.656   0.619   0.167
+industry         0.0     0.0   0.013   0.016   0.065   0.035   0.006
+services         0.0     0.0   0.039   0.049   0.097   0.094   0.022
+
+Other sector, by case (per cent):
+quarter                  2006Q2  2006Q3  2006Q4  2007Q1  2007Q2  2007Q3  2007Q4
+case                                                                           
+aircon_all_indoor           0.0     0.0   0.065   0.090   0.127   0.128   0.034
+aircon_high                 0.0     0.0   0.065   0.091   0.129   0.130   0.034
+aircon_low                  0.0     0.0   0.071   0.097   0.156   0.144   0.036
+aircon_none                 0.0     0.0   0.071   0.098   0.158   0.146   0.036
+area_weights_in_regions     0.0     0.0   0.062   0.085   0.134   0.129   0.032
+central                     0.0     0.0   0.068   0.094   0.142   0.137   0.035
+data_2021                   0.0     0.0   0.068   0.093   0.141   0.135   0.035
+national_area_average       0.0     0.0   0.058   0.065   0.108   0.104   0.030
+outdoor_high                0.0     0.0   0.075   0.103   0.158   0.154   0.039
+outdoor_low                 0.0     0.0   0.057   0.081   0.120   0.113   0.029
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2006Q2   0.000        0.000        0.000       0.000       0.000
+2006Q3   0.000        0.000        0.000       0.000       0.000
+2006Q4   0.068        0.050        0.083       0.026       0.113
+2007Q1   0.094        0.064        0.126       0.020       0.175
+2007Q2   0.142        0.116        0.164       0.048       0.276
+2007Q3   0.137        0.116        0.154       0.027       0.230
+2007Q4   0.035        0.029        0.041      -0.005       0.072
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2009_10_then
+====================================================================================================
+labour shocks, variant 'scen_2009_10_then' (RACC)
+path 2009-04 to 2011-03 (24 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2009
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2009-07
+  2009-11
+  2010-03
+  2010-07
+  2010-11
+  2011-03
+simulating the hourly WBGT and the work capacity: done in 83 s
+  wrote racc/labour/shocks_quarterly.csv (480 rows)
+  wrote racc/labour/shocks_monthly.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,504 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (480 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,504 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,448 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (816 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2009Q2  2009Q3  2009Q4  2010Q1  2010Q2  2010Q3  2010Q4  2011Q1
+sector                                                                      
+agriculture      0.0     0.0   0.513   1.051   1.582   1.406   0.958   0.213
+electricity      0.0     0.0   0.018   0.037   0.183   0.100   0.033   0.008
+other            0.0     0.0   0.097   0.227   0.403   0.384   0.193   0.044
+construction     0.0     0.0   0.498   1.200   1.834   1.718   0.954   0.228
+industry         0.0     0.0   0.019   0.039   0.189   0.101   0.033   0.009
+services         0.0     0.0   0.056   0.120   0.278   0.264   0.117   0.023
+
+Other sector, by case (per cent):
+quarter                  2009Q2  2009Q3  2009Q4  2010Q1  2010Q2  2010Q3  2010Q4  2011Q1
+case                                                                                   
+aircon_all_indoor           0.0     0.0   0.092   0.218   0.357   0.359   0.185   0.042
+aircon_high                 0.0     0.0   0.093   0.219   0.365   0.363   0.187   0.042
+aircon_low                  0.0     0.0   0.101   0.234   0.441   0.404   0.200   0.045
+aircon_none                 0.0     0.0   0.101   0.236   0.449   0.409   0.201   0.046
+area_weights_in_regions     0.0     0.0   0.088   0.206   0.378   0.360   0.178   0.039
+central                     0.0     0.0   0.097   0.227   0.403   0.384   0.193   0.044
+data_2021                   0.0     0.0   0.096   0.225   0.398   0.378   0.192   0.043
+national_area_average       0.0     0.0   0.083   0.156   0.307   0.293   0.165   0.033
+outdoor_high                0.0     0.0   0.107   0.249   0.447   0.431   0.216   0.048
+outdoor_low                 0.0     0.0   0.082   0.194   0.339   0.315   0.161   0.037
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2009Q2   0.000        0.000        0.000       0.000       0.000
+2009Q3   0.000        0.000        0.000       0.000       0.000
+2009Q4   0.097        0.071        0.118       0.043       0.160
+2010Q1   0.227        0.158        0.301       0.046       0.428
+2010Q2   0.403        0.329        0.462       0.144       0.780
+2010Q3   0.384        0.325        0.430       0.072       0.650
+2010Q4   0.193        0.153        0.221       0.030       0.341
+2011Q1   0.044        0.027        0.063       0.023       0.087
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2015_16_then
+====================================================================================================
+labour shocks, variant 'scen_2015_16_then' (RACC)
+path 2014-10 to 2017-03 (30 months); 72 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2015
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2015-01
+  2015-05
+  2015-09
+  2016-01
+  2016-05
+  2016-09
+  2017-01
+  2017-03
+simulating the hourly WBGT and the work capacity: done in 99 s
+  wrote racc/labour/shocks_quarterly.csv (600 rows)
+  wrote racc/labour/shocks_monthly.csv (180 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (4,320 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (600 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (180 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (4,320 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (3,060 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (1,020 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2014Q4  2015Q1  2015Q2  2015Q3  2015Q4  2016Q1  2016Q2  2016Q3  2016Q4  2017Q1
+sector                                                                                      
+agriculture      0.0     0.0   0.509   1.004   2.821   3.807   4.107   3.007   1.650   0.409
+electricity      0.0     0.0   0.060   0.080   0.108   0.148   0.531   0.226   0.061   0.017
+other            0.0     0.0   0.136   0.277   0.557   0.831   1.071   0.831   0.335   0.084
+construction     0.0     0.0   0.618   1.223   2.787   4.303   4.737   3.659   1.645   0.439
+industry         0.0     0.0   0.062   0.082   0.109   0.152   0.549   0.230   0.062   0.017
+services         0.0     0.0   0.095   0.193   0.334   0.456   0.755   0.582   0.205   0.045
+
+Other sector, by case (per cent):
+quarter                  2014Q4  2015Q1  2015Q2  2015Q3  2015Q4  2016Q1  2016Q2  2016Q3  2016Q4  2017Q1
+case                                                                                                   
+aircon_all_indoor           0.0     0.0   0.121   0.257   0.530   0.795   0.935   0.774   0.320   0.080
+aircon_high                 0.0     0.0   0.123   0.260   0.535   0.801   0.960   0.784   0.322   0.081
+aircon_low                  0.0     0.0   0.149   0.294   0.579   0.861   1.183   0.878   0.347   0.087
+aircon_none                 0.0     0.0   0.151   0.297   0.584   0.866   1.207   0.888   0.350   0.088
+area_weights_in_regions     0.0     0.0   0.127   0.261   0.511   0.758   1.007   0.781   0.308   0.075
+central                     0.0     0.0   0.136   0.277   0.557   0.831   1.071   0.831   0.335   0.084
+data_2021                   0.0     0.0   0.134   0.273   0.552   0.825   1.056   0.818   0.331   0.084
+national_area_average       0.0     0.0   0.103   0.213   0.477   0.591   0.818   0.635   0.286   0.063
+outdoor_high                0.0     0.0   0.152   0.311   0.620   0.915   1.190   0.936   0.374   0.092
+outdoor_low                 0.0     0.0   0.114   0.228   0.466   0.708   0.901   0.680   0.278   0.072
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2014Q4   0.000        0.000        0.000       0.000       0.000
+2015Q1   0.000        0.000        0.000       0.000       0.000
+2015Q2   0.136        0.110        0.157       0.069       0.231
+2015Q3   0.277        0.236        0.308       0.010       0.504
+2015Q4   0.557        0.425        0.652       0.200       0.951
+2016Q1   0.831        0.583        1.092       0.258       1.824
+2016Q2   1.071        0.877        1.215       0.363       2.123
+2016Q3   0.831        0.713        0.925       0.146       1.506
+2016Q4   0.335        0.268        0.381       0.061       0.555
+2017Q1   0.084        0.053        0.122       0.041       0.156
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2018_19_then
+====================================================================================================
+labour shocks, variant 'scen_2018_19_then' (RACC)
+path 2018-04 to 2020-03 (24 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2018
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2018-07
+  2018-11
+  2019-03
+  2019-07
+  2019-11
+  2020-03
+simulating the hourly WBGT and the work capacity: done in 84 s
+  wrote racc/labour/shocks_quarterly.csv (480 rows)
+  wrote racc/labour/shocks_monthly.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,504 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (480 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (144 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,504 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,448 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (816 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2018Q2  2018Q3  2018Q4  2019Q1  2019Q2  2019Q3  2019Q4  2020Q1
+sector                                                                      
+agriculture      0.0     0.0   0.364   0.677   1.007   0.874   0.606   0.166
+electricity      0.0     0.0   0.015   0.026   0.129   0.069   0.023   0.007
+other            0.0     0.0   0.070   0.146   0.259   0.240   0.123   0.034
+construction     0.0     0.0   0.356   0.769   1.173   1.063   0.605   0.179
+industry         0.0     0.0   0.015   0.027   0.133   0.070   0.024   0.007
+services         0.0     0.0   0.041   0.079   0.182   0.167   0.076   0.019
+
+Other sector, by case (per cent):
+quarter                  2018Q2  2018Q3  2018Q4  2019Q1  2019Q2  2019Q3  2019Q4  2020Q1
+case                                                                                   
+aircon_all_indoor           0.0     0.0   0.066   0.139   0.226   0.222   0.117   0.033
+aircon_high                 0.0     0.0   0.067   0.140   0.232   0.225   0.118   0.033
+aircon_low                  0.0     0.0   0.073   0.151   0.287   0.254   0.128   0.036
+aircon_none                 0.0     0.0   0.073   0.152   0.293   0.257   0.129   0.036
+area_weights_in_regions     0.0     0.0   0.064   0.132   0.243   0.225   0.113   0.031
+central                     0.0     0.0   0.070   0.146   0.259   0.240   0.123   0.034
+data_2021                   0.0     0.0   0.069   0.145   0.256   0.236   0.122   0.034
+national_area_average       0.0     0.0   0.060   0.100   0.197   0.184   0.105   0.026
+outdoor_high                0.0     0.0   0.078   0.160   0.288   0.269   0.137   0.038
+outdoor_low                 0.0     0.0   0.059   0.125   0.218   0.196   0.102   0.029
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2018Q2   0.000        0.000        0.000       0.000       0.000
+2018Q3   0.000        0.000        0.000       0.000       0.000
+2018Q4   0.070        0.052        0.084       0.031       0.116
+2019Q1   0.146        0.103        0.192       0.030       0.276
+2019Q2   0.259        0.212        0.295       0.093       0.505
+2019Q3   0.240        0.205        0.267       0.043       0.401
+2019Q4   0.123        0.098        0.140       0.021       0.214
+2020Q1   0.034        0.022        0.049       0.017       0.067
+
+====================================================================================================
+4/5  labour-productivity shocks, scenario scen_2023_24_then
+====================================================================================================
+labour shocks, variant 'scen_2023_24_then' (RACC)
+path 2023-01 to 2025-03 (27 months); 73 draws, the blocks of step 5 (outputs/shared/blocks.csv); t* = 2023
+employment: 2025_T11_8.xlsx (2023); services assumptions: services_assumptions.csv
+  case data_2021: employment 2021, services assumptions services_assumptions_2021.csv
+bootstrap: each draw with the replicate of its block year (outputs/shared/bootstrap_replicates.csv)
+simulating the hourly WBGT and the work capacity …
+  2023-04
+  2023-08
+  2023-12
+  2024-04
+  2024-08
+  2024-12
+  2025-03
+simulating the hourly WBGT and the work capacity: done in 92 s
+  wrote racc/labour/shocks_quarterly.csv (540 rows)
+  wrote racc/labour/shocks_monthly.csv (162 rows)
+  wrote racc/labour/shocks_by_draw_quarterly.csv (3,942 rows)
+  wrote racc/labour/shocks_quarterly_boot.csv (540 rows)
+  wrote racc/labour/shocks_monthly_boot.csv (162 rows)
+  wrote racc/labour/shocks_by_draw_quarterly_boot.csv (3,942 rows)
+  wrote racc/labour/capacity_regional_monthly.csv (2,754 rows)
+  wrote racc/labour/wbgt_shift_monthly.csv (918 rows)
+  wrote racc/labour/employment_shares.csv (16 rows)
+
+Shock by quarter, central case, mean across draws (per cent of baseline productivity):
+quarter       2023Q1  2023Q2  2023Q3  2023Q4  2024Q1  2024Q2  2024Q3  2024Q4  2025Q1
+sector                                                                              
+agriculture      0.0     0.0   0.219   1.385   1.919   2.292   1.729   0.899   0.175
+electricity      0.0     0.0   0.022   0.061   0.083   0.325   0.145   0.038   0.008
+other            0.0     0.0   0.062   0.275   0.414   0.605   0.478   0.184   0.036
+construction     0.0     0.0   0.266   1.372   2.158   2.676   2.095   0.900   0.186
+industry         0.0     0.0   0.022   0.061   0.085   0.337   0.147   0.038   0.008
+services         0.0     0.0   0.044   0.168   0.230   0.432   0.338   0.116   0.020
+
+Other sector, by case (per cent):
+quarter                  2023Q1  2023Q2  2023Q3  2023Q4  2024Q1  2024Q2  2024Q3  2024Q4  2025Q1
+case                                                                                           
+aircon_all_indoor           0.0     0.0   0.057   0.259   0.394   0.520   0.441   0.175   0.034
+aircon_high                 0.0     0.0   0.058   0.262   0.397   0.535   0.447   0.176   0.034
+aircon_low                  0.0     0.0   0.067   0.287   0.431   0.675   0.508   0.192   0.037
+aircon_none                 0.0     0.0   0.068   0.290   0.434   0.689   0.515   0.194   0.038
+area_weights_in_regions     0.0     0.0   0.059   0.252   0.376   0.568   0.449   0.170   0.032
+central                     0.0     0.0   0.062   0.275   0.414   0.605   0.478   0.184   0.036
+data_2021                   0.0     0.0   0.061   0.272   0.411   0.596   0.470   0.182   0.036
+national_area_average       0.0     0.0   0.048   0.235   0.292   0.460   0.368   0.157   0.027
+outdoor_high                0.0     0.0   0.070   0.306   0.456   0.671   0.537   0.206   0.039
+outdoor_low                 0.0     0.0   0.051   0.229   0.353   0.509   0.391   0.153   0.031
+
+Other sector, central case, 90% range (per cent): weather draws | paired weather + parameter draws
+          mean  weather_q05  weather_q95  paired_q05  paired_q95
+quarter                                                         
+2023Q1   0.000        0.000        0.000       0.000       0.000
+2023Q2   0.000        0.000        0.000       0.000       0.000
+2023Q3   0.062        0.053        0.070      -0.012       0.142
+2023Q4   0.275        0.210        0.322       0.140       0.466
+2024Q1   0.414        0.294        0.541       0.091       0.789
+2024Q2   0.605        0.497        0.682       0.221       1.193
+2024Q3   0.478        0.412        0.531       0.106       0.780
+2024Q4   0.184        0.149        0.208       0.034       0.318
+2025Q1   0.036        0.023        0.051       0.019       0.069
+
+Done in 19 min. Outputs: outputs/labour/ (RONI) and outputs/shared/variants/roni_dmi/labour/ (RONI + DMI).
+
+Done: every step ran.
