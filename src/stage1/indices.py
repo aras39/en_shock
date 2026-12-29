@@ -124,7 +124,14 @@ def model_indices(cfg: dict, refresh: bool | None = None) -> tuple[pd.DataFrame,
 def predictor_frame(indices: pd.DataFrame, end_year: int) -> pd.DataFrame:
     """Monthly predictors (roni, dmi) on a regular monthly index from 1949 to the end of `end_year` + 1."""
     full = pd.date_range("1949-01-01", f"{end_year + 1}-12-01", freq="MS")
-    return indices[["roni", "dmi"]].reindex(full)
+    out = indices[["roni", "dmi"]].reindex(full)
+    out["racc"] = racc(out["roni"])
+    return out
+
+
+def racc(roni: pd.Series) -> pd.Series:
+    """Positive RONI accumulated over the 12 months up to and including the month: sum of max(RONI, 0)."""
+    return roni.clip(lower=0).rolling(12, min_periods=12).sum()
 
 
 def x_names(lags, predictors=("roni", "dmi")) -> list[str]:

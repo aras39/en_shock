@@ -173,6 +173,12 @@ labour:
   data_sensitivity:                            # extra cases of step 8: other data years, central assumptions otherwise
     data_2021: {employment_year: 2021, services_table: services_assumptions_2021.csv}   # 2021 weights and occupation mix
   quantiles: [0.05, 0.5, 0.9, 0.95]            # of the shock across draws (the mean is always reported)
+  # January 2027 revision (29 Dec 2026): the WBGT models use the positive RONI accumulated over the 12 months to the
+  # month (racc = sum of max(RONI, 0)) in place of the RONI of the month and six months before. With each El Nino
+  # left out of the fit, it removes most of the underprediction of strong El Ninos (agricultural loss of 1991-92,
+  # 1997-98 and 2015-16: 3.72 % against 3.88 % under the observed weather, 2.41 % with the lags) and lowers the
+  # error over all El Ninos. Stage 1 (weather for agriculture and electricity) keeps model: below.
+  wbgt_model: {predictors: [racc], lag_candidates: [sync]}
 
 sections:
   agriculture:

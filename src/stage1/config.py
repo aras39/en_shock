@@ -47,7 +47,7 @@ REGION_ORDER = ["NCR", "CAR", "R01", "R02", "R03", "R04A", "MIMAROPA", "R05", "R
                 "R09", "R10", "R11", "R12", "R13", "BARMM"]
 
 
-PREDICTORS = ("roni", "dmi")
+PREDICTORS = ("roni", "dmi", "racc")   # racc: positive RONI accumulated over the 12 months to the month (test, Jan 2027)
 # work files that depend on the predictors: a variant keeps its own; everything else (fields, weights, hourly
 # WBGT) is shared with the main run
 VARIANT_WORK = {"models.pkl", "fit_diagnostics.pkl", "models_wbgt.pkl"}
@@ -127,6 +127,18 @@ def register_thresholds(cfg: dict) -> None:
                                               "empirical", "hourly"))
 
 
+def wbgt_model_cfg(cfg: dict) -> dict:
+    """The configuration the WBGT models use: cfg with labour.wbgt_model (predictors, lag_candidates) laid over
+    model. Stage 1 (weather) keeps model as it is. January 2027 revision: the WBGT models use the positive RONI
+    accumulated over 12 months (racc) in place of the RONI of the month and six months before."""
+    over = (cfg.get("labour") or {}).get("wbgt_model") or {}
+    if not over:
+        return cfg
+    out = dict(cfg)
+    out["model"] = {**cfg["model"], **over}
+    return out
+
+
 def predictors(cfg: dict) -> tuple:
     """Climate-mode indices the models use, in the order of the predictor columns: ('roni',) or ('roni', 'dmi')."""
     p = tuple(cfg["model"].get("predictors", PREDICTORS))
@@ -193,7 +205,7 @@ def check_models(cfg: dict, models: dict, what: str = "models.pkl") -> None:
     (the cells are those of step 1, in outputs/shared/work/weights.pkl)."""
     step = "scripts/03_fit_climate_model.py" if what == "models.pkl" else "scripts/helpers/labour_fit_wbgt.py"
     flag = f" --variant {cfg['_models_from']}" if cfg.get("_models_from") else ""
-    want = predictors(cfg)
+    want = predictors(wbgt_model_cfg(cfg) if what == "models_wbgt.pkl" else cfg)
     got = {tuple(getattr(m, "predictors", PREDICTORS)) for m in models.values()}
     if got != {want}:
         raise SystemExit(f"{what} was fitted with {' + '.join(sorted(next(iter(got)))).upper()}, but the {label(cfg)} "

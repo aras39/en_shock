@@ -24,6 +24,11 @@ class Data:
     P: pd.DataFrame                   # both indices (roni, dmi), monthly; I.design takes the used ones and their lags
     reg_cwb_clim: dict = field(default_factory=dict)
 
+    def __post_init__(self):
+        # WBGT data take the WBGT model settings (labour.wbgt_model); the weather of Stage 1 keeps model
+        if any(str(k).startswith("WBGT") for k in (self.fields or {})):
+            self.cfg = C.wbgt_model_cfg(self.cfg)
+
     @property
     def S(self):
         m = self.cfg["model"]

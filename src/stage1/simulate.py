@@ -14,13 +14,37 @@ from . import config as C
 from .fit import Data
 
 
+_RACC = {}
+
+
+def _racc_series(path: pd.DataFrame) -> pd.Series:
+    """racc on a path: positive RONI of the path accumulated over 12 months. Before the path starts, the observed
+    RONI is used if the path's lead-in months hold observed values, zero if they are all zero (scenario paths)."""
+    key = id(path)
+    if key in _RACC and _RACC[key][0] is path:
+        return _RACC[key][1]
+    r = path["roni"].astype(float)
+    lead = path["lead_in"].to_numpy() if "lead_in" in path else np.zeros(len(path), bool)
+    zero_lead = (not lead.any()) or bool((r[lead].abs() < 1e-12).all())
+    if not zero_lead:
+        from . import indices as I
+        obs = I.model_indices(C.load(), refresh=False)[0]["roni"]
+        obs = obs[obs.index < r.index.min()]
+        r = pd.concat([obs, r])
+    full = pd.date_range(r.index.min() - pd.DateOffset(months=11), r.index.max(), freq="MS")
+    s = r.reindex(full).fillna(0.0).clip(lower=0).rolling(12, min_periods=1).sum()
+    _RACC[key] = (path, s)
+    return s
+
+
 def x_vector(model, path: pd.DataFrame, d: pd.Timestamp, neutral: bool = False) -> np.ndarray:
     if neutral:
         return np.zeros(len(model.x_names()))
     x = []
     for L in model.lags:
         t = d - pd.DateOffset(months=L)
-        x += [path.loc[t, v] for v in model.predictors]
+        for v in model.predictors:
+            x.append(_racc_series(path).get(t, 0.0) if v == "racc" else path.loc[t, v])
     return np.array(x, float)
 
 
