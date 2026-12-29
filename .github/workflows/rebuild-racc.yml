@@ -1,0 +1,99 @@
+name: Refit the WBGT models with the accumulated RONI (racc)
+
+# One-off (29 Dec 2026, January 2027 revision): refits the WBGT models in the Azure working files (work/) with the
+# positive RONI accumulated over 12 months (racc) in place of the RONI of the month and six months before, as now
+# set in Van's code (branch alper-labour-fixes, config.yaml labour.wbgt_model). Stage 1 (weather models) is not
+# refitted. Before the upload, the current version of every file the fit changes is saved under
+# backup/work_gmst_roni_lags_2026-12/; the upload stops if that backup is incomplete. The RONI + DMI variant is
+# not refitted (not used in the delivery).
+on:
+  push:
+    branches: [rebuild-racc]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rebuild-work
+  cancel-in-progress: false
+
+jobs:
+  refit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          sleep 2; date > /tmp/start_stamp; sleep 2
+      - name: Indices (step 1)
+        working-directory: van
+        run: python scripts/run_all.py --from 1 --to 1 2>&1 | tail -20
+      - name: WBGT models with racc (nested cross-validation included)
+        working-directory: van
+        run: |
+          set -o pipefail
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi 2>&1 | tail -40
+      - name: Check the refitted models use racc and Stage 1 is unchanged
+        working-directory: van
+        run: |
+          python - <<'PY'
+          import sys; sys.path.insert(0, "src")
+          from stage1 import config as C
+          cfg = C.load()
+          M = C.load_pickle(C.work(cfg, "models_wbgt.pkl"), "x"); m = next(iter(M.values()))
+          print("WBGT predictors", m.predictors, m.x_names())
+          assert tuple(m.predictors) == ("racc",), "WBGT models do not use racc"
+          S = C.load_pickle(C.work(cfg, "models.pkl"), "x"); s = next(iter(S.values()))
+          print("Stage 1 predictors", s.predictors)
+          assert tuple(s.predictors) == ("roni",), "Stage 1 changed"
+          PY
+      - name: Back up the current versions of the changed files, then upload the new ones
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          set -e
+          (cd /mnt/work && find . -type f -newer /tmp/start_stamp | sed 's|^\./||' | sort) > /tmp/changed.txt
+          cat /tmp/changed.txt; n=$(wc -l < /tmp/changed.txt); echo "changed files: $n"
+          [ "$n" -gt 0 ] || { echo "::error::nothing changed"; exit 1; }
+          grep -q "models_wbgt.pkl" /tmp/changed.txt || { echo "::error::models_wbgt.pkl not refitted"; exit 1; }
+          # originals: each changed file as it is now on Azure (files that are new have no original)
+          python3 - <<'PYB'
+          import pathlib, sys, urllib.error, urllib.request
+          sys.path.insert(0, "tools/.github/scripts")
+          import azure_blob as ab
+          have = {n for n, _ in ab.list_blobs("work/")}
+          got = 0
+          for f in open("/tmp/changed.txt").read().split():
+              name = "work/" + f
+              if name not in have:
+                  print("new file, no original:", f); continue
+              dest = pathlib.Path("bk") / f; dest.parent.mkdir(parents=True, exist_ok=True)
+              with urllib.request.urlopen(ab._url(name), timeout=600) as r, open(dest, "wb") as o:
+                  while c := r.read(8 << 20): o.write(c)
+              got += 1
+          open("/tmp/n_orig.txt", "w").write(str(got)); print("originals saved:", got)
+          PYB
+          no=$(cat /tmp/n_orig.txt)
+          if [ "$no" -gt 0 ]; then python3 tools/.github/scripts/azure_blob.py upload bk backup/work_gmst_roni_lags_2026-12; fi
+          nb=$(python3 tools/.github/scripts/azure_blob.py count backup/work_gmst_roni_lags_2026-12)
+          echo "backup blobs: $nb of $no"
+          [ "${nb:-0}" -ge "$no" ] || { echo "::error::backup incomplete, nothing uploaded"; exit 1; }
+          mkdir -p up
+          while read f; do mkdir -p "up/$(dirname "$f")"; cp "/mnt/work/$f" "up/$f"; done < /tmp/changed.txt
+          python3 tools/.github/scripts/azure_blob.py upload up work
