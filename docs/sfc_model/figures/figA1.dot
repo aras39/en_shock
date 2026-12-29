@@ -1,0 +1,36 @@
+digraph G {
+  graph [rankdir=TB, nodesep=0.6, ranksep=0.55, fontname="DejaVu Sans", dpi=300, pad=0.2];
+  node  [fontname="DejaVu Sans", fontsize=13, penwidth=1.3];
+  edge  [fontname="DejaVu Sans", fontsize=11, color="#444444", penwidth=1.1];
+
+  start [shape=ellipse, style=filled, fillcolor="#D6E8EF", label="Solver reports\ninconsistency / failure"];
+  s0 [shape=diamond, style=filled, fillcolor="#E3ECF5", label="Stage 0\n# independent equations\n= # endogenous variables?"];
+  fa [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX A — Over-determined\nRemove the extra independent equation\n(a variable pinned twice, or a\nduplicated accounting identity)"];
+  s1 [shape=diamond, style=filled, fillcolor="#E3ECF5", label="Stage 1\nExactly one implied\nequation left out\n(Walras)?"];
+  fb [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX B — Singular by construction\nLeave out the government securities market\nB_g = B_h + B_b + B_cb + B_si (Section 3.3);\nkeep it as the hidden equation"];
+  s2 [shape=box, style="rounded,filled", fillcolor="#F1F5F9", label="Stage 2 — Solve the reduced system\n(Newton with LU / QR; warm-start\nfrom the previous quarter)\nRecompute the hidden equation:\nresidual e = B_g − B_h − B_b − B_cb − B_si"];
+  sz [shape=diamond, style=filled, fillcolor="#E3ECF5", label="Size of the\nhidden-equation\nresidual |e| ?"];
+  ok [shape=ellipse, style=filled, fillcolor="#D9EAD3", label="CONSISTENT\nAccept the solution"];
+  fc [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX C — Conditioning / scaling\nRatios to GDP; log / growth forms;\nequilibrate the Jacobian; monitor\nthe condition number k(A)"];
+  fd [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX D — Accounting leak\nAudit the transactions-flow matrix:\nfind the row or column not summing\nto zero; fix the sign or missing counterpart"];
+  note [shape=note, label="After FIX C, D, E or F:\nreturn to Stage 2 and re-solve"];
+  fe [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX E — Regime switch\nSolve conditional on a regime\n(the switches in O4, O11, O12, BK9,\nF4, the tariff steps in P7 and the\nwaterfall layers in G14);\nverify the regime holds, switch if not"];
+  ff [shape=box, style=filled, fillcolor="#FCE4D0", label="FIX F — Iteration\nUnder-relaxation (damping) and\nwarm-start when Newton / Gauss-Seidel\noscillates or diverges"];
+
+  start -> s0;
+  s0 -> fa [label="No: too many"];
+  fa -> s0 [style=dashed, label="recount"];
+  {rank=same; s0; fa}
+  s0 -> s1 [label="Yes"];
+  s1 -> fb [label="No"];
+  {rank=same; s1; fb}
+  s1 -> s2 [label="Yes"];
+  fb -> s2 [style=dashed, label="re-solve"];
+  s2 -> sz;
+  sz -> ok [label="≈ 0 (machine tolerance)"];
+  sz -> fc [label="small but > tol\n(scaled to GDP)"];
+  sz -> fd [label="large"];
+  {rank=same; ok; fc; fd; note}
+  fc -> fe [label="k(A) spikes\nat a kink"];
+  fc -> ff [label="iteration\noscillates"];
+}
