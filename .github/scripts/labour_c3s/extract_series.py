@@ -47,21 +47,21 @@ print("variables:", list(frames))
 cw = pd.read_csv("outputs/labour/cell_weights_17regions.csv")
 cw["col"] = "c" + cw["cell"].astype(str)
 reg_rows, nat_rows = [], []
+# A cell can lie in two regions (rows split by area), so weights are applied row by row with numpy.
 for var, df in frames.items():
-    cols = [c for c in cw["col"] if c in df.columns]
-    if not cols:
-        cols_alt = [c for c in df.columns]
-        print(f"{var}: no matching cell columns (first: {cols_alt[:3]}); skipped")
+    ok = cw["col"].isin(df.columns)
+    if not ok.any():
+        print(f"{var}: no matching cell columns (first: {list(df.columns)[:3]}); skipped")
         continue
-    sub = cw.set_index("col").loc[cols]
-    X = df[cols].astype(float)
+    sub = cw[ok]
+    X = df.astype(float)
     for code, g in sub.groupby("code"):
-        w = g["population"] / g["population"].sum()
-        s = (X[g.index] * w.values).sum(axis=1, min_count=1)
-        reg_rows.append(pd.DataFrame({"date": s.index, "code": code, "variable": var, "value": s.values}))
-    w = sub["population"] / sub["population"].sum()
-    s = (X * w.values).sum(axis=1, min_count=1)
-    nat_rows.append(pd.DataFrame({"date": s.index, "variable": var, "value": s.values}))
+        w = (g["population"] / g["population"].sum()).to_numpy()
+        s = np.nansum(X[g["col"].tolist()].to_numpy() * w, axis=1)
+        reg_rows.append(pd.DataFrame({"date": X.index, "code": code, "variable": var, "value": s}))
+    w = (sub["population"] / sub["population"].sum()).to_numpy()
+    s = np.nansum(X[sub["col"].tolist()].to_numpy() * w, axis=1)
+    nat_rows.append(pd.DataFrame({"date": X.index, "variable": var, "value": s}))
 pd.concat(reg_rows).to_csv(out / "regional_monthly.csv", index=False, float_format="%.4f")
 pd.concat(nat_rows).to_csv(out / "national_monthly.csv", index=False, float_format="%.4f")
 print("written", out)
