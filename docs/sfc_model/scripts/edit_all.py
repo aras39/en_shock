@@ -644,7 +644,7 @@ rep(' is the new downtime (share of capital put out of action) delivered by the 
     ' is the new downtime (share of capital put out of action) derived from the catastrophe model results (O14) in '
     'the impact quarter, zero otherwise;',
     'Oasis does not model business interruption, so downtime is derived from its results, not delivered by it.')
-rep('Conversion of catastrophe-model downtime: a', 'Downtime from the catastrophe model results: a',
+rep('Conversion of catastrophe-model downtime: a', 'Downtime from the catastrophe model results: o',
     'Same reason as O12.')
 rep(' is the share of asset class k of sector j put out of action (affected exposure over total exposure), weighted '
     'by its capital share ω',
@@ -748,7 +748,7 @@ cell_append('P1', 2, ' The employment-weighted regional minimum wage w^{min}, se
 cell_append('P7', 2, ' The rice tariff is τ_{R} = τ^{MFN} + τ^{SG}. The most-favoured-nation rate τ^{MFN} follows '
             'Executive Order 105 and the implementing guidelines of the Inter-Agency Group on Rice Tariff Adjustment: '
             'each quarter it is set from the monthly average free-on-board price of Vietnam 5 percent broken rice '
-            'published by FAO, P^{VN}. It is 15 percent while P^{VN} is at or above 367 US$/t, and 20, 25, 30 or 35 '
+            'published by the Food and Agriculture Organization of the United Nations (FAO), P^{VN}. It is 15 percent while P^{VN} is at or above 367 US$/t, and 20, 25, 30 or 35 '
             'percent once P^{VN} falls below 367, 349, 331 or 315 US$/t. A change needs certification by the '
             'Department of Agriculture and is modelled with a one-quarter lag. The El Niño world rice price shock is '
             'applied to P^{VN} as the same percentage change. Because El Niño raises world prices, it can only lower τ^{MFN}, toward '
@@ -1080,7 +1080,7 @@ rep('The catastrophe model delivers losses for typhoon wind and riverine flood b
 rep('El Niño shocks are estimated net of floods and typhoons, and catastrophe losses are available for El Niño years, '
     'so the two can be combined in one run without double counting.',
     'El Niño shocks are estimated net of floods and typhoons, so the two can be combined in one run without double '
-    'counting. Each simulated year in the Oasis and KatRisk event sets records its ENSO state, so catastrophe losses '
+    'counting. Each simulated year in the Oasis and KatRisk event sets records its El Niño–Southern Oscillation (ENSO) state, so catastrophe losses '
     'for El Niño scenarios are drawn from the El Niño years of the event set.',
     'Confirmed by Oasis and KatRisk: the event sets record the ENSO state of each simulated year, so losses can be '
     'drawn from El Niño years. The old sentence said the same in less precise words.')
@@ -1699,6 +1699,138 @@ rep('Greek letters and barred symbols are par', 'Greek letters and barred symbol
 rep('Indian Ocean Dipole index; forecast paths', 'Indian Ocean Dipole Mode Index; forecast paths', 'DMI is the Dipole '
     'Mode Index.')
 rep('Indian Ocean Dipole index; their monthly paths', 'Indian Ocean Dipole Mode Index; their monthly paths', 'Same.')
+
+
+# =====================================================================
+# Closing pass (29 December 2026): notation clashes, acronyms, demand split, undefined symbols, repository paths
+# =====================================================================
+def _in_ins(pos):
+    a = x.rfind('<w:ins ', 0, pos)
+    return a >= 0 and x.find('</w:ins>', a) > pos
+
+
+def rep_first(old, new, why):
+    """Like rep, but acts on the first run (document order) that contains old."""
+    global x
+    eo = escape(old)
+    for m in RUN.finditer(x):
+        if eo in m.group(3) and not (m.group(1) and 'vertAlign' in m.group(1)):
+            break
+    else:
+        raise SystemExit(f'not found: {old[:50]}')
+    rpr = m.group(1) or ''
+    lrpb = m.group(2) or ''
+    t = m.group(3)
+    a, b = t.split(eo, 1)
+    if _in_ins(m.start()):
+        x = x[:m.start()] + f'<w:r>{rpr}{lrpb}<w:t xml:space="preserve">{a}{escape(new)}{b}</w:t></w:r>' + x[m.end():]
+        return
+    def plain(s_, pb=''):
+        return f'<w:r>{rpr}{pb}<w:t xml:space="preserve">{s_}</w:t></w:r>' if s_ else ''
+    s_, e_ = comment(why) if why else ('', '')
+    x = x[:m.start()] + plain(a, lrpb) + s_ + dele(old, rpr) + ins(new, rpr) + e_ + plain(b) + x[m.end():]
+
+
+ACR = 'Acronym written out at first use.'
+for old, new in [
+        ('by the PSIC code', 'by the Philippine Standard Industrial Classification (PSIC) code'),
+        ('EO 62, EO 105', 'Executive Order (EO) 62, EO 105'),
+        ('under RA 11954', 'under Republic Act (RA) 11954'),
+        ('DA damage records', 'Department of Agriculture (DA) damage records'),
+        ('Dec 2025 LFS shares', 'Dec 2025 Labor Force Survey (LFS) shares'),
+        ('GFCF and capital by industry', 'Gross fixed capital formation (GFCF) and capital by industry'),
+        ('WESM spot prices', 'Wholesale Electricity Spot Market (WESM) spot prices'),
+        ('(IMF IFS)', '(International Monetary Fund (IMF) International Financial Statistics (IFS))'),
+        ('BSA B02; DCS B03', 'balance-sheet approach (BSA) B02; Depository Corporations Survey (DCS) B03'),
+        ('BOP remittances detail', 'Balance of payments (BOP) remittances detail'),
+        ('IIP and external debt', 'international investment position (IIP) and external debt'),
+        ('DOE; NGCP;', 'Department of Energy (DOE); National Grid Corporation of the Philippines (NGCP);'),
+        ('IEMOP; ERC;', 'Independent Electricity Market Operator of the Philippines (IEMOP); Energy Regulatory '
+                        'Commission (ERC);'),
+        ('registry; DPWH;', 'registry; Department of Public Works and Highways (DPWH);'),
+        ('DepEd, DOH, utilities, DTI,', 'Department of Education (DepEd), Department of Health (DOH), utilities, '
+                                        'Department of Trade and Industry (DTI),'),
+        ('DBM; DA; DSWD', 'DBM; DA; Department of Social Welfare and Development (DSWD)'),
+        ('BLGF; DILG', 'BLGF; Department of the Interior and Local Government (DILG)'),
+        ('COA audit reports', 'Commission on Audit (COA) audit reports'),
+        ('fixed capital; ASPBI', 'fixed capital; Annual Survey of Philippine Business and Industry (ASPBI)'),
+        ('EMBI spread', 'Emerging Markets Bond Index (EMBI) spread'),
+        ('BPM6', 'Balance of Payments and International Investment Position Manual, sixth edition (BPM6)'),
+        ('same ILO estimates', 'same International Labour Organization (ILO) estimates'),
+        ('NOAA CPC;', 'NOAA Climate Prediction Center (CPC);'),
+        ('NOAA Climate Prediction Center. Oceanic', 'National Oceanic and Atmospheric Administration (NOAA) Climate '
+                                                   'Prediction Center. Oceanic'),
+        ('Services (IT-BPM) exports', 'Services exports of information technology and business process management '
+                                      '(IT-BPM)'),
+        ('World Bank WDI', 'World Bank World Development Indicators (WDI)'),
+        ('NIIP payouts through', 'National Indemnity Insurance Program (NIIP) payouts through'),
+        ('LGU finances', 'Local government unit (LGU) finances'),
+        ('ERA5, RONI, DMI', 'ERA5 reanalysis of the European Centre for Medium-Range Weather Forecasts, RONI, DMI')]:
+    rep_first(old, new, ACR)
+
+# repository paths removed (decision 29 December 2026: no internal repository references in the document)
+RP_ = 'Internal repository references removed: the document is for DOF, DBM, BTr, OCD, PAGASA and other users.'
+rep_first(' (already in ph-macro-lab, data/io_2018)', '', RP_)
+rep_first('Code the model in ph-macro-lab as a new module next to the financing waterfall', 'Code the model as a new '
+          'module next to the financing waterfall', RP_)
+rep_first(' The script that generates the matrices (tools/sfc_spec/matrices.py in ph-macro-lab) runs the same row check '
+          'symbolically.', ' The code that generates the matrices runs the same row check symbolically.', RP_)
+rep_first('already in the ph-macro-lab database', 'already in the UNDRR model database', RP_)
+rep_first(' The underlying values are in ph-macro-lab, data/sector_shares and data/macro_history.', '', RP_)
+rep_first(' The data are in ph-macro-lab, data/sector_shares (annual and quarterly files) and in the database as the '
+          'series share.gdp.*.', '', RP_)
+rep_first(' (listed with their sources in data/macro_history/policy_rate_updates.csv)', ' (listed with their sources in '
+          'the model database)', RP_)
+cell_replace('Block', 1, 'Already held', RP_)
+
+# demand split (O1)
+cell_replace('O1', 1, 'y^{D}_{j} = Σ_{k} a_{jk} · y_{k} + (1 − μ^{F}) · (ψ_{j} · c + γ^{G}_{j} · g + κ^{I}_{j} · i) + x_{j} '
+             ';   i = Σ_{j} I_{j} + I_{h} + I_{g} ;   IS_{j} = κ^{I}_{j} · p^{K} · i',
+             'Found in the independent consistency read: O1 used one share for all final demand, while the '
+             'transactions-flow matrix splits consumption (H5, ψ_j), government purchases (G4, γ^G_j) and investment '
+             'goods sales (IS_j) by sector. The demand equation now uses the same shares, and investment goods sales '
+             'get their equation.')
+cell_replace('O1', 2, 'Demand for sector j\u2019s output: intermediate use by all sectors, its shares of consumption '
+             '(ψ_{j}, as in H5), government purchases (γ^{G}_{j}, as in G4) and investment (κ^{I}_{j}), net of the '
+             'import content μ^{F}, and exports. Real investment i sums firm, housing and public investment; IS_{j} '
+             'are the investment-goods sales of sector j in the transactions-flow matrix.', 'Follows the equation.')
+
+# notation clashes
+NC = 'Notation clash found in the independent consistency read; renamed so each symbol has one meaning.'
+cell_replace('O14', 1, 'dt_{j} = Σ_{k} ω^{K}_{jk} · o_{jk} ;   ρ^{θ}_{j} = 1 − 0.05^{1 / R_j}',
+             NC + ' a_jk stays the input-output coefficient; o_jk is the share of assets out of action.')
+rep_first('enters the downtime a', 'enters the downtime o', NC)
+cell_replace('BK11', 1, 'NW_{b} = NW_{b,−1} + (F_{b} − T_{b} − DIV_{b}) − Σ_{j} WO_{j} ;   CAR = NW_{b} / (Σ_{j} rw_{j} · '
+             'L_{j} + rw_{h} · L_{h})', NC + ' w_j is the sector wage; rw are the risk weights.')
+cell_replace('BK11', 2, 'Bank capital and capital adequacy ratio (CAR), with risk weights rw.', 'Follows the equation.')
+cell_replace('P5', 1, 'p^{E} = p̄^{E} · [(1 − s^{spot}) + s^{spot} · (1 + s^{E})] · [1 + φ_{E} · (1 − ρ^{E})] · '
+             '(xr · p^{fuel*} / p̄^{fuel})^{ηE}', NC + ' θ_E (spot-market share) was easily confused with θ^E (grid '
+             'availability) and θ_j (plant availability).')
+cell_replace('P5', 2, 'Electricity price. s^{E} is the El Niño shock to the marginal generation price (cooling degree '
+             'days raise demand and push the spot price up the supply curve; quarterly, demand-weighted, combined '
+             'across the Luzon, Visayas and Mindanao grids with their demand shares). s^{spot} is the share of '
+             'electricity priced at the margin (spot-market share). The scarcity term raises the price when available '
+             'capacity cannot meet demand (ρ^{E} < 1). Imported coal and fuel prices pass through with elasticity '
+             'η^{E}.  [EN]', 'Follows the equation.')
+cell_replace('Downtime a_{jk} and recovery period R_{j}', 0, 'Downtime o_{jk} and recovery period R_{j}', NC)
+cell_replace('a_{jk}, R_{j}', 0, 'o_{jk}, R_{j}', NC)
+cell_replace('p^{E}, s^{E}, θ_{E}', 0, 'p^{E}, s^{E}, s^{spot}', NC)
+cell_replace('DMG_{j}, κ^{ng}_{j}, a_{jk}, R_{j}', 0, 'DMG_{j}, κ^{ng}_{j}, o_{jk}, R_{j}', NC)
+
+# undefined symbols
+cell_append('G3', 2, ' ΔG^{ENSO} is nominal: p^{G} · Δg^{ENSO} + ΔTR^{ENSO}.', 'Units stated (independent read).')
+UD = 'Symbols used in the equations but not defined before (independent consistency read).'
+for r in [['Note', 'some letters carry different meanings with different subscripts or superscripts (for example λ, β, '
+           'm, M and c); the full symbol identifies the variable'],
+          ['s^{OLF}, s^{ODF}, rw_{j}, rw_{h}, s^{spot}, o_{jk}, κ^{I}_{j}', 'spreads of the overnight lending and '
+           'deposit facilities over the policy rate; risk weights of loans to firms and households; spot-market share '
+           'of electricity; share of asset class k of sector j out of action; investment share of sector j'],
+          ['NPL, DIV_{h}, e_{h}, INTS_{j}, INTP_{j}', 'aggregate non-performing loan ratio (loan-weighted average of '
+           'NPL_{j}); dividends received by households, Σ_{j} DIV_{j} − DIV_{W} + DIV_{b}; household electricity use per '
+           'unit of real consumption; intermediate sales and purchases of sector j'],
+          ['π^{*e}, p^{X}, GDP^{n}, i', 'expected inflation abroad; export price index (weighted average of p^{X}_{j}); '
+           'nominal GDP; real investment']]:
+    new_row_after('xr', r, UD)
 
 
 rep('Solver-inconsistency decision workflow.', 'Solver-inconsistency decision workflow (redrawn December 2026).',
