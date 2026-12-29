@@ -1,0 +1,49 @@
+name: C3S forecasts 2023-24, labour review
+
+# January 2027 labour review: downloads the C3S real-time forecasts of 2 m temperature and dew point for start months
+# January 2023 to December 2024 (leads 1-6), reduces them to national means with the labour weights (as the 1993-2016
+# hindcasts) and commits the result to the branch c3s-forecast-2023-results. Runs on a push to c3s-forecast-2023.
+on:
+  push:
+    branches: [c3s-forecast-2023]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q ecmwf-datastores-client xarray netCDF4 h5netcdf pandas openpyxl
+      - name: Download
+        env:
+          ECMWF_DATASTORES_URL: https://cds.climate.copernicus.eu/api
+          ECMWF_DATASTORES_KEY: ${{ secrets.CDSAPI_KEY }}
+        run: python3 tools/.github/scripts/c3s/forecast_2023.py nc 5.3 | tee log.txt
+      - name: National means
+        run: |
+          mkdir -p res
+          for f in nc/*_f*.nc; do b=$(basename "$f"); echo "${b%%_f*}"; done | sort -u | while read cs; do
+            centre=${cs%_*}; system=${cs##*_}
+            python3 tools/.github/scripts/c3s/hindcast_national.py van nc "$centre" "$system" "res/${cs}_forecast_national.csv" f || echo "failed $cs"
+          done
+          cp log.txt res/download_log.txt
+      - name: Commit to c3s-forecast-2023-results
+        if: always()
+        working-directory: tools
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch -q --orphan c3s-forecast-2023-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../res/* . 2>/dev/null || true
+          printf 'C3S real-time forecasts 2023-24 (start months Jan 2023 to Dec 2024, leads 1-6): national 2 m temperature and dew point per member, labour weights. January 2027 labour review.\n' > README.md
+          git add -A && git commit -qm "C3S forecasts 2023-24, national means" && git push -q -f origin c3s-forecast-2023-results
