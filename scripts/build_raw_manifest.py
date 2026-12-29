@@ -9,6 +9,11 @@ Files (paths relative to the root, default ~/data_tmp):
                                                   and not listed)
 - electricity/raw/fuel_fx_YYYY-MM-DD/             World Bank Pink Sheet and BSP peso-dollar Excel files,
                                                   downloaded by hand (data/electricity/README.md)
+- electricity/raw/sources/                        source documents (DOE power statistics, ERC resolutions,
+                                                  IES report) behind data/electricity/*.csv, saved by hand
+- era5_2025_check/full/era5_2025_MM.nc            hourly ERA5 Nov-Dec 2025 from Van's Azure container, used
+                                                  only to check that our CDD reproduces his (check 9)
+Van's CDD files are not listed: they are fixed by their commit on dev_Van (data/electricity/README.md).
 The IEMOP download_log.csv is not listed: it grows with every run.
 
 Download date: from the IEMOP download log for the IEMOP files; the file's modification date otherwise.
@@ -73,6 +78,12 @@ def files(root):
         for f in sorted(d.glob("*.xlsx")):
             src = next((v for k, v in FX_SOURCES.items() if f.name.startswith(k)), "")
             yield f, "fuel and exchange rate", src, mdate(f)
+    for f in sorted((root / "electricity/raw/sources").glob("*")):
+        if f.is_file() and not f.name.startswith("."):
+            yield f, "source document", "saved by hand; see data/electricity/README.md", mdate(f)
+    for f in sorted((root / "era5_2025_check/full").glob("era5_*.nc")):
+        yield (f, "ERA5 hourly Nov-Dec 2025 (check only)", "Van's Azure Blob container (hourly era5_YYYY_MM.nc)",
+               mdate(f))
 
 
 def build(root):

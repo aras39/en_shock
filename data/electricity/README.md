@@ -143,6 +143,16 @@ the World Bank Pink Sheet and BSP peso-dollar Excel files of December 2026.
 values, so downloading again later may not give the same files. The checksums show whether a local copy is
 exactly the one used for the results.
 
+**Also listed:** the source documents behind the files above (`~/data_tmp/electricity/raw/sources/`: DOE power
+statistics, ERC resolutions, IES report, saved by hand) and the hourly ERA5 files of Nov–Dec 2025 used only to check
+our CDD against Van's (`~/data_tmp/era5_2025_check/full/`, from Van's Azure container).
+
+**Not listed:** Van's CDD files (observed and simulated daily CDD by grid, population weights). They are fixed by
+their commit: branch `dev_Van` of github.com/vantran1/en_shock, commit
+`0228614a544bc88b5ece3ef2ab9624991f7df184` (3 Dec 2026), folders `outputs/electricity/`,
+`outputs/shared/scenarios/` and `outputs/shared/variants/roni_dmi/electricity/`; local copy in
+`data/reference/van/0228614/` (not committed).
+
 **Use:** `python scripts/build_raw_manifest.py --check` checks a copy in `~/data_tmp` (or `--root DIR`) against
 the manifest; `python scripts/build_raw_manifest.py` rebuilds it after new downloads. The BSP history, when it
 arrives, is confidential: it will not be listed here.
