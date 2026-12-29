@@ -1,0 +1,24 @@
+July-September 2026 (ERA5/ERA5T) against the model, °C, national with agricultural employment weights (2023). Check: T from the hourly files reproduces the observed table (July 2025) to nan °C.
+
+Departure from the model's neutral year, JAS mean:
+variable      observed    path  obs RONI  obs-path  resid sd     z  regions obs > path
+WBGTSUN_P50      -0.06   -0.31     -0.39     +0.25      0.27  +0.9            13 of 17
+WBGTSUN_P90      -0.37   -0.32     -0.41     -0.05      0.29  -0.2             7 of 17
+WBGTSHD_P50      -0.15   -0.13     -0.19     -0.02      0.24  -0.1             6 of 17
+WBGTSHD_P90      -0.31   -0.16     -0.22     -0.15      0.29  -0.5             2 of 17
+T                +0.12   -0.09     -0.15     +0.20      0.22  +0.9            12 of 17
+
+Shock of 2026Q3 (% of productivity; > 0 = loss), central case:
+              realised  model_path  model_obs_roni  delivered_mean_of_draws  realised_minus_path
+sector                                                                                          
+agriculture      -0.87       -3.99           -5.04                    -4.05                 3.12
+electricity      -0.37       -0.28           -0.41                    -0.30                -0.09
+other            -0.58       -1.03           -1.34                    -1.11                 0.45
+construction     -2.33       -4.72           -6.08                    -4.74                 2.39
+industry         -0.40       -0.28           -0.42                    -0.31                -0.12
+services         -0.40       -0.72           -0.93                    -0.80                 0.32
+
+Year-to-year spread of the model's errors in shock units, July-September 1951-2025 (realised minus fitted, percentage points):
+  agriculture  sd 2.99; 2026 realised minus path +3.12 (z +1.0; above 64 of 75 past years' errors)
+  electricity  sd 0.28; 2026 realised minus path -0.09 (z -0.3; above 22 of 75 past years' errors)
+  other        sd 0.83; 2026 realised minus path +0.45 (z +0.5; above 49 of 75 past years' errors)
