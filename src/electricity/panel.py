@@ -22,6 +22,7 @@ FIVE_MIN_DISPATCH = pd.Timestamp("2021-06-26")  # hourly dispatch to 25 Jun 2021
 # None in the public months (Aug-Nov 2026); the dates for the BSP history are still to be listed.
 MARKET_SUSPENDED: list[str] = []
 CAP_TOL = 1.0  # PHP/MWh: an interval is at a cap if its price is within this of it
+DEMAND_FILL_MAX = 24  # longest demand gap filled by interpolation (intervals; 2 hours at five minutes)
 
 
 def _read_iemop(files, cols):
@@ -89,8 +90,16 @@ def daily_prices(iv, system=None, caps=None):
     """Grid-day price and demand (v5 Eq. 4): intervals are combined into hourly prices with demand weights, and
     the daily price is the demand-weighted mean of the hourly prices (the same as weighting all intervals of the
     day by their demand). Price in PHP/kWh. Also the evidence for censoring: intervals at or above the offer cap,
-    intervals at the SPC, and the trigger proxy."""
-    iv = iv.dropna(subset=["price", "demand_mw"]).copy()
+    intervals at the SPC, and the trigger proxy. Demand missing in the source (gaps of up to DEMAND_FILL_MAX
+    intervals) is filled by linear interpolation in time within the grid; n_demand_filled counts these."""
+    iv = iv.sort_values(["grid", "interval_start"]).reset_index(drop=True)
+    miss = iv.demand_mw.isna()
+    for g in iv.grid.unique():
+        k = iv.grid == g
+        s = iv.loc[k].set_index("interval_start").demand_mw
+        iv.loc[k, "demand_mw"] = s.interpolate("time", limit=DEMAND_FILL_MAX, limit_area="inside").to_numpy()
+    iv["demand_filled"] = miss & iv.demand_mw.notna()
+    iv = iv.dropna(subset=["price", "demand_mw"])
     iv["date"] = iv.interval_start.dt.normalize()
     iv["hour"] = iv.interval_start.dt.floor("h")
     iv["mwh"] = iv.demand_mw * iv.minutes / 60
@@ -103,6 +112,7 @@ def daily_prices(iv, system=None, caps=None):
     d["price"] = d.pq / d.demand_mwh / 1000  # PHP/MWh -> PHP/kWh
     g = iv.groupby(["grid", "date"])
     d["n_intervals"] = g.size()
+    d["n_demand_filled"] = g.demand_filled.sum().astype(int)
     d["peak_mw"] = g.demand_mw.max()
     d["price_min"] = g.price.min() / 1000
     d["price_max"] = g.price.max() / 1000

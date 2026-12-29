@@ -75,9 +75,9 @@ def main():
     doc.add_paragraph("El Niño shock to the electricity price in the Philippines", style="Title")
     para(doc, "Results of the electricity channel and the shock for DEFINE-PH (draft)", size=12, color=MUTED)
     para(doc, f"Ginevra Ferraioli · {date.today():%d %B %Y}", size=9.5, color=MUTED)
-    para(doc, "Draft in progress. The pipeline is being built and tested on the public market data "
-              "(August–November 2026). Results on these months are a pipeline test, not estimates: the price "
-              "equation is fitted on the IEMOP history from December 2013, expected through the BSP.",
+    para(doc, "Draft in progress. The IEMOP market history requested through the BSP will not be available, so "
+              "this version is estimated on the public IEMOP data, which cover about ten months of 2026. "
+              "Section 3 explains what this changes relative to methodology v5.",
          italic=True, color=MUTED)
 
     doc.add_heading("Summary", level=1)
@@ -133,19 +133,19 @@ def main():
     para(doc, f"The public IEMOP files give five-minute prices (final load-weighted average price) and demand "
               f"by grid. They are combined into a daily price weighted by demand (v5 Eq. 4), so the busy hours "
               f"count for more. The public data cover {p.date.min():%d %B} to {p.date.max():%d %B %Y} "
-              f"({p.date.nunique()} days); the price equation needs the history from 2013. Table 2 gives the "
-              f"monthly means.")
+              f"({p.date.nunique()} days; IEMOP keeps about ten months of files online). In {int(p[p.n_demand_filled > 0].date.nunique())} days "
+              f"a few demand values are missing in the source and are filled by interpolation between the "
+              f"neighbouring intervals. Table 2 gives the monthly means.")
     table(doc, mo, [2.2, 2.2, 1.4, 2.6, 2.8, 1.6, 2.8],
           note="Table 2. Public IEMOP months: means of the daily price, daily demand and CDD24 by grid, and the "
                "number of five-minute intervals at or above the offer cap (PHP 32/kWh).",
           fmt={"Price (PHP/kWh)": "{:.2f}", "Demand (GWh/day)": "{:.1f}", "CDD24": "{:.2f}"})
     figure(doc, FIG / "electricity_panel_daily.png", 15,
-           "Figure 1. Daily price and CDD24 by grid, public IEMOP months (pipeline test).")
+           "Figure 1. Daily price and CDD24 by grid, public IEMOP months.")
     para(doc, f"Prices in the Visayas and Mindanao were much higher than in Luzon in these months and reached "
               f"the offer cap in at least one five-minute interval on most days ({oc['Visayas']} and {oc['Mindanao']} of {p.date.nunique()} days, "
               f"against {oc['Luzon']} in Luzon). The public files do not show when the secondary price cap "
-              f"was imposed, so the days to treat as censored are decided in the price equation (section 3) and "
-              f"should be confirmed with the BSP data.")
+              f"was imposed, so the days treated as censored are set out with the price equation (section 3).")
 
     doc.add_heading("2.3 Other inputs", level=2)
     bullets(doc, [
@@ -172,10 +172,10 @@ def main():
                  "March–April 2024 price increase (v5 Section 7).")
     doc.add_heading("7 Open points", level=1)
     bullets(doc, [
-        "The fit needs the IEMOP history from the BSP (expected around 15 December 2026); the format is not "
-        "yet known.",
+        "The IEMOP history from December 2013 (requested through the BSP) is not available. With it, the year "
+        "effects, the reserve-margin interaction and the leave-one-episode-out validation of v5 could be added.",
         "The days on which the secondary price cap was imposed, and the days on which the ERC suspended the "
-        "market, are needed to mark censored and dropped days.",
+        "market, are not in the public files; censored days are therefore identified from the prices.",
         "If the El Niño effect on CDD turns out too weak, the fallback is a scenario based on April 2024, to be "
         "agreed.",
     ])

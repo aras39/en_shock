@@ -73,7 +73,7 @@ A check, not a result. Script: `scripts/check_electricity_inputs.py`.
 | forecast | 8 RONI path = ours (c3s_path_2026-11.csv, zero before the onset 2026Q2) | yes | 36 common months (2025-07 to 2028-06), max |difference| 0 |
 | forecast | 8 simulated months = path months after the lead-in | yes | simulated 2026-01 to 2028-06 (30); path 2026-01 to 2028-06 (30) |
 | 2026 | 9 our CDD reproduces Van's observed days (Nov-Dec 2025, raw Azure files) | yes | 180 grid-days 2025-11-02 to 2025-12-31; max |error| CDD22 5e-05, CDD23 5e-05, CDD24 5e-05, CDD25 5e-05, CDD26 5e-05, TMEAN 7e-05, TMAX 7e-05, TMIN 7e-05; hourly grid temperature 0.0005 °C |
-| 2026 | 9 observed daily CDD Aug-Dec 2026 (our t2m, Van's weights) | yes | 2026-08-01 to 2026-12-02, 124 days x 3 grids, no gaps; written to data/processed/electricity_observed_daily_3grids_2026.csv |
+| 2026 | 9 observed daily CDD Feb-Dec 2026 (our t2m, Van's weights) | yes | 2026-02-02 to 2026-12-23, 325 days x 3 grids, no gaps; written to data/processed/electricity_observed_daily_3grids_2026.csv |
 
 ## 2026 against 1991-2020 (diagnostic)
 
@@ -81,6 +81,24 @@ Monthly mean of daily CDD24 and TMEAN, 2026 minus the 1991-2020 mean of the same
 
 | month | grid | CDD24 2026 | CDD24 - clim | TMEAN - clim | rank |
 |---|---|---|---|---|---|
+| 2 | Luzon | 2.05 | +0.14 | +0.27 | 22 |
+| 2 | Mindanao | 2.00 | +0.08 | +0.23 | 20 |
+| 2 | Visayas | 2.43 | +0.11 | +0.17 | 21 |
+| 3 | Luzon | 2.57 | -0.26 | -0.40 | 52 |
+| 3 | Mindanao | 2.40 | +0.02 | -0.01 | 23 |
+| 3 | Visayas | 2.66 | -0.35 | -0.41 | 43 |
+| 4 | Luzon | 4.63 | +0.46 | +0.45 | 7 |
+| 4 | Mindanao | 3.53 | +0.59 | +0.62 | 6 |
+| 4 | Visayas | 4.09 | +0.10 | +0.05 | 22 |
+| 5 | Luzon | 5.83 | +1.38 | +1.40 | 1 |
+| 5 | Mindanao | 3.36 | +0.47 | +0.55 | 9 |
+| 5 | Visayas | 4.96 | +0.71 | +0.72 | 8 |
+| 6 | Luzon | 4.53 | +0.61 | +0.64 | 6 |
+| 6 | Mindanao | 3.16 | +0.72 | +0.82 | 2 |
+| 6 | Visayas | 4.42 | +0.71 | +0.72 | 2 |
+| 7 | Luzon | 4.04 | +0.89 | +0.91 | 3 |
+| 7 | Mindanao | 2.48 | +0.27 | +0.37 | 14 |
+| 7 | Visayas | 3.82 | +0.60 | +0.61 | 5 |
 | 8 | Luzon | 2.93 | -0.03 | -0.01 | 24 |
 | 8 | Mindanao | 3.56 | +1.25 | +1.39 | 1 |
 | 8 | Visayas | 4.71 | +1.40 | +1.41 | 1 |
@@ -93,6 +111,6 @@ Monthly mean of daily CDD24 and TMEAN, 2026 minus the 1991-2020 mean of the same
 | 11 | Luzon | 3.50 | +0.82 | +0.89 | 3 |
 | 11 | Mindanao | 3.15 | +0.90 | +1.05 | 1 |
 | 11 | Visayas | 4.00 | +1.03 | +1.06 | 2 |
-| 12 | Luzon | 2.86 | +0.88 | +1.15 | 2 |
-| 12 | Mindanao | 3.00 | +0.93 | +1.16 | 1 |
-| 12 | Visayas | 3.60 | +1.06 | +1.11 | 1 |
+| 12 | Luzon | 3.17 | +1.19 | +1.40 | 1 |
+| 12 | Mindanao | 3.12 | +1.05 | +1.26 | 1 |
+| 12 | Visayas | 3.77 | +1.23 | +1.28 | 1 |

@@ -54,10 +54,13 @@ def checks(iv, p):
     # 1. coverage
     n = p.n_intervals
     nodem = int(iv.demand_mw.isna().sum())
-    add("1 coverage", (p.groupby("grid").size().nunique() == 1) and n.min() >= 287,
+    fd = p[p.n_demand_filled > 0]
+    add("1 coverage", (p.groupby("grid").size().nunique() == 1) and n.min() == 288,
         f"{p.date.nunique()} days ({p.date.min():%Y-%m-%d} to {p.date.max():%Y-%m-%d}) x {p.grid.nunique()} grids; "
         f"intervals per grid-day used {n.min()}-{n.max()} (288 = full day); {nodem} price intervals without demand "
-        f"(left out of the weighting)")
+        f"in the source, all filled by interpolation ({int(p.n_demand_filled.sum())} grid-intervals on "
+        f"{fd.date.nunique()} days: " + ", ".join(f"{d:%Y-%m-%d} {k}" for d, k in
+                                                 fd.groupby('date').n_demand_filled.max().items()) + " per grid)")
     # 2. weighting
     v = iv.dropna(subset=["price", "demand_mw"]).copy()
     v["date"] = v.interval_start.dt.normalize()
@@ -66,7 +69,7 @@ def checks(iv, p):
     direct = (g.pq.sum() / g.demand_mw.sum() / 1000).rename("direct")
     simple = (g.price.mean() / 1000).rename("simple")
     m = p.set_index(["grid", "date"]).join(direct).join(simple)
-    err = float((m.price - m.direct).abs().max())
+    err = float((m.price - m.direct)[m.n_demand_filled == 0].abs().max())  # filled days differ by construction
     rel = (m.price / m.simple - 1).groupby("grid").median() * 100
     add("2 daily price: hourly weighting = direct weighting", err < 1e-9,
         f"max |difference| {err:.1e} PHP/kWh; demand-weighted vs simple mean, median by grid: "
