@@ -717,6 +717,36 @@ if HAS_PE:
             ev_rows.append([LAB(e), float(r_.total), ob_,
                             "" if ob_ is None else ("yes" if r_.total_p05 <= ob_ <= r_.total_p95 else "no"),
                             float(r_.total_today), ""])
+        # how to read the sheet (29 Dec 2026): what the three parts show and what they do not
+        c_rows = [r for r in ev_rows if r and r[0] in [LAB(e) for e in EPS]]
+        n_in = sum(1 for r in c_rows if r[3] == "yes")
+        n_all = sum(1 for r in c_rows if r[3] in ("yes", "no"))
+        ce = {r[0]: r for r in c_rows}
+        def _pair(lab):
+            r = ce.get(lab)
+            return "" if r is None or r[2] is None else f"{100 * r[1]:.1f}% against {100 * r[2]:.1f}%"
+        ev_rows += [[], ["How to read this sheet"],
+                    ["Part A. The El Niño effect has the expected sign and is significant in the dry-season harvests, "
+                     "before and after 2000. It is smaller from 2000 on, which is why the shocks use today's effect "
+                     "(methodology, Section 3.5).", ""],
+                    ["Part B. This is the hardest test: a model estimated without 1997-98 predicts the loss of 1997-98. "
+                     f"For irrigated rice it predicts most of it ({loo['irrigated'][1]:.1f}% against "
+                     f"{loo['irrigated'][0]:.1f}% observed). For rainfed rice it predicts less than half "
+                     f"({loo['rainfed'][1]:.1f}% against {loo['rainfed'][0]:.1f}%): the 1998 drought was the most severe "
+                     "in the data, and with one such event the model cannot learn how much faster losses rise in it. "
+                     "The 1998-type and worst-case paths cover this case for stress runs.", ""],
+                    ["Part C. The observed column is the fall of rice production from all causes (typhoons, floods, the "
+                     "Pinatubo eruption of 1991, prices, policy); the shock is the El Niño part alone. A value outside "
+                     "the 90% range therefore does not mean that the model failed: when other shocks hit, the observed "
+                     "loss should differ from the El Niño shock, upwards (2009-10, Typhoons Ondoy and Pepeng) or "
+                     "downwards (1986-87 and 1991-92). In the strong El Niños with few other shocks the two are close: "
+                     f"1997-98 {_pair(LAB('1997-98'))}, 2015-16 {_pair(LAB('2015-16'))}. Observed inside the range: "
+                     f"{n_in} of {n_all} episodes.", ""],
+                    ["Overall. The model reproduces the average El Niño effect and the strong episodes taken together; "
+                     "single episodes differ from it in both directions, because of other causes and of the exceptional "
+                     "1998 drought. The central shocks are expected El Niño effects, and the stress paths give a "
+                     "1998-type outcome. These results do not show a weak model; they show what an expected effect can "
+                     "and cannot say about a single year.", ""]]
         i_d = eff[("irrigated", "dry (Q1-Q2)")]
         ev_txt = (f" Evidence (sheet 'Past episodes evidence'): the El Niño effect on irrigated rice in the dry-season "
                   f"harvest fell from {i_d[0]:.1f}% per unit of RONI before 2000 (t = {i_d[2]:.1f}) to {i_d[1]:.1f}% from "
@@ -887,6 +917,12 @@ if HAS_PE:
                     c.number_format = PCT
         for col, w in zip("ABCDEF", (22, 16, 22, 18, 22, 12)):
             ws.column_dimensions[col].width = w
+        for row in ws.iter_rows(min_row=2):
+            c = row[0]
+            if isinstance(c.value, str) and len(c.value) > 120 and c.value.startswith(("Part ", "Overall")):
+                ws.merge_cells(start_row=c.row, start_column=1, end_row=c.row, end_column=6)
+                c.alignment = Alignment(wrap_text=True, vertical="top")
+                ws.row_dimensions[c.row].height = 15 * (len(c.value) // 95 + 1)
 
 # ---------------------------------------------------------------- contents and order
 order_sheets = ["Contents"] + (["Forecast correction"] if AMP else []) + ["Scenarios", "Food totals", "Food quarterly shocks", "Food quarterly ranges",
