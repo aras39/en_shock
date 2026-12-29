@@ -220,6 +220,8 @@ g = ep.groupby("episode")[["obs_agri_employment", "pred_agri_employment"]].mean(
 STRONG = [e for e in ("1972-73", "1982-83", "1991-92", "1997-98", "2015-16") if e in g.index]
 SUMMARY = "Five strong El Niños since 1970" if len(STRONG) == 5 else "All episodes"
 g.loc[SUMMARY] = g.loc[STRONG].mean() if STRONG else g.mean()
+SHARE = (f"{g.loc[SUMMARY, 'pred_agri_employment'] / g.loc[SUMMARY, 'obs_agri_employment']:.0%}"
+         if g.loc[SUMMARY, "obs_agri_employment"] > 0 else "an uncertain share")
 for e, x in g.iterrows():
     r += 1
     lab = e.replace("-", "–") + (" (moderate)" if e == "2023-24" else " (before satellite data)" if e in ("1957-58", "1965-66") else "")
@@ -236,12 +238,15 @@ notes(ws, r + 1, [
      "episode's quarters."),
     ("Realised", "The observed hours of the quarter against the same hours moved to the model's neutral year: the "
      "departure from the neutral year in shock units (central case). It covers all weather, not only El Niño."),
-    ("Model with the observed RONI", "The model's shock with the RONI that was observed. In the onset quarters the "
-     "model shows a cooling (a gain) that recent onsets do not support; the delivered shocks set the onset quarters "
-     "(2026Q2 and 2026Q3) to zero for this reason ('Labour notes' of the DEFINE-PH workbook)."),
-    ("Reading", "The heat model predicts the direction of the warming of the strong El Niños since 1970 but only about "
-     "half of its size (part 2). Its El Niño part is therefore likely to be understated, and the central labour shocks are on "
-     "the low side for a strong El Niño; the analogue scenarios of the DEFINE-PH workbook are the upper stress cases."),
+    ("Model with the observed RONI", "The model's shock with the RONI that was observed. The delivered shocks set the "
+     "onset quarters (2026Q2 and 2026Q3) to zero ('Labour notes' of the DEFINE-PH workbook): the WBGT model used until "
+     "December 2026 gave a cooling (a gain) there that recent onsets do not support; the model of the January 2027 "
+     "revision (RONI accumulated over 12 months) gives small losses, but these quarters have passed with no observed "
+     "loss."),
+    ("Reading", "Part 2 uses the WBGT model of the January 2027 revision (positive RONI accumulated over 12 months). "
+     f"Over the five strong El Niños since 1970 it predicts {SHARE} of the observed warming, against about half with "
+     "the model used until December 2026 (RONI of the month and six months before). Single episodes still differ "
+     "(1997–98 is underpredicted); the 1998-type and worst-case paths of the DEFINE-PH workbook are the stress cases."),
     ("Sources", "Hourly ERA5 and ERA5T (C3S), hourly WBGT and work capacity as in the labour shocks (stage-1 code); "
      "leave-one-episode-out check of the WBGT model (labour analysis, wbgt_episodes)."),
 ], 6)
