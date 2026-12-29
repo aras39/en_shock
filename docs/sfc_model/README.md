@@ -25,3 +25,6 @@ Defense (OCD), PAGASA and other institutions.
 - Forward-looking inflation expectations, solved by the Fair-Taylor method.
 - GOCC disaster liabilities (G16), National Tax Allotment (G17), demand surge in building costs (P12).
 - New Section 6.4 on validation; hydropower removed.
+- Public risk reduction investment (G18 to G20): protective capital lowers damage and downtime; paired runs with and
+  without a programme give its benefit-cost ratio, macroeconomic return and fiscal leverage (Section 5), over Monte
+  Carlo draws, with maintenance and the financing choice included.

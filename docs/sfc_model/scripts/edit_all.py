@@ -1991,6 +1991,131 @@ for r in [['UR, π, π^{e}, UC_{j}, F_{b}, WO_{j}', 'unemployment rate; headline
     new_row_after('xr', r, 'Symbols used in the equations but not defined before (final check).')
 
 
+# =====================================================================
+# Risk reduction investment, its return and fiscal leverage (29 Dec 2026, agreed with Alper):
+# G18 to G20, G6, F17, O14, Section 5, Section 6.2, symbols, data, Section 1.2
+# =====================================================================
+DRR_WHY = ('Agreed 29 December 2026: public risk reduction investment, so the model can give its benefit-cost ratio, '
+           'its macroeconomic return and its fiscal leverage. Until now the model covered only what happens after a '
+           'disaster.')
+
+
+def para_after_plain(anchor, text, why):
+    """para_after, with bold removed from the new paragraph (the anchor may open with a bold lead)."""
+    global x
+    para_after(anchor, text, why)
+    probe = escape(re.split(r'_\{|\^\{', text)[0][:40])
+    i = x.find(probe)
+    ps = max(x.rfind('<w:p>', 0, i), x.rfind('<w:p ', 0, i))
+    pe = x.find('</w:p>', i) + 6
+    seg = x[ps:pe].replace('<w:b/>', '').replace('<w:bCs/>', '')
+    x = x[:ps] + seg + x[pe:]
+
+
+_row_any_strict = _row_any
+
+
+def _row_any_ins(label):
+    """As _row_any, but also finds rows inserted earlier in this revision (G17)."""
+    for m in re.finditer(r'<w:tr[ >].*?</w:tr>', x, re.S):
+        cells = list(re.finditer(r'<w:tc>.*?</w:tc>', m.group(0), re.S))
+        if len(cells) >= 2 and _cm2(cells[0].group(0)).strip() == label and 'w:delText' not in cells[0].group(0):
+            return m.start(), m.end(), cells
+    raise SystemExit(f'row not found: {label}')
+
+
+cell_append('G6', 1, ' + I^{DRR}', DRR_WHY)
+cell_append('G6', 2, ' Includes public risk reduction investment I^{DRR} (G18).', 'Risk reduction investment (G18).')
+_row_any = _row_any_ins
+new_row_after('G17', ['G20', 'OM^{DRR} = om · p^{K} · K^{R}_{−1} ;   p^{K} · I^{DRR} = FIN^{bud} + FIN^{bor} + FIN^{ODA} + FIN^{LGU}',
+                      'Operation and maintenance of the protective capital, a share om of its value each quarter, paid '
+                      'as part of government purchases G. The investment is financed as set in the scenario: from the '
+                      'budget, with other purchases cut by the same amount (FIN^{bud}); by new domestic or external '
+                      'borrowing (FIN^{bor}, through G9 and G10); by official development loans with their own rate and '
+                      'term (FIN^{ODA}); or from the prevention and mitigation part of the local disaster funds '
+                      '(FIN^{LGU}), which lowers CAP_{2} of G17 by the same amount, so the fund is not counted twice. '
+                      'The choice changes the fiscal leverage results (Section 5).'],
+              'Maintenance and financing of risk reduction: without them the return is overstated and the fiscal '
+              'leverage cannot be computed.')
+new_row_after('G17', ['G19', 'v_{kz} = 1 − φ_{kz} · min(1, K^{R}_{kz,−1} / K^{R*}_{kz}) ;   v^{o}_{kz} = 1 − φ^{o}_{kz} · '
+                      'min(1, K^{R}_{kz,−1} / K^{R*}_{kz}) ;   DMG_{jk} = v_{kz} · DMG^{CAT}_{jk} ;   o_{jk} = v^{o}_{kz} · '
+                      'o^{CAT}_{jk}',
+                      'Damage and downtime with risk reduction, by asset class k and hazard z. φ_{kz} is the share of '
+                      'damage that the full programme K^{R*}_{kz} avoids, taken from the catastrophe models run on the '
+                      'same event set with and without the programme (higher protection levels for flood control and '
+                      'drainage, the vulnerability curves of retrofitted buildings): φ_{kz} = 1 − AAL^{with}_{kz} / '
+                      'AAL^{without}_{kz}. φ^{o}_{kz} is the same for the share of assets put out of action (O14), so '
+                      'protected assets also reopen sooner. Until the programme is built the reduction grows with the '
+                      'stock. Damage and downtime then pass through F17 and O14 to output, prices, non-performing loans, '
+                      'consumption, relief, reconstruction and the waterfall, with no other change to the model. [CAT]'],
+              'Risk reduction lowers both damage and downtime; with damage alone the return would be understated.')
+new_row_after('G17', ['G18', 'I^{DRR} = Σ_{k,z} I^{DRR}_{kz} ;   K^{R}_{kz} = (1 − δ^{R}) · K^{R}_{kz,−1} + I^{DRR}_{kz}',
+                      'Public risk reduction investment by asset class k and hazard z: flood control and drainage, '
+                      'retrofitting of schools, hospitals and public buildings, roads and bridges built to a higher '
+                      'standard, and early warning. It is a scenario input, in real terms at the investment-goods price '
+                      'p^{K}; it enters public investment (G6) and builds a protective capital stock K^{R} that wears '
+                      'out at the rate δ^{R}. In the main results K^{R} is left out of the public-infrastructure factor '
+                      'Φ (O13), so the return rests on avoided losses only; a run that includes it gives the development '
+                      'co-benefit separately.'],
+              DRR_WHY)
+_row_any = _row_any_strict
+x = re.sub(r'(<w:trPr>(?:(?!</w:trPr>).)*?)<w:ins [^>]*/>(<w:ins [^>]*/>)', r'\1\2', x, flags=re.S)
+cell_append('F17', 2, ' With a risk reduction programme, the damage of asset class k is v_{kz} · DMG^{CAT}_{jk} (G19).',
+            'Damage after risk reduction (G19).')
+cell_append('O14', 2, ' With a risk reduction programme, o_{jk} is scaled by v^{o}_{kz} (G19).',
+            'Downtime after risk reduction (G19).')
+
+para_after_plain('The paths are updated each month with the new forecast.',
+                 'Risk reduction investment: return and fiscal leverage. A programme of risk reduction investment '
+                 '(G18 to G20) is run as a pair of scenarios on the same hazard draws, with and without the programme, '
+                 'and the results are the differences between the two (Δ = without minus with for losses and outlays, '
+                 'with minus without for output). Four measures are reported, each discounted with the factor β^{t} '
+                 'over the life of the assets: (1) the benefit-cost ratio from the catastrophe models alone, BCR = '
+                 'Σ_{t} β^{t} ΔAAL_{t} / Σ_{t} β^{t} p^{K} (I^{DRR}_{t} + OM^{DRR}_{t} / p^{K}); (2) the macroeconomic '
+                 'return, ROI^{Y} = Σ_{t} β^{t} ΔGDP^{n}_{t} / Σ_{t} β^{t} p^{K} I^{DRR}_{t}, split into the demand '
+                 'effect of building the assets and the effect of the losses avoided afterwards; (3) the fiscal '
+                 'leverage, Λ = Σ_{t} β^{t} (ΔDIS_{t} + ΔINT_{t} + ΔT_{t}) / Σ_{t} β^{t} (p^{K} I^{DRR}_{t} + '
+                 'OM^{DRR}_{t}), where ΔDIS are the disaster outlays avoided (G14), ΔINT the interest saved, including '
+                 'the lower risk premium of G15, and ΔT the tax revenue kept; Λ above one means that the programme '
+                 'pays for itself in budget terms, and the year in which the cumulative savings first exceed the '
+                 'cumulative cost is its payback year; (4) the debt effect: the difference in the debt ratio d at the '
+                 'end of the horizon and in a 1-in-100-year stress test, and the use of each waterfall layer U_{ℓ}, '
+                 'in particular new borrowing.',
+                 DRR_WHY)
+para_after_plain('in particular new borrowing.',
+                 'The measures are computed over Monte Carlo runs on the simulated years of the event sets, the same '
+                 'years in both scenarios, and reported as means with the 5th and 95th percentiles, since much of the '
+                 'return comes from large, rare events that the AAL alone does not show. The discount factor follows '
+                 'the government’s real borrowing rate, with the social discount rate of the Department of Economy, '
+                 'Planning, and Development (DEPDev) as a sensitivity. The financing of the programme (G20) is set in '
+                 'each scenario and stated with the results, since budget, borrowing and development loans give '
+                 'different fiscal leverage.',
+                 'Uncertainty and discounting of the return measures.')
+rep('Fiscal results are given for the national government and for the general government.',
+    'Fiscal results are given for the national government and for the general government. Risk reduction programmes '
+    'are run as pairs of scenarios with and without the programme on the same draws (Section 5).',
+    'Risk reduction scenarios (G18 to G20).')
+new_row_after('V_{h}, NW', ['I^{DRR}, K^{R}, K^{R*}, δ^{R}, OM^{DRR}, om', 'risk reduction investment; protective capital '
+                            'and the full programme; its wear rate; its maintenance cost and rate (G18, G20)'],
+              'New symbols in G18 and G20.')
+new_row_after('V_{h}, NW', ['v_{kz}, v^{o}_{kz}, φ_{kz}, φ^{o}_{kz}, FIN^{bud}, FIN^{bor}, FIN^{ODA}, FIN^{LGU}',
+                            'damage and downtime multipliers and their largest reductions (G19); financing of the '
+                            'programme by budget, borrowing, development loans and local disaster funds (G20)'],
+              'New symbols in G19 and G20.')
+new_row_after('CAP_{ℓ}, U_{ℓ}', ['I^{DRR}, K^{R*}, om, φ, φ^{o}', 'Risk reduction programme: cost by year, asset class '
+                                 'and hazard; full programme; maintenance; damage and downtime reduction',
+                                 'Department of Public Works and Highways (DPWH); DBM (NDRRMF, flood-control and school '
+                                 'programmes); DILG and local governments (LDRRMF prevention and mitigation spending); '
+                                 'project appraisals of development banks; catastrophe model runs with and without the '
+                                 'programme', 'Programme costs from appraisals and budgets; φ and φ^{o} from paired '
+                                 'catastrophe model runs', 'Partly public; new'],
+              'Data for G18 to G20.')
+para_after('which rises when the reconstruction backlog exceeds capacity',
+           'Public risk reduction investment lowers the damage and the downtime that the catastrophe models give. Run '
+           'with and without a programme, the model gives its benefit-cost ratio, its macroeconomic return and its '
+           'fiscal leverage (G18 to G20, Section 5).', 'Feature added in this revision (G18 to G20).')
+
+
 rep('Solver-inconsistency decision workflow.', 'Solver-inconsistency decision workflow (redrawn December 2026).',
     'Figure redrawn: the hidden equation now includes B_si (nine sectors), and the kinks list adds F4, P7 and G14, '
     'so the figure matches the text.')
