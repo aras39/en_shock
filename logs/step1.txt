@@ -1,0 +1,76 @@
+
+====================================================================================================
+scripts/01_prepare_inputs.py 
+====================================================================================================
+reading the monthly ERA5 files …
+reading the monthly ERA5 files: done in 2 s
+  912 months, 1950-01 to 2025-12; grid 73 x 47
+  land cells: ERA5 land-sea mask >= 0.5 (era5_land_sea_mask_0.25deg_phl.nc), excluding cells without soil water
+  cells where the mask and the fallback rule disagree: 52
+cell weights (area, cropland, population) …
+cell weights (area, cropland, population): done in 2 s
+  349 ERA5 land cells overlap the 17 regions
+  r16 area      : polygon overlap area
+  r16 cropland  : cropland km² (esa_cci_lc_2022_phl.nc)
+  r16 population: population (phl_ppp_2020_1km_Aggregated_UNadj.tif)
+  r17 area      : polygon overlap area
+  r17 cropland  : cropland km² (esa_cci_lc_2022_phl.nc)
+  r17 population: population (phl_ppp_2020_1km_Aggregated_UNadj.tif)
+  share of each region's total inside its own land cells:
+           area  cropland  population
+NCR       1.000     1.000       1.000
+CAR       1.000     1.000       1.000
+R01       0.781     0.754       0.804
+R02       0.886     0.965       0.961
+R03       0.923     0.953       0.921
+R04A      0.698     0.742       0.782
+MIMAROPA  0.474     0.538       0.440
+R05       0.597     0.612       0.724
+R06       0.834     0.856       0.824
+R07       0.625     0.657       0.403
+R08       0.784     0.794       0.646
+R09       0.676     0.728       0.449
+R10       0.887     0.892       0.840
+R11       0.887     0.931       0.906
+R12       0.944     0.970       0.951
+R13       0.846     0.845       0.797
+BARMM     0.666     0.880       0.721
+  share moved from dropped cells (small islands) to the nearest land cell:
+           area  cropland  population
+NCR       0.000     0.000       0.000
+CAR       0.000     0.000       0.000
+R01       0.219     0.246       0.196
+R02       0.114     0.035       0.039
+R03       0.077     0.047       0.079
+R04A      0.302     0.258       0.218
+MIMAROPA  0.526     0.462       0.560
+R05       0.403     0.388       0.276
+R06       0.166     0.144       0.176
+R07       0.375     0.343       0.597
+R08       0.216     0.206       0.354
+R09       0.324     0.272       0.551
+R10       0.113     0.108       0.160
+R11       0.113     0.069       0.094
+R12       0.056     0.030       0.049
+R13       0.154     0.155       0.203
+BARMM     0.334     0.120       0.279
+Table 2 fields at the cells …
+Table 2 fields at the cells: done in 0 s
+writing observed tables and weights …
+  wrote outputs/shared/weights_coverage.csv (99 rows)
+  wrote outputs/shared/cells.csv (349 rows)
+  wrote outputs/agriculture/island_reassignment_16regions.csv (485 rows)
+  wrote outputs/shared/island_reassignment_17regions.csv (485 rows)
+  wrote outputs/agriculture/cell_weights_16regions.csv (497 rows)
+  wrote outputs/electricity/cell_weights_17regions.csv (501 rows)
+  wrote outputs/labour/cell_weights_17regions.csv (501 rows)
+  wrote outputs/electricity/region_grid_map.csv (17 rows)
+  wrote outputs/agriculture/observed_monthly_16regions_cropland.csv (14,592 rows)
+  wrote outputs/agriculture/observed_monthly_16regions_area.csv (14,592 rows)
+  wrote outputs/shared/observed_monthly_17regions_population.csv (15,504 rows)
+  wrote outputs/shared/observed_monthly_17regions_area.csv (15,504 rows)
+  wrote outputs/shared/variables.csv (11 rows)
+writing observed tables and weights: done in 1 s
+Next: python scripts/02_hourly_metrics.py (once the hourly files exist), then 03_fit_climate_model.py
+
+Done: every step ran.
