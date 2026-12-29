@@ -221,7 +221,7 @@ gains offset losses.
 The El Niño quarters of 1997–98, 2015–16 and 2023–24, replayed under today's conditions, a unit path (RONI +1 for
 four quarters from Q3) and the **C3S forecast of {DL.forecast_month(cfg)}**, which starts at the El Niño onset ({first}), with
 the 2025–26 La Niña left out of the path and of the lags, as in the agricultural delivery. Each path continues
-for the quarters after the El Niño, through the six-month lag of the WBGT model.
+for the quarters after the El Niño, through the 12-month accumulated RONI of the WBGT model.
 
 ## Results in brief
 - C3S forecast: agriculture {tot('agriculture', f)}; electricity {tot('electricity', f)}; other

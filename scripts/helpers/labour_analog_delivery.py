@@ -2,13 +2,14 @@
 """Labour, analogue stress paths for DEFINE-PH, in the format of labour_shocks_define_ph.csv (Alper, 23 Dec 2026;
 global-temperature trend and the strong El Ninos since 1950, 25 Dec 2026).
 
-The WBGT models capture the average El Nino but underpredict the strong ones. Over the five strong El Ninos since
-1970 (monthly RONI peak >= 2: 1972-73, 1982-83, 1991-92, 1997-98, 2015-16) the national outdoor WBGT (median hour,
-agricultural employment weights, Q2 of the onset year to Q4 of the next) rose 0.22 degC above the model's neutral
-year, against 0.12 degC predicted by the model estimated without the episode (outputs/labour/strong_episodes_summary.csv,
-scripts/helpers/analysis/wbgt_episodes.py). Neither a change of the response after 2000 nor a response that grows
-faster than RONI is supported by the data (README, tests of 23 and 25 Dec 2026), so the central shocks stay as they
-are, and these paths give the observed strong episodes as stress scenarios.
+Until December 2026 the WBGT models (RONI of the month and six months before) captured the average El Nino but
+underpredicted the strong ones: over the five strong El Ninos since 1970 (monthly RONI peak >= 2: 1972-73, 1982-83,
+1991-92, 1997-98, 2015-16) the national outdoor WBGT (median hour, agricultural employment weights, Q2 of the onset year
+to Q4 of the next) rose 0.22 degC above the model's neutral year, against 0.12 degC predicted by the model estimated
+without the episode. Since the January 2027 revision the WBGT models use the positive RONI accumulated over 12 months
+(racc): 0.30 degC observed against 0.27 predicted (outputs/labour/strong_episodes_summary.csv; the earlier values are
+in strong_episodes_summary_roni_lags_2026-12-25.csv; scripts/helpers/analysis/wbgt_episodes.py). These paths give the
+observed strong episodes as stress scenarios.
 
 An analogue path replays the observed WBGT of a past episode on the path of the forecast, in today's climate
 (scripts/helpers/labour_shocks_analog.py): in path month d the scenario's WBGT is the model's neutral year at t* plus
