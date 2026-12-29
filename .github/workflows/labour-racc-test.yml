@@ -32,19 +32,13 @@ jobs:
           mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
           python3 tools/.github/scripts/azure_blob.py download work /mnt/work
           python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
-      - name: Base model (RONI)
+      - name: Stage 1 inputs and fitted tables (RONI)
         working-directory: van
         run: |
-          mkdir -p ../res/base ../logs
-          python scripts/run_all.py --from 1 --to 1 2>&1 | tail -5
-          python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -5
-          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested 2>&1 | tail -5
-          python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/episodes_base.txt | tail -3
-          cp -r outputs/shared/analysis/wbgt_episodes ../res/base/
-          python scripts/run_all.py --from 4 --to 4 --then only --no-dmi 2>&1 | tail -3
-          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi 2>&1 | tail -3
-          python scripts/helpers/labour_past_episodes.py 2>&1 | tail -3
-          cp outputs/delivery/labour_shocks_then_* ../res/base/ || true
+          mkdir -p ../res/racc ../logs
+          python scripts/run_all.py --from 1 --to 1 > ../logs/step1.txt 2>&1
+          python scripts/03_fit_climate_model.py --no-refresh > ../logs/fit_stage1.txt 2>&1
+          python scripts/run_all.py --from 4 --to 4 --then only --no-dmi > ../logs/step4_then.txt 2>&1
       - name: Test model (RONI + accumulated RONI)
         working-directory: van
         run: |
@@ -52,11 +46,15 @@ jobs:
           git apply ../tools/.github/data/racc/racc.patch
           sed -i 's/^  predictors: \[roni\]/  predictors: [roni, racc]/' config.yaml
           grep -n "predictors: \[roni, racc\]" config.yaml
-          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested 2>&1 | tail -5
-          python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/episodes_racc.txt | tail -3
-          cp -r outputs/shared/analysis/wbgt_episodes ../res/racc/
-          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi 2>&1 | tail -3
-          python scripts/helpers/labour_past_episodes.py 2>&1 | tail -3
+          set -o pipefail
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested > ../logs/fit_racc.txt 2>&1 || { tail -40 ../logs/fit_racc.txt; exit 1; }
+          python -c "import sys;sys.path.insert(0,'src');from stage1 import config as C;M=C.load_pickle(C.work(C.load(),'models_wbgt.pkl'),'x');m=next(iter(M.values()));print('predictors',m.predictors,m.x_names())" | tee ../logs/check_predictors.txt
+          sed -i 's/^VARS = \["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90", "T"\]/VARS = ["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90"]/' scripts/helpers/analysis/wbgt_episodes.py
+          python scripts/helpers/analysis/wbgt_episodes.py > ../logs/episodes_racc.txt 2>&1 || tail -30 ../logs/episodes_racc.txt
+          cp -r outputs/shared/analysis/wbgt_episodes ../res/racc/ || true
+          rm -rf outputs/shared/scenarios/*_then/roni/labour
+          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi > ../logs/shocks_then_racc.txt 2>&1 || tail -40 ../logs/shocks_then_racc.txt
+          python scripts/helpers/labour_past_episodes.py > ../logs/past_racc.txt 2>&1 || tail -30 ../logs/past_racc.txt
           cp outputs/delivery/labour_shocks_then_* ../res/racc/ || true
           cp outputs/labour/wbgt_model_configs.csv ../res/racc/ 2>/dev/null || true
       - name: Commit to labour-racc-results
