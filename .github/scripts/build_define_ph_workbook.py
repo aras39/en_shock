@@ -218,7 +218,9 @@ SE = _se[(_se["variable"] == "WBGTSUN_P50") & _se["episodes"].str.startswith("st
 ban = RT[(RT["scen"] == FC) & (RT["case"] == "ban")].iloc[0]
 notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFINE-PH", [
     ("Method", "Hourly wet-bulb globe temperature (WBGT) from ERA5, shifted by the El Niño effect estimated with an "
-     "EOF-CCA model of the Relative Oceanic Niño Index (RONI) at lags 0 and 6 months, with a trend that follows the "
+     "EOF-CCA model of the positive Relative Oceanic Niño Index (RONI) accumulated over the 12 months up to each "
+     "month, racc_t = Σ_{k=0..11} max(RONI_{t−k}, 0) (January 2027 revision; until December 2026 the RONI of the "
+     "month and of six months before), with a trend that follows the "
      "smoothed global mean temperature (El Niño part removed), passed through the Hothaps "
      "work capacity functions and aggregated to regions, sectors and quarters with 2023 employment weights "
      "(labour note in methodology v5, Sections 9 to 12). National, quarterly, against the neutral path (RONI = 0), "
@@ -239,25 +241,33 @@ notes("Labour notes", "Notes on the El Niño labour productivity shocks for DEFI
      "of the episode fades out. The food "
      "production and rice price shocks have no separate lower bound: they come with their 90% range and stress paths."),
     ("Onset quarters", "For the C3S forecast, 2026Q2 and 2026Q3 are set to zero in the central shock, the range and "
-     "the stress path: the model's cooling in the months of an onset is not supported by the recent onsets or by "
-     "the observed July to September 2026. For the same reason, the onset-quarter gains of the replayed episodes "
-     "and the unit path are also set to zero (1997Q2-Q3, 2015Q2-Q3, 2023Q3 and 2001Q3)."),
+     "the stress path. The earlier model (RONI of the month and six months before) gave a gain in the months of an "
+     "onset, which the recent onsets and the observed July to September 2026 do not support. With the accumulated "
+     "RONI the model gives small losses in these quarters instead, but the two quarters have passed and the observed "
+     "July to September 2026 gave no loss, so they stay at zero. The onset quarters of the replayed episodes and of "
+     "the unit path are also set to zero (1997Q2-Q3, 2015Q2-Q3, 2023Q3 and 2001Q3), so that all paths are treated "
+     "alike."),
     ("90% range and stress path", "The range is the 5th to 95th percentile of the draws: 73 historical weather years, "
      "each with its own refit of the WBGT models, and for the C3S forecast each with each of the 100 C3S members' "
      "paths (7,300 draws). The stress path is the mean path of the draws whose total lies between the 92.5th and "
      "97.5th percentiles. For January to March 2027, members whose RONI is above the median path's take the median "
-     "path's response, since the model's smaller loss at higher RONI in those months is not supported by the data."),
+     "path's response, so that a stronger El Niño cannot give a smaller loss than the median path in those months, "
+     "which the data after a strong El Niño do not support."),
     ("Results, C3S forecast", f"Total loss, % of a year's productivity: agriculture {r2(ag.total_loss_pct_of_annual)}% "
      f"(90% range {r2(ag.p05)} to {r2(ag.p95)}, stress path {r2(ag.stress_total_pct_of_annual)}%), electricity "
      f"{r2(el.total_loss_pct_of_annual)}% ({r2(el.p05)} to {r2(el.p95)}, stress {r2(el.stress_total_pct_of_annual)}%), "
      f"other sectors {r2(ot.total_loss_pct_of_annual)}% ({r2(ot.p05)} to {r2(ot.p95)}, stress "
      f"{r2(ot.stress_total_pct_of_annual)}%)."),
-    ("Strong El Niños", f"The WBGT model captures the average El Niño but underpredicts the strong ones: over "
-     f"the five strong El Niños since 1970 (RONI peak of 2 or more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) "
-     f"the observed heat (outdoor WBGT, national) rose {SE.observed_degC:.2f} °C above that year's neutral weather "
-     f"against {SE.predicted_degC:.2f} °C predicted by the model estimated without the episode. Tests of a stronger "
-     "response after 2000, of a response that grows faster than RONI and of a model without the same-month RONI did "
-     "not support a change to the model. For stress runs, use the 1998-type and worst-case paths ('Worst case' "
+    ("Strong El Niños", f"Until December 2026 the WBGT model (RONI of the month and six months before) captured the "
+     "average El Niño but underpredicted the strong ones: over the five strong El Niños since 1970 (RONI peak of 2 or "
+     "more: 1972–73, 1982–83, 1991–92, 1997–98, 2015–16) the observed heat (outdoor WBGT, national) rose 0.22 °C "
+     "above that year's neutral weather against 0.12 °C predicted by the model estimated without the episode. An "
+     "El Niño heats the Philippines more the longer it lasts, which the two lags could not follow; the model now "
+     "uses the positive RONI accumulated over 12 months (January 2027 revision). With it the observed heat of the "
+     f"same five episodes rose {SE.observed_degC:.2f} °C above the model's neutral year against "
+     f"{SE.predicted_degC:.2f} °C predicted without the episode, and the shocks of the strong El Niños in the "
+     "climate of their time come close to the heat loss under the observed weather ('Past episodes totals'), "
+     "1997–98 still somewhat below it. For stress runs, use the 1998-type and worst-case paths ('Worst case' "
      "sheets), which apply the observed heat of the El Niño months of 1997–98 to the forecast path, scaled to the "
      "forecast El Niño. The observed weather of 1997–98 and of 2015–16 applied in full to the forecast path, which "
      "also carries weather that was not El Niño, is in the labour supplementary report."),
@@ -492,14 +502,14 @@ if HAS_WC:
         ("Corn", "With a stronger El Niño, more of the corn harvest moves to the next quarter, so the gain that "
          "follows the loss also grows. The net worst-case total can therefore be smaller than the 1998-type total "
          "although every loss quarter is larger. The timing-adjusted gross series shows the size of the loss."),
-        ("Labour quarters below the central path", "In some quarters the labour 1998-type path is below the central "
-         "path (for example 2026Q4 and 2027Q2): in those months the observed 1997–98 heat was lower than what the "
+        ("Labour quarters below the central path", "In some quarters the labour 1998-type path can be below the "
+         "central path: in those months the observed 1997–98 heat was lower than what the "
          "model gives for the forecast El Niño. The paths apply an observed episode and are left as they are; "
          "their totals are above the central path."),
         ("Rules applied", "As in the labour sheets: the onset quarters of the forecast are zero in every path, and "
          "in the first quarter of 2027 the band members whose January–March RONI is above the median path's take the "
-         "median path's model value (the model gives a smaller loss at higher same-month RONI in those months, which "
-         "the data do not support after a strong El Niño)."),
+         "median path's model value (so that a stronger El Niño cannot give a smaller loss than the median path in "
+         "those months, which the data do not support after a strong El Niño)."),
         ("Food: no total-weather path", "No separate 'total weather' path is given for food. The 1998 factor is "
          "computed from the whole observed 1998 loss, so it already holds every part of the loss that the model does "
          "not explain; in the production data the El Niño part cannot be separated from other weather."),
