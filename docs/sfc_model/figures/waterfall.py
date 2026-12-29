@@ -30,8 +30,8 @@ ax.text(125, 302, 'Each layer then pays up to its capacity; what is left falls t
         fontsize=11, style='italic', color='#444444', va='center', family=F)
 
 layers = [
- ('1. Local quick response funds (LGU QRF)', '30% of each local disaster fund', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
- ('2. Rest of local disaster funds (LDRRMF)', '70% of a fund of at least 5% of local revenue (RA 10121)', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
+ ('1. Local quick response funds', '30% of each local disaster fund', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
+ ('2. Rest of local disaster funds', '70% of a fund of at least 5% of local revenue (Republic Act 10121)', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
  ('3. Agency quick response funds', 'DSWD, DepEd, DPWH, DA and others', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
  ('4. National disaster fund (NDRRMF)', '₱20.5 billion in the 2024 budget', r'Deposits drawn, U$^{RET}$', '#E3ECF8', '#5B95E0', '#2B78D8'),
  ('5. Budget reallocation', 'Savings and unused appropriations', r'Lower purchases $\bar{g}$', '#F0F0EF', '#B5B5B3', '#999996'),

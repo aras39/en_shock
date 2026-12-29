@@ -128,7 +128,7 @@ rep('for the Department of Finance (DOF). ',
     'risk reduction and management planning and fund allocation), PAGASA (which keeps and updates the catastrophe '
     'models) and other relevant agencies.')
 rep('risk transfer and, last, new borrowing.',
-    'risk transfer and, last, new borrowing. Its results are meant to feed the Fiscal Risks Statement that the '
+    'and, last, new borrowing, after the insurance and risk-transfer payouts that the event itself triggers are netted. Its results are meant to feed the Fiscal Risks Statement that the '
     'Development Budget Coordination Committee (DBCC) publishes with the budget, the update of the national '
     'disaster risk financing strategy, and the planning and allocation of disaster funds. PAGASA keeps the '
     'catastrophe models, so updated hazard and exposure data can flow into the model.',
@@ -212,12 +212,13 @@ rep('the National Disaster Risk Reduction and Management Fund (NDRRMF) was ₱20
     'percent of it as QRF) and PCIC crop insurance, which matters for El Niño and typhoon rice losses. GSIS written in '
     'full.')
 rep("contingent credit such as the World Bank's Catastrophe Deferred Drawdown Option (US$500 million approved in "
-    "2015), risk transfer such as the US$225 million catastrophe bond the World Bank issued for the Philippines in 2019,",
+    "2015), risk transfer such as the US$225 million catastrophe bond the World Bank issued for the Philippines in 2019, and, last, new borrowing.",
     'contingent credit such as the World Bank\u2019s Catastrophe Deferred Drawdown Options (Cat DDO; the US$500 million '
     'line approved in November 2023 was drawn after Typhoon Kalmaegi in November 2025, and a sixth line of US$600 '
-    'million was approved in December 2026) and the contingent disaster financing of the ADB, risk transfer such as the '
-    'US$225 million catastrophe bond the World Bank issued for the Philippines in 2019 and the National Indemnity '
-    'Insurance Program through which the GSIS has insured government buildings since 2024,',
+    'million was approved in December 2026) and the contingent disaster financing of the ADB, and, last, new '
+    'borrowing. Risk-transfer payouts, such as those of the US$225 million catastrophe bond the World Bank issued for '
+    'the Philippines in 2019 and of the National Indemnity Insurance Program (NIIP) through which the GSIS has insured '
+    'government buildings since 2024, arrive when the event triggers them and are used before these layers.',
     'Updated: the 2015 line is long closed. Current contingent credit is the 2023 Cat DDO (drawn in full after '
     'Kalmaegi/Tino, World Bank press release 28 November 2025) and Cat DDO 6 approved on 23 December 2026, plus ADB '
     'contingent disaster financing (December 2024). Added the BTr/GSIS National Indemnity Insurance Program (from '
@@ -469,6 +470,19 @@ def tracked_table_replace(table_index_hint, new_grid, widths, why, after_heading
     return _grid(T)
 
 
+def _norm(g):
+    out = []
+    for r in g:
+        rr = []
+        for c in r:
+            c = c.replace('_{CB}', '_{cb}').replace('_{CB,', '_{cb,').replace('i_{Wg}', 'i_{W,g}').replace('ΔE_{W}', 'ΔE^{W}')
+            c = 'E^{W}' if c == 'E_{W}' else c
+            c = '− GP' if c == '− G' else c
+            rr.append(c)
+        out.append(rr)
+    return out
+
+
 def insert_col(g, after, header, values):
     """Insert a column after index `after`; values maps row label -> cell markup."""
     out = []
@@ -513,6 +527,7 @@ rep('Each column sums to zero once net worth is included; each financial row sum
     'operations had absorbed ₱1.5 trillion, 42.4 percent of it through BSP securities (BSP Monetary Policy Report, '
     'December 2025). With Z the BSP balance sheet closes on Z (CB4) and BSP holdings of government securities B_cb '
     'can no longer turn negative, which the old closure allowed.')
+bs = _norm(bs)
 tracked_table_replace(1, bs, W11,
                       'Rebuilt balance sheet: new column for social security institutions and insurers (deposits '
                       'M_si, government securities B_si, net worth NW_si), new row Z for BSP securities and term '
@@ -545,6 +560,7 @@ t = insert_row(t, 'Change in BSP lending to banks',
                ['Change in BSP securities and term deposits', '', '', '', '', '− ΔZ', '', 'ΔZ', '', '', '0'])
 t = insert_row(t, 'Change in firm equity',
                ['Change in pension reserves', '− ΔIR', '', '', '', '', 'ΔIR', '', '', '', '0'])
+t = _norm(t)
 tracked_table_replace(2, t, W11,
                       'Rebuilt transactions-flow matrix. New column for social security institutions and insurers. '
                       'Pension contributions and benefits of the GSIS and SSS are treated as financial flows: they change '
@@ -939,7 +955,7 @@ insert_block_after_table(
     'and private non-life insurers cover firms and households. Their behavior is kept simple, and data come from their '
     'published financial statements and the Insurance Commission.',
     [['No.', 'Equation', 'Meaning'],
-     ['SI1', 'ΔIR = SC − SB ;   SC = τ^{SC} · WB ;   SB = sb · p^{C} · N^{ret}',
+     ['SI1', 'ΔIR = SC − SB ;   SC = τ^{SC} · WB ;   SB = b^{ret} · p^{C} · N^{ret}',
       'Pension reserves rise with contributions SC and fall with benefits SB (pensions to N^{ret} retirees). These are '
       'financial flows of households, not income.'],
      ['SI2', 'PR_{h} = q_{h} · p^{K} · K_{h} ;   PR_{j} = q_{j} · p^{K} · K_{j} ;   PR_{g} = PR^{NIIP} + PR^{PCIC} ;   PR = '
@@ -1048,7 +1064,7 @@ cell_replace('W4', 1, 'im^{fuel} = e^{fuel} · y^{DE}',
              '2026 BSP meeting (see O10), so the second term goes.')
 cell_replace('W4', 2, 'Imported coal and fuel for power generation follow electricity demand.', 'Same reason.')
 cell_replace('W5', 1, 'M^{R} = M̄^{R} · [1 + m_{1} · (1 − (1 − S_{rice}) · (1 − dr^{CAT}_{rice}))] · (1 − ι^{ban}) · '
-             '[(1 + τ_{R}) / (1 + τ̄_{R})]^{−m_{2}}',
+             '[(1 + τ_{R}) / (1 + τ̄_{R})]^{−m2}',
              'Rice import policy now moves imports directly: the import suspension of September to December 2025, the '
              'tariff rule of EO 105 and a possible safeguard duty. ι^{ban} is the share of the quarter under a '
              'suspension (one for a full quarter), and m_{2} the import response to the tariff relative to its base '
@@ -1112,7 +1128,7 @@ cell_replace('Heat loss of work capacity H_{k}', 1,
              'El Niño framework: WBGT in the sun and in the shade with the Hothaps work-capacity function, for '
              'agriculture, electricity and the other sectors (the agriculture loss is not used)',
              'Matches what the El Niño framework delivers (see L1).')
-cell_replace('Damage DMG by asset class (pesos)', 2, 'F17 → F9, F10, H7, G12, BK3, H4, W6, SI3',
+cell_replace('Damage DMG by asset class (pesos)', 2, 'F17 → F9, F10, H6, H7, G12, BK3, H4, W6, SI3, P12',
              'Damage also drives insurance claims (SI3).')
 cell_replace('Downtime a_{jk} and recovery period R_{j}', 1,
              'Derived from the Oasis event footprints and the exposure data; recovery periods from UNDRR estimates of '
@@ -1122,7 +1138,7 @@ new_row_after('Downtime a_{jk} and recovery period R_{j}',
                'the event (empirical downtime approach)', 'O10'],
               'Power assets are not in the CAT model, so outages after typhoons and floods come from observed '
               'durations (see O10).')
-cell_replace('Risk-transfer payouts', 1, 'Financing waterfall: catastrophe bonds and parametric cover paid from abroad',
+cell_replace('Risk-transfer payouts', 1, 'Triggered by the event (parametric and catastrophe bond terms), paid from abroad and netted before the waterfall layers',
              'Insurance of public assets now runs through the GSIS (see W7).')
 new_row_after('Risk-transfer payouts',
               ['Reinsurance recoveries RR', 'Reinsured share of claims, paid from abroad', 'SI4 → W8'],
@@ -1138,9 +1154,9 @@ rep('It does not deliver losses to power plants or the electricity grid, so the 
     'Matches the revised O10.')
 rep('Equations that carry an El Niño tag: O3, L1, L2, P2, P5, P7, P14, G3, W5. Equations that carry a catastrophe-model '
     'input: O2, O12, O13, O14, F9, F10, F17, H4, H6, H7, BK3, G5, G6, G12, G13, G14, W6, W7.',
-    'Equations that carry an El Niño input: O3, L1, L2, P2, P5, P7, P14, SI3, G3, W5. Equations that carry a '
+    'Equations that carry an El Niño input: O2, O3, L1, L2, P2, P4, P5, P7, P14, SI3, G1, G2, G3, G5, G14, W3, W5. Equations that carry a '
     'catastrophe-model input, directly or through damage, claims and backlogs: O2, O3, O10, O12, O13, O14, P12, P14, '
-    'F9, F10, F12, F17, H1, H4, H6, H7, BK3, SI3, SI4, G5, G6, G8, G12, G13, G14, G16, W5, W6, W7, W8.',
+    'F9, F10, F12, F17, H1, H4, H6, H7, BK3, SI3, SI4, G5, G6, G8, G9, G12, G13, G14, G16, W5, W6, W7, W8, W9, W10.',
     'Lists updated for the new insurance block (SI3, SI4 and the claim and premium terms in F12, H1, G8 and W8) and '
     'the grid outage in O10.')
 
@@ -1295,7 +1311,7 @@ for r in [['F_{cb}, d_{cb}, d^{GG}', 'BSP dividends and dividend share (earmarke
            'of Vietnam 5 percent broken rice; share of the quarter under an import suspension'],
           ['PR, CL, RP, RR, q, s^{ins}, ρ^{re}', 'insurance premiums and claims; reinsurance premiums and recoveries; premium '
            'rate, insured share of damage, reinsured share'],
-          ['IR, SC, SB, N^{ret}', 'pension reserves, social contributions, benefits, retirees'],
+          ['IR, SC, SB, N^{ret}, b^{ret}', 'pension reserves, social contributions, benefits, retirees, real benefit per retiree'],
           ['Z, i_{Z}', 'BSP securities, term deposits and reverse repurchases (liquidity absorbed by the BSP); their rate']]:
     new_row_after('V_{h}, NW', r, 'New symbols introduced in this revision.')
 cell_replace('s^{E}, s^{R*}, s^{P,R}, s^{P,O}, s^{H}', 1, 'El Niño shocks: marginal generation price, world rice price; '
@@ -1419,31 +1435,34 @@ NTA_ = ('Agreed 29 December 2026: local government revenue in the Philippines de
 new_row_after('G15', ['G17', 'NTA_{t} = (s^{NTA} / 4) · T^{nat}_{Y−3} ;   CAP^{LDRRMF}_{t} = 0.05 · (NTA_{t} + OR^{LGU}_{t}) ;   '
                       'CAP_{1} = 0.30 · CAP^{LDRRMF}_{t} ;   CAP_{2} = 0.70 · CAP^{LDRRMF}_{t}',
                       'National Tax Allotment to local governments: a share s^{NTA} of the national taxes T^{nat} '
-                      '(collections of the Bureau of Internal Revenue and the Bureau of Customs) of the third fiscal '
+                      '(TP + T_{d}, the collections of the Bureau of Internal Revenue and the Bureau of Customs) of the third fiscal '
                       'year before the current year Y, paid in equal quarterly parts. The local disaster fund is at '
                       'least 5 percent of local revenue (the allotment plus own revenue OR^{LGU}). Its 30 percent quick '
                       'response part is the first waterfall layer and the remaining 70 percent the second (G14), so the '
                       'fund is not counted twice. On the national government basis the allotment is an expenditure; in the consolidated '
                       'general government it nets out.'], NTA_)
-new_row_after('G15', ['G16', 'KG^{GOCC} = Σ_{j} KG^{GOCC}_{j} = σ^{GOCC} · DMG^{GOCC} ;   DMG^{GOCC} = ψ^{GOCC} · DMG_{g} '
-                      'where GOCC assets are not in the exposure data',
+new_row_after('G15', ['G16', 'KG^{GOCC}_{j} = σ^{GOCC} · DMG^{GOCC}_{j} ;   KG^{GOCC} = Σ_{j} KG^{GOCC}_{j} ;   '
+                      'DMG^{GOCC} = DMG^{GOCC,exp} + ψ^{GOCC} · DMG_{g}',
                       'Budget support to GOCCs for disaster damage: a share σ^{GOCC} of the damage to their assets '
-                      '(irrigation systems of the National Irrigation Administration, water districts, small power '
+                      '(irrigation systems of the National Irrigation Administration (NIA), water districts, small power '
                       'utilities of the National Power Corporation (NPC), warehouses of the National Food Authority (NFA), and '
                       'electric cooperatives financed through the National Electrification Administration) is paid '
                       'from the budget as a subsidy or equity infusion to the sector that holds the asset, KG^{GOCC}_{j}, '
-                      'by the industry code of each GOCC (for example NPC and water districts in industry, NFA in '
-                      'services). Where GOCC '
-                      'assets are not in the catastrophe model exposure, their damage is a ratio ψ^{GOCC} to public '
+                      'by the industry code of each GOCC (NIA in agriculture as support activities such as irrigation, '
+                      'NPC and water districts in industry, NFA in services). DMG^{GOCC,exp} is the damage to GOCC '
+                      'assets that are in the catastrophe model exposure; for those that are not, damage is a ratio '
+                      'ψ^{GOCC} to public '
                       'damage from past post-disaster needs assessments (PDNAs) and damage bulletins; NPC and electric '
                       'cooperative assets enter only this way, since power assets are not in the exposure data. '
-                      'DMG^{GOCC}_{j} is added to the damage DMG_{j} of the holding sector (F17), so the support '
-                      'matches a loss of capital; all support is treated as a capital transfer.  [CAT]'], GOCC)
+                      'DMG^{GOCC}_{j} = ω^{GOCC}_{j} · DMG^{GOCC} is added to the damage DMG_{j} of the holding sector '
+                      '(F17), so the support matches a loss of capital; GOCC assets that are in the exposure data are '
+                      'taken out of DMG_{g} so they are not counted twice. All support is treated as a capital '
+                      'transfer.  [CAT]'], GOCC)
 ins_after_run('DIS = REL + p', 'ENSO', ' + KG^{GOCC}', 'GOCC support is a disaster outlay, so it is financed through '
               'the waterfall like the rest.')
 cell_append('G14', 2, ' KG^{GOCC} (G16) is part of disaster outlays.', 'Follows the equation.')
 new_row_after('Emergency response cost', ['Damage to GOCC assets', 'CAT model where GOCC assets are in the exposure; '
-                                          'otherwise a ratio to public damage from PDNAs', 'G16 → G8, G14, F12'],
+                                          'otherwise a ratio to public damage from PDNAs', 'G16 → G8, G14, F12; F17 → F9, F10, BK3'],
               'New channel for GOCC contingent liabilities.')
 cell_append('G Government', 2, '; budget support to GOCCs and damage to their assets', 'Needed for G16.')
 new_row_after('CAP_{ℓ}, U_{ℓ}', ['KG^{GOCC}, σ^{GOCC}, ψ^{GOCC}', 'Budget support to GOCCs after disasters; damage to '
@@ -1671,14 +1690,14 @@ cell_append('F2', 1, ' ;   TP_{s} also includes the rice tariff τ_{R} · xr · 
             'Accounting fix: G1 and the RCEF earmark rely on rice tariff revenue, so it must be generated in the '
             'taxes on products of services (trade), which import the rice.')
 # A3: waterfall netting
-cell_append('G14', 1, ' ;   DIS^{net} = DIS − CL_{g} − U^{RT} enters the layers in place of DIS',
+cell_append('G14', 1, ' ;   DIS^{net} = max(0, DIS − CL_{g} − U^{RT})',
             'The insurance and risk-transfer payouts are netted before the layers (as the text says), so the layer '
             'formula must use the net amount, and risk transfer is no longer a layer.')
 rep('contingent credit, risk-transfer payouts and, last, new borrowing', 'contingent credit and, last, new borrowing',
     'Risk-transfer payouts are netted first (DIS net), so they are not a layer.')
 rep('; risk-transfer payouts enter KT;', '; risk-transfer payouts, netted before the layers, enter KT;', 'Same reason.')
-cell_append('G9', 1, ' (with DIS^{net} in place of DIS)', 'DEF already subtracts CL_g and KT, so the base for ordinary '
-            'foreign borrowing must use disaster outlays net of them.')
+cell_append('G9', 1, ' + max(0, CL_{g} + U^{RT} − DIS)', 'DEF already subtracts CL_g and KT, so the base for ordinary '
+            'foreign borrowing must use disaster outlays net of them; payouts larger than the outlays of the quarter are added to government deposits, since reconstruction spending comes in later quarters.')
 # B8, B9, B10
 rep('spending that cannot be financed stays in the backlog (F9).',
     'reconstruction beyond capacity stays in the backlog (F9).', 'F9 limits reconstruction by capacity, not by financing.')
@@ -1728,7 +1747,8 @@ def rep_first(old, new, why):
     def plain(s_, pb=''):
         return f'<w:r>{rpr}{pb}<w:t xml:space="preserve">{s_}</w:t></w:r>' if s_ else ''
     s_, e_ = comment(why) if why else ('', '')
-    x = x[:m.start()] + plain(a, lrpb) + s_ + dele(old, rpr) + ins(new, rpr) + e_ + plain(b) + x[m.end():]
+    body_ = mk_runs(new, rpr) if ('_{' in new or '^{' in new) else (ins(new, rpr) if new else '')
+    x = x[:m.start()] + plain(a, lrpb) + s_ + dele(old, rpr) + body_ + e_ + plain(b) + x[m.end():]
 
 
 ACR = 'Acronym written out at first use.'
@@ -1784,15 +1804,16 @@ rep_first(' (listed with their sources in data/macro_history/policy_rate_updates
 cell_replace('Block', 1, 'Already held', RP_)
 
 # demand split (O1)
-cell_replace('O1', 1, 'y^{D}_{j} = Σ_{k} a_{jk} · y_{k} + (1 − μ^{F}) · (ψ_{j} · c + γ^{G}_{j} · g + κ^{I}_{j} · i) + x_{j} '
-             ';   i = Σ_{j} I_{j} + I_{h} + I_{g} ;   IS_{j} = κ^{I}_{j} · p^{K} · i',
+cell_replace('O1', 1, 'y^{D}_{j} = Σ_{k} a_{jk} · y_{k} + (1 − μ^{F}_{j}) · (ψ_{j} · c + γ^{G}_{j} · g + κ^{I}_{j} · i) + x_{j} '
+             ';   i = Σ_{j} I_{j} + I_{h} + I_{g} ;   IS_{j} = (1 − μ^{F}_{j}) · κ^{I}_{j} · p^{K} · i for j = a, i ;   '
+             'IS_{s} = κ^{I}_{s} · p^{K} · i + Σ_{j=a,i} μ^{F}_{j} · κ^{I}_{j} · p^{K} · i',
              'Found in the independent consistency read: O1 used one share for all final demand, while the '
              'transactions-flow matrix splits consumption (H5, ψ_j), government purchases (G4, γ^G_j) and investment '
              'goods sales (IS_j) by sector. The demand equation now uses the same shares, and investment goods sales '
              'get their equation.')
 cell_replace('O1', 2, 'Demand for sector j\u2019s output: intermediate use by all sectors, its shares of consumption '
              '(ψ_{j}, as in H5), government purchases (γ^{G}_{j}, as in G4) and investment (κ^{I}_{j}), net of the '
-             'import content μ^{F}, and exports. Real investment i sums firm, housing and public investment; IS_{j} '
+             'import content μ^{F}_{j}, and exports. Real investment i sums firm, housing and public investment; IS_{j} '
              'are the investment-goods sales of sector j in the transactions-flow matrix.', 'Follows the equation.')
 
 # notation clashes
@@ -1822,15 +1843,161 @@ cell_append('G3', 2, ' ΔG^{ENSO} is nominal: p^{G} · Δg^{ENSO} + ΔTR^{ENSO}.
 UD = 'Symbols used in the equations but not defined before (independent consistency read).'
 for r in [['Note', 'some letters carry different meanings with different subscripts or superscripts (for example λ, β, '
            'm, M and c); the full symbol identifies the variable'],
-          ['s^{OLF}, s^{ODF}, rw_{j}, rw_{h}, s^{spot}, o_{jk}, κ^{I}_{j}', 'spreads of the overnight lending and '
+          ['s^{OLF}, s^{ODF}, rw_{j}, rw_{h}, s^{spot}, κ^{I}_{j}', 'spreads of the overnight lending and '
            'deposit facilities over the policy rate; risk weights of loans to firms and households; spot-market share '
-           'of electricity; share of asset class k of sector j out of action; investment share of sector j'],
-          ['NPL, DIV_{h}, e_{h}, INTS_{j}, INTP_{j}', 'aggregate non-performing loan ratio (loan-weighted average of '
-           'NPL_{j}); dividends received by households, Σ_{j} DIV_{j} − DIV_{W} + DIV_{b}; household electricity use per '
+           'of electricity; investment share of sector j'],
+          ['NPL_{j}, DIV_{h}, e_{h}, INTS_{j}, INTP_{j}', 'non-performing loan ratio of loans to sector j (NPL is its '
+           'loan-weighted average); dividends received by households, Σ_{j} DIV_{j} − DIV_{W} + DIV_{b}; household electricity use per '
            'unit of real consumption; intermediate sales and purchases of sector j'],
           ['π^{*e}, p^{X}, GDP^{n}, i', 'expected inflation abroad; export price index (weighted average of p^{X}_{j}); '
            'nominal GDP; real investment']]:
     new_row_after('xr', r, UD)
+
+
+# =====================================================================
+# Fixes from the verification read (29 December 2026)
+# =====================================================================
+VR = 'Found in the verification read (29 December 2026).'
+rep_first('(Thai 5% broken)', '(Vietnam 5% broken, FAO)', 'One benchmark throughout (P7, P14, Appendix C).')
+rep_first('DIS − Σ', 'DIS^{net} − Σ', 'The layers take disaster outlays net of event-triggered payouts.')
+rep_first('(DEF − DIS)', '(DEF − DIS^{net})', 'Same.')
+rep_first('retention funds first, then contingent credit and risk transfer, and new borrowing last.',
+          'insurance and risk-transfer payouts triggered by the event are netted first, then retention funds, budget '
+          'reallocation, contingent credit, and new borrowing last.', 'Matches G14.')
+rep_first('Its profit is transferred to the government.',
+          'Its dividends, declared under Republic Act 11211, are earmarked under Republic Act 11954, so in the base '
+          'case none finance the budget (CB3).', 'Matches CB3 and G8.')
+rep_first('The split between national government and local governments decides which waterfall layers pay first.',
+          'The split between national government and local governments is reported separately.',
+          'The waterfall pours one total through the layers in a fixed order (G14), so this split does not decide '
+          'the order.')
+rep_first('Disaster outlays (relief, public reconstruction, the El Niño response) are financed through a waterfall of '
+          'layers in their legal order (G13–G14).',
+          'Disaster outlays (relief, public reconstruction, the El Niño response and GOCC support) are financed '
+          'through a waterfall of layers in their legal order, after event-triggered insurance and risk-transfer '
+          'payouts are netted (G13, G14, G16).', 'Matches G14 and G16.')
+cell_replace('Risk-transfer payouts', 2, 'G8, G9, G14, W7', 'Payouts enter the deficit (G8), the financing (G9) and the '
+             'netting before the waterfall (G14).')
+cell_append('F17', 1, ' + DMG^{GOCC}_{j}', 'GOCC damage of the holding sector (G16).')
+cell_append('H6', 1, ' ;   REC_{h} = min(ρ^{rec} · DB_{h,−1}, REC̄_{h}) ;   DB_{h} = DB_{h,−1} + DMG_{h} / p^{K} − REC_{h}',
+            'Backlog rule written out for housing (independent read).')
+cell_append('G12', 1, ' ;   REC_{g} = min(ρ^{rec} · DB_{g,−1}, REC̄_{g})', 'Backlog rule written out for public capital.')
+# import content
+cell_append('H5', 2, ' For agriculture and industry C_{j} = (1 − μ^{F}_{j}) · ψ_{j} · C, net of import content; the '
+            'imported part is sold by services (trade): C_{s} = ψ_{s} · C + Σ_{j=a,i} μ^{F}_{j} · ψ_{j} · C, and it is '
+            'in IM_{s}. G_{j} (G4) and IS_{j} (O1) follow the same rule. The shares ψ_{j}, γ^{G}_{j} and κ^{I}_{j} '
+            'each sum to one.',
+            'Import content was netted in two ways (O1 against H5, W3, F1); one rule now: imports of final goods are '
+            'sold by services.')
+cell_append('W3', 2, ' μ^{F} · fd stands for Σ_{j} μ^{F}_{j} · (ψ_{j} · c + γ^{G}_{j} · g + κ^{I}_{j} · i), with fd = c + g + i.',
+            'Same rule as O1 and H5.')
+cell_append('F1', 2, ' For services, IM_{s} includes the final goods and rice it imports and resells.', 'Same rule.')
+# acronyms and names
+for old, new in [
+        ('(VAT, excise', '(value-added tax (VAT), excise'),
+        ('the policy (RRP) rate', 'the policy rate (the target reverse repurchase (RRP) rate)'),
+        ('wages, prices, NPLs,', 'wages, prices, non-performing loans (NPLs),'),
+        ('world prices (FRED)', 'world prices (Federal Reserve Economic Data, FRED)'),
+        ('(LU with', '(lower-upper (LU) factorization with'),
+        ('or QR) inside', 'or orthogonal-triangular (QR) factorization) inside'),
+        ('SUT input ratios', 'supply and use table (SUT) input ratios'),
+        ('spending and DRRM funds', 'spending and disaster risk reduction and management (DRRM) funds'),
+        ('Indian Ocean Dipole index (DMI)', 'Indian Ocean Dipole Mode Index (DMI)'),
+        ('PHP 4.19 trillion', '₱4.19 trillion'),
+        ('listed in the consolidated data-requirements workbook', 'listed in the data requirements of the project'),
+        ('DBM; DOF/BTr; GSIS; PCIC; World Bank; ADB', 'DBM; DOF/BTr; World Bank; ADB')]:
+    try:
+        rep_first(old, new, VR)
+    except SystemExit as e_:
+        print('skip', e_)
+# NDRRM Fund -> NDRRMF (all later uses)
+while True:
+    try:
+        rep_first('NDRRM Fund', 'NDRRMF', 'One name for the fund throughout.')
+    except SystemExit:
+        break
+for r in [['k (other uses), ς_{q}', 'k also indexes asset classes (o_{jk}, ω^{K}_{jk}, DMG_{jk}), heat groups (H_{k}) and lags '
+           '(G11); in ς_{q}, q is the quarter (q alone is the premium rate, SI2)'],
+          ['θ^{E}, Ȳ^{E}, y^{*E}, y^{DE}, ρ^{E}, ρ^{E}_{j}', 'grid availability after outages; available generation '
+           'capacity; electricity supply ceiling; electricity demand; ratio of available supply to demand, overall and '
+           'for sector j'],
+          ['ε, η (with sub- or superscripts)', 'elasticities, defined in the equation where they appear'],
+          ['ε^{g}_{j}, β^{N}_{j}, v_{j}, u_{j}, U_{j}, im^{U}_{j}, ζ_{j}', 'dependence of sector j on public capital; '
+           'labour elasticity of output; capital-output ratio; capacity utilization; unmet demand; imports that fill '
+           'unmet demand and their share'],
+          ['va_{j}, gdp, gdp^{*}, gap, fd, μ^{F}_{j}, ψ_{j}, γ^{G}_{j}', 'value added of sector j; real GDP; real GDP at '
+           'full capacity; output gap, gdp / gdp^{*} − 1; real domestic final demand c + g + i; import content of final '
+           'demand for sector j; shares of consumption and government purchases by sector'],
+          ['c, g, ḡ, x_{j}, I_{j}, I_{h}, I_{g}', 'real consumption; real government purchases and their planned path; '
+           'real exports of sector j; real investment of firms, households (housing) and government'],
+          ['GOS_{j}, Π_{j}, RE_{j}, FN_{j}, YH, YD, yd^{e}', 'gross operating surplus, profit, retained earnings and '
+           'external financing need of sector j; household income; disposable income; expected real disposable income'],
+          ['τ^{P}_{j}, τ^{F}, τ^{H}, τ^{SC}, T_{h}, T_{j}, T_{b}, T_{d}', 'rates of taxes on products, corporate income '
+           'tax, personal income tax and social contributions; income taxes of households, firms and banks; total '
+           'direct taxes'],
+          ['DEF, DIS^{net}, U^{CC}, U^{RET}, U^{RT}, d, d̄, d^{ceil}, γ_{d}, χ^{ext}, i_{W,g}', 'government deficit; '
+           'disaster outlays net of event-triggered payouts; use of contingent credit, retention funds and '
+           'risk-transfer payouts; debt ratio, its reference level and ceiling; deposit parameter; external share of '
+           'non-disaster borrowing; government external borrowing rate'],
+          ['ΔG^{ENSO}, Δg^{ENSO}, ΔTR^{ENSO}, REL^{g}, rel^{g}, REL^{TR}, REL^{NG}, REL^{LGU}', 'El Niño fiscal response '
+           '(nominal), its real in-kind part and its cash part; relief in kind (nominal and real), in cash, and by '
+           'national and local government'],
+          ['POP^{aff}, c^{pp}, D^{resp}, ϕ^{em}_{z}', 'affected population; daily cost per affected person; duration of '
+           'the response; relief-to-damage ratio of hazard z'],
+          ['ρ^{rec}, REC̄_{j}, DB_{g}, DMG^{GOCC}_{j}, ω^{GOCC}_{j}', 'reconstruction speed; reconstruction capacity of '
+           'sector j; public reconstruction backlog; GOCC damage held by sector j and its share'],
+          ['π^{T}, p^{G}, p^{fuel*}, φ_{E}, κ_{R}, κ_{O}', 'inflation target; government purchases deflator; world fuel '
+           'price; scarcity parameter of the electricity price; import shares of rice and of other food'],
+          ['M^{R}, M̄^{R}, τ̄_{R}, im^{fuel}, e^{fuel}, aid, CA', 'rice imports and their baseline; base rice tariff; '
+           'imported fuel for power and its input coefficient; grants; current account'],
+          ['y^{PTN}, D^{BPO}, ULC^{*}, y^{host}', 'partner demand; global demand for outsourcing; foreign unit labour cost; '
+           'real GDP of host countries of overseas workers'],
+          ['pr, LF, pop, PR_{g}, PR^{NIIP}, PR^{PCIC}, CL^{PCIC}, Π_{cb}', 'participation rate; labour force; population; '
+           'government insurance premiums, for the NIIP and the PCIC; PCIC claims paid to farmers; BSP profit']]:
+    new_row_after('xr', r, 'Symbols used in the equations but not defined before (verification read).')
+
+
+# =====================================================================
+# Fixes from the final check (29 December 2026)
+# =====================================================================
+FC = 'Found in the final consistency check (29 December 2026).'
+cell_append('G4', 1, ' (for j = a, i: G_{j} = (1 − μ^{F}_{j}) · γ^{G}_{j} · GP; the imported part is added to G_{s})',
+            'Same import rule as O1 and H5.')
+new_row_after('CAP_{ℓ}, U_{ℓ}', ['CL_{g}, U^{RT}', 'Event-triggered payouts to the government: GSIS indemnity '
+                                 '(NIIP) and risk-transfer payouts', 'GSIS; BTr; World Bank', 'Payouts by event',
+                                 'Public'], 'Event-triggered payouts are not waterfall layers (G14).')
+for old, new in [('Held (IO 2018)', 'Held (input-output (IO) table 2018)'),
+                 ('DSWD (DROMIC)', 'DSWD (Disaster Response Operations Monitoring and Information Center, DROMIC)'),
+                 ('(CPC); IRI;', '(CPC); International Research Institute for Climate and Society (IRI);')]:
+    try:
+        rep_first(old, new, 'Acronym written out at first use.')
+    except SystemExit as e_:
+        print('skip', e_)
+cell_replace('a_{jk}, e_{j}, m_{j}, μ^{F}', 0, 'a_{jk}, e_{j}, m_{j}, μ^{F}_{j}', 'Import content is now by sector (O1).')
+for lab in ['O2']:
+    cell_append(lab, 2, ' [EN]', 'O2 takes the heat loss h_j from the El Niño framework.')
+for lab in ['O3', 'P14', 'W5']:
+    cell_append(lab, 2, ' [CAT]', 'Uses the flood and typhoon harvest loss dr^CAT.')
+for r in [['UR, π, π^{e}, UC_{j}, F_{b}, WO_{j}', 'unemployment rate; headline inflation; expected inflation; unit cost '
+           'of sector j; bank profit before tax; loan write-offs'],
+          ['FDI, FDI_{j}, E_{h}, E^{W}, ΔE^{h}_{j}', 'direct investment, total and by sector; firm equity held by '
+           'households and by non-residents (E^{W} = Σ_{j} E^{W}_{j}); new equity bought by households'],
+          ['λ^{*}_{j}, g^{λ}_{j}, C^{0}_{k}, C^{1}_{k}, (w / p^{C})^{T}', 'heat-free labour productivity and its trend '
+           'growth; work capacity without and with the El Niño heat (H_{k} = 1 − C^{1}_{k} / C^{0}_{k}); target real wage'],
+          ['p^{M*}, p^{FO*}, p^{X*}_{j}, p^{X}_{j}', 'world import price; world price of other food; world and domestic '
+           'export prices of sector j'],
+          ['CAP^{LDRRMF}, w_{g}, N_{g}, B̃_{b}, ω^{K}_{jk}, DMG^{GOCC,exp}', 'capacity of the local disaster funds (G17); '
+           'public wage and employment; banks\u2019 government securities before BSP borrowing (BK9); capital share of '
+           'asset class k in sector j; damage to GOCC assets in the exposure data'],
+          ['sp_{0}, sp_{1}, sp^{W}_{0}, sp^{W}_{1}, sp^{Z}', 'term and risk premia on domestic and external government '
+           'debt; spread of BSP securities below the policy rate'],
+          ['tr, rr, s^{r}_{j}, s_{b}, CAR^{T}', 'social transfer per person; reserve requirement ratio; retention share '
+           'of firm profits; retention share of bank profits; target capital adequacy ratio'],
+          ['n, c_{0}–c_{2}, g_{0}–g_{2}, rem_{0}, x_{0}, x_{s0}, m_{1}, m_{2}, c_{i}, c_{s}, c_{E}, c_{M}, k_{i}, k_{s}, '
+           'k_{M}', 'coefficients of the equations where they appear: non-performing loans (BK3, n), credit rationing '
+           '(BK4), fiscal reflex (G3), remittances (W6), exports (W1, W2), rice imports (W5), weights of the consumer '
+           'price index (P8, P10) and of the investment-goods price (P12)']]:
+    new_row_after('xr', r, 'Symbols used in the equations but not defined before (final check).')
 
 
 rep('Solver-inconsistency decision workflow.', 'Solver-inconsistency decision workflow (redrawn December 2026).',
