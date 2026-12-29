@@ -50,10 +50,9 @@ jobs:
           python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested > ../logs/fit_racc.txt 2>&1 || { tail -40 ../logs/fit_racc.txt; exit 1; }
           python -c "import sys;sys.path.insert(0,'src');from stage1 import config as C;M=C.load_pickle(C.work(C.load(),'models_wbgt.pkl'),'x');m=next(iter(M.values()));print('predictors',m.predictors,m.x_names())" | tee ../logs/check_predictors.txt
           sed -i 's/^VARS = \["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90", "T"\]/VARS = ["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90"]/' scripts/helpers/analysis/wbgt_episodes.py
-          python scripts/helpers/analysis/wbgt_episodes.py > ../logs/episodes_racc.txt 2>&1 || tail -30 ../logs/episodes_racc.txt
-          cp -r outputs/shared/analysis/wbgt_episodes ../res/racc/ || true
           rm -rf outputs/shared/scenarios/*_then/roni/labour
           python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi > ../logs/shocks_then_racc.txt 2>&1 || tail -40 ../logs/shocks_then_racc.txt
+          for d in outputs/shared/scenarios/*_then; do [ -d "$d/roni_racc" ] && { rm -rf "$d/roni"; cp -r "$d/roni_racc" "$d/roni"; }; done
           python scripts/helpers/labour_past_episodes.py > ../logs/past_racc.txt 2>&1 || tail -30 ../logs/past_racc.txt
           cp outputs/delivery/labour_shocks_then_* ../res/racc/ || true
           cp outputs/labour/wbgt_model_configs.csv ../res/racc/ 2>/dev/null || true
