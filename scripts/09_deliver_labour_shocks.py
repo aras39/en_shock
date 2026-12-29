@@ -137,6 +137,9 @@ def readme(cfg, D, T, paths) -> str:
 
     def gains(s):
         return " and ".join(f"{pct(-raw[(s, q)])} in {q}" for q in zq)
+
+    def model(s):   # the model's value in the zero quarters, positive = loss
+        return " and ".join(f"{pct(raw[(s, q)])} in {q}" for q in zq)
     fc = T["path"] == fl
     nd = int(T.loc[~fc, "n_draws"].iloc[0])
     ns = int(T.loc[~fc, "stress_draws"].median())
@@ -229,12 +232,13 @@ for the quarters after the El Niño, through the 12-month accumulated RONI of th
 - 1997–98: agriculture {tot('agriculture', e97)}; other {tot('other', e97)}.
 
 ## Caveats
-- **Gains in the onset quarters, set to zero.** The model gives a gain in {' and '.join(zq)} (agriculture
-  {gains('agriculture')}; other {gains('other')}): in the months of an onset the model cools WBGT while the RONI
-  rises, a gain that the recent onsets (1997, 2015, 2023) and the observed July–September 2026 do not support. In
-  the delivered forecast these quarters are therefore set to zero in every draw (`S`, the range and
-  the stress path; Alper, 8 Dec 2026) until it is tested whether the onset response has changed in recent episodes;
-  `outputs/labour/shocks_quarterly.csv` keeps the model's values. Without the gains the forecast totals are
+- **Onset quarters, set to zero.** In {' and '.join(zq)} the model gives (loss positive) agriculture
+  {model('agriculture')}; other {model('other')}. The earlier WBGT model (RONI of the month and six months before)
+  gave a gain in the months of an onset, which the recent onsets (1997, 2015, 2023) and the observed July–September
+  2026 do not support, and these quarters were set to zero (Alper, 8 Dec 2026). With the accumulated RONI of the
+  January 2027 revision the model gives small losses there instead; the quarters have passed and the observed
+  July–September 2026 gave no loss, so they stay at zero in every draw (`S`, the range and the stress path).
+  `outputs/labour/shocks_quarterly.csv` keeps the model's values. With the zero quarters the forecast totals are
   agriculture {f.loc['agriculture', 'total_loss_pct_of_annual']:.2f}% (model {f.loc['agriculture', 'total_before_zeroing']:.2f}%),
   electricity {f.loc['electricity', 'total_loss_pct_of_annual']:.2f}% ({f.loc['electricity', 'total_before_zeroing']:.2f}%) and
   other {f.loc['other', 'total_loss_pct_of_annual']:.2f}% ({f.loc['other', 'total_before_zeroing']:.2f}%).
