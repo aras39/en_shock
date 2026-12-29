@@ -1,12 +1,12 @@
-name: Labour review, accumulated RONI test
+name: Labour review, accumulated RONI in place of the RONI lags
 
 # January 2027 labour review: tests a WBGT model with the positive RONI accumulated over 12 months (racc) added to
 # RONI, against the current RONI-only model, on (1) the WBGT of the El Nino episodes left out of the fit and (2) the
 # labour shocks of the past episodes in the climate of their time (to compare with the observed-weather losses).
-# Nothing is uploaded to Azure and nothing is written to alper-labour-fixes: results go to labour-racc-results.
+# Nothing is uploaded to Azure and nothing is written to alper-labour-fixes: results go to labour-racc2-results.
 on:
   push:
-    branches: [labour-racc-test]
+    branches: [labour-racc2-test]
   workflow_dispatch:
 
 permissions:
@@ -44,26 +44,29 @@ jobs:
         run: |
           mkdir -p ../res/racc
           git apply ../tools/.github/data/racc/racc.patch
-          sed -i 's/^  predictors: \[roni\]/  predictors: [roni, racc]/' config.yaml
-          grep -n "predictors: \[roni, racc\]" config.yaml
+          sed -i 's/^  predictors: \[roni\]/  predictors: [racc]/; s/^  lag_candidates: \[sync+lag6\]/  lag_candidates: [sync]/' config.yaml
+          grep -n "predictors: \[racc\]\|lag_candidates: \[sync\]" config.yaml
           set -o pipefail
           python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested > ../logs/fit_racc.txt 2>&1 || { tail -40 ../logs/fit_racc.txt; exit 1; }
           python -c "import sys;sys.path.insert(0,'src');from stage1 import config as C;M=C.load_pickle(C.work(C.load(),'models_wbgt.pkl'),'x');m=next(iter(M.values()));print('predictors',m.predictors,m.x_names())" | tee ../logs/check_predictors.txt
           sed -i 's/^VARS = \["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90", "T"\]/VARS = ["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90"]/' scripts/helpers/analysis/wbgt_episodes.py
+          sed -i 's/^VARS = \["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90", "T"\]/VARS = ["WBGTSUN_P50", "WBGTSUN_P90", "WBGTSHD_P50", "WBGTSHD_P90"]/' scripts/helpers/analysis/wbgt_episodes.py
+          python scripts/helpers/analysis/wbgt_episodes.py > ../logs/episodes_racc.txt 2>&1 || tail -30 ../logs/episodes_racc.txt
+          cp -r outputs/shared/analysis/wbgt_episodes ../res/racc/ || true
           rm -rf outputs/shared/scenarios/*_then/roni/labour
           python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi > ../logs/shocks_then_racc.txt 2>&1 || tail -40 ../logs/shocks_then_racc.txt
-          for d in outputs/shared/scenarios/*_then; do [ -d "$d/roni_racc" ] && { rm -rf "$d/roni"; cp -r "$d/roni_racc" "$d/roni"; }; done
+          for d in outputs/shared/scenarios/*_then; do [ -d "$d/racc" ] && { rm -rf "$d/roni"; cp -r "$d/racc" "$d/roni"; }; ls "$d"; done
           python scripts/helpers/labour_past_episodes.py > ../logs/past_racc.txt 2>&1 || tail -30 ../logs/past_racc.txt
           cp outputs/delivery/labour_shocks_then_* ../res/racc/ || true
           cp outputs/labour/wbgt_model_configs.csv ../res/racc/ 2>/dev/null || true
-      - name: Commit to labour-racc-results
+      - name: Commit to labour-racc2-results
         if: always()
         working-directory: tools
         run: |
           git config user.name "Alper Aras"; git config user.email "arasa@un.org"
-          git switch -q --orphan labour-racc-results
+          git switch -q --orphan labour-racc2-results
           git rm -rq --cached . 2>/dev/null || true
           find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -r ../res/* . 2>/dev/null || true; mkdir -p logs; cp ../logs/* logs/ 2>/dev/null || true
           printf 'Labour review: WBGT model with accumulated RONI (racc) vs RONI only. base/ and racc/: episodes left out of the fit, labour shocks of past episodes in the climate of their time.\n' > README.md
-          git add -A && git commit -qm "Accumulated RONI test results" && git push -q -f origin labour-racc-results
+          git add -A && git commit -qm "Accumulated RONI test results" && git push -q -f origin labour-racc2-results
