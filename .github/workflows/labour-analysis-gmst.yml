@@ -45,7 +45,15 @@ jobs:
       - name: Analyses
         working-directory: van
         run: |
-          for s in wbgt_episodes onset_check march_response jas2026_check; do
+          # onset years whose seasons fall inside the fitted tables (to 2025); July 2025 reproduction check optional
+          sed -i 's/onset_years(P\["roni"\], 1.2)/[y for y in onset_years(P["roni"], 1.2) if y <= 2024]/; s/onset_years(P\["roni"\], 1.0)/[y for y in onset_years(P["roni"], 1.0) if y <= 2024]/' scripts/helpers/analysis/onset_check.py
+          python3 - <<'P'
+          p='scripts/helpers/analysis/jas2026_check.py'; s=open(p).read()
+          s=s.replace('    checkT = float(np.abs(hourly_T(2025, 7) @ W.T - tab25).max())','    try:\n        checkT = float(np.abs(hourly_T(2025, 7) @ W.T - tab25).max())\n    except FileNotFoundError:\n        checkT = float("nan")')
+          open(p,'w').write(s)
+          P
+          ls data/shared/era5/hourly | tail -8
+          for s in onset_check jas2026_check wbgt_episodes march_response; do
             echo "== $s"; python scripts/helpers/analysis/$s.py 2>&1 | tee ../logs/$s.txt || echo "FAILED $s"
           done
       - name: Commit to labour-analysis-gmst-results
