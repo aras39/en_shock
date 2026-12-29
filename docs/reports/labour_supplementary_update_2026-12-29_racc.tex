@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+\setcounter{section}{7}
+\setcounter{table}{26}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\begin{document}
+\sloppy
+\begin{center}
+{\Large\bfseries Labour Productivity Shocks: Supplementary Report}\\[0.6em]
+{\large Update of 29 December 2026: accumulated RONI in the WBGT models}\\[0.6em]
+Alper Aras\\
+United Nations Office for Disaster Risk Reduction (UNDRR)
+\end{center}
+
+This update adds Section 8. From the January 2027 revision the Wet Bulb Globe Temperature (WBGT) models use one predictor, the positive Relative Oceanic Niño Index (RONI) accumulated over 12 months, in place of the RONI of the target month and of six months earlier. The change was made to remove the underprediction of the strong El Niños, using the data and the El Niño alone. Stage~1 (the weather models of the agricultural and electricity channels) is not changed. The delivered labour shocks of the DEFINE-PH workbook of December 2026 are those of Section~\ref{sec:raccdec}; the totals given in Sections 3 to 7 are those of the models before this change.
+
+\section{Update of 29 December 2026: accumulated RONI}
+
+\subsection{The problem}
+Over the five strong El Niños since 1970 (monthly RONI peak of 2 or more: 1972--73, 1982--83, 1991--92, 1997--98 and 2015--16), the national outdoor WBGT (median hour, agricultural employment weights, second quarter of the onset year to the fourth quarter of the next) rose 0.22\,$^{\circ}$C above the model's neutral year, against 0.12\,$^{\circ}$C predicted by the model estimated without the episode; four of the five were hotter than predicted (Section 3.6). In the agricultural labour shocks of the past episodes in the climate of their time (Section 7.8), the three strong El Niños of the data since 1986 gave 2.4\,\% of a year's productivity on average, against 3.9\,\% under the observed weather.
+
+\subsection{What was tested}
+Each candidate had to explain the strong episodes better without adding effects that are not El Niño.
+\begin{itemize}
+\item \textbf{C3S temperature and dew point forecasts (1993--2016).} The national 2\,m temperature and dew point of the nine C3S systems, run through the WBGT and capacity functions, correlate with the observed WBGT about as well as the RONI model (median hour 0.34 to 0.47 against 0.40; 90th percentile 0.42 to 0.54 against 0.36), but they miss the strong episodes in both directions (1997, median hour 0.36 to 0.41 against 0.27 observed; 2015, 0.03 to 0.08 against 0.24), they carry weather that is not El Niño, and the slope of WBGT on RONI across the members of one forecast is close to zero. Not used.
+\item \textbf{A fixed scaling of the shocks} to the strong episodes (agriculture 1.61, electricity 2.24, other sectors 1.90). Not used: it rests on the totals, not on how the heat builds up.
+\item \textbf{The window of the accumulation.} In a regional regression of the monthly WBGT on the accumulated positive RONI, with each strong episode left out, the 12-month sum has the smallest bias in the strong episodes (median hour 0.022\,$^{\circ}$C, 90th percentile 0.058, shade median 0.040); sums over 18 and 24 months are worse. No window reproduces the 90th percentile of 1998 (error 0.28 to 0.33\,$^{\circ}$C): in 1998Q1 the observed rise was 0.56\,$^{\circ}$C against 0.05 predicted, and in 1998Q3, after the El Niño had ended, 1.01 against 0.19, with a solar radiation anomaly well above the other episodes.
+\item \textbf{The Indian Ocean basin warming} (IOB index from ERSST v5, detrended). It correlates 0.59 with the accumulated RONI and lowers the mean absolute error over all twelve episodes (median hour 0.171 to 0.143\,$^{\circ}$C), but the gain comes from variation that is not El Niño, and in June to September of the year after the onset the IOB of 1998 (0.19) was below that of 1983 (0.36) and 2024 (0.33), so it does not explain 1998. Not used.
+\item \textbf{The weather of the food channel.} In Stage~1 the accumulated RONI lowers the bias of temperature in the strong episodes (0.10 to 0.02 standard deviations) but not of rainfall, soil moisture or the drought indices, which have no strong-episode bias with the current model (rainfall error 0.16 to 0.18). Stage~1 is not changed. For the direct food models see Section~\ref{sec:raccfood}.
+\end{itemize}
+
+\subsection{The model}
+For month $t$, the predictor is
+\[
+A_{t}=\sum_{k=0}^{11}\max\left(\mathrm{RONI}_{t-k},\,0\right),
+\]
+the positive RONI accumulated over the target month and the eleven before it. It replaces the RONI of the month and of six months earlier in every WBGT model (median and 90th percentile, sun and shade, each calendar month); the EOF--CCA, the cross-validation, the choice of the numbers of modes and the global-temperature trend are unchanged. La Niña months add nothing, so a La Niña before an El Niño does not offset it. For a scenario path the lead-in months before the path take the observed RONI where the path does, and zero where the path sets them to zero (the onset rule of the C3S paths). The code is on the branch \texttt{alper-labour-fixes} of \texttt{aras39/en\_shock} (\texttt{config.yaml}, \texttt{labour.wbgt\_model}: predictors \texttt{[racc]}, lag set \texttt{sync}; \texttt{src/stage1/indices.py}, \texttt{simulate.py}, \texttt{fit.py}, \texttt{config.py}); the models on Azure were refitted on 29 December 2026 and the earlier ones kept under \texttt{backup/work\_gmst\_roni\_lags\_2026-12/}.
+
+\subsection{Episodes left out of the fit}
+Table~\ref{tab:raccep} repeats the check of Section 3.6 with the new models: each El Niño's onset year and the next are left out of the fit and predicted. The bias in the strong episodes falls from 0.10 to 0.04\,$^{\circ}$C for the median hour in the sun, and from 0.11 to 0.06\,$^{\circ}$C for the 90th percentile. Over all twelve El Niño episodes, the mean absolute error of March to May after the onset falls slightly (median hour in the sun 0.334 to 0.319\,$^{\circ}$C, 90th percentile 0.312 to 0.305). The ranking of single episodes is still weak: the correlation across the twelve episodes between observed and predicted March to May is negative for every variable ($-0.40$ for the median hour in the sun).
+
+\begin{table}[h]\centering\small
+\caption{Strong El Niños since 1970: national WBGT above the model's neutral year, observed and predicted without the episode, mean over the five episodes ($^{\circ}$C).}\label{tab:raccep}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{RONI, lags 0 and 6} & \multicolumn{2}{c}{Accumulated RONI}\\
+WBGT & Observed & Predicted & Observed & Predicted\\
+\midrule
+Sun, median hour & 0.218 & 0.115 & 0.302 & 0.265\\
+Sun, 90th percentile & 0.137 & 0.030 & 0.177 & 0.114\\
+Shade, median hour & 0.149 & 0.076 & 0.197 & 0.148\\
+Shade, 90th percentile & 0.125 & 0.029 & 0.149 & 0.065\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{0.9\linewidth}\footnotesize The observed values differ between the two columns because each is measured against its own model's neutral year. Source: \texttt{outputs/labour/strong\_episodes\_summary.csv} (accumulated RONI) and \texttt{strong\_episodes\_summary\_roni\_lags\_2026-12-25.csv} (lags).\end{minipage}
+\end{table}
+
+\subsection{Past episodes in the climate of their time}
+Table~\ref{tab:raccpast} gives the agricultural labour shocks of the El Niños since 1986 in the climate of their time (Section 7.8), against the heat-stress loss under the observed weather. The three strong El Niños (1991--92, 1997--98 and 2015--16) average 3.7\,\% against 3.9\,\% observed (2.4\,\% before), and the mean absolute error over the twelve episodes falls from 2.8 to 2.6 points. 1997--98 stays below its observed heat (3.6 against 5.4\,\%), and the moderate 2023--24 is overpredicted (2.1 against $-0.4$\,\%).
+
+\begin{table}[h]\centering\small
+\caption{Agricultural labour productivity loss of past El Niños, \% of a year: El Niño shock in the climate of the time and heat-stress loss under the observed weather.}\label{tab:raccpast}
+\begin{tabular}{lccc}
+\toprule
+Episode & Observed weather & Lags 0 and 6 & Accumulated RONI\\
+\midrule
+1986--87 & 8.4 & 1.6 & 3.4\\
+1991--92 & 2.5 & 1.8 & 3.6\\
+1993 & 4.0 & 0.3 & 0.6\\
+1994--95 & $-$2.5 & 1.1 & 1.5\\
+1997--98 & 5.4 & 2.6 & 3.6\\
+2002 & 0.5 & 1.1 & 1.2\\
+2004 & 2.6 & 0.7 & 0.8\\
+2006 & 4.1 & 0.5 & 0.5\\
+2009--10 & 5.8 & 1.1 & 1.4\\
+2015--16 & 3.7 & 2.8 & 4.0\\
+2018--19 & $-$1.7 & 0.6 & 0.9\\
+2023--24 & $-$0.4 & 1.7 & 2.1\\
+\midrule
+Strong El Niños, mean & 3.9 & 2.4 & 3.7\\
+All twelve, mean absolute error & & 2.8 & 2.6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The forecast of December 2026}\label{sec:raccdec}
+Table~\ref{tab:raccdec} compares the totals of the December 2026 forecast. The rise comes from the length of the forecast El Niño: its peak is above any value since 1950 and it lasts to August 2027, so the accumulated RONI keeps the loss going into 2027Q3 to 2028Q1, as in 1998, when the heat continued after the El Niño had ended. The 1998-type path is now close to the central path, since the model reproduces most of the heat of 1997--98 in the El Niño months; the worst case (the upper band of C3S members) stays above it. The 90\,\% range is wider.
+
+\begin{table}[h]\centering\small
+\caption{Labour productivity loss, C3S forecast of December 2026 (corrected amplitude, $k=0.78$), \% of a year's productivity.}\label{tab:raccdec}
+\begin{tabular}{lcccc}
+\toprule
+ & Central & 90\,\% range & 1998-type & Worst case\\
+\midrule
+\multicolumn{5}{l}{\emph{RONI, lags 0 and 6 (workbook of 28 December 2026)}}\\
+Agriculture & 3.43 & 2.31--5.12 & 3.59 & 4.87\\
+Electricity & 0.35 & 0.17--0.60 & 0.52 & 0.76\\
+Other sectors & 0.82 & 0.53--1.30 & 0.98 & 1.37\\
+\multicolumn{5}{l}{\emph{Accumulated RONI (delivered)}}\\
+Agriculture & 5.51 & 3.16--9.29 & 5.74 & 8.48\\
+Electricity & 0.46 & 0.14--1.03 & 0.60 & 0.89\\
+Other sectors & 1.32 & 0.69--2.40 & 1.45 & 2.17\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Quarter by quarter, the central agricultural shock of the forecast is 2026Q2 0.00, 2026Q3 0.00, 2026Q4 3.25, 2027Q1 4.66, 2027Q2 5.55, 2027Q3 4.18, 2027Q4 2.92, 2028Q1 1.30, 2028Q2 0.17 \% of the quarter's productivity.
+
+\textbf{Onset quarters.} The model with the lags gave a gain in the onset quarters (agriculture 4.0\,\% in 2026Q3), which the recent onsets and the observed July to September 2026 did not support (Sections 3.4, 3.5 and 7). With the accumulated RONI the model gives small losses there instead (agriculture 0.3 and 0.9\,\% in 2026Q2 and 2026Q3). The two quarters have passed and the observed July to September 2026 gave no loss (a gain of 0.87\,\% in agriculture under the observed weather, Section 3.5), so they stay at zero, and so do the onset quarters of the replayed episodes and the unit path.
+
+\textbf{March rule.} The one-sided rule of Section 5.3 is kept: a member whose January to March 2027 RONI is above the median path's takes the median path's draw in 2027Q1, so that a stronger El Niño cannot give a smaller loss than the median path in that quarter. It changes the range and the stress path, not the central shock.
+
+\subsection{Food: the same accumulation in the direct models}\label{sec:raccfood}
+The direct rice and corn models already accumulate the El Niño over four quarters, with binomial weights (methodology, Equation 5). Equal weights, the pure accumulation, were tested on 29 December 2026 with each strong El Niño left out in turn (Table~\ref{tab:raccfood}). They predict worse for palay and about the same for corn, so the food models are not changed.
+
+\begin{table}[h]\centering\small
+\caption{Direct models, error of the predicted loss when the episode is left out (predicted minus observed, points of the episode's production).}\label{tab:raccfood}
+\begin{tabular}{llcccc}
+\toprule
+Series & Weights & 1997--98 & 2015--16 & 2023--24 & Mean absolute\\
+\midrule
+Irrigated palay & binomial (delivered) & $-2.5$ & 0.7 & 1.4 & 1.6\\
+ & equal, lags 1--4 & $-7.7$ & 2.3 & 0.3 & 3.5\\
+ & equal, lags 0--3 & $-3.4$ & 3.7 & 0.9 & 2.7\\
+Rainfed palay & binomial (delivered) & $-15.0$ & $-0.5$ & 8.0 & 7.8\\
+ & equal, lags 1--4 & $-19.2$ & 0.8 & 5.6 & 8.5\\
+ & equal, lags 0--3 & $-16.0$ & 0.7 & 7.0 & 7.9\\
+Corn & binomial (delivered) & $-5.6$ & $-6.0$ & 3.1 & 4.9\\
+ & equal, lags 1--4 & $-6.6$ & $-5.9$ & 1.6 & 4.7\\
+ & equal, lags 0--3 & $-4.9$ & $-7.4$ & 2.7 & 5.0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Limits}
+The accumulated RONI removes most of the bias of the strong episodes, not the error of single episodes: 1997--98 is still underpredicted and the moderate 2023--24 overpredicted, and the model ranks single episodes poorly. The forecast El Niño is stronger and longer than any in the data, so the model extrapolates, and the range is wide. The El Niño months of 1998 remain the stress case (the 1998-type and worst-case paths).
+
+\subsection{Files}
+Validation: branch \texttt{labour-racc2-results} (episodes left out, past episodes); test rebuild: \texttt{forecast-test-racc/2026-12}; Azure refit: workflow \texttt{rebuild-racc}; delivered workbook: \texttt{forecast-test/2026-12} (the workbook of 28 December 2026 is kept on \texttt{backup/forecast-test-2026-12-before-racc}). The food test used \texttt{estimation.direct} and \texttt{scripts/compare\_direct\_v5\_rice.py} on \texttt{forecast-auto}.
+
+\end{document}
