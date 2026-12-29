@@ -35,10 +35,16 @@ jobs:
           python3 $B download monthly van/data/shared/era5/monthly
           python3 $B download observed/era5_hourly van/data/shared/era5/hourly || true
           df -h /mnt | tail -1
-      - name: Analyses
+      - name: Fitted history tables (refit as on 25 Dec, global-temperature trend; nothing uploaded)
         working-directory: van
         run: |
           mkdir -p ../logs
+          python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -20
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh 2>&1 | tail -20
+          ls -la outputs/labour | grep -i hist_fitted
+      - name: Analyses
+        working-directory: van
+        run: |
           for s in wbgt_episodes onset_check march_response jas2026_check; do
             echo "== $s"; python scripts/helpers/analysis/$s.py 2>&1 | tee ../logs/$s.txt || echo "FAILED $s"
           done
