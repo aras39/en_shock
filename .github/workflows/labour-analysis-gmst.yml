@@ -34,6 +34,9 @@ jobs:
           python3 $B download work /mnt/work
           python3 $B download monthly van/data/shared/era5/monthly
           python3 $B download observed/era5_hourly van/data/shared/era5/hourly || true
+          mkdir -p /mnt/work/wbgt_hourly
+          python3 $B download observed/wbgt_hourly /mnt/work/wbgt_hourly || true
+          ls /mnt/work/wbgt_hourly | tail -6
           df -h /mnt | tail -1
       - name: Fitted history tables (refit as on 25 Dec, global-temperature trend; nothing uploaded)
         working-directory: van
@@ -53,7 +56,7 @@ jobs:
           open(p,'w').write(s)
           P
           ls data/shared/era5/hourly | tail -8
-          for s in onset_check jas2026_check wbgt_episodes march_response; do
+          for s in jas2026_check; do
             echo "== $s"; python scripts/helpers/analysis/$s.py 2>&1 | tee ../logs/$s.txt || echo "FAILED $s"
           done
       - name: Commit to labour-analysis-gmst-results
