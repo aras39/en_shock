@@ -1,0 +1,72 @@
+name: Labour review, accumulated RONI test
+
+# January 2027 labour review: tests a WBGT model with the positive RONI accumulated over 12 months (racc) added to
+# RONI, against the current RONI-only model, on (1) the WBGT of the El Nino episodes left out of the fit and (2) the
+# labour shocks of the past episodes in the climate of their time (to compare with the observed-weather losses).
+# Nothing is uploaded to Azure and nothing is written to alper-labour-fixes: results go to labour-racc-results.
+on:
+  push:
+    branches: [labour-racc-test]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r van/requirements.txt
+      - name: Working files from Azure (read only)
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Base model (RONI)
+        working-directory: van
+        run: |
+          mkdir -p ../res/base ../logs
+          python scripts/run_all.py --from 1 --to 1 2>&1 | tail -5
+          python scripts/03_fit_climate_model.py --no-refresh 2>&1 | tail -5
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested 2>&1 | tail -5
+          python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/episodes_base.txt | tail -3
+          cp -r outputs/shared/analysis/wbgt_episodes ../res/base/
+          python scripts/run_all.py --from 4 --to 4 --then only --no-dmi 2>&1 | tail -3
+          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi 2>&1 | tail -3
+          python scripts/helpers/labour_past_episodes.py 2>&1 | tail -3
+          cp outputs/delivery/labour_shocks_then_* ../res/base/ || true
+      - name: Test model (RONI + accumulated RONI)
+        working-directory: van
+        run: |
+          mkdir -p ../res/racc
+          git apply ../tools/.github/data/racc/racc.patch
+          sed -i 's/^  predictors: \[roni\]/  predictors: [roni, racc]/' config.yaml
+          grep -n "predictors: \[roni, racc\]" config.yaml
+          python scripts/06_labour.py --local --from fit --to fit --no-refresh --no-dmi --no-nested 2>&1 | tail -5
+          python scripts/helpers/analysis/wbgt_episodes.py 2>&1 | tee ../logs/episodes_racc.txt | tail -3
+          cp -r outputs/shared/analysis/wbgt_episodes ../res/racc/
+          python scripts/run_all.py --from 6 --to 6 --then only --labour-from shocks --no-dmi 2>&1 | tail -3
+          python scripts/helpers/labour_past_episodes.py 2>&1 | tail -3
+          cp outputs/delivery/labour_shocks_then_* ../res/racc/ || true
+          cp outputs/labour/wbgt_model_configs.csv ../res/racc/ 2>/dev/null || true
+      - name: Commit to labour-racc-results
+        if: always()
+        working-directory: tools
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch -q --orphan labour-racc-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r ../res/* . 2>/dev/null || true; mkdir -p logs; cp ../logs/* logs/ 2>/dev/null || true
+          printf 'Labour review: WBGT model with accumulated RONI (racc) vs RONI only. base/ and racc/: episodes left out of the fit, labour shocks of past episodes in the climate of their time.\n' > README.md
+          git add -A && git commit -qm "Accumulated RONI test results" && git push -q -f origin labour-racc-results
