@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage{amsmath,amssymb}
+\usepackage{booktabs}\usepackage{tabularx}\usepackage{parskip}\usepackage{caption}\usepackage{adjustbox}\usepackage[hidelinks]{hyperref}
+\captionsetup{font=small,labelsep=colon}
+\begin{document}
+\begin{center}
+{\LARGE Labour Productivity Shocks: Supplementary Report}\\[0.8em]
+{\large Van Tran}\\
+United Nations Office for Disaster Risk Reduction (UNDRR)\\[0.6em]
+8 December 2026; edition of 29 December 2026
+\end{center}
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep}{\small\textbf{Edition of 29 December 2026.} The results are those of the DEFINE-PH workbook of the January 2027 revision: the forecast of the Copernicus Climate Change Service (C3S) of December 2026 after the amplitude correction ($k=0.78$, Section 7.7), with the WBGT models refitted with the global-temperature trend (Section 6). Sections 2 to 4 keep the method and the checks of 8 December 2026; where a check was run on the forecast of November 2026, this is stated. The four checks of Sections 3.4 to 3.7 (the onset months, July--September 2026, the episodes left out of the fit and the March response) were run again on 29 December 2026 with the refitted models, and their tables give these results. Sections 5 to 7 (updates of 23, 25 and 27 December 2026, the last revised on 28 December 2026) follow this part; Section 7.9 gives the formulas of every labour path of the workbook.}}
+\tableofcontents
+\section{Introduction}
+The labour note of the methodology turns El Niño into a shock to labour productivity in the three sectors of the Dynamic Ecological Finance Model for the Philippines (DEFINE-PH): agriculture, electricity and the composite ``other'' sector of construction, industry and services. Heat stress is measured by the wet bulb globe temperature (WBGT), computed for every working hour at the 349 land cells of the Stage 1 model, in the sun for outdoor work and in the shade for indoor work. The El Niño effect shifts the hourly WBGT distribution of each cell according to the Relative Oceanic Niño Index (RONI), and the Hothaps functions turn WBGT into the share of work capacity that remains. DEFINE-PH takes one minus the quarterly shock as the factor on labour productivity (Eqs. D101, D162 and D218).
+
+The shocks delivered to SOAS rest on a set of decisions agreed with the project team between 27 November and 27 December 2026:
+\begin{enumerate}
+\item the WBGT model uses the RONI alone, without the Dipole Mode Index (DMI), and an EOF--CCA fitted cell by cell rather than the panel regression first described in the note, with one fixed lag set (the target month and six months before);
+\item the trend of the WBGT models follows the smoothed global mean temperature, with its El Niño part removed (from 25 December 2026; Section 6);
+\item the full shock is the upper bound on the extra labour cost; the lower bound is zero for agriculture and the lower end of the 90\,\% range for electricity and the other sector;
+\item the range combines the weather of 73 historical years, the uncertainty of the estimated effect and, for the forecast, the spread of the 100 members of the C3S ensemble, and a stress path is delivered next to it;
+\item the forecast's shocks in 2026Q2 and 2026Q3 are set to zero, because the cooling that the model gives in the months of the onset is not supported by recent episodes;
+\item in 2027Q1, members with a higher January--March RONI than the median path take the median path's value (the March rule, Section 5.3);
+\item the forecast is corrected for the amplitude bias of the C3S median in strong El Niños, $\mathrm{RONI}' = k\,\mathrm{RONI}$ in the positive forecast months, with $k=0.78$ for December 2026 (Section 7.7);
+\item for stress runs, a 1998-type path and a worst case are delivered: the observed heat of the El Niño months of 1997--98 scaled to the forecast El Niño, on the median path and on the members between the 85th and 95th percentiles of strength (Section 7.9);
+\item sectors and regions are weighted with the employment of 2023, with 2021 as a sensitivity case.
+\end{enumerate}
+
+\paragraph{Summary of findings} The first three points are the checks of 8 December 2026, with the models of that date; the next three were run again on 29 December 2026 with the models refitted with the global-temperature trend.
+\begin{itemize}
+\item \textbf{The WBGT models have modest but real skill.} Under nested cross-validation the correlation of the hindcasts with the observations ranges from 0.08 to 0.20 across the six WBGT statistics; for the outdoor median it is 0.20, significant in 54\,\% of region-months.
+\item \textbf{The EOF--CCA and a panel regression tie.} On the four WBGT statistics the shocks use and on mean temperature, the two predict years they have not seen equally well: no difference in skill score exceeds 0.025, and 1 of the 10 paired comparisons is significant.
+\item \textbf{The DMI adds nothing.} In none of the 20 tests (four WBGT statistics, four quarters and the year) does adding the DMI reduce the out-of-sample error significantly.
+\item \textbf{The model gets the average El Niño, not each episode.} With each of the 12 El Niño episodes since 1950 left out of the fit in turn, the outdoor median WBGT of March--May after the onset is predicted with a mean absolute error of 0.33\,°C, about the spread of the observed anomalies (0.39\,°C). Over the five strong El Niños since 1970 (RONI peak of 2 or more: 1972--73, 1982--83, 1991--92, 1997--98 and 2015--16) the model predicts a warming of 0.12\,°C against 0.22\,°C observed, and four of the five were hotter than predicted.
+\item \textbf{The onset cooling has not held in recent episodes.} Over the 12 onsets since 1950, July--September WBGT was $-0.22$\,°C below the model's neutral year, as the model expects ($-0.20$\,°C). But 1997, 2015 and 2023 cooled less than the model, and July--September 2026 cooled far less than the model expects ($-0.06$\,°C against $-0.31$\,°C on the forecast path of November 2026). The observed hours give an agricultural gain of 0.87\,\% in 2026Q3 where the model gave 4.0\,\%, so 2026Q2--Q3 are set to zero.
+\item \textbf{The March response of the strong members is an extrapolation.} The model gives a cooler March when the March RONI is higher, as the data do over all years ($-0.23$\,°C per unit), but not in the Marches after a strong El Niño ($+0.01$\,°C per unit).
+\item \textbf{The forecast (C3S, December 2026, corrected).} Agriculture loses 3.43\,\% of a year's labour productivity (90\,\% range 2.31 to 5.12, stress path 5.15), electricity 0.35\,\% (0.17 to 0.60, stress path 0.61) and the other sector 0.82\,\% (0.53 to 1.30, stress path 1.30). The 1998-type path gives 3.59, 0.52 and 0.98\,\%, and the worst case 4.87, 0.76 and 1.37\,\%.
+\end{itemize}
+Section 2 describes the shock, its uncertainty and the checks. Section 3 gives the results, and Section 4 draws the conclusions.
+
+\section{Methodology}
+\subsection{Data}
+\textbf{Weather.} Hourly ERA5 at 0.25° (2\,m temperature and dew point, surface pressure, 10\,m wind and surface solar radiation), from January 1950 (the latest months are the preliminary ERA5T), at the 349 land cells of Stage 1. WBGT is computed for the ten working hours from 7:00 to 17:00 Philippine time, in the sun and in the shade (solar radiation set to zero), with the Liljegren model of pywbgt.
+
+\textbf{Climate index.} The RONI of NOAA CPC as centred three-month means, as in Stage 1. The forecast path is rebuilt each month from the latest C3S multi-system forecast. For the forecast of December 2026 it is the observed RONI to October 2026, then the median of the 100 members (10 from each of 10 systems) after the amplitude correction (Section 7.7), with a linear decay to zero by August 2027; zero before the onset in April 2026. In quarterly means it peaks at 2.34 in 2026Q4.
+
+\textbf{Employment.} Regional employment by industry (PSA Statistical Yearbook 2025, Table 11.8, 2019--2023); employment by industry and occupation (Yearbook 2022, Table 11.8, 2017--2021); national employment by occupation (Yearbook 2025, Table 11.9, 2017--2023).
+
+\subsection{The shock}
+\textbf{Work capacity.} For work intensity $\ell$ (heavy, moderate or light), the Hothaps function gives the remaining capacity at WBGT $w$,
+\begin{equation}C_\ell(w) = 0.1 + \frac{0.9}{1+(w/d_\ell)^{e_\ell}},\end{equation}
+with $(d_\ell,e_\ell) = (30.94, 16.64)$, $(32.93, 17.81)$ and $(34.64, 22.72)$ for heavy, moderate and light work. The monthly capacity of a cell is the mean of Equation (1) over the working hours of the month (Eq. 8 of the methodology).
+
+\textbf{The El Niño effect.} For each cell, month and environment, the median and the 90th percentile of WBGT over the working hours, $W_{50}$ and $W_{90}$, are related to the RONI of the month and of six months before by an EOF--CCA with a trend that follows the smoothed global mean temperature (Section 6), fitted on 1950--2025 as in Stage 1. $\hat W_p(x;t)$ denotes its prediction for the predictor path $x$ in year $t$. Draw $b$ replays the hourly WBGT of a historical year $Y_b$ and shifts every hour by
+\begin{equation}D(\pi) = D_{50} + (D_{90}-D_{50})\,\frac{\pi-50}{40}, \qquad D^k_p = \hat W_p(x_k;t^*) - \hat W_p(x_{Y_b};Y_b),\end{equation}
+where $\pi$ is the hour's percentile rank within its cell and month, $x_1$ is the scenario path, $x_0=0$ the neutral path, $x_{Y_b}$ the observed RONI of the block and $t^*=2026$ today's climate (Eqs. 21a and 21b). The capacities are averaged to the 17 regions with population weights within regions, combined with the regional employment of each sector (Eqs. 10, 11 and 19a), and, for the other sector, with the services groups of Table 2a and the national shares $\omega$ of construction, industry and services (Eqs. 14, 17a and 18). The quarterly shock of sector $j$ is
+\begin{equation}S_{j,q} = 1 - \frac{C_{j,q}(x_1)}{C_{j,q}(x_0)},\end{equation}
+with the quarterly capacities the day-weighted means of the monthly ones. The central shock is the mean of Equation (3) over the 73 draws.
+
+\subsection{Uncertainty and the stress path}
+\textbf{Paired draws.} For the range, draw $b$ also uses its own estimate of the WBGT models, refitted on a bootstrap resample of the years assigned to its block year, the same replicate that the electricity channel uses for that draw. The 5th and 95th percentiles of the shocks across these draws give the 90\,\% range.
+
+\textbf{C3S members.} For the forecast, each paired draw is also run with the path of each C3S member, corrected in the same way as the median path: the median path with the member's own RONI in the forecast months and its own decay after them. This gives 7\,300 draws. The members differ only in months whose predictors differ; in the other quarters a member's draw equals the median path's.
+
+\textbf{Stress path.} With $T_d=\sum_q S_{q,d}$ the total of draw $d$ over the delivered quarters (signed, so gains offset losses), the stress path is
+\begin{equation}S^{\mathrm{stress}}_q = \mathrm{mean}\,\{S_{q,d} : P_{92.5}(T) \le T_d \le P_{97.5}(T)\}.\end{equation}
+It is one consistent path: combining the 95th percentiles of the quarters into a path would overstate the stress, since all quarters are unlikely to be at the upper end in the same draw.
+
+\textbf{Bounds and the onset quarters.} The full shock is the upper bound on the extra labour cost. The lower bound is zero for agriculture, where the heat effect on farm work may already be in the production shock, and the 5th percentile of the range for electricity and the other sector, where the heat effect enters DEFINE-PH only through this shock. In the forecast, 2026Q2 and 2026Q3 are set to zero in every draw (Section 3.5).
+
+\subsection{Checks}
+Table 1 lists the checks. They test the skill of the WBGT models, the choice of model and predictors, the behaviour of the model in the parts of an El Niño that drive the forecast, the uncertainty, the assumptions on employment and working conditions, and the code itself.
+\begin{table}[h]\centering\small\caption{Checks of the labour shocks.}
+\begin{tabularx}{\linewidth}{lX}\toprule Check & Question and design\\\midrule
+Skill & Plain and nested cross-validated skill of the six WBGT statistics on the 17 regions\\
+Panel regression & Does a panel regression with coefficients common to the regions predict WBGT and temperature better? Quarterly, 5-year blocks held out\\
+DMI & Does adding the DMI reduce the nested cross-validated error? Paired block bootstrap\\
+Onset months & Is the cooling of July--September in onset years in the data? 12 onsets since 1950\\
+July--September 2026 & The observed WBGT of the onset against the model, in °C and in shock units\\
+Episodes left out & Each El Niño episode left out of the fit in turn and predicted\\
+March response & Is the cooler March at higher RONI in the data, in the Marches after a strong El Niño?\\
+C3S members & The members' spread in the range and the stress path\\
+Table 2a and weights & Outdoor and air-conditioned shares of services; area weights; national average\\
+Employment year & 2023 against 2021; why not 2019\\\bottomrule\end{tabularx}\end{table}
+
+\textbf{Skill scores.} For observations $o$, predictions $f$ and a reference $r$ (region and quarter intercepts and linear trends, without RONI), the mean squared error skill score is $\mathrm{MSESS} = 1 - \sum(o-f)^2/\sum(o-r)^2$, pooled over regions, quarters and years. Differences between two models are judged with a bootstrap over years (2,000 resamples), which keeps all regions and quarters of a year together.
+\section{Results}
+The checks of Sections 3.1 to 3.10 were run on 8 December 2026 with the models of that date (straight-line trend). Section 6 repeats the main checks with the refitted models, and Section 7 adds the tests of 27 December 2026.
+\subsection{Skill of the WBGT models}
+Table 2 gives the hindcast skill of the WBGT models on the 17 regions. The skill is modest: the nested cross-validated correlation is 0.20 for the outdoor median and 0.15 for the shade median, and lower for the 90th percentiles. It is significant in 41 to 54\,\% of the region-months for the medians and in 34 to 39\,\% for the other statistics; between 2 and 19 of the 204 region-months of a statistic are significantly anti-correlated, about what chance alone would give (some 10 at the 5\,\% level) except for the outdoor 90th percentile (19). WBGT is less predictable from RONI than mean temperature, because it also depends on humidity, wind and radiation, which El Niño moves in partly offsetting directions (a drier atmosphere lowers WBGT at a given temperature).
+\begin{table}[h]\centering\small
+\caption{Hindcast skill of the WBGT models, 17 regions, population weights, 1951--2025. $\rho$: Spearman correlation of hindcasts and observations, mean of the region-months; significant: share of region-months with a one-sided $p<0.05$; negative: number of region-months significantly anti-correlated (of 204); CRPSS: continuous ranked probability skill score; coverage: share of observations inside the 10--90\,\% hindcast interval.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrr}\toprule
+Statistic & $\rho$, plain CV & $\rho$, nested CV & Significant & Negative & CRPSS & Coverage\\\midrule
+Outdoor WBGT, median & 0.21 & 0.20 & 54\,\% & 2 & 0.022 & 78\,\%\\
+Outdoor WBGT, 90th pct. & 0.12 & 0.08 & 34\,\% & 19 & 0.006 & 79\,\%\\
+Outdoor WBGT, daily max. & 0.16 & 0.15 & 39\,\% & 6 & 0.014 & 78\,\%\\
+Shade WBGT, median & 0.18 & 0.15 & 41\,\% & 10 & 0.014 & 79\,\%\\
+Shade WBGT, 90th pct. & 0.14 & 0.10 & 38\,\% & 9 & 0.002 & 78\,\%\\
+Shade WBGT, daily max. & 0.15 & 0.11 & 37\,\% & 13 & 0.007 & 78\,\%\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{EOF--CCA against a panel regression}
+The note first proposed a panel regression with coefficients common to all regions. It was compared with the EOF--CCA on quarterly mean temperature on 30 November 2026, when the model still used RONI and DMI: the EOF--CCA had a skill score of 0.17 against 0.16 for the panel. Table 3 repeats the comparison with the RONI alone on the four WBGT statistics that the shocks shift and on mean temperature. The two approaches predict years they have not seen equally well: the largest difference between the EOF--CCA and the lagged panels is 0.025, and only 1 of the 10 paired comparisons has a 90\,\% interval that excludes zero (the panel with the previous quarter is slightly better for the shade 90th percentile). The panel with the same-quarter RONI only is clearly worse for mean temperature, because the warming follows El Niño by several months. The EOF--CCA is kept because it is at least as skilful, lets the effect differ between regions and calendar months, and keeps the labour channel consistent with Stage 1.
+
+\textbf{Lags.} The WBGT models use one fixed lag set, the RONI of the target month and of six months before, for every statistic and calendar month, as Stage 1 does. Letting the cross-validation choose the lag set month by month gives the same nested skill but makes the El Niño effect drop to zero in some months after an episode ends; the evidence is in the Stage 1 supplementary report.
+\begin{table}[h]\centering\footnotesize
+\caption{Mean squared error skill score against the trend, pooled over the 17 regions, four quarters and 1951--2025, every prediction out of sample (5-year blocks held out). Panels: RONI coefficients common to all regions, with the same-quarter RONI (sync), the previous quarter added (lag) or the two previous quarters added (lag 2); regional: coefficients for each region. Last two columns: EOF--CCA minus panel, with 90\,\% bootstrap interval.}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrll}\toprule
+ & EOF--CCA & Panel, sync & Panel, lag & Panel, lag 2 & Regional, lag 2 & EOF--CCA $-$ panel, lag & EOF--CCA $-$ panel, lag 2\\\midrule
+Outdoor WBGT, median & 0.090 & 0.061 & 0.080 & 0.076 & 0.083 & $+0.010$ ($-0.021$ to 0.041) & $+0.014$ ($-0.007$ to 0.038)\\
+Outdoor WBGT, 90th pct. & 0.018 & 0.019 & 0.018 & 0.003 & 0.013 & $-0.001$ ($-0.025$ to 0.027) & $+0.014$ ($-0.003$ to 0.034)\\
+Shade WBGT, median & 0.017 & $-0.004$ & 0.021 & 0.014 & 0.015 & $-0.003$ ($-0.032$ to 0.026) & $+0.004$ ($-0.013$ to 0.021)\\
+Shade WBGT, 90th pct. & $-0.014$ & 0.003 & 0.011 & $-0.009$ & $-0.011$ & $-0.025$ ($-0.049$ to $-0.003$) & $-0.004$ ($-0.026$ to 0.018)\\
+Mean temperature & 0.159 & 0.048 & 0.165 & 0.160 & 0.172 & $-0.006$ ($-0.036$ to 0.024) & 0.000 ($-0.021$ to 0.023)\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{The Dipole Mode Index}
+The rule agreed on 27 November 2026 is to keep the DMI only if it improves the out-of-sample predictions. Table 4 gives the reduction of the nested cross-validated mean squared error when the DMI is added to the RONI. In none of the 20 tests is the reduction significantly above zero; over the year it ranges from $-0.4$ to 0.6\,\%. The WBGT models therefore use the RONI alone.
+\begin{table}[h]\centering\footnotesize
+\caption{Reduction of the nested cross-validated mean squared error from adding the DMI to the WBGT models (\%, 17 regions; $>0$: the DMI helps), with 90\,\% moving-block bootstrap interval.}
+\setlength{\tabcolsep}{3pt}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llllll}\toprule Statistic & Q1 & Q2 & Q3 & Q4 & Year\\\midrule
+Outdoor WBGT, median & $-0.1$ ($-2.6$ to 3.6) & $-1.7$ ($-5.4$ to 1.1) & $+0.6$ ($-2.9$ to 3.8) & $+0.6$ ($-2.5$ to 3.6) & $-0.4$ ($-2.2$ to 1.7)\\
+Outdoor WBGT, 90th pct. & $+0.9$ ($-2.9$ to 4.9) & $-1.1$ ($-4.0$ to 1.1) & $+2.2$ ($-2.8$ to 6.2) & $+1.4$ ($-2.8$ to 4.7) & $+0.6$ ($-1.6$ to 2.8)\\
+Shade WBGT, median & $-1.1$ ($-3.4$ to 2.6) & $-2.1$ ($-6.0$ to 0.5) & $+3.1$ ($-2.2$ to 6.2) & $-0.1$ ($-5.4$ to 3.9) & $-0.3$ ($-3.2$ to 2.2)\\
+Shade WBGT, 90th pct. & $+0.6$ ($-2.1$ to 3.9) & $-1.3$ ($-4.6$ to 1.9) & $+2.6$ ($-3.0$ to 5.6) & $+0.6$ ($-4.4$ to 2.8) & $+0.4$ ($-2.2$ to 2.2)\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{The onset months}
+On the forecast path of November 2026 the model gave a gain in 2026Q3 (agriculture 4.0\,\%, the other sector 1.0\,\%): in July--September of an onset year the model cools WBGT while the RONI rises. Table 5 compares this with the 12 El Niño onsets since 1950 (onset years 1957, 1965, 1972, 1982, 1986, 1991, 1994, 1997, 2002, 2009, 2015, 2023). On average the cooling is in the data: outdoor WBGT was $-0.22$\,°C below the model's neutral year (90\,\% interval $-0.36$ to $-0.08$), against $-0.20$\,°C in the model, and the out-of-sample error is small ($-0.02$\,°C). But the three most recent onsets cooled less than the model: the error was $+0.23$\,°C in 1997, $+0.30$ in 2015 and $+0.35$ in 2023. The onsets before 1997 were on average cooler than the model ($-0.16$\,°C), those since 1997 warmer ($+0.17$\,°C).
+\begin{table}[h]\centering\footnotesize
+\caption{July--September of the 12 El Niño onset years since 1950 (°C, national, agricultural employment weights): the model's El Niño effect, the observed departure from the model's neutral year, the out-of-sample error (observed minus nested hindcast; $>0$: the model is too cool), with 90\,\% intervals across years, and the number of onsets in which the observed departure exceeded the model's effect.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrllr}\toprule & Model effect & Observed & Out-of-sample error & Obs. warmer\\\midrule
+Outdoor WBGT, median & $-0.20$ & $-0.22$ ($-0.36$ to $-0.08$) & $-0.02$ ($-0.18$ to 0.13) & 7 of 12\\
+Outdoor WBGT, 90th pct. & $-0.20$ & $-0.23$ ($-0.41$ to $-0.06$) & $-0.03$ ($-0.22$ to 0.15) & 7 of 12\\
+Shade WBGT, median & $-0.08$ & $-0.11$ ($-0.28$ to 0.06) & $-0.03$ ($-0.21$ to 0.15) & 7 of 12\\
+Shade WBGT, 90th pct. & $-0.10$ & $-0.14$ ($-0.35$ to 0.07) & $-0.04$ ($-0.27$ to 0.18) & 9 of 12\\
+Mean temperature & $-0.06$ & $-0.07$ ($-0.23$ to 0.09) & $-0.01$ ($-0.18$ to 0.15) & 6 of 12\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{July--September 2026}
+July--September 2026 is now observed. Its hourly WBGT was computed from the ERA5 files in the same way as every other month (the ERA5T months of 2026 are preliminary). Table 6 compares the observed months with the model refitted with the global-temperature trend. The outdoor median was $-0.06$\,°C below the model's neutral year, against $-0.31$\,°C on the forecast path of November 2026 ($-0.39$\,°C with the observed RONI, which includes the La Niña of early 2026 in the six-month lag): the onset cooling was much weaker than the model expects, and the median was warmer than the path in 13 of 17 regions. Mean temperature was $+0.12$\,°C above neutral, against $-0.09$\,°C on the path. For the 90th percentiles and the shade median the observed cooling was close to the model's. With the models of 8 December 2026 (linear trend) the same months were $+0.14$\,°C above neutral for the outdoor median; the refitted trend places today's neutral weather higher, so part of what looked like El Niño warming is warming of the climate.
+\begin{table}[h]\centering\footnotesize
+\caption{July--September 2026 against the model (°C, national, agricultural employment weights): departure from the model's neutral year, observed and in the model (forecast path of November 2026; observed RONI); observed minus path; the standard deviation of the model's July--September errors over 1950--2025 and the departure in units of it; the regions in which the observed value exceeds the path's.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrr}\toprule & Observed & Model, path & Model, obs. RONI & Obs. $-$ path & Error s.d. & $z$ & Regions\\\midrule
+Outdoor WBGT, median & $-0.06$ & $-0.31$ & $-0.39$ & $+0.25$ & 0.27 & $+0.9$ & 13 of 17\\
+Outdoor WBGT, 90th pct. & $-0.37$ & $-0.32$ & $-0.41$ & $-0.05$ & 0.29 & $-0.2$ & 7 of 17\\
+Shade WBGT, median & $-0.15$ & $-0.13$ & $-0.19$ & $-0.02$ & 0.24 & $-0.1$ & 6 of 17\\
+Shade WBGT, 90th pct. & $-0.31$ & $-0.16$ & $-0.22$ & $-0.15$ & 0.29 & $-0.5$ & 2 of 17\\
+Mean temperature & $+0.12$ & $-0.09$ & $-0.15$ & $+0.20$ & 0.22 & $+0.9$ & 12 of 17\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+In shock units (Table 7) the observed hours of 2026Q3, set against the same hours moved to the model's neutral year, give an agricultural gain of 0.87\,\%, where the forecast path gave a gain of 3.99\,\%. The difference, 3.12 percentage points, is larger than the model's July--September error in 64 of the 75 years 1951--2025 (the standard deviation of the errors is 2.99 points). The realised quarter is thus much closer to zero than to the model's gain; together with the three recent onsets (Section 3.4), this is the reason the 2026Q2--Q3 shocks of the forecast are set to zero; Section 7.5 tests this again on the onsets by period.
+\begin{table}[h]\centering\footnotesize
+\caption{The shock of 2026Q3 (\% of productivity; $>0$: loss). Realised: the observed hours against the same hours moved to the model's neutral year. Model, path: the model's shock in the hours of 2026 (forecast of November 2026). Model, 73 draws: the mean over the 73 draws before zeroing. Last columns: the standard deviation of the model's realised-minus-fitted July--September shocks over 1951--2025, and the number of those years whose error is smaller than 2026's.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrr}\toprule & Realised & Model, path & Model, 73 draws & Realised $-$ path & Error s.d. & Smaller errors\\\midrule
+Agriculture & $-0.87$ & $-3.99$ & $-4.05$ & $+3.12$ & 2.99 & 64 of 75\\
+Electricity & $-0.37$ & $-0.28$ & $-0.30$ & $-0.09$ & 0.28 & 22 of 75\\
+Other & $-0.58$ & $-1.03$ & $-1.11$ & $+0.45$ & 0.83 & 49 of 75\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\subsection{Episodes left out of the fit}
+Each of the 12 El Niño episodes since 1950 (the onset year and the next) was left out of the fit in turn, with the configuration chosen on all years, and its WBGT predicted. Table 8 gives the outdoor median of March--May after the onset, the peak months of the forecast's losses, and Table 9 summarises the four statistics and temperature. The model reproduces the average effect across episodes but not the WBGT of a particular episode: the mean absolute error (0.33\,°C) is about the spread of the observed anomalies (0.39\,°C), and across episodes the predicted and observed values are not positively correlated ($-0.42$). March--May 1966 was cooler than the model's prediction in all 17 regions. The pattern across regions within an episode is captured better: the median correlation across the 17 regions is between 0.44 and 0.60 (Table 9).
+\begin{table}[h]\centering\footnotesize
+\caption{Outdoor median WBGT, March--May after the onset, each episode left out of the fit (°C, national, agricultural employment weights). Observed: observed minus the held-out model's neutral year; predicted: the held-out model's El Niño effect; in sample: the model fitted on all years; regions: number of regions in which observed and predicted have the same sign; correlation: across the 17 regions.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrr}\toprule Episode & RONI & Observed & Predicted & In sample & Error & Regions & Correlation\\\midrule
+1957--58 & 0.97 & $-0.31$ & $+0.12$ & $+0.11$ & $-0.44$ & 0 of 17 & 0.36\\
+1965--66 & 0.65 & $-0.73$ & $+0.26$ & $+0.23$ & $-0.99$ & 0 of 17 & $-0.20$\\
+1972--73 & $-0.11$ & $+0.20$ & $+0.23$ & $+0.24$ & $-0.04$ & 11 of 17 & 0.60\\
+1982--83 & 1.28 & $+0.18$ & $+0.20$ & $+0.19$ & $-0.02$ & 15 of 17 & 0.65\\
+1986--87 & 0.97 & $+0.50$ & $+0.07$ & $+0.08$ & $+0.44$ & 15 of 17 & 0.63\\
+1991--92 & 1.70 & $+0.34$ & $+0.04$ & $+0.07$ & $+0.30$ & 12 of 17 & 0.42\\
+1994--95 & 0.23 & $-0.26$ & $+0.12$ & $+0.11$ & $-0.38$ & 0 of 17 & 0.59\\
+1997--98 & 0.70 & $+0.02$ & $+0.28$ & $+0.27$ & $-0.26$ & 10 of 17 & 0.52\\
+2002--03 & $-0.10$ & $+0.14$ & $+0.17$ & $+0.16$ & $-0.02$ & 14 of 17 & 0.05\\
+2009--10 & 0.10 & $+0.54$ & $+0.06$ & $+0.07$ & $+0.48$ & 16 of 17 & 0.84\\
+2015--16 & 0.68 & $+0.49$ & $+0.21$ & $+0.23$ & $+0.28$ & 17 of 17 & 0.37\\
+2023--24 & 0.06 & $-0.19$ & $+0.16$ & $+0.16$ & $-0.36$ & 2 of 17 & 0.34\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+\begin{table}[h]\centering\footnotesize
+\caption{March--May after the onset, the 12 episodes left out in turn: mean observed and predicted anomaly, mean absolute error, standard deviation of the observed anomalies, correlation of observed and predicted across episodes, episodes with the same sign, and median correlation across regions.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrr}\toprule & Observed & Predicted & MAE & S.d. observed & Correlation & Same sign & Regions\\\midrule
+Outdoor WBGT, median & $+0.08$ & $+0.16$ & 0.33 & 0.39 & $-0.42$ & 8 of 12 & 0.47\\
+Outdoor WBGT, 90th pct. & $-0.07$ & $-0.01$ & 0.31 & 0.36 & $-0.34$ & 4 of 12 & 0.49\\
+Shade WBGT, median & $+0.05$ & $+0.12$ & 0.33 & 0.40 & $-0.24$ & 7 of 12 & 0.46\\
+Shade WBGT, 90th pct. & $-0.01$ & $+0.05$ & 0.30 & 0.41 & $-0.13$ & 6 of 12 & 0.44\\
+Mean temperature & $+0.45$ & $+0.43$ & 0.31 & 0.39 & 0.17 & 10 of 12 & 0.60\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+Over all quarters of the strong El Niños, from Q2 of the onset year to Q4 of the next (Table 10), the model underpredicts the warming. By the RONI, every El Niño with a monthly peak of 2 or more is strong; since 1970 these are 1972--73, 1982--83, 1991--92, 1997--98 and 2015--16. Over these five the outdoor median WBGT rose 0.22\,°C above its neutral year on average, against 0.12\,°C predicted by the model estimated without the episode, and four of the five were hotter than predicted (1991--92, after the eruption of Pinatubo, was not). For the 90th percentile the gap is larger: 0.14\,°C against 0.03\,°C. 1957--58 and 1965--66 come before satellite data and are not used for this check (1965--66 was 0.61\,°C cooler than its neutral year, against $+0.10$\,°C predicted). 2023--24 (peak 1.55) is moderate; measured against today's warmer neutral weather it was slightly cooler than predicted ($-0.05$ against $+0.04$\,°C). A stronger response after 2000 and a response that grows faster than the RONI were tested and are not supported by the data, so the model is kept; the underprediction of strong El Niños is the reason for the 1998-type and worst-case paths (Section 7.9).
+\begin{table}[h]\centering\footnotesize
+\caption{The five strong El Niños since 1970, each left out of the fit: mean over the quarters from Q2 of the onset year to Q4 of the next year, observed and predicted (°C, national, agricultural employment weights), and the mean of the five.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrrrrrrrrrrr}\toprule & \multicolumn{2}{c}{1972--73} & \multicolumn{2}{c}{1982--83} & \multicolumn{2}{c}{1991--92} & \multicolumn{2}{c}{1997--98} & \multicolumn{2}{c}{2015--16} & \multicolumn{2}{c}{Mean}\\ & Obs. & Pred. & Obs. & Pred. & Obs. & Pred. & Obs. & Pred. & Obs. & Pred. & Obs. & Pred.\\\midrule
+Outdoor WBGT, median & $+0.31$ & $+0.10$ & $+0.16$ & $+0.11$ & $+0.09$ & $+0.11$ & $+0.28$ & $+0.12$ & $+0.26$ & $+0.14$ & $+0.22$ & $+0.12$\\
+Outdoor WBGT, 90th pct. & $+0.23$ & $+0.04$ & $+0.04$ & $+0.02$ & $-0.06$ & $+0.02$ & $+0.34$ & $+0.03$ & $+0.13$ & $+0.04$ & $+0.14$ & $+0.03$\\
+Shade WBGT, median & $+0.26$ & $+0.07$ & $+0.11$ & $+0.07$ & $+0.08$ & $+0.06$ & $+0.11$ & $+0.09$ & $+0.18$ & $+0.09$ & $+0.15$ & $+0.08$\\
+Shade WBGT, 90th pct. & $+0.24$ & $+0.04$ & 0.00 & $+0.02$ & $-0.06$ & $+0.01$ & $+0.38$ & $+0.03$ & $+0.08$ & $+0.04$ & $+0.13$ & $+0.03$\\
+Mean temperature & $+0.36$ & $+0.12$ & $+0.16$ & $+0.17$ & $+0.12$ & $+0.16$ & $+0.28$ & $+0.18$ & $+0.32$ & $+0.19$ & $+0.25$ & $+0.17$\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{The March response}
+On the strong C3S paths of the forecast of November 2026, with the models of 8 December 2026, the 2027Q1 loss was smaller than on the median path: the 10 members with the highest RONI in January--March 2027 gave an agricultural loss of 1.86\,\%, the 10 with the lowest 2.67\,\%, and the median path 2.23\,\% ($-0.38$ points per unit of RONI). In January--March 2027 the lag-6 RONI is the observed July--September 2026, the same for every member, so the members differ only through the effect of the same-month RONI, $b_s$ in
+\begin{equation}W_{\mathrm{Mar}} = a + b_s\,\mathrm{RONI}_{\mathrm{Mar}} + b_6\,\mathrm{RONI}_{\mathrm{Sep}}.\end{equation}
+Table 11 compares the model's $b_s$ for March with an ordinary least squares regression of the observed national value (minus the model's neutral year) on the two RONIs. Over all years the data give the same negative effect as the model (outdoor median $-0.23$\,°C per unit, 90\,\% interval $-0.44$ to $-0.02$, against $-0.22$ in the model). But this is identified mostly outside El Niño decay, since the March and September RONIs are highly correlated (0.78). In the 11 Marches after a strong El Niño (lag-6 RONI of at least 1.0), the effect is flat ($+0.01$, interval $-0.55$ to 0.58). The smaller 2027Q1 loss on strong paths is therefore an extrapolation that the data do not support; it affects only the range of the forecast, not the median path, and the March rule (Section 5.3) removes it.
+\begin{table}[h]\centering\footnotesize
+\caption{March: effect of the same-month RONI with the lag-6 RONI held fixed (°C per unit, national, agricultural employment weights): in the model; in the data, 1951--2025; in the data, the 11 Marches after a strong El Niño (lag-6 RONI $\ge 1.0$); 90\,\% bootstrap intervals over years.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrll}\toprule & Corr. of the RONIs & Model & Data, all years & Data, after a strong El Niño\\\midrule
+Outdoor WBGT, median & 0.78 & $-0.22$ & $-0.23$ ($-0.44$ to $-0.02$) & 0.01 ($-0.55$ to 0.58)\\
+Outdoor WBGT, 90th pct. & 0.78 & $-0.29$ & $-0.30$ ($-0.48$ to $-0.13$) & 0.01 ($-0.37$ to 0.50)\\
+Shade WBGT, median & 0.78 & $-0.28$ & $-0.29$ ($-0.49$ to $-0.10$) & $-0.06$ ($-0.59$ to 0.45)\\
+Shade WBGT, 90th pct. & 0.78 & $-0.27$ & $-0.27$ ($-0.43$ to $-0.10$) & $-0.06$ ($-0.44$ to 0.39)\\
+Mean temperature & 0.78 & $-0.12$ & $-0.12$ ($-0.30$ to 0.07) & $-0.02$ ($-0.45$ to 0.45)\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Uncertainty: paired draws, C3S members and the stress path}
+The range first came from the 73 paired weather and parameter draws on the median path. The members of the C3S ensemble add the uncertainty of the forecast itself. For the forecast of November 2026, running every member with every paired draw widened the range (Table 12), above all at the upper end, and the stress path, which rested on 4 draws, came to average 365. As a check of the code, the median path run as an extra member reproduces the paired draws of the main run to $2\times10^{-7}$. The central value remains the mean over the weather draws of the median path; the mean over all member draws is higher, because the members' RONI is skewed upwards and the loss rises faster than linearly with WBGT in the range of Philippine working hours. For the forecast of December 2026, after the amplitude correction, the delivered values are those of Table 15; at the monthly peak the corrected members run from 2.38 to 2.83 (10th to 90th percentile).
+\begin{table}[h]\centering\footnotesize
+\caption{Forecast of November 2026 (as computed on 8 December 2026): totals over 2026Q2--2028Q2 (\% of a year's productivity, 2026Q2--Q3 set to zero): 90\,\% range and stress path from the paired draws on the median path, and from every C3S member with every paired draw. In brackets: the draws that make up the stress path.}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrllll}\toprule & & \multicolumn{2}{c}{Paired draws, median path} & \multicolumn{2}{c}{C3S members $\times$ paired draws}\\ & Central & 90\,\% range & Stress path & 90\,\% range & Stress path\\\midrule
+Agriculture & 3.58 & 2.61 to 4.69 & 4.72 (4 of 73) & 2.44 to 5.35 & 5.41 (365 of 7\,300)\\
+Electricity & 0.30 & 0.16 to 0.51 & 0.51 (4 of 73) & 0.14 to 0.55 & 0.56 (365 of 7\,300)\\
+Other & 0.89 & 0.59 to 1.24 & 1.26 (4 of 73) & 0.57 to 1.45 & 1.47 (365 of 7\,300)\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Sensitivity to the assumptions on work and weights}
+Table 13 gives the forecast totals under the sensitivity cases, computed for the forecast of November 2026. Agriculture and electricity do not depend on the services assumptions of Table 2a; the other sector does, through the outdoor and air-conditioned shares. The widest cases bracket the other sector between 0.76 (all indoor services work air-conditioned) and 0.91\,\% (none), and between 0.77 and 0.98\,\% for the outdoor shares of trade and transport at half and one and a half times their central values. The weights matter more for agriculture: the national area average of the cells, which ignores where people work, gives 3.10\,\% instead of 3.58\,\%. The employment year hardly matters: with 2021 in place of 2023 the totals are 3.59, 0.28 and 0.88\,\%. The air-conditioned shares were calibrated on 27 December 2026 to the 2025 Jobs and Skills Survey (Section 7).
+\begin{table}[h]\centering\footnotesize
+\caption{Forecast of November 2026: totals over 2026Q2--2028Q2 by sensitivity case (\% of a year's productivity, mean of the 73 draws on the median path, 2026Q2--Q3 set to zero).}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}\toprule Case & Agriculture & Electricity & Other\\\midrule
+Central & 3.58 & 0.30 & 0.89\\
+Outdoor shares of trade and transport $\times0.5$ & 3.58 & 0.30 & 0.77\\
+Outdoor shares of trade and transport $\times1.5$ & 3.58 & 0.30 & 0.98\\
+Air conditioning, low (Table 2a) & 3.58 & 0.30 & 0.90\\
+Air conditioning, high (Table 2a) & 3.58 & 0.30 & 0.86\\
+No indoor services work air-conditioned & 3.58 & 0.30 & 0.91\\
+All indoor services work air-conditioned & 3.58 & 0.30 & 0.76\\
+Employment and occupation mix of 2021 & 3.59 & 0.28 & 0.88\\
+Area weights within regions & 3.28 & 0.26 & 0.83\\
+National area average of the cells & 3.10 & 0.19 & 0.68\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Employment data}
+The sector and regional weights first used 2021, when employment was still affected by the pandemic. They now use 2023, the latest year published. The industry by occupation table behind the outdoor shares of Table 2a is published only up to 2021, so the 2021 table was raked to the 2023 national totals by industry and by occupation; the fit to both sets of totals is exact. The pre-pandemic table of 2019 was considered and not used. The share of managers in employment falls steadily, from 16.1\,\% in 2017 to 11.4\,\% in 2019, 7.5\,\% in 2021 and 3.6\,\% in 2023, a trend that began before the pandemic and appears to reflect how occupations are classified, so the occupation mix of 2019 is further from today's than that of 2021 (Table 14). The shares $\omega$ of construction, industry and services in the other sector are 0.123, 0.103 and 0.774 in 2023, against 0.130, 0.111 and 0.759 in 2021. The air-conditioned share of administrative and support services is computed from industry employment in 2021, the year of the industry figures, and kept for 2023.
+\begin{table}[h]\centering\footnotesize
+\caption{Outdoor share of the main services groups (Table 2a) with the occupation mix of 2019 and 2021 (as published) and of 2023 (the 2021 table raked to the 2023 totals).}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{lrrr}\toprule Group & 2019 & 2021 & 2023\\\midrule
+Wholesale and retail trade & 0.21 & 0.25 & 0.27\\
+Transportation and storage & 0.66 & 0.81 & 0.84\\
+Accommodation and food service & 0.11 & 0.12 & 0.13\\
+Administrative and support services & 0.22 & 0.22 & 0.23\\
+Public administration and defence & 0.17 & 0.21 & 0.23\\
+Other service activities & 0.20 & 0.20 & 0.20\\
+All services, weighted by 2023 employment & 0.23 & 0.26 & 0.28\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{The shocks delivered}
+Table 15 gives the totals of the delivered shocks for every path of the workbook of the January 2027 revision, with the models refitted with the global-temperature trend. The past episodes are replayed under today's climate, with the same quarters as the agricultural delivery. For the forecast, 2026Q2--Q3 are set to zero and the March rule applies. The 1998-type and worst-case paths of the forecast are in Section 7.9 and the past episodes in the climate of their own time in Section 7.8.
+\begin{table}[h]\centering\footnotesize
+\caption{Delivered shocks: total over the delivered quarters (\% of a year's productivity, $\sum_q S_q/4$), 90\,\% range of the draws, stress path and lower bound (workbook of the January 2027 revision).}
+\begin{adjustbox}{max width=\linewidth}\begin{tabular}{llrlrr}\toprule Path & Sector & Total & 90\,\% range & Stress path & Lower bound\\\midrule
+C3S forecast, Dec 2026 (corrected) & Agriculture & 3.43 & 2.31 to 5.12 & 5.15 & 0.00\\
+ & Electricity & 0.35 & 0.17 to 0.60 & 0.61 & 0.17\\
+ & Other & 0.82 & 0.53 to 1.30 & 1.30 & 0.53\\
+1997--98 under today's conditions & Agriculture & 3.40 & 2.39 to 4.67 & 4.68 & 0.00\\
+ & Electricity & 0.36 & 0.18 to 0.59 & 0.59 & 0.18\\
+ & Other & 0.83 & 0.53 to 1.20 & 1.20 & 0.53\\
+2015--16 under today's conditions & Agriculture & 3.16 & 2.16 to 4.32 & 4.31 & 0.00\\
+ & Electricity & 0.33 & 0.16 to 0.54 & 0.54 & 0.16\\
+ & Other & 0.77 & 0.51 to 1.12 & 1.12 & 0.51\\
+2023--24 under today's conditions & Agriculture & 1.79 & 1.19 to 2.42 & 2.43 & 0.00\\
+ & Electricity & 0.17 & 0.06 to 0.28 & 0.28 & 0.06\\
+ & Other & 0.42 & 0.27 to 0.63 & 0.63 & 0.27\\
+Unit path (RONI $+1$, 4 quarters from Q3) & Agriculture & 1.58 & 0.97 to 2.33 & 2.33 & 0.00\\
+ & Electricity & 0.16 & 0.06 to 0.25 & 0.26 & 0.06\\
+ & Other & 0.38 & 0.24 to 0.55 & 0.55 & 0.24\\\bottomrule\end{tabular}\end{adjustbox}\end{table}
+
+\subsection{Checks of the code}
+Each result was checked against an independent recomputation:
+\begin{itemize}
+\item the hourly WBGT of July 2025 and April 1998, recomputed with the package installed for the 2026 months, equals the stored values exactly, and the mean temperature computed from the hourly files reproduces the observed table to 0.001\,°C;
+\item the fitted values used in the onset, episode and March checks reproduce the stored hindcast tables to $5\times10^{-5}$\,°C;
+\item the median path, run as a member, reproduces the paired draws to $2\times10^{-7}$;
+\item with the 2021 employment and occupation mix, the code reproduces the shocks of the previous version to $10^{-6}$ in all 20 output tables, so the change to 2023 changes only the data;
+\item the delivered central values, ranges and stress paths equal a recomputation from the draw-level files, and the rows of 2026Q2--Q3 are zero in every column; the totals of Table 15 are those of the workbook.
+\end{itemize}
+
+\section{Conclusion}
+\subsection{What the checks support}
+\begin{enumerate}
+\item \textbf{RONI alone, EOF--CCA, fixed lags.} The DMI does not improve the out-of-sample predictions of WBGT, a panel regression is no more skilful than the EOF--CCA, and the fixed lag set avoids effects that vanish in single months without losing skill.
+\item \textbf{A range and a stress path that include the forecast's spread.} With the C3S members, the forecast's range reflects the three sources of uncertainty, and the stress path rests on enough draws to be stable.
+\item \textbf{Zero for 2026Q2--Q3.} The model's cooling in the onset months holds on average since 1950 but not in 1997, 2015, 2023 or 2026, and the observed 2026Q3 gives a gain of 0.87\,\% where the model gives 4.0\,\%. Setting the two quarters to zero removes a gain that the recent evidence does not support, without replacing it by a loss that the model cannot yet predict.
+\item \textbf{Bounds.} The zero lower bound for agriculture avoids counting the heat effect on farm work twice; for the other sectors the lower end of the range keeps the effect in the model.
+\item \textbf{Employment of 2023.} The weights reflect today's economy; 2021 changes the totals by at most a few hundredths of a percentage point.
+\item \textbf{Strong El Niños.} The model captures the average El Niño but underpredicts the strong ones (0.12\,°C against 0.22\,°C observed over the five strong El Niños since 1970, outdoor median), and the C3S median overstates a strong El Niño near its peak. The forecast is therefore corrected for its amplitude, and the 1998-type and worst-case paths are delivered for stress runs (Sections 7.7 and 7.9).
+\end{enumerate}
+
+\begin{thebibliography}{99}\small
+\bibitem{} Bröde, P., Fiala, D., Lemke, B. and Kjellstrom, T. (2018). Estimated work ability in warm outdoor environments depends on the chosen heat stress assessment metric. \emph{International Journal of Biometeorology}, 62(3), 331--345.
+\bibitem{} Deming, W. E. and Stephan, F. F. (1940). On a least squares adjustment of a sampled frequency table when the expected marginal totals are known. \emph{Annals of Mathematical Statistics}, 11(4), 427--444.
+\bibitem{} Dunne, J. P., Stouffer, R. J. and John, J. G. (2013). Reductions in labour capacity from heat stress under climate warming. \emph{Nature Climate Change}, 3(6), 563--566.
+\bibitem{} Hersbach, H., Bell, B., Berrisford, P. et al. (2020). The ERA5 global reanalysis. \emph{Quarterly Journal of the Royal Meteorological Society}, 146(730), 1999--2049.
+\bibitem{} International Labour Office (2019). \emph{Working on a Warmer Planet: The Impact of Heat Stress on Labour Productivity and Decent Work}. Geneva: ILO.
+\bibitem{} Kjellstrom, T., Holmer, I. and Lemke, B. (2009). Workplace heat stress, health and productivity: an increasing challenge for low and middle-income countries during climate change. \emph{Global Health Action}, 2, 2047.
+\bibitem{} Kjellstrom, T., Freyberg, C., Lemke, B., Otto, M. and Briggs, D. (2018). Estimating population heat exposure and impacts on working people in conjunction with climate change. \emph{International Journal of Biometeorology}, 62(3), 291--306.
+\bibitem{} Kong, Q. and Huber, M. (2022). Explicit calculations of wet-bulb globe temperature compared with approximations and why it matters for labor productivity. \emph{Earth's Future}, 10(3), e2021EF002334.
+\bibitem{} L'Heureux, M. L., Tippett, M. K., Wheeler, M. C. et al. (2024). A relative sea surface temperature index for classifying ENSO events in a changing climate. \emph{Journal of Climate}, 37(4), 1197--1211.
+\bibitem{} Lemke, B. and Kjellstrom, T. (2012). Calculating workplace WBGT from meteorological data: a tool for climate change assessment. \emph{Industrial Health}, 50(4), 267--278.
+\bibitem{} Liljegren, J. C., Carhart, R. A., Lawday, P., Tschopp, S. and Sharp, R. (2008). Modeling the wet bulb globe temperature using standard meteorological measurements. \emph{Journal of Occupational and Environmental Hygiene}, 5(10), 645--655.
+\bibitem{} Philippine Statistics Authority (2022). \emph{Philippine Statistical Yearbook 2022}, Table 11.8. Quezon City: PSA.
+\bibitem{} Philippine Statistics Authority (2025). \emph{Philippine Statistical Yearbook 2025}, Tables 11.8 and 11.9. Quezon City: PSA.
+\bibitem{} Tartarini, F. and Schiavon, S. (2020). pythermalcomfort: a Python package for thermal comfort research. \emph{SoftwareX}, 12, 100578.
+\bibitem{} Thirumalai, K., DiNezio, P. N., Okumura, Y. and Deser, C. (2017). Extreme temperatures in Southeast Asia caused by El Niño and worsened by global warming. \emph{Nature Communications}, 8, 15531.
+\bibitem{} Tran, V. (2026). \emph{Seasonal Forecasting: Stage 1 Supplementary Report}. UNDRR, 18 November 2026.
+\end{thebibliography}
+\end{document}
