@@ -916,7 +916,7 @@ def insert_block_after_table(anchor_heading, heading, intro, grid_rows, why):
     te = x.find('</w:tbl>', ts) + 8
     T = x[ts:te]
     rows = re.findall(r'<w:tr[ >].*?</w:tr>', T, re.S)
-    widths = [int(w) for w in re.findall(r'<w:gridCol w:w="(\\d+)"/>', T)]
+    widths = [int(w) for w in re.findall(r'<w:gridCol w:w="(\d+)"', T)]
 
     def mark(ppr):
         ppr = re.sub(r'<w:rPr>.*?</w:rPr>', '', ppr, flags=re.S)
@@ -1607,16 +1607,7 @@ insert_block_after_table(
       'Agreement of the users before results are published']],
     V)
 
-# ask Word to refresh the table of contents on opening
-_st = open(UN + '/word/settings.xml', encoding='utf8').read()
-if 'w:updateFields' not in _st:
-    for tag in ['<w:hdrShapeDefaults', '<w:footnotePr', '<w:endnotePr', '<w:compat', '<w:docVars', '<w:rsids',
-                '<m:mathPr', '<w:themeFontLang', '<w:clrSchemeMapping', '<w:shapeDefaults', '<w:decimalSymbol']:
-        k_ = _st.find(tag)
-        if k_ > 0:
-            _st = _st[:k_] + '<w:updateFields w:val="true"/>' + _st[k_:]
-            break
-    open(UN + '/word/settings.xml', 'w', encoding='utf8').write(_st)
+# (no updateFields: Word asks to update fields on opening, which some installations do not handle)
 
 
 # =====================================================================
