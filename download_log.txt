@@ -1,0 +1,37 @@
+submitted ecmwf_51 2023
+submitted ecmwf_51 2024
+submitted ukmo_610 2023
+submitted ukmo_610 2024
+submitted meteo_france_9 2023
+submitted meteo_france_9 2024
+submitted dwd_22 2023
+submitted dwd_22 2024
+submitted cmcc_4 2023
+submitted cmcc_4 2024
+submitted ncep_2 2023
+submitted ncep_2 2024
+submitted jma_4 2023
+submitted jma_4 2024
+submitted eccc_4 2023
+submitted eccc_4 2024
+submitted eccc_5 2023
+submitted eccc_5 2024
+downloaded ecmwf_51_f2023
+downloaded ecmwf_51_f2024
+ukmo_610 2023: failed (AttributeError: 'Remote' object has no attribute 'results')
+ukmo_610 2024: failed (AttributeError: 'Remote' object has no attribute 'results')
+downloaded meteo_france_9_f2023
+downloaded meteo_france_9_f2024
+downloaded dwd_22_f2023
+downloaded dwd_22_f2024
+downloaded cmcc_4_f2023
+downloaded cmcc_4_f2024
+downloaded ncep_2_f2023
+downloaded ncep_2_f2024
+jma_4 2023: failed (AttributeError: 'Remote' object has no attribute 'results')
+jma_4 2024: failed (AttributeError: 'Remote' object has no attribute 'results')
+downloaded eccc_4_f2023
+downloaded eccc_4_f2024
+downloaded eccc_5_f2023
+downloaded eccc_5_f2024
+still open: []
