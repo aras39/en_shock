@@ -1,0 +1,38 @@
+name: Labour review, observed monthly WBGT and weather series
+
+# January 2027 labour review: extracts monthly observed WBGT (sun and shade, median and 90th percentile of working
+# hours) and the monthly weather fields of Stage 1 by region and nationally (population weights) from the working
+# files on Azure, and commits them to the branch labour-c3s-series. Only two working files are fetched.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r van/requirements.txt
+      - name: Extract the series
+        working-directory: van
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: python3 ../tools/.github/scripts/labour_c3s/extract_series.py ../tools ../series
+      - name: Commit to labour-c3s-series
+        working-directory: tools
+        run: |
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch -q --orphan labour-c3s-series
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../series/* .
+          printf 'Observed monthly WBGT and weather by region and nationally (population weights), for the January 2027 labour review.\n' > README.md
+          git add -A && git commit -qm "Observed monthly WBGT and weather series" && git push -q -f origin labour-c3s-series
