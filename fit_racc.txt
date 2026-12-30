@@ -1,0 +1,25 @@
+NHOT30      0.168         0.169     0.170           0.175  0.109
+NHOT32      0.194         0.200     0.198           0.193  0.130
+  wrote elec_racc/shared/model_configs.csv (264 rows)
+  wrote elec_racc/skill/joint_check.csv (120 rows)
+
+Joint model check (16 s), mean CV rho on r16_cropland (per variable vs joint):
+         per_variable_regional_rho  joint_regional_rho  delta_regional
+var                                                                   
+E                            0.134               0.140           0.006
+P                            0.208               0.217           0.009
+PET                          0.266               0.259          -0.007
+RO                           0.310               0.305          -0.005
+RS                           0.219               0.218          -0.002
+SM_DEEP                      0.372               0.368          -0.004
+SM_RZ                        0.288               0.289           0.001
+SPEI3                        0.317               0.328           0.011
+T                            0.264               0.260          -0.004
+VPD                          0.194               0.193          -0.001
+  wrote elec_racc/electricity/hist_fitted_17regions.csv (15,317 rows)
+  wrote elec_racc/electricity/cells_hist_fitted.csv.gz (314,449 rows)
+  wrote elec_racc/agriculture/hist_fitted_16regions.csv (14,416 rows)
+  wrote elec_racc/labour/hist_fitted_17regions.csv (15,317 rows)
+  wrote elec_racc/labour/T_coefficients_monthly_17regions.csv (408 rows)
+  wrote elec_racc/labour/T_coefficients_quarterly_17regions.csv (136 rows)
+Next: python scripts/04_simulate.py

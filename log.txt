@@ -1,0 +1,35 @@
+main: predictors ('roni',), lag set sync+lag6
+main: done
+elec_racc: predictors ('racc',), lag set sync
+elec_racc: done
+Strong El Ninos since 1970 (1972-73, 1982-83, 1991-92, 1997-98, 2015-16), mean over Q2 Y to Q4 Y+1, degC
+           obs_population  pred_population  obs_agri_employment  pred_agri_employment
+model                                                                                
+elec_racc           0.316            0.304                0.343                 0.300
+main                0.218            0.167                0.246                 0.165
+
+By quarter of the episode (step 0 = Q2 of the onset year), population weights
+      obs_population        pred_population       
+model      elec_racc   main       elec_racc   main
+step                                              
+0              0.164  0.004           0.125  0.014
+1             -0.010 -0.053           0.073 -0.046
+2              0.221  0.150           0.216  0.151
+3              0.620  0.481           0.599  0.321
+4              0.773  0.613           0.771  0.530
+5              0.350  0.306           0.181  0.184
+6              0.093  0.022           0.165  0.015
+
+By episode, population weights
+        obs_population        pred_population       
+model        elec_racc   main       elec_racc   main
+episode                                             
+1972-73          0.381  0.288           0.233  0.127
+1982-83          0.214  0.114           0.318  0.171
+1991-92          0.176  0.068           0.337  0.160
+1997-98          0.407  0.312           0.304  0.179
+2015-16          0.403  0.305           0.329  0.198
+
+March-May after the onset, all episodes: mean absolute error (obs - pred) and correlation, population weights
+  elec_racc: MAE 0.289, mean error -0.045, corr 0.08, n 12
+  main: MAE 0.258, mean error -0.028, corr 0.04, n 12
