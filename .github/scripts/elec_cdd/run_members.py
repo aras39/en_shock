@@ -8,7 +8,8 @@ simulates it with the models of the main run (--skip-path), and the electricity 
 forecast path only, without the bootstrap. The outputs are copied to OUT/<system>_<member>/; at the end the
 corrected median path is put back.
 
-  python run_members.py VAN_DIR MEMBERS_CSV BAND_CSV OUT_DIR
+  python run_members.py VAN_DIR MEMBERS_CSV BAND_CSV OUT_DIR [VARIANT]
+With VARIANT (e.g. elec_racc), step 4 and the simulation use that variant's models (path name forecast_racc).
 """
 import pathlib
 import shutil
@@ -18,6 +19,7 @@ import sys
 import pandas as pd
 
 van, members_csv, band_csv, out = (pathlib.Path(a).resolve() for a in sys.argv[1:5])
+variant = sys.argv[5] if len(sys.argv) > 5 else None
 sys.path.insert(0, str(van / "scripts" / "helpers"))
 sys.path.insert(0, str(van / "src"))
 from labour_worst_case import member_path  # noqa: E402
@@ -48,13 +50,18 @@ try:
         print(f"[{i}/{len(band)}] {m.system} member {int(m.member)} (strength {m.strength:.2f})", flush=True)
         p = member_path(base, members, m.system, int(m.member))
         p.to_csv(pp, index=False)
-        sh(["scripts/04_simulate.py", "--skip-path", "--no-refresh"])
-        sh(["scripts/helpers/electricity_daily.py", "--only", "simulate", "--paths", "forecast"])
+        if variant:
+            sh(["scripts/04_simulate.py", "--variant", variant, "--skip-path", "--no-refresh"])
+            sh(["scripts/helpers/electricity_daily.py", "--only", "simulate", "--with-racc", "--paths", "forecast_racc"])
+        else:
+            sh(["scripts/04_simulate.py", "--skip-path", "--no-refresh"])
+            sh(["scripts/helpers/electricity_daily.py", "--only", "simulate", "--paths", "forecast"])
         d = out / key
         d.mkdir(parents=True, exist_ok=True)
         p.to_csv(d / "path.csv", index=False)
+        edir = van / ("outputs/shared/variants/" + variant + "/electricity" if variant else "outputs/electricity")
         for f in FILES:
-            src = van / "outputs/electricity" / f
+            src = edir / f
             if src.exists():
                 shutil.copy(src, d / f)
 finally:

@@ -1,0 +1,126 @@
+name: Electricity CDD with the accumulated-RONI temperature model (central), December 2026 forecast
+
+# One-off (30 Dec 2026, January 2027 revision): the electricity daily simulation with the Stage 1 temperature model
+# of the accumulated RONI (variant elec_racc of config.yaml on alper-labour-fixes: the positive RONI summed over the
+# 12 months to the month, lag set sync). Left out of the fit, the current models catch 77% of the warming of the
+# strong El Ninos since 1970 and racc 96% (branch elec-racc-test-results); racc is the central model for
+# electricity and the current model (run elec-cdd-run) the sensitivity.
+# Steps: fit elec_racc (with the global-temperature trend; its historical fitted values come with the fit), save its
+# models under work/variants/elec_racc/ on Azure (a new folder; nothing else in work/ changes), simulate the
+# corrected December path (k = 0.78) and the four scenarios with racc, main and bootstrap draws, then the ten
+# worst-case band members (main draws). Results: branch electricity-cdd-2026-12-racc and Azure
+# outputs/electricity-cdd/2026-12/racc/.
+on:
+  push:
+    branches: [elec-racc-run]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elec-racc-run
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PYTHONUNBUFFERED: "1"
+      RES_BRANCH: electricity-cdd-2026-12-racc
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Results branch
+        run: |
+          mkdir res && cd res && git init -q && git checkout -q --orphan "$RES_BRANCH"
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          mkdir -p logs
+          cat > "$RUNNER_TEMP/publish.sh" <<'EOF'
+          #!/bin/bash
+          cd "$GITHUB_WORKSPACE/res" && git add -A && { git commit -qm "$1" || true; } && git push -q -f origin "HEAD:$RES_BRANCH"
+          EOF
+          chmod +x "$RUNNER_TEMP/publish.sh"
+      - name: Working files from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          ls /mnt/work/electricity_hourly | wc -l
+      - name: Fit elec_racc and save its models on Azure (new folder)
+        working-directory: van
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          set -o pipefail
+          grep -n "elec_racc" config.yaml | head -3 | tee ../res/logs/fit.txt
+          python scripts/03_fit_climate_model.py --variant elec_racc --no-refresh 2>&1 | tail -12 | tee -a ../res/logs/fit.txt
+          python3 - <<'PY' | tee -a ../res/logs/fit.txt
+          import sys; sys.path.insert(0, "src")
+          from stage1 import config as C
+          cfg = C.load(None, "elec_racc")
+          M = C.load_pickle(C.work(cfg, "models.pkl"), "x")
+          m = M[("T", 1)]
+          print("elec_racc models:", C.work(cfg, "models.pkl"), "T predictors", m.predictors, "lag set", m.lagset)
+          assert tuple(m.predictors) == ("racc",)
+          PY
+          n=$(python3 ../tools/.github/scripts/azure_blob.py count work/variants/elec_racc)
+          echo "blobs already in work/variants/elec_racc: $n" | tee -a ../res/logs/fit.txt
+          if [ "${n:-0}" -gt 0 ]; then
+            python3 ../tools/.github/scripts/azure_blob.py download work/variants/elec_racc /tmp/old_elec_racc
+            python3 ../tools/.github/scripts/azure_blob.py upload /tmp/old_elec_racc backup/work_elec_racc_before_2026-12-30
+          fi
+          python3 ../tools/.github/scripts/azure_blob.py upload /mnt/work/variants/elec_racc work/variants/elec_racc
+          mkdir -p ../res/hist_fitted && cp outputs/shared/variants/elec_racc/electricity/hist_fitted_17regions.csv ../res/hist_fitted/
+          cp outputs/shared/variants/elec_racc/electricity/cells_hist_fitted.csv.gz ../res/hist_fitted/ 2>/dev/null || true
+          "$RUNNER_TEMP/publish.sh" "elec_racc fitted (global-temperature trend, accumulated RONI); historical fitted values"
+      - name: Step 4 with racc, corrected December path and the four scenarios
+        working-directory: van
+        run: |
+          set -o pipefail
+          D=../tools/.github/data/elec_cdd
+          cp $D/path_corrected_2026-12.csv outputs/shared/path.csv
+          cp $D/path_members_corrected_2026-12.csv outputs/shared/path_members.csv
+          python scripts/04_simulate.py --variant elec_racc --skip-path --no-refresh 2>&1 | tail -6 | tee ../res/logs/step4.txt
+          python scripts/04_simulate.py --scenarios-only --no-refresh --only scen_1997_98_racc scen_2015_16_racc \
+            scen_2023_24_racc scen_unit_racc 2>&1 | tail -10 | tee -a ../res/logs/step4.txt
+      - name: Electricity daily simulation with racc (forecast and scenarios, bootstrap)
+        working-directory: van
+        run: |
+          set -o pipefail
+          python scripts/helpers/electricity_daily.py --only simulate --with-racc --bootstrap \
+            --paths forecast_racc 1997-98_racc 2015-16_racc 2023-24_racc unit_racc 2>&1 | tee ../res/logs/simulate.txt | tail -60
+          cp outputs/shared/path.csv ../res/path_forecast_corrected.csv
+          (cd outputs && find . -path "*electricity*" -type f \( -name "*.csv" -o -name "*.csv.gz" \) \
+             \( -path "*elec_racc*" -o -path "*/racc/*" -o -path "*_racc/*" \) ! -name "observed_*" | while read f; do
+             mkdir -p "../../res/outputs/$(dirname "$f")"; cp "$f" "../../res/outputs/$f"; done)
+          du -sh ../res/outputs; find ../res/outputs -name "effect_quarterly_3grids.csv"
+          "$RUNNER_TEMP/publish.sh" "Electricity daily simulation with racc: forecast (corrected) and scenarios, bootstrap"
+      - name: Worst-case band members with racc (main draws)
+        working-directory: van
+        run: |
+          set -o pipefail
+          D=../tools/.github/data/elec_cdd
+          python3 ../tools/.github/scripts/elec_cdd/run_members.py . $D/path_members_corrected_2026-12.csv \
+            $D/worst_case_band_2026-12.csv ../res/members elec_racc 2>&1 | tee ../res/logs/members.txt
+          "$RUNNER_TEMP/publish.sh" "Electricity daily simulation with racc: the ten worst-case band members"
+      - name: Copy the results to Azure
+        if: always()
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          if [ -d res ]; then
+            mkdir -p up && rsync -a --exclude .git res/ up/
+            python3 tools/.github/scripts/azure_blob.py upload up outputs/electricity-cdd/2026-12/racc || true
+          fi
+          "$RUNNER_TEMP/publish.sh" "Run finished: ${{ job.status }}" || true
