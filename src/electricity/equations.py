@@ -20,6 +20,9 @@ from electricity.cdd import BASES
 NW_LAGS = 7  # Newey-West lags (days): one week of serial correlation
 PCTS = tuple(range(10, 95, 5))  # percentiles of CDD_gd tried as thresholds (10th-90th)
 MIN_GAIN = 2.0  # AIC points a hinge must gain to be kept (Ginevra, 29 Dec: option b)
+# Price equation: the price may flatten above the threshold but not fall (beta + delta >= 0; change log E16, Ginevra
+# 30 Dec). A fit with beta + delta < 0 is replaced by the one with the price flat above the threshold (regressor
+# min(CDD, c), one parameter fewer); its params are reported as cdd = beta, hinge = -beta.
 
 
 def calendar_terms(d):
@@ -30,9 +33,25 @@ def calendar_terms(d):
     return terms
 
 
-def fit(d, y, base, pct=None):
+class _Flat:
+    """OLS result of the flat-above-threshold fit, with params and SEs reported as cdd = beta, hinge = -beta."""
+
+    def __init__(self, res):
+        self._res = res
+        self.params = res.params.rename({"cdd_flat": "cdd"})
+        self.params["hinge"] = -self.params["cdd"]
+        self.bse = res.bse.rename({"cdd_flat": "cdd"})
+        self.bse["hinge"] = self.bse["cdd"]
+        self.flat = True
+
+    def __getattr__(self, k):
+        return getattr(self._res, k)
+
+
+def fit(d, y, base, pct=None, nonneg=False):
     """Eq. (7) (y = "lnE") or Eq. (5) by OLS (y = "price") for one grid at base temperature `base`, with the
-    threshold at percentile `pct` of CDD (None: no hinge). Returns the statsmodels result and the threshold."""
+    threshold at percentile `pct` of CDD (None: no hinge). nonneg: the slope above the threshold may not be negative
+    (price equation, change log E16). Returns the result and the threshold."""
     d = d.assign(lnE=np.log(d.demand_mwh), cdd=d[f"CDD{base}"])
     rhs = calendar_terms(d) + ["cdd"]
     c = None
@@ -40,7 +59,11 @@ def fit(d, y, base, pct=None):
         c = float(np.percentile(d.cdd, pct))
         d["hinge"] = np.maximum(0.0, d.cdd - c)
         rhs.append("hinge")
-    res = smf.ols(f"{y} ~ " + " + ".join(rhs), data=d).fit(cov_type="HAC", cov_kwds={"maxlags": NW_LAGS})
+    kw = {"cov_type": "HAC", "cov_kwds": {"maxlags": NW_LAGS}}
+    res = smf.ols(f"{y} ~ " + " + ".join(rhs), data=d).fit(**kw)
+    if nonneg and c is not None and res.params["cdd"] + res.params["hinge"] < 0:
+        d["cdd_flat"] = np.minimum(d.cdd, c)
+        res = _Flat(smf.ols(f"{y} ~ " + " + ".join(calendar_terms(d) + ["cdd_flat"]), data=d).fit(**kw))
     return res, c
 
 
@@ -48,15 +71,16 @@ def fit_demand(d, base, pct=None):
     return fit(d, "lnE", base, pct)
 
 
-def search(d, y, bases=BASES, pcts=PCTS):
+def search(d, y, bases=BASES, pcts=PCTS, nonneg=False):
     """Fit the equation for every base temperature and threshold (and without hinge) for one grid. dAIC is
     measured from the best fit overall (n ln(SSR/n) + 2k)."""
     rows = []
     for b in bases:
         for pct in (None, *pcts):
-            res, c = fit(d, y, b, pct)
+            res, c = fit(d, y, b, pct, nonneg)
             row = {"base": b, "pct": pct, "threshold": c, "n": int(res.nobs), "k": int(res.df_model + 1),
-                   "ssr": res.ssr, "r2": res.rsquared, "coef": res.params["cdd"], "se": res.bse["cdd"]}
+                   "ssr": res.ssr, "r2": res.rsquared, "coef": res.params["cdd"], "se": res.bse["cdd"],
+                   "flat_above": bool(getattr(res, "flat", False))}
             if pct is not None:
                 row.update(coef_hinge=res.params["hinge"], se_hinge=res.bse["hinge"])
             rows.append(row)
@@ -71,11 +95,11 @@ def demand_search(d, bases=BASES, pcts=PCTS):
 
 
 def choose(t, min_gain=MIN_GAIN):
-    """Chosen specification: the best fit with a hinge (lowest SSR: same number of parameters) if its AIC is at
-    least `min_gain` below the best fit without one; otherwise the best fit without a hinge (min_gain=-inf: v8 as
-    written, always a hinge)."""
+    """Chosen specification: the best fit with a hinge (lowest AIC; the same as lowest SSR when all have the same
+    number of parameters) if its AIC is at least `min_gain` below the best fit without one; otherwise the best fit
+    without a hinge (min_gain=-inf: v8 as written, always a hinge)."""
     h, nh = t[t.pct.notna()], t[t.pct.isna()]
-    bh, bnh = h.loc[h.ssr.idxmin()], nh.loc[nh.ssr.idxmin()]
+    bh, bnh = h.loc[h.aic.idxmin()], nh.loc[nh.aic.idxmin()]
     return bh if bh.aic <= bnh.aic - min_gain else bnh
 
 
@@ -107,12 +131,11 @@ def _tobit_parts(theta, y, X, cens):
     return ll, np.column_stack([X * gb[:, None], gs])
 
 
-def fit_tobit(d, base, pct=None, rule="spc", lags=NW_LAGS):
+def fit_tobit(d, base, pct=None, rule="spc", lags=NW_LAGS, nonneg=True):
     """Eq. (5) as a censored regression (Tobit with the observed daily price as lower bound on censored days).
     Newey-West (sandwich) standard errors on the daily scores. With no censored day it equals OLS (with the ML
-    variance). Returns a dict with params, se, loglik, aic, n_censored, sigma and the threshold."""
-    from scipy.optimize import minimize
-    import patsy
+    variance). nonneg: the price may flatten above the threshold but not fall (change log E16). Returns a dict with
+    params, se, loglik, aic, n_censored, sigma, the threshold and flat_above."""
     d = d.sort_values("date").assign(cdd=lambda x: x[f"CDD{base}"])
     rhs = calendar_terms(d) + ["cdd"]
     c = None
@@ -120,9 +143,24 @@ def fit_tobit(d, base, pct=None, rule="spc", lags=NW_LAGS):
         c = float(np.percentile(d.cdd, pct))
         d["hinge"] = np.maximum(0.0, d.cdd - c)
         rhs.append("hinge")
+    cens = censored_days(d, rule).to_numpy()
+    out = _tobit(d, rhs, cens, lags)
+    if nonneg and c is not None and out["params"]["cdd"] + out["params"]["hinge"] < 0:
+        d["cdd_flat"] = np.minimum(d.cdd, c)
+        out = _tobit(d, calendar_terms(d) + ["cdd_flat"], cens, lags)
+        out["params"] = out["params"].rename({"cdd_flat": "cdd"})
+        out["se"] = out["se"].rename({"cdd_flat": "cdd"})
+        out["params"]["hinge"], out["se"]["hinge"] = -out["params"]["cdd"], out["se"]["cdd"]
+        out["flat_above"] = True
+    out.update(threshold=c, n_censored=int(cens.sum()))
+    return out
+
+
+def _tobit(d, rhs, cens, lags):
+    from scipy.optimize import minimize
+    import patsy
     y, X = patsy.dmatrices("price ~ " + " + ".join(rhs), d, return_type="dataframe")
     names, y, X = list(X.columns), y.to_numpy().ravel(), X.to_numpy()
-    cens = censored_days(d, rule).to_numpy()
     b0, *_ = np.linalg.lstsq(X, y, rcond=None)
     th0 = np.append(b0, np.log((y - X @ b0).std()))
     obj = lambda t: -_tobit_parts(t, y, X, cens)[0].sum()  # noqa: E731
@@ -144,18 +182,19 @@ def fit_tobit(d, base, pct=None, rule="spc", lags=NW_LAGS):
     se = np.sqrt(np.diag(V))
     p = pd.Series(th[:-1], index=names)
     return {"params": p, "se": pd.Series(se[:-1], index=names), "sigma": float(np.exp(th[-1])),
-            "loglik": float(ll.sum()), "aic": float(-2 * ll.sum() + 2 * k), "n": len(y),
-            "n_censored": int(cens.sum()), "threshold": c, "converged": converged}
+            "loglik": float(ll.sum()), "aic": float(-2 * ll.sum() + 2 * k), "n": len(y), "converged": converged,
+            "flat_above": False}
 
 
-def tobit_search(d, base, rule, pcts=PCTS):
+def tobit_search(d, base, rule, pcts=PCTS, nonneg=True):
     """Censored Eq. (5) for every threshold and without one; dAIC from the best fit (same rule as OLS)."""
     rows = []
     for pct in (None, *pcts):
-        f = fit_tobit(d, base, pct, rule)
+        f = fit_tobit(d, base, pct, rule, nonneg=nonneg)
         row = {"base": base, "pct": pct, "threshold": f["threshold"], "rule": rule, "n": f["n"],
                "n_censored": f["n_censored"], "aic": f["aic"], "ssr": -f["loglik"], "sigma": f["sigma"],
-               "coef": f["params"]["cdd"], "se": f["se"]["cdd"], "converged": f["converged"]}
+               "coef": f["params"]["cdd"], "se": f["se"]["cdd"], "converged": f["converged"],
+               "flat_above": f["flat_above"]}
         if pct is not None:
             row.update(coef_hinge=f["params"]["hinge"], se_hinge=f["se"]["hinge"])
         rows.append(row)

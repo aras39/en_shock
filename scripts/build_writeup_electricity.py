@@ -124,6 +124,30 @@ def price_checks():
     return w.reset_index(), w.loc["Main estimate"], jt
 
 
+def shock_tables():
+    """Forecast table by grid; national shock by path and quarter of the path; the forecast's national series by
+    quarter; the largest share of days above the 2026 CDD range; the Sep-Nov 2026 price level by grid."""
+    d = pd.read_csv(TAB / "electricity_shocks_quarterly.csv")
+    f = d[(d.path == "forecast") & d.quarter.between("2026Q4", "2027Q4")].copy()
+    pc = lambda x: f"{100 * x + 0.0:.1f}".replace("-0.0", "0.0")  # noqa: E731
+    f["v"] = f.apply(lambda r: f"{pc(r.central)} ({pc(r.p05)} to {pc(r.p95)})", axis=1)
+    ft = f.pivot(index="quarter", columns="grid", values="v")[GRIDS + ["National"]].reset_index().rename(
+        columns={"quarter": "Quarter"})
+    n = d[(d.grid == "National") & (d.central.abs() > 1e-12)].copy()
+    first = n.groupby("path").quarter.transform("min")
+    n["k"] = (n.quarter.str[:4].astype(int) - first.str[:4].astype(int)) * 4 + n.quarter.str[-1].astype(int)
+    n["label"] = n.k.map(lambda k: f"Q{(k - 1) % 4 + 1} of year {1 + (k - 1) // 4}")
+    nt = (n.pivot_table(index=["k", "label"], columns="path", values="central") * 100).droplevel("k")
+    nt = nt[["forecast", "1997-98", "2015-16", "2023-24", "unit"]].rename(columns={"forecast": "Forecast"})
+    q = d[(d.path == "forecast") & (d.grid == "National")].set_index("quarter").central * 100
+    c = pd.read_csv(TAB / "electricity_simulation_checks.csv")
+    sc = c[[k for k in c.columns if k.startswith("share_days_above")]].max()
+    p = pd.read_csv(PROC / "electricity_panel_daily.csv", parse_dates=["date"])
+    lp = p[p.date.dt.month.isin([9, 10, 11])].groupby("grid").apply(
+        lambda x: (x.price * x.demand_mwh).sum() / x.demand_mwh.sum())
+    return ft, nt, q, sc, lp
+
+
 def main():
     doc = Document()
     setup(doc)
@@ -267,25 +291,29 @@ def main():
     para(doc, "With the base temperature fixed, the daily price (PHP/kWh, in levels, since prices can be negative) "
               "is regressed on CDD, the threshold term and the same calendar effects (v8 Eq. 5), for every "
               "threshold from the 10th to the 90th percentile, and the threshold is chosen by the same rule as "
-              "for demand. This step uses ordinary least squares; the days at the caps are treated as censored "
-              "in the next step.")
+              "for demand. Above the threshold the price may rise faster or slower, or stay flat, but it may not "
+              "fall as CDD rise: a fit in which it would fall is replaced by the one with the price flat above "
+              "the threshold, which has one parameter fewer. This step uses ordinary least squares; the "
+              "treatment of the days at the caps follows in section 3.3.")
     table(doc, pt, [1.8, 1.4, 2.4, 1.1, 1.8, 1.6, 1.1, 1.4, 1.4, 1.1],
           note="Table 4. Price equation (v8 Eq. 5) by OLS, before censoring. Price per CDD: chosen specification. "
                "Best threshold, change above and AIC gain: the best fit with a threshold, and how much it "
                "improves on the fit without one (kept if at least 2). Newey–West standard errors.",
           fmt={"Price per CDD (PHP/kWh)": "{:.2f}", "SE": "{:.2f}", "Change above": "{:+.2f}", "SE ": "{:.2f}",
                "AIC gain": "{:.1f}", "R²": "{:.2f}"})
-    para(doc, f"One more CDD raises the daily price by PHP {pu.beta.min():.2f}–{pu.beta.max():.2f} per kWh. In the "
-              f"Visayas the price stops rising above the {pu.loc['Visayas', 'pct']:.0f}th percentile, and in "
-              f"Mindanao the best threshold points the same way, though it is not kept. A price that rises less "
+    flat = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"])]
+    para(doc, f"Below any threshold, one more CDD raises the daily price by PHP {pu.beta.min():.2f}–"
+              f"{pu.beta.max():.2f} per kWh. "
+              + " ".join(f"In {'the ' if g == 'Visayas' else ''}{g} the price stops rising above the "
+                         f"{pu.loc[g, 'pct']:.0f}th percentile of CDD." for g in flat)
+              + f" A price that rises less "
               f"on the hottest days is the opposite of what a shortage of capacity would suggest, and it is most "
               f"likely the effect of the offer cap: the share of days with at least one interval at the cap "
               f"rises from {cw.loc['Visayas', 'Q1']:.0f}% on the coolest quarter of days to "
               f"{cw.loc['Visayas', 'Q4']:.0f}% on the hottest in the Visayas, and from "
               f"{cw.loc['Mindanao', 'Q1']:.0f}% to {cw.loc['Mindanao', 'Q4']:.0f}% in Mindanao (Table 5). OLS "
               f"treats the capped prices as if they were the price the market would have set, and so flattens "
-              f"the response at the top, as v8 notes. The threshold is therefore chosen again in the censored "
-              f"regression of section 3.3, and the values here are provisional.")
+              f"the response at the top, as v8 notes; whether to correct for this is discussed in section 3.3.")
     table(doc, cq, [2.2, 3.4, 2.0, 2.0, 3.4],
           note="Table 5. Share of days (%) with at least one five-minute interval at or above the offer cap, by "
                "quarter of the CDD distribution (each grid at its base temperature).",
@@ -316,11 +344,13 @@ def main():
               f"the simulation could not put the cap back if it were removed in the estimation. Treating the days "
               f"with at least one hour at the offer cap as censored gives the price without the offer cap, reported "
               f"as a sensitivity (Table 6, last row).")
-    para(doc, f"The main estimate (Figure 4) gives, for one more CDD, a rise in the daily price of PHP "
-              f"{cm['Luzon']:.2f}/kWh in Luzon, {cm['Visayas']:.2f} in the Visayas (on average over the days: "
-              f"the price rises by PHP {pu.loc['Visayas', 'beta']:.2f} per CDD up to the "
-              f"{pu.loc['Visayas', 'pct']:.0f}th percentile and hardly at all above it) and {cm['Mindanao']:.2f} "
-              f"in Mindanao. The checks of v8 change little (Table 6). The three-day mean of CDD fits no better "
+    def _g(g, php=False):
+        if pd.isna(pu.loc[g, "pct"]):
+            return f"{'PHP ' if php else ''}{cm[g]:.2f}{'/kWh' if php else ''} in {g}"
+        return (f"{cm[g]:.2f} in {'the ' if g == 'Visayas' else ''}{g} (on average over the days: PHP "
+                f"{pu.loc[g, 'beta']:.2f} per CDD up to the {pu.loc[g, 'pct']:.0f}th percentile and flat above it)")
+    para(doc, f"The main estimate (Figure 4) gives, for one more CDD, a rise in the daily price of "
+              f"{_g('Luzon', php=True)}, {_g('Visayas')} and {_g('Mindanao')}. The checks of v8 change little (Table 6). The three-day mean of CDD fits no better "
               f"and gives no consistent sign that heat waves raise the price more than single hot days. Estimated "
               f"together, the Visayas and Mindanao have a common response of PHP {jt['common']:.2f}/kWh; Mindanao's "
               f"is {jt['diff']:+.2f} higher (standard error {jt['se']:.2f}, p = {jt['p']:.2f}), so separate "
@@ -356,22 +386,80 @@ def main():
                                   "2023; in 2026 all grids have the same days, so each grid has its own "
                                   "equation, and the joint version is a check."),
         ("Thresholds: ", "kept only if they improve the AIC by at least 2 points, in both the demand and the "
-                         "price equation."),
-        ("Months without data: ", "the public data have no days from December to mid-February; how the "
-                                  "quarterly shocks for those months are built is set out with the simulation "
-                                  "(section 4)."),
-        ("Ranges: ", "the bootstrap over years of v8 is not possible with one year; blocks within 2026 are used "
-                     "(section 4)."),
+                         "price equation; above the price threshold the price may flatten but not fall."),
+        ("Price level: ", "with one year, the month effects mix the season with the rise in prices from May "
+                          "2026, and the public data have no days from December to mid-February; the "
+                          "simulation therefore holds the level of September–November 2026 in every month "
+                          "(section 4)."),
+        ("Ranges: ", "the bootstrap over years of v8 is not possible with one year; seven-day blocks within each "
+                     "month of 2026 are used (section 4)."),
+        ("Onset quarters: ", "set to zero, as for labour productivity (section 4); not in the v8 electricity note."),
         ("Checks and validation: ", "the checks without the 2023–24 episode, with the same-year reserve margin "
                                     "and for the years before 2014, and the leave-one-episode-out validation, "
                                     "need more than one year and are not run. The validation compares the fit "
                                     "with the March–April 2024 price increases reported by IEMOP."),
     ])
 
-    # ------------------------------------------------------------ to come
+    # ------------------------------------------------------------ 4 simulation
     doc.add_heading("4 Simulation and shocks by grid", level=1)
-    pending(doc, "quarterly price shocks by grid for the 1997–98, 2015–16 and 2023–24 paths, the unit path and the "
-                 "C3S forecast from the onset 2026Q2, with ranges.")
+    ft, nt, qf, sc, lev = shock_tables()
+    para(doc, "Provisional: these results use Van's CDD files of 3 December 2026, which do not yet include the "
+              "global-temperature trend of Stage 1 and the corrected December forecast (k = 0.78) of v8. They will "
+              "be re-run on the new files with the same code.", italic=True, color=MUTED)
+    para(doc, "The shock is computed by simulation (v8 Section 4.4). For each of Van's 73 weather draws, the daily "
+              "price and demand of each grid are predicted from the CDD of the El Niño path and of the neutral "
+              "path, with the same residuals in both, so that the difference reflects only El Niño. The steps are:")
+    bullets(doc, [
+        ("Price level: ", "the calendar effects are held at their level of September–November 2026 in every "
+                          "month (demand-weighted: Luzon PHP " + f"{lev['Luzon']:.2f}, Visayas {lev['Visayas']:.2f}, "
+                          f"Mindanao {lev['Mindanao']:.2f}/kWh). With one year of data, the month effects mix the "
+                          "season with the rise in prices from May 2026, which came from tight supply in the "
+                          "Visayas and Mindanao (plant outages, the Mindanao earthquake), and the public data "
+                          "have no days from December to mid-February; v8 also holds the year effects at their "
+                          "latest values. The 2026 month pattern is a sensitivity."),
+        ("Residuals: ", "every draw's weather comes from a year outside 2026, so each seven-day period is matched "
+                        "to one of the five seven-day periods of 2026 that start within 15 days of the same "
+                        "date and have the closest neutral CDD, drawn at random, and its price and demand "
+                        "residuals are used for the three grids together (v8 Section 4.4). Where 2026 has too few "
+                        "such periods (December to mid-February), the nearest periods by date are used."),
+        ("Caps: ", "the offer cap (PHP 32/kWh) is applied to the daily price. The secondary cap rule is not "
+                   "applied in the central run: in 2026 its trigger was met on 12 days without the cap being "
+                   "imposed (section 3.3); its use is being discussed with Alper."),
+        ("Quarters and shock: ", "daily prices are weighted by demand into quarterly prices (v8 Eq. 8), and the "
+                                 "shock is the El Niño price over the neutral price, minus one (Eq. 9). As for "
+                                 "labour productivity, the onset quarters (2026Q2–Q3 of the forecast, 1997Q2–Q3, "
+                                 "2015Q2–Q3, 2023Q3 and 2001Q3 of the unit path) are set to zero: the slight "
+                                 "cooling that Stage 1 gives there is not supported by the recent onsets."),
+        ("Central value and range: ", "the central value is the mean over the draws with the equations "
+                                      "estimated on all 2026 days. The range (5th–95th percentile) comes from "
+                                      "the paired draws, in which each draw also uses its own Stage 1 refit "
+                                      "(Van's bootstrap files) and its own re-estimate of the price and demand "
+                                      "equations on 2026 resampled in seven-day blocks within each month, with "
+                                      "the base temperature and thresholds chosen again."),
+    ])
+    table(doc, ft, [2.0, 3.0, 3.0, 3.0, 3.0],
+          note="Table 7. C3S forecast path (onset 2026Q2): rise in the quarterly spot price by grid and national, "
+               "central value (5th–95th percentile), %. Provisional CDD inputs (3 Dec 2026).")
+    figure(doc, FIG / "electricity_shocks_forecast.png", 15,
+           "Figure 5. C3S forecast path: quarterly shock by grid and national, central value with the 5th–95th "
+           "percentile range.")
+    para(doc, f"The shock peaks in 2027Q2, when El Niño adds most to the heat of the hot season, at "
+              f"{qf['2027Q2']:.1f}% nationally, and is largest in Luzon, where the price keeps "
+              f"rising on the hottest days; in the Visayas and Mindanao the price flattens above the threshold, "
+              f"as the offer cap binds. The past episodes replayed in today's conditions give peaks of "
+              f"{nt['1997-98'].max():.1f}% (1997–98), {nt['2015-16'].max():.1f}% (2015–16) and "
+              f"{nt['2023-24'].max():.1f}% (2023–24) (Table 8).")
+    table(doc, nt.reset_index().rename(columns={"label": "Quarter of the path"}),
+          [3.0, 2.2, 2.2, 2.2, 2.2, 2.2],
+          note="Table 8. National shock by path, central value, %, by quarter of the path's calendar years (year 1 "
+               "= the onset year; forecast: 2026). Onset quarters are zero and not shown.",
+          fmt={c: "{:.1f}" for c in nt.columns})
+    para(doc, f"Checks. Replacing the El Niño path by the neutral path gives a shock of exactly zero in every draw "
+              f"and quarter. The share of simulated days with CDD above the 2026 maximum is at most "
+              f"{100 * sc.max():.1f}% (v8 asks to flag these days, since the price equation is then used outside "
+              f"its range). In the bootstrap, the base temperature is 22 °C in all replicates for Luzon and "
+              f"Mindanao and varies between 22 and 25 °C for the Visayas, where the fit is flat in it "
+              f"(section 3.1); no replicate gives a price that falls with heat.")
     doc.add_heading("5 National shock for DEFINE-PH", level=1)
     pending(doc, "the national series with demand weights, central value and range, and the delivery file.")
     doc.add_heading("6 Validation", level=1)

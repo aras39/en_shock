@@ -51,7 +51,7 @@ def main():
     for g in GRIDS:
         d = p[p.grid == g]
         b = base[g]
-        t = search(d, "price", bases=[b]).assign(grid=g)
+        t = search(d, "price", bases=[b], nonneg=True).assign(grid=g)
         allfits.append(t)
         nh = t[t.pct.isna()].iloc[0]
         for rule, gain in RULES.items():
@@ -100,7 +100,7 @@ def figure(p, allfits, best, used):
         d["y"], d["x"] = r.resid, rc.resid + d.cdd.mean()
         cap = d.n_at_offer_cap > 0
         bins = d.groupby(pd.qcut(d.x, 15), observed=True)[["x", "y"]].mean()
-        res, thr = fit(d, "price", c.base, None if pd.isna(c.pct) else c.pct)
+        res, thr = fit(d, "price", c.base, None if pd.isna(c.pct) else c.pct, nonneg=True)
         xs = np.linspace(d.x.min(), d.x.max(), 100)
         ys = res.params["cdd"] * (xs - d.cdd.mean())
         if thr is not None:  # hinge on the raw CDD scale (approximation for the display)
