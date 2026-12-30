@@ -1,0 +1,32 @@
+45:  # Trend term of every predictand: linear in time, zeta (t - 2000) (covariate: linear), or in the smoothed,
+46:  # ENSO-adjusted global mean temperature, zeta (g(t) - g(2000)) (covariate: gmst; scripts/helpers/gmst_trend.py
+49:    covariate: gmst
+PET                          0.373               0.363          -0.011
+RO                           0.431               0.426          -0.005
+RS                           0.334               0.331          -0.003
+SM_DEEP                      0.444               0.416          -0.028
+SM_RZ                        0.429               0.420          -0.009
+SPEI3                        0.494               0.484          -0.011
+T                            0.326               0.319          -0.008
+VPD                          0.327               0.320          -0.007
+  wrote outputs/electricity/hist_fitted_17regions.csv (15,402 rows)
+  wrote outputs/electricity/cells_hist_fitted.csv.gz (316,194 rows)
+  wrote outputs/agriculture/hist_fitted_16regions.csv (14,496 rows)
+  wrote outputs/labour/hist_fitted_17regions.csv (15,402 rows)
+  wrote outputs/labour/T_coefficients_monthly_17regions.csv (408 rows)
+  wrote outputs/labour/T_coefficients_quarterly_17regions.csv (136 rows)
+Next: python scripts/04_simulate.py
+VPD                          0.334               0.334           0.001
+  wrote roni_dmi/electricity/hist_fitted_17regions.csv (15,402 rows)
+  wrote roni_dmi/electricity/cells_hist_fitted.csv.gz (316,194 rows)
+  wrote roni_dmi/agriculture/hist_fitted_16regions.csv (14,496 rows)
+  wrote roni_dmi/labour/hist_fitted_17regions.csv (15,402 rows)
+  wrote roni_dmi/labour/T_coefficients_monthly_17regions.csv (408 rows)
+  wrote roni_dmi/labour/T_coefficients_quarterly_17regions.csv (136 rows)
+Next: python scripts/04_simulate.py
+== ./variants/roni_dmi/models.pkl
+largest relative difference 0 at 
+SAME
+== ./models.pkl
+largest relative difference 0 at 
+SAME
