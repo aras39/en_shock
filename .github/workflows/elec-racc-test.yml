@@ -1,0 +1,71 @@
+name: Stage 1 temperature with the accumulated RONI, strong El Ninos left out (test)
+
+# One-off test (30 Dec 2026, January 2027 revision, electricity): does the temperature model of Stage 1 under-
+# predict the strong El Ninos, as the WBGT models did before they moved to the accumulated RONI (racc)? Fits a
+# variant of Stage 1 with racc (the positive RONI summed over the 12 months to the month, lag set sync, as
+# labour.wbgt_model), added to config.yaml on the runner only, and compares it with the current models (RONI of the
+# month and six months before) on every El Nino since 1950, each left out of the fit
+# (.github/scripts/elec_cdd/t_episodes.py). Nothing is uploaded to Azure and Van's code is not changed; results
+# go to the branch elec-racc-test-results.
+on:
+  push:
+    branches: [elec-racc-test]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: elec-racc-test
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files from Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+      - name: Stage 1 with racc (variant elec_racc, runner only)
+        working-directory: van
+        run: |
+          set -o pipefail
+          mkdir -p ../res
+          python3 - <<'PY'
+          import re, pathlib
+          p = pathlib.Path("config.yaml"); s = p.read_text()
+          line = "  elec_racc:        {model: {predictors: [racc], lag_candidates: [sync]}}\n"
+          s = re.sub(r"(\nvariants:\n)", r"\1" + line, s, count=1)
+          p.write_text(s)
+          PY
+          grep -n "elec_racc" config.yaml
+          python scripts/03_fit_climate_model.py --variant elec_racc --no-refresh 2>&1 | tail -25 | tee ../res/fit_racc.txt
+      - name: Strong El Ninos left out of the fit
+        working-directory: van
+        run: |
+          set -o pipefail
+          python3 ../tools/.github/scripts/elec_cdd/t_episodes.py . ../res main elec_racc 2>&1 | tee ../res/log.txt
+          cp outputs/shared/variants/elec_racc/skill/*.csv ../res/ 2>/dev/null || true
+      - name: Results branch
+        if: always()
+        run: |
+          cd res 2>/dev/null || exit 0
+          git init -q && git checkout -q --orphan elec-racc-test-results
+          git config user.name "elnino-forecast-bot"; git config user.email "elnino-forecast-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Stage 1 T with racc, strong El Ninos left out: ${{ job.status }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:elec-racc-test-results
