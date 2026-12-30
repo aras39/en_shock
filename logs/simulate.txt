@@ -1,0 +1,166 @@
+simulate: shift = mean, CDD bases 22, 23, 24, 25, 26 °C; with the paired weather + parameter draws
+forecast_racc …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote elec_racc/electricity/shift_by_block_3grids.csv (6,789 rows)
+  forecast_racc: 73 draws, 2026-01 to 2028-07, 895 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote elec_racc/electricity/simulated_daily_3grids.csv.gz (206,352 rows)
+forecast_racc: done in 44 s
+forecast_racc (bootstrap) …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote elec_racc/electricity/shift_by_block_3grids_boot.csv (6,789 rows)
+  forecast_racc (paired weather + parameter draws): 73 draws, 2026-01 to 2028-07, 895 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote elec_racc/electricity/simulated_daily_3grids_boot.csv.gz (206,352 rows)
+forecast_racc (bootstrap): done in 46 s
+  wrote elec_racc/electricity/effect_quarterly_3grids.csv (264 rows)
+    scenario minus neutral, mean over draws and days (by quarter):
+        CDD24                   TMEAN                    TMAX                    TMIN                 
+    grid    Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas
+    date                                                                                                  
+    2026Q1  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2026Q2  0.026    0.020   0.028  0.027    0.022   0.029  0.027    0.022   0.029  0.027    0.022   0.029
+    2026Q3  0.052    0.054   0.065  0.054    0.061   0.065  0.054    0.061   0.065  0.054    0.061   0.065
+    2026Q4  0.198    0.159   0.200  0.225    0.181   0.203  0.225    0.181   0.203  0.225    0.181   0.203
+    2027Q1  0.558    0.513   0.639  0.685    0.599   0.662  0.685    0.599   0.662  0.685    0.599   0.662
+    2027Q2  0.865    0.751   1.030  0.891    0.808   1.035  0.891    0.808   1.035  0.891    0.808   1.035
+    2027Q3  0.211    0.217   0.261  0.219    0.244   0.263  0.219    0.244   0.263  0.219    0.244   0.263
+    2027Q4  0.170    0.143   0.179  0.191    0.163   0.181  0.191    0.163   0.181  0.191    0.163   0.181
+    2028Q1  0.147    0.131   0.168  0.191    0.159   0.176  0.191    0.159   0.176  0.191    0.159   0.176
+    2028Q2  0.043    0.040   0.055  0.045    0.045   0.055  0.045    0.045   0.055  0.045    0.045   0.055
+    2028Q3  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+1997-98_racc …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 1997-98/racc/shift_by_block_3grids.csv (6,480 rows)
+  1997-98_racc: 72 draws, 1996-10 to 1999-03, 882 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 1997-98/racc/simulated_daily_3grids.csv.gz (196,992 rows)
+1997-98_racc: done in 43 s
+1997-98_racc (bootstrap) …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 1997-98/racc/shift_by_block_3grids_boot.csv (6,480 rows)
+  1997-98_racc (paired weather + parameter draws): 72 draws, 1996-10 to 1999-03, 882 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 1997-98/racc/simulated_daily_3grids_boot.csv.gz (196,992 rows)
+1997-98_racc (bootstrap): done in 45 s
+  wrote 1997-98/racc/effect_quarterly_3grids.csv (240 rows)
+    scenario minus neutral, mean over draws and days (by quarter):
+        CDD24                   TMEAN                    TMAX                    TMIN                 
+    grid    Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas
+    date                                                                                                  
+    1996Q4  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    1997Q1  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    1997Q2  0.059    0.046   0.066  0.061    0.051   0.067  0.061    0.051   0.067  0.061    0.051   0.067
+    1997Q3  0.067    0.070   0.084  0.070    0.079   0.085  0.070    0.079   0.085  0.070    0.079   0.085
+    1997Q4  0.219    0.176   0.221  0.248    0.200   0.224  0.248    0.200   0.224  0.248    0.200   0.224
+    1998Q1  0.586    0.538   0.670  0.719    0.628   0.693  0.719    0.628   0.693  0.719    0.628   0.693
+    1998Q2  0.778    0.680   0.931  0.802    0.733   0.937  0.802    0.733   0.937  0.802    0.733   0.937
+    1998Q3  0.168    0.173   0.208  0.175    0.195   0.210  0.175    0.195   0.210  0.175    0.195   0.210
+    1998Q4  0.111    0.095   0.118  0.125    0.108   0.120  0.125    0.108   0.120  0.125    0.108   0.120
+    1999Q1  0.048    0.041   0.054  0.066    0.051   0.057  0.066    0.051   0.057  0.066    0.051   0.057
+2015-16_racc …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 2015-16/racc/shift_by_block_3grids.csv (6,480 rows)
+  2015-16_racc: 72 draws, 2014-10 to 2017-03, 882 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 2015-16/racc/simulated_daily_3grids.csv.gz (197,046 rows)
+2015-16_racc: done in 43 s
+2015-16_racc (bootstrap) …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 2015-16/racc/shift_by_block_3grids_boot.csv (6,480 rows)
+  2015-16_racc (paired weather + parameter draws): 72 draws, 2014-10 to 2017-03, 882 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 2015-16/racc/simulated_daily_3grids_boot.csv.gz (197,046 rows)
+2015-16_racc (bootstrap): done in 44 s
+  wrote 2015-16/racc/effect_quarterly_3grids.csv (240 rows)
+    scenario minus neutral, mean over draws and days (by quarter):
+        CDD24                   TMEAN                    TMAX                    TMIN                 
+    grid    Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas
+    date                                                                                                  
+    2014Q4  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2015Q1  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2015Q2  0.069    0.054   0.078  0.071    0.060   0.079  0.071    0.060   0.079  0.071    0.060   0.079
+    2015Q3  0.063    0.065   0.078  0.065    0.074   0.079  0.065    0.074   0.079  0.065    0.074   0.079
+    2015Q4  0.203    0.164   0.205  0.231    0.186   0.208  0.231    0.186   0.208  0.231    0.186   0.208
+    2016Q1  0.555    0.510   0.635  0.681    0.596   0.658  0.681    0.596   0.658  0.681    0.596   0.658
+    2016Q2  0.731    0.638   0.875  0.754    0.689   0.880  0.754    0.689   0.880  0.754    0.689   0.880
+    2016Q3  0.162    0.166   0.200  0.168    0.188   0.202  0.168    0.188   0.202  0.168    0.188   0.202
+    2016Q4  0.112    0.095   0.119  0.126    0.109   0.121  0.126    0.109   0.121  0.126    0.109   0.121
+    2017Q1  0.050    0.043   0.056  0.068    0.053   0.059  0.068    0.053   0.059  0.068    0.053   0.059
+2023-24_racc …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 2023-24/racc/shift_by_block_3grids.csv (5,913 rows)
+  2023-24_racc: 73 draws, 2023-01 to 2025-03, 891 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 2023-24/racc/simulated_daily_3grids.csv.gz (179,637 rows)
+2023-24_racc: done in 39 s
+2023-24_racc (bootstrap) …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote 2023-24/racc/shift_by_block_3grids_boot.csv (5,913 rows)
+  2023-24_racc (paired weather + parameter draws): 73 draws, 2023-01 to 2025-03, 891 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote 2023-24/racc/simulated_daily_3grids_boot.csv.gz (179,637 rows)
+2023-24_racc (bootstrap): done in 41 s
+  wrote 2023-24/racc/effect_quarterly_3grids.csv (216 rows)
+    scenario minus neutral, mean over draws and days (by quarter):
+        CDD24                   TMEAN                    TMAX                    TMIN                 
+    grid    Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas
+    date                                                                                                  
+    2023Q1  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2023Q2  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2023Q3  0.015    0.016   0.019  0.016    0.018   0.019  0.016    0.018   0.019  0.016    0.018   0.019
+    2023Q4  0.091    0.073   0.092  0.105    0.084   0.094  0.105    0.084   0.094  0.105    0.084   0.094
+    2024Q1  0.257    0.237   0.299  0.323    0.283   0.312  0.323    0.283   0.312  0.323    0.283   0.312
+    2024Q2  0.371    0.319   0.443  0.384    0.349   0.446  0.384    0.349   0.446  0.384    0.349   0.446
+    2024Q3  0.089    0.091   0.110  0.093    0.104   0.112  0.093    0.104   0.112  0.093    0.104   0.112
+    2024Q4  0.054    0.047   0.058  0.061    0.053   0.059  0.061    0.053   0.059  0.061    0.053   0.059
+    2025Q1  0.019    0.016   0.021  0.026    0.019   0.022  0.026    0.019   0.022  0.026    0.019   0.022
+unit_racc …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote unit/racc/shift_by_block_3grids.csv (6,570 rows)
+  unit_racc: 73 draws, 2001-01 to 2003-06, 894 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote unit/racc/simulated_daily_3grids.csv.gz (199,509 rows)
+unit_racc: done in 42 s
+unit_racc (bootstrap) …
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:393: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(gs.round(5), out_path(cfg_v, spec, f"shift_by_block_3grids{sfx}.csv"))
+  wrote unit/racc/shift_by_block_3grids_boot.csv (6,570 rows)
+  unit_racc (paired weather + parameter draws): 73 draws, 2001-01 to 2003-06, 894 historical months
+/home/runner/work/en_shock/en_shock/van/scripts/helpers/electricity_daily.py:439: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  write_csv(d.round(4), f)
+  wrote unit/racc/simulated_daily_3grids_boot.csv.gz (199,509 rows)
+unit_racc (bootstrap): done in 44 s
+  wrote unit/racc/effect_quarterly_3grids.csv (240 rows)
+    scenario minus neutral, mean over draws and days (by quarter):
+        CDD24                   TMEAN                    TMAX                    TMIN                 
+    grid    Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas  Luzon Mindanao Visayas
+    date                                                                                                  
+    2001Q1  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2001Q2  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000  0.000    0.000   0.000
+    2001Q3  0.022    0.023   0.028  0.023    0.026   0.028  0.023    0.026   0.028  0.023    0.026   0.028
+    2001Q4  0.088    0.071   0.089  0.101    0.081   0.091  0.101    0.081   0.091  0.101    0.081   0.091
+    2002Q1  0.248    0.229   0.288  0.311    0.272   0.301  0.311    0.272   0.301  0.311    0.272   0.301
+    2002Q2  0.463    0.394   0.547  0.478    0.429   0.551  0.478    0.429   0.551  0.478    0.429   0.551
+    2002Q3  0.120    0.123   0.149  0.125    0.139   0.150  0.125    0.139   0.150  0.125    0.139   0.150
+    2002Q4  0.111    0.092   0.116  0.125    0.105   0.118  0.125    0.105   0.118  0.125    0.105   0.118
+    2003Q1  0.126    0.115   0.146  0.164    0.138   0.153  0.164    0.138   0.153  0.164    0.138   0.153
+    2003Q2  0.042    0.041   0.055  0.044    0.045   0.056  0.044    0.045   0.056  0.044    0.045   0.056
