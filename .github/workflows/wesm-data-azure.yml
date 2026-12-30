@@ -1,0 +1,40 @@
+name: Public WESM prices and NGCP hourly load to Azure
+
+# One-off (30 Dec 2026): clones the public GitHub repositories that hold copies of historical WESM prices and NGCP
+# hourly load, builds clean CSV files (.github/scripts/elec_cdd/collect_wesm_data.py) and uploads them, with their
+# README, to data/electricity_external/2026-12-30/ on Azure. The data are not stored in this repository.
+on:
+  push:
+    branches: [wesm-data-azure]
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install pandas openpyxl
+      - name: Clone the source repositories
+        run: |
+          mkdir src
+          clone() { GIT_LFS_SKIP_SMUDGE=1 git clone -q --depth 1 "https://github.com/$1" "src/$2"; }
+          clone vankler/Electricity-Price-Forecasting-in-WESM vankler
+          clone alfredo3robles/Electricity-Price-Forecasting-Capstone alfredo3robles
+          clone jstnphlp/css142p-luzon-demand-simulation jstnphlp
+          clone jdumali/wesm-nbeats jdumali
+          clone Superbi12/Historical-WESM-Price Superbi12
+      - name: Build the files and upload them
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          python3 -I tools/.github/scripts/elec_cdd/collect_wesm_data.py src out
+          cp tools/.github/scripts/elec_cdd/wesm_data_README.md out/README.md
+          python3 tools/.github/scripts/azure_blob.py upload out data/electricity_external/2026-12-30
+          echo "blobs: $(python3 tools/.github/scripts/azure_blob.py count data/electricity_external/2026-12-30)"
