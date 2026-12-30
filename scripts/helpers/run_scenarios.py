@@ -93,7 +93,8 @@ def main(argv=None):
     ap.add_argument("--drop", type=int, default=0, help="leading zero months of each path table to leave out (default: none)")
     ap.add_argument("--handoff-only", action="store_true", help="only rewrite the hand-off from existing outputs")
     a = ap.parse_args(argv)
-    names = a.only or [v for v in (C.load(a.config).get("variants") or {}) if v.startswith("scen_")]
+    names = a.only or [v for v in (C.load(a.config).get("variants") or {}) if v.startswith("scen_")
+                        and not v.endswith("_racc")]   # the racc scenarios are run with --only (electricity)
     make_path, simulate = step("make_path.py"), step("simulate_path.py")
     summary = []
     for v in names:

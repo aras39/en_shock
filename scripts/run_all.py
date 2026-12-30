@@ -109,7 +109,8 @@ def plan(a) -> list[tuple[int, pathlib.Path, list[str]]]:
                     add(4, ["--variant", DMI, "--skip-path"])     # the RONI + DMI models on the main run's path
             if not a.no_scenarios:
                 scen = [v for v in (C.load(a.config).get("variants") or {}) if v.startswith("scen_")
-                        and (dmi or not v.endswith("_dmi"))]
+                        and (dmi or not v.endswith("_dmi"))
+                        and not v.endswith("_racc")]   # electricity only: helpers/electricity_daily.py --with-racc
                 scen = [v for v in scen if {"include": True, "exclude": not v.endswith("_then"),
                                             "only": v.endswith("_then")}[a.then]]
                 add(4, ["--scenarios-only", "--only", *scen])

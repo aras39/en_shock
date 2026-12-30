@@ -117,7 +117,8 @@ def main(argv=None):
             script("labour_shocks.py")(common + (["--variant", v] if v else []) + extra)
         if not a.no_scenarios:
             scen = [v for v in (cfg.get("variants") or {}) if v.startswith("scen_")
-                    and (not a.no_dmi or not v.endswith("_dmi"))]
+                    and (not a.no_dmi or not v.endswith("_dmi"))
+                    and not v.endswith("_racc")]   # electricity only (helpers/electricity_daily.py --with-racc)
             scen = [v for v in scen if {"include": True, "exclude": not v.endswith("_then"),
                                         "only": v.endswith("_then")}[a.then]]
             for v in scen:

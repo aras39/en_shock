@@ -253,21 +253,28 @@ def stage_observed(cfg: dict, S: dict) -> None:
 
 
 # ---------------------------------------------------------------- stage 3: simulate
-def path_specs(with_dmi: bool, which=None) -> list[dict]:
+def path_specs(with_dmi: bool, which=None, with_racc: bool = False) -> list[dict]:
+    """The paths to simulate. with_racc (January 2027 revision): also the temperature model with the accumulated
+    RONI (variant elec_racc of config.yaml: the positive RONI summed over the 12 months to the month, as the WBGT
+    models), for the forecast and the scenarios."""
     specs = [dict(name="forecast", variant=None)]
     if with_dmi:
         specs.append(dict(name="forecast_dmi", variant="roni_dmi"))
+    if with_racc:
+        specs.append(dict(name="forecast_racc", variant="elec_racc"))
     for s in SCENARIOS:
         v = "scen_" + s.replace("-", "_")
         specs.append(dict(name=s, variant=v, scenario=s, model="roni"))
         if with_dmi:
             specs.append(dict(name=s + "_dmi", variant=v + "_dmi", scenario=s, model="roni_dmi"))
+        if with_racc:
+            specs.append(dict(name=s + "_racc", variant=v + "_racc", scenario=s, model="racc"))
     if which:
         want = set(which)
         specs = [s for s in specs if s["name"] in want]
         if not specs:
-            raise SystemExit(f"--paths: none of {sorted(want)} (forecast, forecast_dmi, {', '.join(SCENARIOS)}, "
-                             "and <scenario>_dmi)")
+            raise SystemExit(f"--paths: none of {sorted(want)} (forecast, forecast_dmi, forecast_racc, "
+                             f"{', '.join(SCENARIOS)}, and <scenario>_dmi, <scenario>_racc)")
     return specs
 
 
@@ -458,12 +465,12 @@ def effect_quarterly(central: pd.DataFrame, boot: pd.DataFrame | None) -> pd.Dat
     return r.sort_values(["variable", "quarter", "grid"]).reset_index(drop=True).assign(grid=lambda x: x["grid"].astype(str))
 
 
-def stage_simulate(cfg: dict, S: dict, which, with_dmi: bool, boot: bool = False) -> None:
+def stage_simulate(cfg: dict, S: dict, which, with_dmi: bool, boot: bool = False, with_racc: bool = False) -> None:
     p = pairs(cfg)
     G = grid_matrix(p)
     print(f"simulate: shift = {S['shift']}, CDD bases {', '.join(f'{b:g}' for b in S['bases'])} °C"
           + ("; with the paired weather + parameter draws" if boot else ""))
-    for spec in path_specs(with_dmi, which):
+    for spec in path_specs(with_dmi, which, with_racc):
         with C.Timer(spec["name"]):
             d = simulate_one(cfg, spec, S, p, G)
         db = None
@@ -566,6 +573,8 @@ def main(argv=None):
     ap.add_argument("--only", nargs="+", choices=STAGES, help="stages to run (default: all)")
     ap.add_argument("--paths", nargs="+", help="forecast, forecast_dmi, 1997-98, 2015-16, 2023-24, unit, <scenario>_dmi")
     ap.add_argument("--with-dmi", action="store_true", help="also the RONI + DMI models")
+    ap.add_argument("--with-racc", action="store_true",
+                    help="also the temperature model with the accumulated RONI (variant elec_racc; January 2027)")
     ap.add_argument("--bootstrap", action="store_true",
                     help="simulate: also the paired weather + parameter draws (each draw with its own T replicate)")
     ap.add_argument("--max-minutes", type=float, help="store: stop after this many minutes (run again to go on)")
@@ -581,7 +590,7 @@ def main(argv=None):
         with C.Timer("observed"):
             stage_observed(cfg, S)
     if "simulate" in stages:
-        stage_simulate(cfg, S, a.paths, a.with_dmi, a.bootstrap)
+        stage_simulate(cfg, S, a.paths, a.with_dmi, a.bootstrap, a.with_racc)
     if "check" in stages:
         with C.Timer("check"):
             stage_check(cfg, a.paths, a.with_dmi)

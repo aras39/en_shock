@@ -131,6 +131,16 @@ variants:
   scen_2015_16_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_2015-16.csv, lead_in: zero}}
   scen_2023_24_dmi: {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_2023-24.csv, lead_in: zero}}
   scen_unit_dmi:    {models_from: roni_dmi, model: {predictors: [roni, dmi]}, path: {source: csv, csv: data/shared/paths/path_unit.csv, lead_in: zero}}
+  # Electricity (January 2027 revision): Stage 1 temperature with the positive RONI accumulated over the 12 months to
+  # the month (racc, lag set sync), as the WBGT models (labour.wbgt_model). Left out of the fit, the current models
+  # catch 77% of the warming of the strong El Ninos since 1970 and racc 96% (population weights; mean absolute error
+  # over all 12 episodes 0.26 against 0.29 degC). The central electricity shock uses elec_racc, the current model is
+  # the sensitivity. Used by helpers/electricity_daily.py --with-racc; fit: 03_fit_climate_model.py --variant elec_racc
+  elec_racc:        {model: {predictors: [racc], lag_candidates: [sync]}}
+  scen_1997_98_racc: {models_from: elec_racc, model: {predictors: [racc], lag_candidates: [sync]}, path: {source: csv, csv: data/shared/paths/path_1997-98.csv, lead_in: zero}}
+  scen_2015_16_racc: {models_from: elec_racc, model: {predictors: [racc], lag_candidates: [sync]}, path: {source: csv, csv: data/shared/paths/path_2015-16.csv, lead_in: zero}}
+  scen_2023_24_racc: {models_from: elec_racc, model: {predictors: [racc], lag_candidates: [sync]}, path: {source: csv, csv: data/shared/paths/path_2023-24.csv, lead_in: zero}}
+  scen_unit_racc: {models_from: elec_racc, model: {predictors: [racc], lag_candidates: [sync]}, path: {source: csv, csv: data/shared/paths/path_unit.csv, lead_in: zero}}
 
 land:
   lsm_threshold: 0.5         # ERA5 land fraction (paths.land_sea_mask); cells below are dropped
