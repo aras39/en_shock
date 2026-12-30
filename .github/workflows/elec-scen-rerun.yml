@@ -1,0 +1,87 @@
+name: Electricity CDD, the four scenarios (current model, RONI + DMI and racc), December 2026
+
+# One-off (30 Dec 2026): the runs elec-cdd-run and elec-racc-run simulated the scenarios (1997-98, 2015-16, 2023-24,
+# unit) but did not collect their outputs, which electricity_daily.py writes under outputs/shared/scenarios/. This run
+# simulates them again with the same inputs: the Stage 1 models on Azure (main, roni_dmi, elec_racc) and the
+# historical fitted values with the global-temperature trend saved by those runs on their results branches. The
+# outputs are added to the branches electricity-cdd-2026-12 (current model, RONI + DMI) and
+# electricity-cdd-2026-12-racc (racc), and to Azure under outputs/electricity-cdd/2026-12/.
+on:
+  push:
+    branches: [elec-scen-rerun]
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: alper-labour-fixes, path: van, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: electricity-cdd-2026-12, path: res1, fetch-depth: 1}
+      - uses: actions/checkout@v4
+        with: {ref: electricity-cdd-2026-12-racc, path: res2, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install packages
+        run: pip install -r van/requirements.txt
+      - name: Working files from Azure; the historical fitted values of the two runs
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          sudo mkdir -p /mnt/work && sudo chown -R "$USER" /mnt/work
+          mkdir -p van/outputs/shared && rm -rf van/outputs/shared/work && ln -sfn /mnt/work van/outputs/shared/work
+          python3 tools/.github/scripts/azure_blob.py download work /mnt/work
+          python3 tools/.github/scripts/azure_blob.py download monthly van/data/shared/era5/monthly
+          ls /mnt/work/variants/elec_racc/models.pkl
+          cp res1/hist_fitted/roni/* van/outputs/electricity/
+          mkdir -p van/outputs/shared/variants/roni_dmi/electricity van/outputs/shared/variants/elec_racc/electricity
+          cp res1/hist_fitted/roni_dmi/* van/outputs/shared/variants/roni_dmi/electricity/
+          cp res2/hist_fitted/* van/outputs/shared/variants/elec_racc/electricity/
+          cp tools/.github/data/elec_cdd/path_corrected_2026-12.csv van/outputs/shared/path.csv
+      - name: Step 4 for the scenarios (current model, RONI + DMI, racc)
+        working-directory: van
+        run: |
+          set -o pipefail
+          python scripts/04_simulate.py --scenarios-only --no-refresh --only scen_1997_98 scen_2015_16 scen_2023_24 scen_unit \
+            scen_1997_98_dmi scen_2015_16_dmi scen_2023_24_dmi scen_unit_dmi \
+            scen_1997_98_racc scen_2015_16_racc scen_2023_24_racc scen_unit_racc 2>&1 | tail -15
+      - name: Electricity daily simulation of the scenarios (bootstrap)
+        working-directory: van
+        run: |
+          set -o pipefail
+          python scripts/helpers/electricity_daily.py --only simulate --with-dmi --with-racc --bootstrap \
+            --paths 1997-98 2015-16 2023-24 unit 1997-98_dmi 2015-16_dmi 2023-24_dmi unit_dmi \
+            1997-98_racc 2015-16_racc 2023-24_racc unit_racc 2>&1 | tee ../scen_log.txt | tail -40
+      - name: Add the outputs to the results branches and to Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          set -e
+          cd van/outputs
+          for s in 1997-98 2015-16 2023-24 unit; do
+            for m in roni roni_dmi; do mkdir -p ../../res1/outputs/shared/scenarios/$s/$m; cp shared/scenarios/$s/$m/*.csv* ../../res1/outputs/shared/scenarios/$s/$m/; done
+            mkdir -p ../../res2/outputs/shared/scenarios/$s/racc; cp shared/scenarios/$s/racc/*.csv* ../../res2/outputs/shared/scenarios/$s/racc/
+          done
+          for v in shared/variants/scen_*; do n=$(basename $v)
+            if [ -d "$v/electricity" ]; then
+              case $n in *_racc) dst=../../res2;; *) dst=../../res1;; esac
+              mkdir -p $dst/outputs/shared/variants/$n/electricity; cp $v/electricity/*.csv* $dst/outputs/shared/variants/$n/electricity/ 2>/dev/null || true
+            fi
+          done
+          cd ../..
+          cp scen_log.txt res1/logs/simulate_scenarios.txt; cp scen_log.txt res2/logs/simulate_scenarios.txt
+          for r in res1 res2; do
+            (cd $r && git config user.name "elnino-forecast-bot" && git config user.email "elnino-forecast-bot@users.noreply.github.com" \
+              && git add -A && git commit -qm "Electricity daily simulation: the four scenarios (bootstrap)" && git push -q origin HEAD)
+          done
+          mkdir -p up1 up2 && rsync -a --exclude .git res1/ up1/ && rsync -a --exclude .git res2/ up2/
+          python3 tools/.github/scripts/azure_blob.py upload up1/outputs/shared outputs/electricity-cdd/2026-12/outputs/shared
+          python3 tools/.github/scripts/azure_blob.py upload up2/outputs/shared outputs/electricity-cdd/2026-12/racc/outputs/shared
