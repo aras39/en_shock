@@ -1,0 +1,13 @@
+Azure working files (work/), by top folder:
+  (top level)                                    8 files     0.16 GB
+  electricity_hourly                           912 files     0.34 GB
+  hourly_metrics                               912 files     0.01 GB
+  variants                                       3 files     0.07 GB
+  wbgt_hourly                                  912 files     0.29 GB
+
+electricity_hourly/: 912 files
+  first T_1950_01.npz, last T_2025_12.npz
+/mnt/work/models_wbgt.pkl
+/mnt/work/variants/roni_dmi/models_wbgt.pkl
+/mnt/work/variants/roni_dmi/models.pkl
+/mnt/work/models.pkl
