@@ -12,7 +12,7 @@ The shocks come through three channels:
 |---|---|---|
 | Agriculture | Share of planned food production lost, by quarter, for each food type | **Complete** |
 | Labour productivity | Productivity loss from heat stress, by quarter and sector | In progress |
-| Electricity | Rise in the marginal generation (spot) price, by quarter | In progress |
+| Electricity | Rise in the marginal generation (spot) price, by quarter | In progress (price equation estimated) |
 
 The driver is the relative Oceanic Niño Index (RONI, NOAA). The Indian Ocean Dipole (DMI) is kept
 as a variant and for stress scenarios.
