@@ -32,6 +32,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 from electricity.cdd import GRIDS  # noqa: E402
+from electricity.panel import estimation_sample  # noqa: E402
 from electricity.simulate import (bootstrap_models, delivered, estimate, holiday_calendar, quarterly,  # noqa: E402
                                   simulate_path, summarise, zero_onset)
 
@@ -62,7 +63,7 @@ def main():
     a = ap.parse_args()
     van, sfx = Path(a.van), (f"_{a.tag}" if a.tag else "")
     t0 = time.time()
-    panel = pd.read_csv(PANEL, parse_dates=["date"]).sort_values(["grid", "date"]).reset_index(drop=True)
+    panel = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"])).sort_values(["grid", "date"]).reset_index(drop=True)
     cal = holiday_calendar(HOLIDAYS)
     main_models = {g: estimate(panel, g) for g in GRIDS}
     w = panel.groupby("grid").demand_mwh.sum()

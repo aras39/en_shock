@@ -37,6 +37,7 @@ import patsy  # noqa: E402
 import statsmodels.formula.api as smf  # noqa: E402
 
 from electricity.cdd import BASES, GRIDS  # noqa: E402
+from electricity.panel import estimation_sample  # noqa: E402
 from electricity.equations import NW_LAGS, calendar_terms, choose, fit, fit_tobit, tobit_search  # noqa: E402
 
 PANEL = ROOT / "data/processed/electricity_panel_daily.csv"
@@ -90,7 +91,7 @@ def joint_vm(p, base):
 
 
 def main():
-    p = pd.read_csv(PANEL, parse_dates=["date"]).sort_values(["grid", "date"])
+    p = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"])).sort_values(["grid", "date"])  # v8 §4.2
     dc = demand_choice()
     base = dc.base.astype(int).to_dict()
     rows, coefs, resid = [], [], []
@@ -124,8 +125,8 @@ def main():
             rows.append(row(g, "best threshold kept", fit_tobit(d, b, h.pct, RULE), d, b, h.pct,
                             note="threshold not kept by the AIC rule; shown for comparison"))
         d3 = d.copy()
-        for bb in BASES:
-            d3[f"CDD{bb}"] = d3[f"CDD{bb}"].rolling(3, min_periods=3).mean()  # day and the two before
+        for bb in BASES:  # day and the two before, by calendar date (no mean across the suspension gap)
+            d3[f"CDD{bb}"] = d3.set_index("date")[f"CDD{bb}"].rolling("3D", min_periods=3).mean().to_numpy()
         d3 = d3.dropna(subset=[f"CDD{b}"]).reset_index(drop=True)
         f3, p3 = best(d3, b, RULE)
         rows.append(row(g, "three-day mean CDD", f3, d3, b, p3))

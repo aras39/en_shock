@@ -67,6 +67,18 @@ def panel_monthly():
                                 "demand": "Demand (GWh/day)", "cdd": "CDD24", "oc": "Intervals at offer cap"})
 
 
+def _the(g):
+    return f"the {g}" if g == "Visayas" else g
+
+
+def above(beta, delta, unit="PHP/kWh"):
+    """Words for the slope above a threshold."""
+    tot = beta + delta
+    if abs(tot) < 1e-9:
+        return "flat above it"
+    return f"{tot:.2f} {unit} per CDD above it"
+
+
 def demand_choice():
     """Eq. 7, chosen specification by grid (rule b; outputs/tables/electricity_demand_choice.csv)."""
     c = pd.read_csv(TAB / "electricity_demand_choice.csv")
@@ -148,6 +160,23 @@ def shock_tables():
     return ft, nt, q, sc, lp
 
 
+def validation_2024():
+    """March -> April 2024 comparison (outputs/tables/electricity_validation_2024*.csv), calendar months."""
+    t = pd.read_csv(TAB / "electricity_validation_2024.csv")
+    v = t[t.months == "billing"].set_index("grid").loc[GRIDS]
+    vt = pd.DataFrame({
+        "Grid": v.index, "Reported (PHP/kWh)": v.reported_change.values, "Reported (%)": v.reported_pct.values,
+        "Predicted (PHP/kWh)": [f"{a:+.2f} ({b:+.2f} to {c:+.2f})" for a, b, c in
+                                zip(v.predicted_change, v.predicted_p05, v.predicted_p95)],
+        "Predicted (%)": v.predicted_pct.values, "Share explained": v.share_explained.values})
+    sp = pd.read_csv(TAB / "electricity_validation_2024_spc.csv").set_index("grid")
+    p = pd.read_csv(PROC / "electricity_panel_daily.csv")
+    w = p.groupby("grid").demand_mwh.sum()
+    w = w / w.sum()
+    nat = {"pred": float((v.predicted_change * w).sum()), "obs": float((v.reported_change * w).sum())}
+    return vt, v, sp, nat
+
+
 def main():
     doc = Document()
     setup(doc)
@@ -220,6 +249,15 @@ def main():
               f"({p.date.nunique()} days; IEMOP keeps about ten months of files online). On {int(p[p.n_demand_filled > 0].date.nunique())} days "
               f"a few demand values are missing in the source and are filled by interpolation between the "
               f"neighbouring intervals. Table 2 gives the monthly means.")
+    sus = p[p.market_suspended.astype(bool)]
+    spread = sus.pivot(index="date", columns="grid", values="price")
+    para(doc, f"From {sus.date.min():%d %B} to {sus.date.max():%d %B %Y} the ERC suspended the market in all three "
+              f"grids, under the national energy emergency declared over fuel supply, and administered prices "
+              f"applied; trading resumed on 1 May. In these {sus.date.nunique()} days the three grids have the "
+              f"same price to within PHP {(spread.max(axis=1) - spread.min(axis=1)).max():.2f}/kWh and no interval "
+              f"reaches the offer cap. As v8 asks (Section 4.2), they are dropped from the estimation, which "
+              f"leaves {p.date.nunique() - sus.date.nunique()} days per grid; April 2026 is therefore not in the "
+              f"estimation sample.")
     table(doc, mo, [2.2, 2.2, 1.4, 2.6, 2.8, 1.6, 2.8],
           note="Table 2. Public IEMOP months: means of the daily price, daily demand and CDD24 by grid, and the "
                "number of five-minute intervals at or above the offer cap (PHP 32/kWh).",
@@ -264,22 +302,30 @@ def main():
                "daily demand for one more CDD (one degree of daily mean temperature above the base). Change above: "
                "change in that effect above the threshold. Newey–West standard errors.",
           fmt={"Demand per CDD (%)": "{:.1f}", "SE": "{:.1f}", "Change above (%)": "{:.1f}", "R²": "{:.2f}"})
+    bases = du.base.astype(int)
+    by_base = {b: [g for g in GRIDS if bases[g] == b] for b in sorted(set(bases))}
     para(doc, f"Within a month, one more CDD raises daily demand by {dt['Demand per CDD (%)'].min():.1f}–"
-              f"{dt['Demand per CDD (%)'].max():.1f}%. The fit prefers the lowest base temperatures: "
-              f"{du.loc['Luzon', 'base']} °C in Luzon and Mindanao and {du.loc['Visayas', 'base']} °C in the "
-              f"Visayas, where 22–24 °C fit about equally well (Figure 2, top). Demand therefore keeps rising "
-              f"with temperature even on the coolest days of 2026. A base below 22 °C would give the same fit, "
-              f"since hardly any hour is cooler than 22 °C and the CDD would just be the mean temperature less a "
-              f"constant; for the same reason the check with the base one degree lower is not informative where "
-              f"the base is 22 °C.")
-    para(doc, f"Only in the Visayas does demand flatten on the hottest days: above the "
-              f"{du.loc['Visayas', 'pct']:.0f}th percentile of CDD the effect falls from "
-              f"{100 * du.loc['Visayas', 'eta']:.1f}% to "
-              f"{100 * (du.loc['Visayas', 'eta'] + du.loc['Visayas', 'eta_hinge']):.1f}% per CDD, as when most "
-              f"air conditioners already run at full load (without the threshold the AIC is "
-              f"{nh['Visayas']:.0f} points higher). In Luzon a threshold does not improve the fit. In Mindanao "
-              f"the best threshold is at the {dv.loc['Mindanao', 'pct']:.0f}th percentile, the edge of the range "
-              f"tried, and improves the AIC by only {nh['Mindanao']:.1f} points, so it is not kept.")
+              f"{dt['Demand per CDD (%)'].max():.1f}% (below any threshold). The chosen base temperatures are "
+              + "; ".join(f"{b} °C in " + " and ".join(_the(g) for g in gs) for b, gs in by_base.items())
+              + " (Figure 2, top). The fit is fairly flat in the base temperature where the profile in Figure 2 is "
+              "flat, as v8 expects; the check with one degree more and less is in Table 6."
+              + (" Where the base is 22 °C, the lowest tried, demand keeps rising with temperature even on the "
+                 "coolest days; a lower base would give the same fit, since hardly any hour is cooler than 22 °C, so "
+                 "the check one degree lower is not informative there." if 22 in by_base else ""))
+    parts = []
+    for g in GRIDS:
+        if pd.notna(du.loc[g, "pct"]):
+            e0, e1 = 100 * du.loc[g, "eta"], 100 * (du.loc[g, "eta"] + du.loc[g, "eta_hinge"])
+            parts.append(f"In {_the(g)} demand {'flattens' if e1 < e0 else 'rises faster'} above the "
+                         f"{du.loc[g, 'pct']:.0f}th percentile of CDD: the effect goes from {e0:.1f}% to {e1:.1f}% per "
+                         f"CDD (without the threshold the AIC is {nh[g]:.0f} points higher)"
+                         + (", as when most air conditioners already run at full load."
+                            if e1 < e0 and du.loc[g, "pct"] >= 50 else "."))
+        else:
+            parts.append(f"In {g} a threshold does not improve the fit by 2 AIC points and is not kept"
+                         + f" (the best, at the {dv.loc[g, 'pct']:.0f}th percentile, gains "
+                           f"{dv.loc[g, 'daic_no_hinge_same_base'] - dv.loc[g, 'daic']:.1f}).")
+    para(doc, " ".join(parts))
     figure(doc, FIG / "electricity_demand_fit.png", 15,
            "Figure 2. Demand equation. Top: fit (ΔAIC from the best) by base temperature, with the best "
            "threshold and without one. Bottom: log demand against CDD at the chosen base, both net of the "
@@ -301,14 +347,23 @@ def main():
                "improves on the fit without one (kept if at least 2). Newey–West standard errors.",
           fmt={"Price per CDD (PHP/kWh)": "{:.2f}", "SE": "{:.2f}", "Change above": "{:+.2f}", "SE ": "{:.2f}",
                "AIC gain": "{:.1f}", "R²": "{:.2f}"})
-    flat = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"])]
+    sh = []
+    for g in GRIDS:
+        if pd.isna(pu.loc[g, "pct"]):
+            sh.append(f"In {g} the response is linear (no threshold kept).")
+        elif pu.loc[g, "delta"] > 0:
+            sh.append(f"In {g} the price rises faster above the {pu.loc[g, 'pct']:.0f}th percentile of CDD, "
+                      f"by {pu.loc[g, 'beta'] + pu.loc[g, 'delta']:.2f} PHP/kWh per CDD, as v8 expects when demand approaches the "
+                      f"available capacity and the most expensive plants set the price.")
+        else:
+            tot = pu.loc[g, "beta"] + pu.loc[g, "delta"]
+            sh.append(f"In {_the(g)} the price is "
+                      + ("flat" if abs(tot) < 1e-9 else f"rises by only {tot:.2f} PHP/kWh per CDD")
+                      + f" above the {pu.loc[g, 'pct']:.0f}th percentile of CDD.")
     para(doc, f"Below any threshold, one more CDD raises the daily price by PHP {pu.beta.min():.2f}–"
-              f"{pu.beta.max():.2f} per kWh. "
-              + " ".join(f"In {'the ' if g == 'Visayas' else ''}{g} the price stops rising above the "
-                         f"{pu.loc[g, 'pct']:.0f}th percentile of CDD." for g in flat)
-              + f" A price that rises less "
-              f"on the hottest days is the opposite of what a shortage of capacity would suggest, and it is most "
-              f"likely the effect of the offer cap: the share of days with at least one interval at the cap "
+              f"{pu.beta.max():.2f} per kWh. " + " ".join(sh) + f" A price that rises less on the hottest days "
+              f"is the opposite of what a shortage of capacity would suggest, and it is most likely the effect of "
+              f"the offer cap: the share of days with at least one interval at the cap "
               f"rises from {cw.loc['Visayas', 'Q1']:.0f}% on the coolest quarter of days to "
               f"{cw.loc['Visayas', 'Q4']:.0f}% on the hottest in the Visayas, and from "
               f"{cw.loc['Mindanao', 'Q1']:.0f}% to {cw.loc['Mindanao', 'Q4']:.0f}% in Mindanao (Table 5). OLS "
@@ -345,10 +400,11 @@ def main():
               f"with at least one hour at the offer cap as censored gives the price without the offer cap, reported "
               f"as a sensitivity (Table 6, last row).")
     def _g(g, php=False):
+        lead = f"{'PHP ' if php else ''}{cm[g]:.2f}{'/kWh' if php else ''} in {_the(g)}"
         if pd.isna(pu.loc[g, "pct"]):
-            return f"{'PHP ' if php else ''}{cm[g]:.2f}{'/kWh' if php else ''} in {g}"
-        return (f"{cm[g]:.2f} in {'the ' if g == 'Visayas' else ''}{g} (on average over the days: PHP "
-                f"{pu.loc[g, 'beta']:.2f} per CDD up to the {pu.loc[g, 'pct']:.0f}th percentile and flat above it)")
+            return lead
+        return (f"{lead} (on average over the days: PHP {pu.loc[g, 'beta']:.2f} per CDD up to the "
+                f"{pu.loc[g, 'pct']:.0f}th percentile and {above(pu.loc[g, 'beta'], pu.loc[g, 'delta'], 'PHP')})")
     para(doc, f"The main estimate (Figure 4) gives, for one more CDD, a rise in the daily price of "
               f"{_g('Luzon', php=True)}, {_g('Visayas')} and {_g('Mindanao')}. The checks of v8 change little (Table 6). The three-day mean of CDD fits no better "
               f"and gives no consistent sign that heat waves raise the price more than single hot days. Estimated "
@@ -443,10 +499,18 @@ def main():
     figure(doc, FIG / "electricity_shocks_forecast.png", 15,
            "Figure 5. C3S forecast path: quarterly shock by grid and national, central value with the 5th–95th "
            "percentile range.")
+    pk = pd.read_csv(TAB / "electricity_shocks_quarterly.csv").query("path == 'forecast' and quarter == '2027Q2'")
+    pk = pk.set_index("grid").central * 100
+    steep = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] > 0]
+    flatg = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] < 0]
     para(doc, f"The shock peaks in 2027Q2, when El Niño adds most to the heat of the hot season, at "
-              f"{qf['2027Q2']:.1f}% nationally, and is largest in Luzon, where the price keeps "
-              f"rising on the hottest days; in the Visayas and Mindanao the price flattens above the threshold, "
-              f"as the offer cap binds. The past episodes replayed in today's conditions give peaks of "
+              f"{qf['2027Q2']:.1f}% nationally ("
+              + ", ".join(f"{_the(g)} {pk[g]:.1f}%" for g in GRIDS) + ")"
+              + (f"; it is largest where the price rises faster on the hottest days ("
+                 + " and ".join(_the(g) for g in steep) + ")" if steep else "")
+              + (f", and smaller where the price flattens above the threshold as the offer cap binds ("
+                 + " and ".join(_the(g) for g in flatg) + ")" if flatg else "")
+              + f". The past episodes replayed in today's conditions give peaks of "
               f"{nt['1997-98'].max():.1f}% (1997–98), {nt['2015-16'].max():.1f}% (2015–16) and "
               f"{nt['2023-24'].max():.1f}% (2023–24) (Table 8).")
     table(doc, nt.reset_index().rename(columns={"label": "Quarter of the path"}),
@@ -463,14 +527,50 @@ def main():
     doc.add_heading("5 National shock for DEFINE-PH", level=1)
     pending(doc, "the national series with demand weights, central value and range, and the delivery file.")
     doc.add_heading("6 Validation", level=1)
-    pending(doc, "leave-one-episode-out tests on 2015–16 and 2023–24, and the comparison with the observed "
-                 "March–April 2024 price increase (v8 Section 7).")
+    vt, v, sp, nat = validation_2024()
+    para(doc, "v8 (Section 7) tests Version 1 in two ways: by re-estimating the equations without each past El Niño "
+              "and predicting it, and by comparing the predicted change in prices from March to April 2024 with "
+              "the one reported by IEMOP. The first needs several years of market data and cannot be done on the "
+              "public 2026 data. The second is done here. The past episodes of section 4 are replays in today's "
+              "conditions and are not compared with the prices of their own time.")
+    para(doc, "The 2026 price equation predicts the part of the March–April change that comes from the weather "
+              "and the calendar: the observed CDD of March and April 2024 (April was very hot in Luzon) and the "
+              "day types of 2024, with the month effects left out, since those of 2026 do not describe 2024. The "
+              "rest of the observed change (outages, the market in 2024) is not predicted.")
+    table(doc, vt, [2.2, 2.4, 2.4, 3.6, 2.6, 2.6],
+          note="Table 9. March to April 2024: change in the average spot price reported by IEMOP and the part "
+               "predicted from the weather and the calendar by the 2026 equation (billing months, 26th to 25th, as "
+               "IEMOP reports them; 5th–95th percentile over the 73 bootstrap replicates). Calendar months give "
+               "the same pattern.",
+          fmt={"Reported (PHP/kWh)": "{:+.2f}", "Reported (%)": "{:+.0f}", "Predicted (%)": "{:+.0f}",
+               "Share explained": "{:.1f}"})
+    para(doc, f"The equation predicts more than the whole observed rise in Luzon ({v.loc['Luzon', 'share_explained']:.1f} "
+              f"times) and less than it in the Visayas ({100 * v.loc['Visayas', 'share_explained']:.0f}%) and "
+              f"Mindanao ({100 * v.loc['Mindanao', 'share_explained']:.0f}%). With the grids' demand shares, the "
+              f"predicted national change is {nat['pred']:.2f} PHP/kWh against {nat['obs']:.2f} observed, "
+              f"{nat['pred'] / nat['obs']:.1f} times. Part of the Luzon gap comes from the market rules of 2024: "
+              f"the secondary cap, then PHP 6.245/kWh with a trigger of PHP 9.0/kWh, applied in about a fifth of "
+              f"the April trading intervals (19.68%, against 7.04% in March; IEMOP, 22 May 2024). Applying "
+              f"the 2024 cap rule to the predicted daily prices lowers the April price in Luzon from PHP "
+              f"{sp.loc['Luzon', 'predicted_apr_uncapped']:.2f} to {sp.loc['Luzon', 'predicted_apr_spc2024']:.2f}/kWh "
+              f"(capped on {sp.loc['Luzon', 'april_days_capped']} of 30 days), against "
+              f"{sp.loc['Luzon', 'reported_apr']:.2f} reported, so the cap explains part of the gap but not all; "
+              f"the market suspension of 2024 started only on 1 May (ERC order of 30 April), after the April "
+              f"billing month, so it does not affect this comparison. In the Visayas and Mindanao, the "
+              f"grid alerts and plant outages of April 2024 raised the price beyond what the weather explains, "
+              f"and the flattening of the 2026 price at the offer cap, in a year of much higher prices, may "
+              f"understate the response at the lower prices of 2024.")
+    para(doc, "This is one month of one episode, under market rules that differ from today's, so it is a rough "
+              "check rather than a validation. It suggests that the national shock may be on the high side, "
+              "mainly through Luzon, which carries most of the national weight, and that the treatment of the "
+              "secondary cap in the simulation (section 4) matters for the size of the shock in strong episodes.")
     doc.add_heading("7 Open points", level=1)
     bullets(doc, [
         "The IEMOP history from December 2013 (requested through the BSP) is not available. With it, the year "
         "effects, the reserve-margin interaction and the leave-one-episode-out validation of v8 could be added.",
-        "The days on which the secondary price cap was imposed, and the days on which the ERC suspended the "
-        "market, are not in the public files; from the prices, neither happened in 2026. How the secondary cap "
+        "The public files do not mark the days on which the secondary price cap was imposed or the market was "
+        "suspended. From the prices, the secondary cap was not imposed in 2026; the suspension of 26 March to 30 "
+        "April 2026 is known from the ERC and is dropped from the estimation (section 2.2). How the secondary cap "
         "rule is applied in the simulation is still to be decided, since in 2026 its trigger was met on 12 days "
         "without the cap being imposed.",
         "If the El Niño effect on CDD turns out too weak, the fallback is a scenario based on April 2024, to be "
@@ -478,8 +578,8 @@ def main():
     ])
     para(doc, "Code and results: repository en_shock (src/electricity/, scripts/check_electricity_inputs.py, "
               "scripts/build_electricity_panel.py, scripts/estimate_electricity_demand.py, "
-              "scripts/estimate_electricity_price.py, scripts/estimate_electricity_price_equation.py; tables in "
-              "outputs/tables).", size=9, color=MUTED)
+              "scripts/estimate_electricity_price.py, scripts/estimate_electricity_price_equation.py, "
+              "scripts/simulate_electricity.py, scripts/validate_electricity_2024.py; tables in outputs/tables).", size=9, color=MUTED)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(OUT)

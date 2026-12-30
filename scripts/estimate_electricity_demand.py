@@ -30,6 +30,7 @@ import pandas as pd  # noqa: E402
 import statsmodels.formula.api as smf  # noqa: E402
 
 from electricity.cdd import BASES, GRIDS  # noqa: E402
+from electricity.panel import estimation_sample  # noqa: E402
 from electricity.equations import MIN_GAIN, calendar_terms, choose, demand_search, fit_demand  # noqa: E402
 
 PANEL = ROOT / "data/processed/electricity_panel_daily.csv"
@@ -41,7 +42,7 @@ COLORS = {"Luzon": "#2a78d6", "Visayas": "#eb6834", "Mindanao": "#3a9a5b"}
 
 
 def main():
-    p = pd.read_csv(PANEL, parse_dates=["date"])
+    p = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"]))  # suspended days dropped (v8 §4.2)
     search, choice = [], []
     for g in GRIDS:
         d = p[p.grid == g]

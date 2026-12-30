@@ -57,8 +57,8 @@ class GridModel:
         me = {int(k.split("[T.")[1][:-1]): v for k, v in p.items() if k.startswith("C(month)")}
         if level == "latest":
             x += sum(self.month_weights.get(m, 0) * me.get(m, 0.0) for m in self.month_weights.index)
-        else:  # 2026 month pattern; months without data take the nearest estimated one
-            fill = {12: 11, 1: 2}
+        else:  # 2026 month pattern; months without data take the nearest estimated one (April: market
+            fill = {12: 11, 1: 2, 4: 3}  # suspended 26 Mar - 30 Apr 2026, takes March)
             x += np.array([me.get(fill.get(m, m), 0.0) for m in month])
         for t in ("holiday", "saturday", "sunday"):
             x += p.get(f"{DT}[T.{t}]", 0.0) * (day_type == t)

@@ -18,9 +18,12 @@ ROOT = Path(__file__).resolve().parents[2]
 ELEC = ROOT / "data/electricity"
 IEMOP_GRIDS = {"CLUZ": "Luzon", "CVIS": "Visayas", "CMIN": "Mindanao"}
 FIVE_MIN_DISPATCH = pd.Timestamp("2021-06-26")  # hourly dispatch to 25 Jun 2021 (v5 Section 4.1)
-# Days on which the ERC suspended the market (administered prices): dropped from the estimation (v5 Section 4.2).
-# None in the public months (Aug-Nov 2026); the dates for the BSP history are still to be listed.
-MARKET_SUSPENDED: list[str] = []
+# Days on which the ERC suspended the market (administered prices): dropped from the estimation (v8 Section 4.2).
+# 2026: WESM suspended in all grids from 26 Mar 2026, 05:00 (national energy emergency over fuel supply) to 30 Apr
+# 2026; trading resumed on 1 May at 00:05 (ERC press release, erc.gov.ph/Press-Singular/84902; Manila Bulletin, 1 May
+# 2026). The whole of 26 Mar is dropped. In these days the three grids have the same price (within PHP 0.05/kWh).
+# The dates for the BSP history (e.g. the red-alert suspensions from 1 May 2024) are still to be listed.
+MARKET_SUSPENDED: list[str] = [d.strftime("%Y-%m-%d") for d in pd.date_range("2026-03-26", "2026-04-30")]
 CAP_TOL = 1.0  # PHP/MWh: an interval is at a cap if its price is within this of it
 DEMAND_FILL_MAX = 24  # longest demand gap filled by interpolation (intervals; 2 hours at five minutes)
 
@@ -170,6 +173,11 @@ def calendar(d, holidays=ELEC / "ph_holidays_2013_2026.csv"):
     d["five_min_dispatch"] = d.date >= FIVE_MIN_DISPATCH
     d["market_suspended"] = d.date.isin(pd.to_datetime(MARKET_SUSPENDED))
     return d
+
+
+def estimation_sample(p):
+    """The panel without the days of market suspension (administered prices), as v8 Section 4.2 asks."""
+    return p[~p.market_suspended.astype(bool)].reset_index(drop=True)
 
 
 def build_panel(daily, cdd):

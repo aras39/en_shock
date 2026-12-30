@@ -29,6 +29,7 @@ import pandas as pd  # noqa: E402
 import statsmodels.formula.api as smf  # noqa: E402
 
 from electricity.cdd import GRIDS  # noqa: E402
+from electricity.panel import estimation_sample  # noqa: E402
 from electricity.equations import MIN_GAIN, PCTS, calendar_terms, choose, fit, search  # noqa: E402
 
 PANEL = ROOT / "data/processed/electricity_panel_daily.csv"
@@ -45,7 +46,7 @@ def bases():
 
 
 def main():
-    p = pd.read_csv(PANEL, parse_dates=["date"])
+    p = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"]))  # suspended days dropped (v8 §4.2)
     base = bases()
     allfits, choice, caps = [], [], []
     for g in GRIDS:
