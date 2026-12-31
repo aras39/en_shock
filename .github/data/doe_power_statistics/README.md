@@ -23,6 +23,7 @@ by plant type was not found (see below); for 2024 use the monthly consumption by
 grid-connected, embedded and off-grid generators and excludes battery storage (BESS).
 
 | `doe_monthly_electricity_sales_consumption_2024.csv`, `..._2025.csv` | Monthly electricity sales by sector (residential, commercial, industrial, others), own use, system loss and total consumption (MWh), by grid (Luzon, Visayas, Mindanao, Philippines). Total consumption equals gross generation (Philippines 2024: 126,940,827 MWh) | Jan to Dec 2024; Jan to Dec 2025 |
+| `doe_monthly_electricity_rates_by_du_2018_2026.csv` | Monthly retail electricity rates (residential, commercial, industrial) and blended generation charge, PHP/kWh, per distribution utility (142 utilities, with grid status, region, island and type) | Jan 2018 to Dec 2026, with gaps where DOE has no data |
 | `doe_compendium_electricity_1990_2021.csv` | Annual electricity tables of the DOE Compendium (section 5): generation by source (GWh, Philippines, 1990-2021, with oil and renewable sub-types); generation by grid and source (GWh, Luzon, Visayas, Mindanao and Philippines, 1998-2021); installed capacity by source (MW, 1990-2021); electricity consumption by sector (GWh, incl. manufacturing sub-sectors, own use and losses, 1990-2021); fuel input to power generation (kTOE, 1990-2021) | 1990 to 2021 |
 
 Columns of the compendium file: `year`, `table`, `unit`, `grid`, `item`, `value`. Shares and growth rates printed in
@@ -63,12 +64,13 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 | `DOE_2025_monthly_gross_generation.pdf` | 02_2025 Monthly Grid and Off-Grid Gross Generation per Technology, updated 25 June 2026 | DOE 2025 Power Statistics page (published 27 June 2026), file server d24qbtp4vooyzi.cloudfront.net |
 | `DOE_2025_monthly_electricity_sales_consumption.pdf` | 2025 Monthly Electricity Sales and Power Consumption Data | same page |
 | `DOE_2001_2025_annual_peak_demand.pdf` | System Peak Demand per Grid, 2001-2025 (annual; no CSV, the values are in `data/electricity/doe_capacity_peak_by_grid.csv`) | same page |
+| `DOE_rates_per_customer_class_DU_region.xlsx` | Rates per Customer Class, Per DU, Per Region (Google Sheet linked from the DOE Electricity Rates page, doe.gov.ph/data-and-prices/electricity, last reviewed 27 July 2026), exported 1 January 2027 | docs.google.com/spreadsheets/d/1oGc1iGpacELS6tkHjesvAeKZo8v2iv4UkYFY04e0p-I |
 | `DOE_Compendium_Energy_Statistics_1990_2021.pdf` | Compendium of Philippine Energy Statistics and Information, Issue No. 2 (1990-2021), DOE Energy Policy and Planning Bureau | old doe.gov.ph Energy Statistics pages (Compendium of Energy Statistics) |
 
 The PDFs are browser prints of the archived files. `parse_compendium.py` (with `parse_compendium_extract.py`)
 rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The scripts `parse_doe.py` (PDFs), `parse_doe_numbers.py`
 (2020 workbook) and `combine_doe_generation.py` rebuild the monthly generation CSV; `parse_doe_sales_2024.py` and
-`parse_doe_sales_2025.py` the sales CSVs.
+`parse_doe_sales_2025.py` the sales CSVs; `parse_doe_rates.py` the rates CSV ("NDA" cells and blanks left out).
 
 ## What is not available
 
