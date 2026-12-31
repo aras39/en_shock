@@ -1,0 +1,28 @@
+name: DOE power statistics to Azure (with Compendium)
+
+# One-off (1 Jan 2027): uploads .github/data/doe_power_statistics/ (now with the DOE Compendium tables) to
+# data/electricity_external/2027-01-01/doe_power_statistics/ on Azure. Uploads replace blobs of the same name;
+# nothing is deleted. The SAS URL comes only from the repository secret.
+on:
+  push:
+    branches: [doe-compendium-azure]
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Upload
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          P=data/electricity_external/2027-01-01/doe_power_statistics
+          python3 tools/.github/scripts/azure_blob.py upload tools/.github/data/doe_power_statistics "$P"
+          echo "blobs: $(python3 tools/.github/scripts/azure_blob.py count "$P")"

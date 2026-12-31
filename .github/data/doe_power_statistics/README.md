@@ -21,7 +21,19 @@ Columns of the monthly generation file: `month`, `grid`, `coverage`, `plant_type
 So `grid + off-grid` is the only coverage available for all four years. DOE notes that generation includes
 grid-connected, embedded and off-grid generators and excludes battery storage (BESS).
 
+| `doe_compendium_electricity_1990_2021.csv` | Annual electricity tables of the DOE Compendium (section 5): generation by source (GWh, Philippines, 1990-2021, with oil and renewable sub-types); generation by grid and source (GWh, Luzon, Visayas, Mindanao and Philippines, 1998-2021); installed capacity by source (MW, 1990-2021); electricity consumption by sector (GWh, incl. manufacturing sub-sectors, own use and losses, 1990-2021); fuel input to power generation (kTOE, 1990-2021) | 1990 to 2021 |
+
+Columns of the compendium file: `year`, `table`, `unit`, `grid`, `item`, `value`. Shares and growth rates printed in
+the Compendium are left out (they can be computed). An empty value is a blank cell in the Compendium; "-" is 0.
+
 ## Checks done
+
+- Compendium: parts add up to totals within 1 GWh (1.5 kTOE for fuel input) in every table and year: generation =
+  coal + natural gas + oil + renewable; oil and renewable = their sub-types; Luzon + Visayas + Mindanao =
+  Philippines for every source; installed capacity likewise; total sales = consumption + own use + losses;
+  consumption = transport + industry + household + services + agriculture; and the Philippines total of the grid
+  table equals the source table. One exception in the Compendium itself: in 1990 renewable generation
+  (11,959 GWh) exceeds hydro + geothermal (11,528 GWh) by 431 GWh, with biomass shown as "-".
 
 - Monthly generation: the 12 months sum to DOE's annual total in every row (within 2 MWh of rounding); Luzon +
   Visayas + Mindanao equals the Philippines total within 1 MWh; the Philippines annual totals (grid + off-grid)
@@ -41,7 +53,10 @@ grid-connected, embedded and off-grid generators and excludes battery storage (B
 | `DOE_2000_2018_monthly_peak_demand_wayback.pdf` | Monthly System Peak Demand as of 2018, revised 29 March 2019 | 2018 Power Statistics page of doe.gov.ph |
 | `DOE_2002_2018_annual_generation_by_type_wayback.pdf` | Gross Power Generation by Plant Type, 2018 Power Statistics, revised 29 March 2019 | 2018 Power Statistics page of doe.gov.ph |
 
-The PDFs are browser prints of the archived files. The scripts `parse_doe.py` (PDFs) and `parse_doe_numbers.py`
+| `DOE_Compendium_Energy_Statistics_1990_2021.pdf` | Compendium of Philippine Energy Statistics and Information, Issue No. 2 (1990-2021), DOE Energy Policy and Planning Bureau | old doe.gov.ph Energy Statistics pages (Compendium of Energy Statistics) |
+
+The PDFs are browser prints of the archived files. `parse_compendium.py` (with `parse_compendium_extract.py`)
+rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The scripts `parse_doe.py` (PDFs) and `parse_doe_numbers.py`
 (2020 workbook) rebuild the CSVs.
 
 ## What is not available
