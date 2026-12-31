@@ -26,6 +26,10 @@ grid-connected, embedded and off-grid generators and excludes battery storage (B
 | `doe_monthly_electricity_rates_by_du_2018_2026.csv` | Monthly retail electricity rates (residential, commercial, industrial) and blended generation charge, PHP/kWh, per distribution utility (142 utilities, with grid status, region, island and type) | residential Jan 2018 to Dec 2026; commercial and industrial 84 of the months; blended generation charge only Jan 2025 to Dec 2026; gaps where DOE has no data |
 | `doe_compendium_electricity_1990_2021.csv` | Annual electricity tables of the DOE Compendium (section 5): generation by source (GWh, Philippines, 1990-2021, with oil and renewable sub-types); generation by grid and source (GWh, Luzon, Visayas, Mindanao and Philippines, 1998-2021); installed capacity by source (MW, 1990-2021); electricity consumption by sector (GWh, incl. manufacturing sub-sectors, own use and losses, 1990-2021); fuel input to power generation (kTOE, 1990-2021) | 1990 to 2021 |
 
+| `doe_monthly_peak_demand_2023_2024.csv` | Monthly peak demand (MW) by grid (Luzon, Visayas, Mindanao), from the data labels of Figures 2-4 of the DOE 2024 Power Situation Report (source NGCP) | Jan 2023 to Dec 2024 |
+| `doe_alert_days_by_grid_2013_2024.csv` | Days with red and yellow alert notices per year, by grid, from the data tables under Figures 34-36 of the 2024 Power Situation Report (source NGCP) | 2013 to 2024 |
+| `doe_power_situation_2024_annual.csv` | Annual 2024 figures from the 2024 Power Situation Report: gross generation by grid and (national) by plant type, peak demand by grid (2023 and 2024, and the PDP forecast for 2024), consumption by sector (2023 and 2024, MWh), installed and dependable capacity by grid, grid distribution utility sales by grid. Columns `item`, `grid`, `year`, `value`, `where` (page or figure) | 2023, 2024 |
+
 Columns of the compendium file: `year`, `table`, `unit`, `grid`, `item`, `value`. Shares and growth rates printed in
 the Compendium are left out (they can be computed). An empty value is a blank cell in the Compendium; "-" is 0.
 
@@ -45,6 +49,12 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 - Monthly generation: the 12 months sum to DOE's annual total in every row (within 2 MWh of rounding); Luzon +
   Visayas + Mindanao equals the Philippines total within 1 MWh; the Philippines annual totals (grid + off-grid)
   equal DOE's published totals, e.g. 2023: 119,938,897 MWh; 2022: 113,284,634 MWh.
+- 2024 Power Situation Report: in each grid and year the largest monthly peak equals the annual peak stated in the
+  text (Luzon 14,016 MW in April 2024 and 12,550 MW in 2023; Visayas 2,681 and 2,458; Mindanao 2,577 and 2,323).
+  Consumption by sector is taken from the data table of Figure 5, which agrees with DOE's 2024 Power Statistics
+  summary; the sentence below the figure gives other numbers (for example residential 42,226 GWh against 41,205 GWh in
+  the table). The alert tables print the years 2013, 2014, 2016, 2015, 2017 in that order; the `year_label` column
+  keeps this as printed. The report gives generation by plant type only for the whole country, not by grid.
 - Monthly peak demand: in every grid and year the largest monthly value equals DOE's annual maximum; the 2018 and
   2019 editions agree on all 648 overlapping values (2001-2018).
 
@@ -65,6 +75,7 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 | `DOE_2025_monthly_electricity_sales_consumption.pdf` | 2025 Monthly Electricity Sales and Power Consumption Data | same page |
 | `DOE_2001_2025_annual_peak_demand.pdf` | System Peak Demand per Grid, 2001-2025 (annual; no CSV, the values are in `data/electricity/doe_capacity_peak_by_grid.csv`) | same page |
 | `DOE_rates_per_customer_class_DU_region.xlsx` | Rates per Customer Class, Per DU, Per Region (Google Sheet linked from the DOE Electricity Rates page, doe.gov.ph/data-and-prices/electricity, last reviewed 27 July 2026), exported 1 January 2027 | docs.google.com/spreadsheets/d/1oGc1iGpacELS6tkHjesvAeKZo8v2iv4UkYFY04e0p-I |
+| `DOE_2024_Power_Situation_Report.pdf` | 2024 Power Situation Report, DOE Electric Power Industry Management Bureau (48 pages) | DOE file server d24qbtp4vooyzi.cloudfront.net (2024 Power Situation Report.pdf), downloaded by Alper Aras |
 | `DOE_Compendium_Energy_Statistics_1990_2021.pdf` | Compendium of Philippine Energy Statistics and Information, Issue No. 2 (1990-2021), DOE Energy Policy and Planning Bureau | old doe.gov.ph Energy Statistics pages (Compendium of Energy Statistics) |
 
 The PDFs are browser prints of the archived files. `parse_compendium.py` (with `parse_compendium_extract.py`)
@@ -76,5 +87,14 @@ rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The 
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
 list annual tables and monthly peak demand, but no monthly generation). The 2024 monthly generation file by plant type is listed on DOE's new file server but
-was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand after 2019 was not found either; hourly NGCP load by grid
+was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand for 2020-2022 was not found either (2023 and 2024 are in the 2024 Power Situation Report); hourly NGCP load by grid
 for 2013-2025 is in `data/electricity_external/2026-12-30/`.
+
+The 2019, 2020 and 2022 Power Situation Reports exist (legacy.doe.gov.ph, electric_power) but are not in this folder
+yet. DOE lists no Power Situation Report for 2021 or 2023.
+
+The 2024 Power Situation Report links the year to El Niño: PAGASA dates the event July 2023 to June 2024; the 11.2%
+rise in the national peak is attributed mainly to El Niño-driven electricity use with record heat index (p.10); wind
+generation fell 5.3% because of an El Niño-related wind drought (p.16); and the rise in yellow and red alerts in Luzon
+and Visayas is attributed to a demand surge together with reduced hydro availability, mostly in the summer months
+(p.45). Visayas had 36 alert notices (28 yellow, 8 red), mainly April to May, with rotating brownouts (p.11).

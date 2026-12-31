@@ -1,0 +1,50 @@
+item,grid,year,value,where,source
+gross_generation_gwh,Luzon,2024,90269,p.16 text and Fig.11,DOE 2024 Power Situation Report
+gross_generation_gwh,Visayas,2024,16099,p.16,DOE 2024 Power Situation Report
+gross_generation_gwh,Mindanao,2024,20572,p.16,DOE 2024 Power Situation Report
+gross_generation_gwh,Philippines,2024,126940,p.1 summary,DOE 2024 Power Situation Report
+generation_by_type_gwh_coal,Philippines,2024,79359,Fig.12 p.16,DOE 2024 Power Situation Report
+generation_by_type_gwh_natural_gas,Philippines,2024,18047,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_oil_based,Philippines,2024,1342,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_renewable_total,Philippines,2024,28193,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_hydro,Philippines,2024,10908,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_geothermal,Philippines,2024,10789,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_solar,Philippines,2024,3810,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_wind,Philippines,2024,1239,"Fig.12; -5.3% y/y, wind drought linked to El Nino (p.16)",DOE 2024 Power Situation Report
+generation_by_type_gwh_biomass,Philippines,2024,1446,Fig.12,DOE 2024 Power Situation Report
+generation_by_type_gwh_energy_storage,Philippines,2024,161,Fig.12,DOE 2024 Power Situation Report
+peak_demand_mw,Luzon,2024,14016,"p.10, April 2024",DOE 2024 Power Situation Report
+peak_demand_mw,Visayas,2024,2681,"p.11, May 2024",DOE 2024 Power Situation Report
+peak_demand_mw,Mindanao,2024,2577,"p.11, May 2024",DOE 2024 Power Situation Report
+peak_demand_mw,Luzon,2023,12550,p.10,DOE 2024 Power Situation Report
+peak_demand_mw,Visayas,2023,2458,Fig.3,DOE 2024 Power Situation Report
+peak_demand_mw,Mindanao,2023,2323,"p.11 (2,577 minus 254)",DOE 2024 Power Situation Report
+peak_demand_noncoincident_mw,Philippines,2024,19274,p.10,DOE 2024 Power Situation Report
+peak_demand_noncoincident_mw,Philippines,2023,17331,p.10,DOE 2024 Power Situation Report
+peak_demand_forecast_pdp_mw,Luzon,2024,13092,p.12 table,DOE 2024 Power Situation Report
+peak_demand_forecast_pdp_mw,Visayas,2024,2538,p.12 table,DOE 2024 Power Situation Report
+peak_demand_forecast_pdp_mw,Mindanao,2024,2425,p.12 table,DOE 2024 Power Situation Report
+consumption_mwh_residential,Philippines,2023,36967945,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_commercial,Philippines,2023,26235632,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_industrial,Philippines,2023,29492598,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_others,Philippines,2023,3111679,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_own_use,Philippines,2023,10403203,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_systems_loss,Philippines,2023,11792853,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_residential,Philippines,2024,41205378,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_commercial,Philippines,2024,28032923,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_industrial,Philippines,2024,31073893,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_others,Philippines,2024,3595941,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_own_use,Philippines,2024,10557956,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+consumption_mwh_systems_loss,Philippines,2024,12474736,Fig.5 p.12 data table (the p.12 text gives different figures; the table agrees with the DOE 2024 Power Statistics summary),DOE 2024 Power Situation Report
+installed_capacity_mw,Luzon,2024,21232,pp.5-8,DOE 2024 Power Situation Report
+installed_capacity_mw,Visayas,2024,3860,,DOE 2024 Power Situation Report
+installed_capacity_mw,Mindanao,2024,4615,,DOE 2024 Power Situation Report
+installed_capacity_mw,Philippines,2024,29706,,DOE 2024 Power Situation Report
+dependable_capacity_mw,Luzon,2024,18770,,DOE 2024 Power Situation Report
+dependable_capacity_mw,Visayas,2024,3296,,DOE 2024 Power Situation Report
+dependable_capacity_mw,Mindanao,2024,4020,,DOE 2024 Power Situation Report
+dependable_capacity_mw,Philippines,2024,26087,,DOE 2024 Power Situation Report
+installed_capacity_mw_hydro,Philippines,2024,3836,p.14,DOE 2024 Power Situation Report
+grid_du_energy_sales_gwh,Luzon,2024,53393,p.32,DOE 2024 Power Situation Report
+grid_du_energy_sales_gwh,Visayas,2024,10655,p.32,DOE 2024 Power Situation Report
+grid_du_energy_sales_gwh,Mindanao,2024,13072,p.32,DOE 2024 Power Situation Report
