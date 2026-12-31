@@ -122,6 +122,7 @@ def price_checks():
              "three-day mean CDD": "Three-day mean CDD", "prices above p99 set to p99": "Prices above p99 set to p99",
              "prices above p99 dropped": "Prices above p99 dropped",
              "without filled-demand days": "Without the 4 days with filled demand",
+             "censored: >= 1 capped interval (v8 as written)": "Censored days: at least one capped interval (v8)",
              "joint Visayas-Mindanao": "Visayas and Mindanao jointly (common response)",
              "offer-cap days censored (sensitivity)": "Sensitivity: offer-cap days censored (no offer cap)"}
     c["Check"] = c.check.map(names).fillna(c.check.str.replace("base ", "Base ").str.replace(" C", " °C"))
@@ -151,7 +152,7 @@ def cdd_effects():
 def sensitivity_table():
     """National forecast shock, central value, for the central run and the sensitivities."""
     runs = {"Central (racc, secondary cap)": "", "Without the secondary cap": "_nocap",
-            "Current temperature model (RONI)": "_roni"}
+            "Current temperature model (RONI)": "_roni", "Censored days as v8 (>= 1 capped interval)": "_censor1"}
     out = {}
     for name, sfx in runs.items():
         f = TAB / f"electricity_shocks_quarterly{sfx}.csv"
@@ -159,7 +160,7 @@ def sensitivity_table():
             d = pd.read_csv(f)
             out[name] = d[(d.path == "forecast") & (d.grid == "National")].set_index("quarter").central * 100
     t = pd.DataFrame(out)
-    t = t[(t.abs() > 1e-9).any(axis=1)]
+    t = t[(t.abs() >= 0.05).any(axis=1)] + 0.0
     return t.reset_index().rename(columns={"quarter": "Quarter"})
 
 
@@ -280,9 +281,12 @@ def main():
               f"uses its own Stage 1 fit, so the range includes the uncertainty in the El Niño effect, not only "
               f"the weather: for Luzon in January 2027, the 10th–90th percentile range of the El Niño effect on "
               f"daily CDD24 goes from {m10:.2f}–{m90:.2f} to {b10:.2f}–{b90:.2f}.")
-    para(doc, "For 2026, which Van's observed series does not cover, the CDD are computed from ERA5 hourly "
-              "temperature with the same method and weights; on November–December 2025 this reproduces his "
-              "values to within 0.0001.")
+    para(doc, "The observed CDD of 2026, used to estimate the price equation, are computed from ERA5 hourly "
+              "temperature with the same method and population weights as Van's observed series (the weights in "
+              "Alper's files are identical); on November–December 2025 this reproduces his values to within "
+              "0.0001. They do not depend on the Stage 1 model, so the new trend and the racc model leave them "
+              "unchanged. September–December 2026 are preliminary ERA5T data, which ECMWF replaces with the final "
+              "release after two to three months; the revisions are usually very small.")
 
     doc.add_heading("2.2 Market data", level=2)
     p, mo = panel_monthly()
@@ -433,31 +437,42 @@ def main():
               f"censored the days on which the secondary cap applied: the price the market would have set is at "
               f"least the observed one, the equation is estimated as a censored regression, and the cap is put "
               f"back in the simulation (v8 Sections 4.2 and 4.4).")
-    ns = p_[~p_.market_suspended.astype(bool)].groupby("grid").agg(days=("n_at_spc", lambda x: int((x > 0).sum())),
-                                                                   iv=("n_at_spc", "sum"), n=("date", "size"))
+    est = p_[~p_.market_suspended.astype(bool)]
+    ns = est.groupby("grid").agg(days=("spc_run_max", lambda x: int((x >= 4).sum())),
+                                 days1=("n_at_spc", lambda x: int((x > 0).sum())), iv=("n_at_spc", "sum"),
+                                 n=("date", "size"))
     para(doc, f"In 2026 the secondary cap was applied: according to IEMOP, in the June 2026 billing month it was in "
               f"force in 11.10% of the trading intervals in Luzon, 14.75% in the Visayas and 15.55% in Mindanao, and "
               f"in about 3% in July. Until the July billing month the trigger was the system-wide 72-hour average; "
               f"by the ERC order of 10 September 2026, retroactive to the August billing month, each grid's own "
               f"average is used. In the five-minute prices, an interval held at the cap shows a regional price "
-              f"1.5–2.6% above it (about PHP 7.56–7.59/kWh, the cap plus losses). Such intervals occur on "
-              f"{ns.loc['Luzon', 'days']} days in Luzon, {ns.loc['Visayas', 'days']} in the Visayas and "
-              f"{ns.loc['Mindanao', 'days']} in Mindanao, of {ns.loc['Luzon', 'n']} ("
+              f"1.5–2.6% above it (about PHP 7.56–7.59/kWh, the cap plus losses); "
               + ", ".join(f"{100 * ns.loc[g, 'iv'] / (288 * ns.loc[g, 'n']):.1f}%" for g in GRIDS)
-              + " of the intervals), most in June and, in Mindanao, in September. As v8 asks, these days are "
-              f"treated as censored: the price the market would have set is at least the observed one, and the "
+              + " of the intervals in the three grids, most in June and, in Mindanao, in September. IEMOP does "
+              f"not publish which intervals were capped, and a price can also pass through this narrow band by "
+              f"chance. In the weeks when the cap could not be in force (17 February to 25 March 2026, with prices "
+              f"far below the trigger), such chance passages last at most three intervals in a row, while the cap "
+              f"holds prices at its level for long runs. A day is therefore treated as capped if it has a run of "
+              f"at least four consecutive intervals at the cap: {ns.loc['Luzon', 'days']} days in Luzon, "
+              f"{ns.loc['Visayas', 'days']} in the Visayas and {ns.loc['Mindanao', 'days']} in Mindanao, of "
+              f"{ns.loc['Luzon', 'n']}. v8's rule, at least one interval, gives {ns.loc['Luzon', 'days1']}, "
+              f"{ns.loc['Visayas', 'days1']} and {ns.loc['Mindanao', 'days1']} days and is reported as a check. As v8 "
+              f"asks, the capped days are treated as censored: the price the market would have set is at least "
+              f"the observed one, and the "
               f"equation is estimated as a censored regression, with the threshold chosen again in it; the cap "
               f"is put back in the simulation. The offer-cap days are not censored: the offer cap is permanent and "
               f"will apply in any El Niño, so the clipped prices are the prices DEFINE-PH should see, and since no "
               f"daily price reaches PHP 32/kWh the simulation could not put the cap back if it were removed in the "
               f"estimation. Treating also the days with at least one hour at the offer cap as censored gives the "
               f"price without either cap, reported as a sensitivity (Table 6, last row).")
-    def _g(g, php=False):
+    mn = pd.read_csv(TAB / "electricity_price_checks.csv").query("check == 'main'").set_index("grid")
+
+    def _g(g, php=False):  # shape of the censored main estimate (Table 6, first row)
         lead = f"{'PHP ' if php else ''}{cm[g]:.2f}{'/kWh' if php else ''} in {_the(g)}"
-        if pd.isna(pu.loc[g, "pct"]):
+        if pd.isna(mn.loc[g, "pct"]):
             return lead
-        return (f"{lead} (on average over the days: PHP {pu.loc[g, 'beta']:.2f} per CDD up to the "
-                f"{pu.loc[g, 'pct']:.0f}th percentile and {above(pu.loc[g, 'beta'], pu.loc[g, 'delta'], 'PHP')})")
+        return (f"{lead} (on average over the days: PHP {mn.loc[g, 'beta']:.2f} per CDD up to the "
+                f"{mn.loc[g, 'pct']:.0f}th percentile and {above(mn.loc[g, 'beta'], mn.loc[g, 'delta'], 'PHP')})")
     para(doc, f"The main estimate (Figure 4) gives, for one more CDD, a rise in the daily price of "
               f"{_g('Luzon', php=True)}, {_g('Visayas')} and {_g('Mindanao')}. The checks of v8 change little (Table 6). The three-day mean of CDD fits no better "
               f"and gives no consistent sign that heat waves raise the price more than single hot days. Estimated "
@@ -472,7 +487,10 @@ def main():
                "estimate and checks (each with its threshold chosen again; base −1 °C only where the CDD files "
                "go that low).", fmt={g: "{:.2f}" for g in GRIDS})
     figure(doc, FIG / "electricity_price_fit.png", 15,
-           "Figure 4. Observed and fitted daily price by grid, main estimate.")
+           "Figure 4. Observed and fitted daily price by grid, main estimate (estimation sample: the suspended "
+           "days of 26 March to 30 April are left out, so the lines break there). Circles mark the days at the "
+           "secondary cap, treated as censored: the fitted value is the price without the cap, so it may lie above "
+           "the observed price on those days. R² is computed on the other days.")
     para(doc, "In the Visayas and Mindanao the price level rose sharply in May 2026 and stayed high (Figure 4). "
               "The month effects absorb this, so the CDD effect is not affected, but the shock is the rise in the "
               "price relative to its level, so the level assumed for December and January, which the public data "
@@ -557,8 +575,8 @@ def main():
     qpk = qf.idxmax()
     pk = pd.read_csv(TAB / "electricity_shocks_quarterly.csv").query("path == 'forecast' and quarter == @qpk")
     pk = pk.set_index("grid").central * 100
-    steep = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] > 0]
-    flatg = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] < 0]
+    steep = [g for g in GRIDS if pd.notna(mn.loc[g, "pct"]) and mn.loc[g, "delta"] > 0]
+    flatg = [g for g in GRIDS if pd.notna(mn.loc[g, "pct"]) and mn.loc[g, "delta"] < 0]
     para(doc, f"The national shock peaks in {qpk} at {qf[qpk]:.1f}% ("
               + ", ".join(f"{_the(g)} {pk[g]:.1f}%" for g in GRIDS) + ")"
               + (f"; it is largest where the price rises faster on the hottest days ("
@@ -576,7 +594,7 @@ def main():
                "= the onset year; forecast: 2026). Onset quarters are zero and not shown.",
           fmt={c: "{:.1f}" for c in nt.columns})
     st = sensitivity_table()
-    table(doc, st, [2.4, 4.0, 4.0, 4.0],
+    table(doc, st, [2.2, 3.3, 3.3, 3.3, 3.3],
           note="Table 9. C3S forecast path: national shock, central value, %, for the central run and the "
                "sensitivities (each changes one element).", fmt={c: "{:.1f}" for c in st.columns if c != "Quarter"})
     stx = st.set_index("Quarter")

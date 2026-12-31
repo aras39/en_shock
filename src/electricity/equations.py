@@ -106,14 +106,18 @@ def choose(t, min_gain=MIN_GAIN):
 # ---------------------------------------------------------------- censored price equation (v8 Section 4.2)
 def censored_days(d, rule):
     """Days treated as censored (true price >= observed daily price), change log E2:
-    - "spc":   days with at least one interval at the secondary cap (v8 as written): intervals whose regional
-               price lies in the band of panel.SPC_BAND around the cap (change log E21);
+    - "spc":   days with a run of at least panel.SPC_MIN_RUN consecutive intervals at the secondary cap (regional
+               price in the band of panel.SPC_BAND; change log E21, E27);
+    - "spc1":  days with at least one such interval (v8 as written; sensitivity);
     - "cap12": also the days with at least 12 intervals (one hour) at the offer cap (sensitivity: the price
                without either cap);
     - "cap1":  also the days with at least one interval at the offer cap (sensitivity)."""
-    if rule == "spc":  # at least one interval at the secondary cap (v8 §4.2; change log E21)
+    from electricity.panel import SPC_MIN_RUN
+    if rule == "spc":  # a run of >= SPC_MIN_RUN consecutive intervals at the secondary cap (change log E27)
+        return d.spc_run_max >= SPC_MIN_RUN
+    if rule == "spc1":  # sensitivity, v8 as written: at least one interval at the secondary cap
         return d.n_at_spc >= 1
-    spc = d.n_at_spc >= 1
+    spc = d.spc_run_max >= SPC_MIN_RUN
     if rule == "cap12":  # sensitivity: also the days with an hour or more at the offer cap
         return spc | (d.n_at_offer_cap >= 12)
     if rule == "cap1":

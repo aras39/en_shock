@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--cdd", default="racc", choices=list(CDD_FILES), help="CDD files (racc = central)")
     ap.add_argument("--level", default="latest", choices=["latest", "pattern"])
     ap.add_argument("--no-spc", action="store_true", help="sensitivity: no secondary cap (change log E21)")
+    ap.add_argument("--censor", default="spc", choices=["spc", "spc1"],
+                    help="censored days: run of >= 4 capped intervals (spc) or >= 1 (spc1, v8 as written)")
     ap.add_argument("--paths", nargs="+", default=PATHS)
     ap.add_argument("--draws", type=int, default=None, help="first N draws only (test)")
     ap.add_argument("--tag", default="")
@@ -78,15 +80,15 @@ def main():
     t0 = time.time()
     panel = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"])).sort_values(["grid", "date"]).reset_index(drop=True)
     cal = holiday_calendar(HOLIDAYS)
-    main_models = {g: estimate(panel, g) for g in GRIDS}
+    main_models = {g: estimate(panel, g, rule=a.censor) for g in GRIDS}
     w = panel.groupby("grid").demand_mwh.sum()
     weights = (w / w.sum()).to_dict()
     n_reps = a.draws or N_REPS
-    reps = bootstrap_models(panel, n_reps, seed=0)
+    reps = bootstrap_models(panel, n_reps, seed=0, rule=a.censor)
     ch = pd.DataFrame([{"replicate": i, "grid": g, "base": m.base, "thr_demand": m.thr_demand,
                         "thr_price": m.thr_price, "beta": m.price["cdd"], "delta": m.price.get("hinge", np.nan)}
                        for i, r in enumerate(reps) for g, m in r.items()])
-    ch.to_csv(TAB / "electricity_bootstrap_choices.csv", index=False)
+    ch.to_csv(TAB / f"electricity_bootstrap_choices{sfx}.csv", index=False)
     print(f"estimation and {n_reps} replicates: {time.time() - t0:.0f} s; weights "
           + ", ".join(f"{g} {weights[g]:.3f}" for g in GRIDS))
     smax = {g: {b: panel[panel.grid == g][f"CDD{b}"].max() for b in range(22, 27)} for g in GRIDS}

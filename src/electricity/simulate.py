@@ -116,7 +116,7 @@ def replicate_days(days, rng, length=PERIOD):
     return np.concatenate(out)
 
 
-def bootstrap_models(panel, n, seed=0):
+def bootstrap_models(panel, n, seed=0, rule="spc"):
     """n replicates: {grid: GridModel} each, re-estimated on resampled days, residuals on the original days."""
     rng = np.random.default_rng(seed)
     days = np.sort(panel.date.unique())
@@ -125,7 +125,7 @@ def bootstrap_models(panel, n, seed=0):
         sel = replicate_days(days, rng)
         bd = pd.DataFrame({"date": days[sel], "rid": np.arange(len(sel))})
         rp = bd.merge(panel, on="date").sort_values(["grid", "rid"]).reset_index(drop=True)
-        reps.append({g: refit_residuals(estimate(rp, g), panel) for g in GRIDS})  # residuals on the 2026 days
+        reps.append({g: refit_residuals(estimate(rp, g, rule=rule), panel, rule) for g in GRIDS})  # on 2026 days
     return reps
 
 

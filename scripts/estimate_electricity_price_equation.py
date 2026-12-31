@@ -1,7 +1,8 @@
 """Steps 3.3-3.6: price equation (methodology v8, electricity note, Eq. 5, Section 4.2) by grid: main estimate,
 checks and residuals for the simulation (v8 Section 4.4).
 
-Main: daily price (PHP/kWh, levels) on CDD at the base T*_g of the demand equation, the price threshold re-chosen
+Censored days (change log E21, E27): a run of at least 4 consecutive intervals at the secondary cap; v8's "at
+least one interval" is a check. Main: daily price (PHP/kWh, levels) on CDD at the base T*_g of the demand equation, the price threshold re-chosen
 in the censored fit (rule b, change log E10/E12), calendar month and day type. Censored days (v8: days on which the
 secondary price cap was imposed) are estimated as a censored regression (src/electricity/equations.py fit_tobit);
 in 2026 there are none (change log E2: on the 12 days where the trigger proxy fires, prices stay far above the
@@ -38,7 +39,8 @@ import statsmodels.formula.api as smf  # noqa: E402
 
 from electricity.cdd import BASES, GRIDS  # noqa: E402
 from electricity.panel import estimation_sample  # noqa: E402
-from electricity.equations import NW_LAGS, calendar_terms, choose, fit, fit_tobit, tobit_search  # noqa: E402
+from electricity.equations import (NW_LAGS, calendar_terms, censored_days, choose, fit, fit_tobit,  # noqa: E402
+                                   tobit_search)
 
 PANEL = ROOT / "data/processed/electricity_panel_daily.csv"
 TAB, FIG, PROC = ROOT / "outputs/tables", ROOT / "outputs/figures", ROOT / "data/processed"
@@ -109,7 +111,7 @@ def main():
         fitted = X.to_numpy() @ f["params"][X.columns].to_numpy()
         dres, _ = fit(d, "lnE", b, None if pd.isna(dc.loc[g, "pct"]) else dc.loc[g, "pct"])
         resid.append(pd.DataFrame({"date": d.date, "grid": g, "price": d.price, "price_fitted": fitted,
-                                   "u_price": d.price - fitted, "censored": False,
+                                   "u_price": d.price - fitted, "censored": censored_days(d, RULE).to_numpy(),
                                    "ln_demand": np.log(d.demand_mwh), "v_demand": dres.resid.to_numpy(),
                                    "base": b, "cdd": d[f"CDD{b}"]}))
         # checks
@@ -139,6 +141,9 @@ def main():
         df_ = d[d.n_demand_filled == 0].reset_index(drop=True)
         ff, pf = best(df_, b, RULE)
         rows.append(row(g, "without filled-demand days", ff, df_, b, pf, note=f"{len(d) - len(df_)} days"))
+        f1, p1 = best(d, b, "spc1")
+        rows.append(row(g, "censored: >= 1 capped interval (v8 as written)", f1, d, b, p1,
+                        note="main: a run of >= 4 capped intervals (change log E27)"))
         fc, pc = best(d, b, "cap12")
         rows.append(row(g, "offer-cap days censored (sensitivity)", fc, d, b, pc,
                         note="also days with >= 12 intervals at the offer cap: the price without either cap"))
@@ -163,24 +168,30 @@ def main():
 
 
 def figure(r, main):
-    """Observed and fitted daily price by grid, with the residual spread."""
+    """Observed and fitted daily price by grid. Lines break where the sample has no days (the market suspension of
+    26 Mar - 30 Apr 2026); days at the secondary cap (censored) are marked: there the fitted value is the price
+    without the cap, so it may lie above the observed one. R² on the uncensored days."""
     fig, ax = plt.subplots(3, 1, figsize=(12, 8), sharex=True)
     for a, g in zip(ax, GRIDS):
-        x = r[r.grid == g]
-        a.plot(x.date, x.price, color=MUTED, lw=1, label="observed")
-        a.plot(x.date, x.price_fitted, color=COLORS[g], lw=2, label="fitted")
+        x = r[r.grid == g].set_index("date")
+        full = x.reindex(pd.date_range(x.index.min(), x.index.max()))  # NaN on missing days: lines break
+        a.plot(full.index, full.price, color=MUTED, lw=1, label="observed")
+        a.plot(full.index, full.price_fitted, color=COLORS[g], lw=2, label="fitted (without the secondary cap)")
+        c = x[x.censored.astype(bool)]
+        a.plot(c.index, c.price, "o", ms=4, mfc="none", mec=INK, mew=0.8, label="day at the secondary cap")
         m = main.loc[g]
         lab = "no threshold" if pd.isna(m.pct) else f"threshold p{m.pct:.0f}"
-        r2 = 1 - (x.u_price ** 2).sum() / ((x.price - x.price.mean()) ** 2).sum()
-        a.set_title(f"{g}: base {int(m.base)} °C, {m.beta:.2f} PHP/kWh per CDD, {lab}, R² {r2:.2f}",
-                    color=INK, loc="left", fontsize=10)
+        u = x[~x.censored.astype(bool)]
+        r2 = 1 - (u.u_price ** 2).sum() / ((u.price - u.price.mean()) ** 2).sum()
+        a.set_title(f"{g}: base {int(m.base)} °C, {m.beta:.2f} PHP/kWh per CDD, {lab}; {len(c)} capped days; "
+                    f"R² {r2:.2f} on the other days", color=INK, loc="left", fontsize=10)
         a.set_ylabel("PHP/kWh", color=MUTED)
         a.grid(color=GRIDC, lw=0.6)
         a.set_axisbelow(True)
         for s in ("top", "right"):
             a.spines[s].set_visible(False)
         a.tick_params(colors=MUTED)
-    ax[0].legend(frameon=False, fontsize=9, ncol=2, loc="upper left")
+    ax[0].legend(frameon=False, fontsize=9, ncol=3, loc="upper left")
     fig.suptitle("Price equation (v8 Eq. 5), main estimate: observed and fitted daily price, 17 Feb - 25 Nov 2026",
                  color=INK, x=0.01, ha="left")
     fig.tight_layout()

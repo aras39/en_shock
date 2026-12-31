@@ -29,6 +29,10 @@ CAP_TOL = 1.0  # PHP/MWh: an interval is at the offer cap if its price is at lea
 # of a capped interval includes losses (about 1.5-2.6% above the cap; 2026: 7,540-7,610 PHP/MWh for a cap of 7,423).
 # Before 31 Dec 2026 the test was |price - SPC| <= CAP_TOL, which missed almost all capped intervals (change log E21).
 SPC_BAND = (1.015, 1.026)
+# A day is censored if it has a run of at least SPC_MIN_RUN consecutive intervals at the secondary cap (change log E27):
+# in the weeks when the cap could not be in force (17 Feb - 25 Mar 2026, prices far below the trigger), prices pass
+# through the band by chance in runs of at most 3 intervals; IEMOP does not publish the capped intervals.
+SPC_MIN_RUN = 4
 DEMAND_FILL_MAX = 24  # longest demand gap filled by interpolation (intervals; 2 hours at five minutes)
 
 
@@ -131,6 +135,11 @@ def daily_prices(iv, system=None, caps=None):
     iv["at_spc"] = iv.price.between(SPC_BAND[0] * iv.spc, SPC_BAND[1] * iv.spc)
     n = iv.groupby(["grid", "date"])[["at_offer_cap", "at_spc"]].sum().astype(int)
     d = d.merge(n.rename(columns=lambda c: f"n_{c}").reset_index(), on=["grid", "date"], how="left")
+    iv = iv.sort_values(["grid", "interval_start"])
+    run_id = (~iv.at_spc).groupby(iv.grid).cumsum()  # one id per run of capped intervals within a grid
+    iv["spc_run"] = iv.groupby([iv.grid, run_id]).at_spc.transform("sum").where(iv.at_spc, 0)
+    r = iv.groupby(["grid", "date"]).spc_run.max().astype(int).rename("spc_run_max").reset_index()
+    d = d.merge(r, on=["grid", "date"], how="left")
     d = d.merge(caps, on="date", how="left")
     if system is not None:
         d = d.merge(spc_trigger_proxy(system, caps).reset_index(), on="date", how="left")
