@@ -1,0 +1,29 @@
+name: PEMC monthly tables to Azure
+
+# One-off (1 Jan 2027): uploads .github/data/pemc_tables/ (monthly table by grid from the PEMC monthly
+# market reports, raw reader answers, build script, README) to
+# data/electricity_external/2027-01-01/pemc_monthly_reports/tables/ on Azure. Uploads replace blobs of the
+# same name; nothing is deleted. The SAS URL comes only from the repository secret.
+on:
+  push:
+    branches: [pemc-tables-azure]
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Upload
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          P=data/electricity_external/2027-01-01/pemc_monthly_reports/tables
+          python3 tools/.github/scripts/azure_blob.py upload tools/.github/data/pemc_tables "$P"
+          echo "blobs: $(python3 tools/.github/scripts/azure_blob.py count "$P")"
