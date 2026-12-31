@@ -1,0 +1,732 @@
+year,grid,plant_type,gross_generation_mwh
+2002,Luzon,Coal,15814345
+2003,Luzon,Coal,14351121
+2004,Luzon,Coal,15548335
+2005,Luzon,Coal,14653275
+2006,Luzon,Coal,14099158
+2007,Luzon,Coal,14417796
+2008,Luzon,Coal,13503727
+2009,Luzon,Coal,14091376
+2010,Luzon,Coal,20046584
+2011,Luzon,Coal,19681127
+2012,Luzon,Coal,21877501
+2013,Luzon,Coal,25755945
+2014,Luzon,Coal,27346492
+2015,Luzon,Coal,29679511
+2016,Luzon,Coal,33143458
+2017,Luzon,Coal,33952671
+2018,Luzon,Coal,37362128
+2002,Luzon,Oil-based,3625031
+2003,Luzon,Oil-based,3595860
+2004,Luzon,Oil-based,4590814
+2005,Luzon,Oil-based,2021641
+2006,Luzon,Oil-based,1711415
+2007,Luzon,Oil-based,2192048
+2008,Luzon,Oil-based,1928244
+2009,Luzon,Oil-based,1864281
+2010,Luzon,Oil-based,3287173
+2011,Luzon,Oil-based,1290685
+2012,Luzon,Oil-based,1800321
+2013,Luzon,Oil-based,1600626
+2014,Luzon,Oil-based,2342360
+2015,Luzon,Oil-based,1844787
+2016,Luzon,Oil-based,2561831
+2017,Luzon,Oil-based,2379192
+2018,Luzon,Oil-based,2187694
+2002,Luzon,Combined Cycle,748450
+2003,Luzon,Combined Cycle,438755
+2004,Luzon,Combined Cycle,738437
+2005,Luzon,Combined Cycle,90608
+2006,Luzon,Combined Cycle,238870
+2007,Luzon,Combined Cycle,652834
+2008,Luzon,Combined Cycle,513442
+2009,Luzon,Combined Cycle,638520
+2010,Luzon,Combined Cycle,1202040
+2011,Luzon,Combined Cycle,123556
+2012,Luzon,Combined Cycle,227354
+2013,Luzon,Combined Cycle,247159
+2014,Luzon,Combined Cycle,514980
+2015,Luzon,Combined Cycle,275892
+2016,Luzon,Combined Cycle,693685
+2017,Luzon,Combined Cycle,405022
+2018,Luzon,Combined Cycle,522115
+2002,Luzon,Diesel,2166500
+2003,Luzon,Diesel,2317101
+2004,Luzon,Diesel,2688194
+2005,Luzon,Diesel,1910774
+2006,Luzon,Diesel,1315067
+2007,Luzon,Diesel,1348033
+2008,Luzon,Diesel,952751
+2009,Luzon,Diesel,594559
+2010,Luzon,Diesel,1003383
+2011,Luzon,Diesel,890321
+2012,Luzon,Diesel,1099123
+2013,Luzon,Diesel,1183466
+2014,Luzon,Diesel,1520521
+2015,Luzon,Diesel,1483116
+2016,Luzon,Diesel,1622749
+2017,Luzon,Diesel,1692212
+2018,Luzon,Diesel,1520177
+2002,Luzon,Gas Turbine,29338
+2003,Luzon,Gas Turbine,1737
+2004,Luzon,Gas Turbine,183
+2005,Luzon,Gas Turbine,1433
+2006,Luzon,Gas Turbine,0
+2007,Luzon,Gas Turbine,0
+2008,Luzon,Gas Turbine,0
+2009,Luzon,Gas Turbine,0
+2010,Luzon,Gas Turbine,0
+2011,Luzon,Gas Turbine,0
+2012,Luzon,Gas Turbine,0
+2013,Luzon,Gas Turbine,0
+2014,Luzon,Gas Turbine,0
+2015,Luzon,Gas Turbine,10290
+2016,Luzon,Gas Turbine,499
+2017,Luzon,Gas Turbine,0
+2018,Luzon,Gas Turbine,0
+2002,Luzon,Oil Thermal,680743
+2003,Luzon,Oil Thermal,838268
+2004,Luzon,Oil Thermal,1164000
+2005,Luzon,Oil Thermal,18826
+2006,Luzon,Oil Thermal,157478
+2007,Luzon,Oil Thermal,191182
+2008,Luzon,Oil Thermal,462051
+2009,Luzon,Oil Thermal,631203
+2010,Luzon,Oil Thermal,1081749
+2011,Luzon,Oil Thermal,276807
+2012,Luzon,Oil Thermal,473844
+2013,Luzon,Oil Thermal,170001
+2014,Luzon,Oil Thermal,306859
+2015,Luzon,Oil Thermal,75489
+2016,Luzon,Oil Thermal,244898
+2017,Luzon,Oil Thermal,281958
+2018,Luzon,Oil Thermal,145402
+2002,Luzon,Natural Gas,8770851
+2003,Luzon,Natural Gas,13139410
+2004,Luzon,Natural Gas,12384467
+2005,Luzon,Natural Gas,16860917
+2006,Luzon,Natural Gas,16365960
+2007,Luzon,Natural Gas,18789414
+2008,Luzon,Natural Gas,19575855
+2009,Luzon,Natural Gas,19886827
+2010,Luzon,Natural Gas,19517854
+2011,Luzon,Natural Gas,20591323
+2012,Luzon,Natural Gas,19641527
+2013,Luzon,Natural Gas,18783471
+2014,Luzon,Natural Gas,18685808
+2015,Luzon,Natural Gas,18877915
+2016,Luzon,Natural Gas,19853783
+2017,Luzon,Natural Gas,20547239
+2018,Luzon,Natural Gas,21333789
+2002,Luzon,Renewable Energy (RE),8176658
+2003,Luzon,Renewable Energy (RE),6448239
+2004,Luzon,Renewable Energy (RE),7330296
+2005,Luzon,Renewable Energy (RE),7090897
+2006,Luzon,Renewable Energy (RE),9064924
+2007,Luzon,Renewable Energy (RE),8220653
+2008,Luzon,Renewable Energy (RE),9191708
+2009,Luzon,Renewable Energy (RE),9132372
+2010,Luzon,Renewable Energy (RE),7413115
+2011,Luzon,Renewable Energy (RE),8454125
+2012,Luzon,Renewable Energy (RE),8993077
+2013,Luzon,Renewable Energy (RE),8679476
+2014,Luzon,Renewable Energy (RE),8391821
+2015,Luzon,Renewable Energy (RE),9710650
+2016,Luzon,Renewable Energy (RE),10938477
+2017,Luzon,Renewable Energy (RE),11633318
+2018,Luzon,Renewable Energy (RE),11844758
+2002,Luzon,Geothermal,5276171
+2003,Luzon,Geothermal,2600465
+2004,Luzon,Geothermal,3033417
+2005,Luzon,Geothermal,2742203
+2006,Luzon,Geothermal,3519417
+2007,Luzon,Geothermal,3600503
+2008,Luzon,Geothermal,3729921
+2009,Luzon,Geothermal,3515964
+2010,Luzon,Geothermal,3323495
+2011,Luzon,Geothermal,3485813
+2012,Luzon,Geothermal,3588417
+2013,Luzon,Geothermal,3398601
+2014,Luzon,Geothermal,3817330
+2015,Luzon,Geothermal,4096454
+2016,Luzon,Geothermal,4226913
+2017,Luzon,Geothermal,3909704
+2018,Luzon,Geothermal,3871484
+2002,Luzon,Hydro,2900487
+2003,Luzon,Hydro,3847774
+2004,Luzon,Hydro,4296879
+2005,Luzon,Hydro,4331224
+2006,Luzon,Hydro,5492271
+2007,Luzon,Hydro,4562309
+2008,Luzon,Hydro,5400402
+2009,Luzon,Hydro,5549227
+2010,Luzon,Hydro,4013529
+2011,Luzon,Hydro,4836470
+2012,Luzon,Hydro,5292482
+2013,Luzon,Hydro,5155521
+2014,Luzon,Hydro,4357160
+2015,Luzon,Hydro,4768825
+2016,Luzon,Hydro,5011100
+2017,Luzon,Hydro,5729567
+2018,Luzon,Hydro,5944913
+2002,Luzon,Biomass,0
+2003,Luzon,Biomass,0
+2004,Luzon,Biomass,0
+2005,Luzon,Biomass,0
+2006,Luzon,Biomass,0
+2007,Luzon,Biomass,0
+2008,Luzon,Biomass,0
+2009,Luzon,Biomass,2752
+2010,Luzon,Biomass,14375
+2011,Luzon,Biomass,43638
+2012,Luzon,Biomass,36839
+2013,Luzon,Biomass,59699
+2014,Luzon,Biomass,65279
+2015,Luzon,Biomass,187188
+2016,Luzon,Biomass,438807
+2017,Luzon,Biomass,598665
+2018,Luzon,Biomass,593968
+2002,Luzon,Solar,0
+2003,Luzon,Solar,0
+2004,Luzon,Solar,0
+2005,Luzon,Solar,0
+2006,Luzon,Solar,0
+2007,Luzon,Solar,0
+2008,Luzon,Solar,0
+2009,Luzon,Solar,0
+2010,Luzon,Solar,0
+2011,Luzon,Solar,0
+2012,Luzon,Solar,0
+2013,Luzon,Solar,0
+2014,Luzon,Solar,0
+2015,Luzon,Solar,66427
+2016,Luzon,Solar,494946
+2017,Luzon,Solar,495984
+2018,Luzon,Solar,503131
+2002,Luzon,Wind,0
+2003,Luzon,Wind,0
+2004,Luzon,Wind,0
+2005,Luzon,Wind,17469
+2006,Luzon,Wind,53235
+2007,Luzon,Wind,57842
+2008,Luzon,Wind,61386
+2009,Luzon,Wind,64428
+2010,Luzon,Wind,61717
+2011,Luzon,Wind,88204
+2012,Luzon,Wind,75339
+2013,Luzon,Wind,65655
+2014,Luzon,Wind,152052
+2015,Luzon,Wind,591756
+2016,Luzon,Wind,766711
+2017,Luzon,Wind,899397
+2018,Luzon,Wind,931264
+2002,Luzon,Total Generation,36386885
+2003,Luzon,Total Generation,37534630
+2004,Luzon,Total Generation,39853911
+2005,Luzon,Total Generation,40626730
+2006,Luzon,Total Generation,41241457
+2007,Luzon,Total Generation,43619911
+2008,Luzon,Total Generation,44199534
+2009,Luzon,Total Generation,44974855
+2010,Luzon,Total Generation,50264725
+2011,Luzon,Total Generation,50017259
+2012,Luzon,Total Generation,52312426
+2013,Luzon,Total Generation,54819517
+2014,Luzon,Total Generation,56766481
+2015,Luzon,Total Generation,60112863
+2016,Luzon,Total Generation,66497549
+2017,Luzon,Total Generation,68512419
+2018,Luzon,Total Generation,72728369
+2002,Visayas,Coal,313542
+2003,Visayas,Coal,587626
+2004,Visayas,Coal,646077
+2005,Visayas,Coal,603903
+2006,Visayas,Coal,718663
+2007,Visayas,Coal,848428
+2008,Visayas,Coal,745686
+2009,Visayas,Coal,822007
+2010,Visayas,Coal,1528682
+2011,Visayas,Coal,4032202
+2012,Visayas,Coal,4701053
+2013,Visayas,Coal,4689683
+2014,Visayas,Coal,4449483
+2015,Visayas,Coal,4968437
+2016,Visayas,Coal,5270242
+2017,Visayas,Coal,6623593
+2018,Visayas,Coal,6784714
+2002,Visayas,Oil-based,1651665
+2003,Visayas,Oil-based,1860563
+2004,Visayas,Oil-based,1997708
+2005,Visayas,Oil-based,1799876
+2006,Visayas,Oil-based,1281766
+2007,Visayas,Oil-based,1477089
+2008,Visayas,Oil-based,1664802
+2009,Visayas,Oil-based,1863970
+2010,Visayas,Oil-based,1726580
+2011,Visayas,Oil-based,683226
+2012,Visayas,Oil-based,734172
+2013,Visayas,Oil-based,796470
+2014,Visayas,Oil-based,765893
+2015,Visayas,Oil-based,672207
+2016,Visayas,Oil-based,637405
+2017,Visayas,Oil-based,541022
+2018,Visayas,Oil-based,352598
+2002,Visayas,Diesel,1378402
+2003,Visayas,Diesel,1480745
+2004,Visayas,Diesel,1649383
+2005,Visayas,Diesel,1486431
+2006,Visayas,Diesel,1165700
+2007,Visayas,Diesel,1334868
+2008,Visayas,Diesel,1432627
+2009,Visayas,Diesel,1554155
+2010,Visayas,Diesel,1446180
+2011,Visayas,Diesel,448577
+2012,Visayas,Diesel,514274
+2013,Visayas,Diesel,528780
+2014,Visayas,Diesel,614558
+2015,Visayas,Diesel,672207
+2016,Visayas,Diesel,637405
+2017,Visayas,Diesel,541022
+2018,Visayas,Diesel,352598
+2002,Visayas,Gas Turbine,7499
+2003,Visayas,Gas Turbine,40236
+2004,Visayas,Gas Turbine,82094
+2005,Visayas,Gas Turbine,23862
+2006,Visayas,Gas Turbine,193
+2007,Visayas,Gas Turbine,9045
+2008,Visayas,Gas Turbine,36485
+2009,Visayas,Gas Turbine,61972
+2010,Visayas,Gas Turbine,3164
+2011,Visayas,Gas Turbine,0
+2012,Visayas,Gas Turbine,0
+2013,Visayas,Gas Turbine,0
+2014,Visayas,Gas Turbine,0
+2015,Visayas,Gas Turbine,0
+2016,Visayas,Gas Turbine,0
+2017,Visayas,Gas Turbine,0
+2018,Visayas,Gas Turbine,0
+2002,Visayas,Oil Thermal,265763
+2003,Visayas,Oil Thermal,339582
+2004,Visayas,Oil Thermal,266231
+2005,Visayas,Oil Thermal,289582
+2006,Visayas,Oil Thermal,115873
+2007,Visayas,Oil Thermal,133176
+2008,Visayas,Oil Thermal,195690
+2009,Visayas,Oil Thermal,247843
+2010,Visayas,Oil Thermal,277236
+2011,Visayas,Oil Thermal,234649
+2012,Visayas,Oil Thermal,219899
+2013,Visayas,Oil Thermal,267689
+2014,Visayas,Oil Thermal,151335
+2015,Visayas,Oil Thermal,0
+2016,Visayas,Oil Thermal,0
+2017,Visayas,Oil Thermal,0
+2018,Visayas,Oil Thermal,0
+2002,Visayas,Natural Gas,0
+2003,Visayas,Natural Gas,0
+2004,Visayas,Natural Gas,0
+2005,Visayas,Natural Gas,0
+2006,Visayas,Natural Gas,0
+2007,Visayas,Natural Gas,0
+2008,Visayas,Natural Gas,0
+2009,Visayas,Natural Gas,0
+2010,Visayas,Natural Gas,0
+2011,Visayas,Natural Gas,0
+2012,Visayas,Natural Gas,0
+2013,Visayas,Natural Gas,7815
+2014,Visayas,Natural Gas,4269
+2015,Visayas,Natural Gas,0
+2016,Visayas,Natural Gas,0
+2017,Visayas,Natural Gas,0
+2018,Visayas,Natural Gas,0
+2002,Visayas,Renewable Energy (RE),4133607
+2003,Visayas,Renewable Energy (RE),6393997
+2004,Visayas,Renewable Energy (RE),6372594
+2005,Visayas,Renewable Energy (RE),6294573
+2006,Visayas,Renewable Energy (RE),6128295
+2007,Visayas,Renewable Energy (RE),5776075
+2008,Visayas,Renewable Energy (RE),6239206
+2009,Visayas,Renewable Energy (RE),6038321
+2010,Visayas,Renewable Energy (RE),5820003
+2011,Visayas,Renewable Energy (RE),5740314
+2012,Visayas,Renewable Energy (RE),6047489
+2013,Visayas,Renewable Energy (RE),5605626
+2014,Visayas,Renewable Energy (RE),5794279
+2015,Visayas,Renewable Energy (RE),6529839
+2016,Visayas,Renewable Energy (RE),7047239
+2017,Visayas,Renewable Energy (RE),6889270
+2018,Visayas,Renewable Energy (RE),7129177
+2002,Visayas,Geothermal,4108410
+2003,Visayas,Geothermal,6360964
+2004,Visayas,Geothermal,6338317
+2005,Visayas,Geothermal,6267377
+2006,Visayas,Geothermal,6100202
+2007,Visayas,Geothermal,5746878
+2008,Visayas,Geothermal,6199159
+2009,Visayas,Geothermal,5984957
+2010,Visayas,Geothermal,5771218
+2011,Visayas,Geothermal,5615561
+2012,Visayas,Geothermal,5930484
+2013,Visayas,Geothermal,5463017
+2014,Visayas,Geothermal,5627241
+2015,Visayas,Geothermal,6105383
+2016,Visayas,Geothermal,5974487
+2017,Visayas,Geothermal,5563581
+2018,Visayas,Geothermal,5737443
+2002,Visayas,Hydro,25197
+2003,Visayas,Hydro,33033
+2004,Visayas,Hydro,34277
+2005,Visayas,Hydro,27196
+2006,Visayas,Hydro,28093
+2007,Visayas,Hydro,29197
+2008,Visayas,Hydro,40047
+2009,Visayas,Hydro,42406
+2010,Visayas,Hydro,35889
+2011,Visayas,Hydro,53117
+2012,Visayas,Hydro,46161
+2013,Visayas,Hydro,36936
+2014,Visayas,Hydro,35475
+2015,Visayas,Hydro,38375
+2016,Visayas,Hydro,63532
+2017,Visayas,Hydro,90087
+2018,Visayas,Hydro,72562
+2002,Visayas,Biomass,0
+2003,Visayas,Biomass,0
+2004,Visayas,Biomass,0
+2005,Visayas,Biomass,0
+2006,Visayas,Biomass,0
+2007,Visayas,Biomass,0
+2008,Visayas,Biomass,0
+2009,Visayas,Biomass,10957
+2010,Visayas,Biomass,12896
+2011,Visayas,Biomass,71636
+2012,Visayas,Biomass,70844
+2013,Visayas,Biomass,105673
+2014,Visayas,Biomass,116523
+2015,Visayas,Biomass,158864
+2016,Visayas,Biomass,276053
+2017,Visayas,Biomass,414483
+2018,Visayas,Biomass,439269
+2002,Visayas,Solar,0
+2003,Visayas,Solar,0
+2004,Visayas,Solar,0
+2005,Visayas,Solar,0
+2006,Visayas,Solar,0
+2007,Visayas,Solar,0
+2008,Visayas,Solar,0
+2009,Visayas,Solar,0
+2010,Visayas,Solar,0
+2011,Visayas,Solar,0
+2012,Visayas,Solar,0
+2013,Visayas,Solar,0
+2014,Visayas,Solar,15040
+2015,Visayas,Solar,70559
+2016,Visayas,Solar,524658
+2017,Visayas,Solar,626957
+2018,Visayas,Solar,658244
+2002,Visayas,Wind,0
+2003,Visayas,Wind,0
+2004,Visayas,Wind,0
+2005,Visayas,Wind,0
+2006,Visayas,Wind,0
+2007,Visayas,Wind,0
+2008,Visayas,Wind,0
+2009,Visayas,Wind,0
+2010,Visayas,Wind,0
+2011,Visayas,Wind,0
+2012,Visayas,Wind,0
+2013,Visayas,Wind,0
+2014,Visayas,Wind,0
+2015,Visayas,Wind,156658
+2016,Visayas,Wind,208509
+2017,Visayas,Wind,194161
+2018,Visayas,Wind,221660
+2002,Visayas,Total Generation,6098814
+2003,Visayas,Total Generation,8842186
+2004,Visayas,Total Generation,9016379
+2005,Visayas,Total Generation,8698352
+2006,Visayas,Total Generation,8128723
+2007,Visayas,Total Generation,8101593
+2008,Visayas,Total Generation,8649694
+2009,Visayas,Total Generation,8724298
+2010,Visayas,Total Generation,9075264
+2011,Visayas,Total Generation,10455743
+2012,Visayas,Total Generation,11482714
+2013,Visayas,Total Generation,11099593
+2014,Visayas,Total Generation,11013924
+2015,Visayas,Total Generation,12170483
+2016,Visayas,Total Generation,12954886
+2017,Visayas,Total Generation,14053885
+2018,Visayas,Total Generation,14266489
+2002,Mindanao,Coal,0
+2003,Mindanao,Coal,0
+2004,Mindanao,Coal,0
+2005,Mindanao,Coal,0
+2006,Mindanao,Coal,476245
+2007,Mindanao,Coal,1570872
+2008,Mindanao,Coal,1499380
+2009,Mindanao,Coal,1562753
+2010,Mindanao,Coal,1725839
+2011,Mindanao,Coal,1628848
+2012,Mindanao,Coal,1686314
+2013,Mindanao,Coal,1635380
+2014,Mindanao,Coal,1257542
+2015,Mindanao,Coal,2037738
+2016,Mindanao,Coal,4889542
+2017,Mindanao,Coal,6271010
+2018,Mindanao,Coal,7785345
+2002,Mindanao,Oil-based,1016537
+2003,Mindanao,Oil-based,1713693
+2004,Mindanao,Oil-based,1915799
+2005,Mindanao,Oil-based,2319927
+2006,Mindanao,Oil-based,1671619
+2007,Mindanao,Oil-based,1478868
+2008,Mindanao,Oil-based,1275288
+2009,Mindanao,Oil-based,1652415
+2010,Mindanao,Oil-based,2087250
+2011,Mindanao,Oil-based,1423688
+2012,Mindanao,Oil-based,1719521
+2013,Mindanao,Oil-based,2093504
+2014,Mindanao,Oil-based,2599495
+2015,Mindanao,Oil-based,3369442
+2016,Mindanao,Oil-based,2462172
+2017,Mindanao,Oil-based,866879
+2018,Mindanao,Oil-based,632525
+2002,Mindanao,Diesel,1016082
+2003,Mindanao,Diesel,1711563
+2004,Mindanao,Diesel,1915500
+2005,Mindanao,Diesel,2319772
+2006,Mindanao,Diesel,1671376
+2007,Mindanao,Diesel,1478775
+2008,Mindanao,Diesel,1275010
+2009,Mindanao,Diesel,1622575
+2010,Mindanao,Diesel,2082124
+2011,Mindanao,Diesel,1423433
+2012,Mindanao,Diesel,1718684
+2013,Mindanao,Diesel,2092831
+2014,Mindanao,Diesel,2595139
+2015,Mindanao,Diesel,3365393
+2016,Mindanao,Diesel,2462172
+2017,Mindanao,Diesel,866879
+2018,Mindanao,Diesel,632525
+2002,Mindanao,Oil Thermal,455
+2003,Mindanao,Oil Thermal,2129
+2004,Mindanao,Oil Thermal,299
+2005,Mindanao,Oil Thermal,155
+2006,Mindanao,Oil Thermal,242
+2007,Mindanao,Oil Thermal,93
+2008,Mindanao,Oil Thermal,278
+2009,Mindanao,Oil Thermal,29840
+2010,Mindanao,Oil Thermal,5126
+2011,Mindanao,Oil Thermal,256
+2012,Mindanao,Oil Thermal,837
+2013,Mindanao,Oil Thermal,673
+2014,Mindanao,Oil Thermal,4356
+2015,Mindanao,Oil Thermal,4050
+2016,Mindanao,Oil Thermal,0
+2017,Mindanao,Oil Thermal,0
+2018,Mindanao,Oil Thermal,0
+2002,Mindanao,Natural Gas,0
+2003,Mindanao,Natural Gas,0
+2004,Mindanao,Natural Gas,0
+2005,Mindanao,Natural Gas,0
+2006,Mindanao,Natural Gas,0
+2007,Mindanao,Natural Gas,0
+2008,Mindanao,Natural Gas,0
+2009,Mindanao,Natural Gas,0
+2010,Mindanao,Natural Gas,0
+2011,Mindanao,Natural Gas,0
+2012,Mindanao,Natural Gas,0
+2013,Mindanao,Natural Gas,0
+2014,Mindanao,Natural Gas,0
+2015,Mindanao,Natural Gas,0
+2016,Mindanao,Natural Gas,0
+2017,Mindanao,Natural Gas,0
+2018,Mindanao,Natural Gas,0
+2002,Mindanao,Renewable Energy (RE),4965201
+2003,Mindanao,Renewable Energy (RE),4850029
+2004,Mindanao,Renewable Energy (RE),5171340
+2005,Mindanao,Renewable Energy (RE),4922732
+2006,Mindanao,Renewable Energy (RE),5266085
+2007,Mindanao,Renewable Energy (RE),4840544
+2008,Mindanao,Renewable Energy (RE),5197088
+2009,Mindanao,Renewable Energy (RE),5020111
+2010,Mindanao,Renewable Energy (RE),4589680
+2011,Mindanao,Renewable Energy (RE),5650112
+2012,Mindanao,Renewable Energy (RE),5721036
+2013,Mindanao,Renewable Energy (RE),5617847
+2014,Mindanao,Renewable Energy (RE),5623555
+2015,Mindanao,Renewable Energy (RE),4722686
+2016,Mindanao,Renewable Energy (RE),3993743
+2017,Mindanao,Renewable Energy (RE),4666147
+2018,Mindanao,Renewable Energy (RE),4351990
+2002,Mindanao,Geothermal,857912
+2003,Mindanao,Geothermal,861015
+2004,Mindanao,Geothermal,909815
+2005,Mindanao,Geothermal,892863
+2006,Mindanao,Geothermal,845660
+2007,Mindanao,Geothermal,867308
+2008,Mindanao,Geothermal,793700
+2009,Mindanao,Geothermal,822926
+2010,Mindanao,Geothermal,834439
+2011,Mindanao,Geothermal,840956
+2012,Mindanao,Geothermal,731089
+2013,Mindanao,Geothermal,742980
+2014,Mindanao,Geothermal,863542
+2015,Mindanao,Geothermal,841857
+2016,Mindanao,Geothermal,869002
+2017,Mindanao,Geothermal,796792
+2018,Mindanao,Geothermal,826378
+2002,Mindanao,Hydro,4107289
+2003,Mindanao,Hydro,3989013
+2004,Mindanao,Hydro,4261525
+2005,Mindanao,Hydro,4028352
+2006,Mindanao,Hydro,4419049
+2007,Mindanao,Hydro,3971927
+2008,Mindanao,Hydro,4402084
+2009,Mindanao,Hydro,4195934
+2010,Mindanao,Hydro,3753987
+2011,Mindanao,Hydro,4807945
+2012,Mindanao,Hydro,4913491
+2013,Mindanao,Hydro,4826851
+2014,Mindanao,Hydro,4744638
+2015,Mindanao,Hydro,3857878
+2016,Mindanao,Hydro,3036282
+2017,Mindanao,Hydro,3791144
+2018,Mindanao,Hydro,3366284
+2002,Mindanao,Biomass,0
+2003,Mindanao,Biomass,0
+2004,Mindanao,Biomass,0
+2005,Mindanao,Biomass,0
+2006,Mindanao,Biomass,0
+2007,Mindanao,Biomass,0
+2008,Mindanao,Biomass,0
+2009,Mindanao,Biomass,0
+2010,Mindanao,Biomass,0
+2011,Mindanao,Biomass,0
+2012,Mindanao,Biomass,75136
+2013,Mindanao,Biomass,46602
+2014,Mindanao,Biomass,13897
+2015,Mindanao,Biomass,21403
+2016,Mindanao,Biomass,11046
+2017,Mindanao,Biomass,0
+2018,Mindanao,Biomass,71586
+2002,Mindanao,Solar,0
+2003,Mindanao,Solar,0
+2004,Mindanao,Solar,0
+2005,Mindanao,Solar,1517
+2006,Mindanao,Solar,1376
+2007,Mindanao,Solar,1309
+2008,Mindanao,Solar,1304
+2009,Mindanao,Solar,1252
+2010,Mindanao,Solar,1254
+2011,Mindanao,Solar,1212
+2012,Mindanao,Solar,1320
+2013,Mindanao,Solar,1414
+2014,Mindanao,Solar,1477
+2015,Mindanao,Solar,1548
+2016,Mindanao,Solar,77412
+2017,Mindanao,Solar,78211
+2018,Mindanao,Solar,87742
+2002,Mindanao,Wind,0
+2003,Mindanao,Wind,0
+2004,Mindanao,Wind,0
+2005,Mindanao,Wind,0
+2006,Mindanao,Wind,0
+2007,Mindanao,Wind,0
+2008,Mindanao,Wind,0
+2009,Mindanao,Wind,0
+2010,Mindanao,Wind,0
+2011,Mindanao,Wind,0
+2012,Mindanao,Wind,0
+2013,Mindanao,Wind,0
+2014,Mindanao,Wind,0
+2015,Mindanao,Wind,0
+2016,Mindanao,Wind,0
+2017,Mindanao,Wind,0
+2018,Mindanao,Wind,0
+2002,Mindanao,Total Generation,5981738
+2003,Mindanao,Total Generation,6563721
+2004,Mindanao,Total Generation,7087140
+2005,Mindanao,Total Generation,7242659
+2006,Mindanao,Total Generation,7413949
+2007,Mindanao,Total Generation,7890283
+2008,Mindanao,Total Generation,7971756
+2009,Mindanao,Total Generation,8235278
+2010,Mindanao,Total Generation,8402769
+2011,Mindanao,Total Generation,8702648
+2012,Mindanao,Total Generation,9126871
+2013,Mindanao,Total Generation,9346731
+2014,Mindanao,Total Generation,9480592
+2015,Mindanao,Total Generation,10129866
+2016,Mindanao,Total Generation,11345457
+2017,Mindanao,Total Generation,11804037
+2018,Mindanao,Total Generation,12769861
+2002,Philippines,Luzon,36386885
+2003,Philippines,Luzon,37534630
+2004,Philippines,Luzon,39853911
+2005,Philippines,Luzon,40626730
+2006,Philippines,Luzon,41241457
+2007,Philippines,Luzon,43619911
+2008,Philippines,Luzon,44199534
+2009,Philippines,Luzon,44974855
+2010,Philippines,Luzon,50264725
+2011,Philippines,Luzon,50017259
+2012,Philippines,Luzon,52312426
+2013,Philippines,Luzon,54819517
+2014,Philippines,Luzon,56766481
+2015,Philippines,Luzon,60112863
+2016,Philippines,Luzon,66497549
+2017,Philippines,Luzon,68512419
+2018,Philippines,Luzon,72728369
+2002,Philippines,Visayas,6098814
+2003,Philippines,Visayas,8842186
+2004,Philippines,Visayas,9016379
+2005,Philippines,Visayas,8698352
+2006,Philippines,Visayas,8128723
+2007,Philippines,Visayas,8101593
+2008,Philippines,Visayas,8649694
+2009,Philippines,Visayas,8724298
+2010,Philippines,Visayas,9075264
+2011,Philippines,Visayas,10455743
+2012,Philippines,Visayas,11482714
+2013,Philippines,Visayas,11099593
+2014,Philippines,Visayas,11013924
+2015,Philippines,Visayas,12170483
+2016,Philippines,Visayas,12954886
+2017,Philippines,Visayas,14053885
+2018,Philippines,Visayas,14266489
+2002,Philippines,Mindanao,5981738
+2003,Philippines,Mindanao,6563721
+2004,Philippines,Mindanao,7087140
+2005,Philippines,Mindanao,7242659
+2006,Philippines,Mindanao,7413949
+2007,Philippines,Mindanao,7890283
+2008,Philippines,Mindanao,7971756
+2009,Philippines,Mindanao,8235278
+2010,Philippines,Mindanao,8402769
+2011,Philippines,Mindanao,8702648
+2012,Philippines,Mindanao,9126871
+2013,Philippines,Mindanao,9346731
+2014,Philippines,Mindanao,9480592
+2015,Philippines,Mindanao,10129866
+2016,Philippines,Mindanao,11345457
+2017,Philippines,Mindanao,11804037
+2018,Philippines,Mindanao,12769861
+2002,Philippines,Total Generation,48467436
+2003,Philippines,Total Generation,52940537
+2004,Philippines,Total Generation,55957430
+2005,Philippines,Total Generation,56567740
+2006,Philippines,Total Generation,56784130
+2007,Philippines,Total Generation,59611788
+2008,Philippines,Total Generation,60820985
+2009,Philippines,Total Generation,61934432
+2010,Philippines,Total Generation,67742759
+2011,Philippines,Total Generation,69175650
+2012,Philippines,Total Generation,72922011
+2013,Philippines,Total Generation,75265842
+2014,Philippines,Total Generation,77260997
+2015,Philippines,Total Generation,82413213
+2016,Philippines,Total Generation,90797891
+2017,Philippines,Total Generation,94370341
+2018,Philippines,Total Generation,99764718

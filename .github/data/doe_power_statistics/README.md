@@ -1,0 +1,52 @@
+# Department of Energy (DOE) power statistics, monthly and annual (collected 1 January 2027)
+
+The DOE website was rebuilt in 2026 and its power statistics pages and files are no longer online. These files are
+copies of the old DOE files kept by the Internet Archive (Wayback Machine), downloaded by Alper Aras in his browser
+on 1 January 2027 and converted to CSV here. Values are as DOE published them; nothing is adjusted.
+
+## CSV files
+
+| File | Content | Period |
+|---|---|---|
+| `doe_monthly_gross_generation_2020_2023.csv` | Monthly gross generation (MWh) by grid (Luzon, Visayas, Mindanao, Philippines) and plant type (coal, oil-based and its sub-types, natural gas, renewable energy and its sub-types, total) | Jan 2020 to Dec 2023 |
+| `doe_monthly_peak_demand_2000_2019.csv` | Monthly system peak demand (MW) by grid | Jan 2000 to Dec 2019 |
+| `doe_annual_gross_generation_by_type_2002_2018.csv` | Annual gross generation (MWh) by grid and plant type | 2002 to 2018 |
+
+Columns of the monthly generation file: `month`, `grid`, `coverage`, `plant_type`, `gross_generation_mwh`.
+`coverage` is `grid`, `off-grid` or `grid + off-grid`:
+
+- 2021-2023: DOE publishes grid and off-grid separately; `grid + off-grid` is their sum, computed here.
+- 2020: DOE publishes only `grid + off-grid`.
+
+So `grid + off-grid` is the only coverage available for all four years. DOE notes that generation includes
+grid-connected, embedded and off-grid generators and excludes battery storage (BESS).
+
+## Checks done
+
+- Monthly generation: the 12 months sum to DOE's annual total in every row (within 2 MWh of rounding); Luzon +
+  Visayas + Mindanao equals the Philippines total within 1 MWh; the Philippines annual totals (grid + off-grid)
+  equal DOE's published totals, e.g. 2023: 119,938,897 MWh; 2022: 113,284,634 MWh.
+- Monthly peak demand: in every grid and year the largest monthly value equals DOE's annual maximum; the 2018 and
+  2019 editions agree on all 648 overlapping values (2001-2018).
+
+## Source files (in this folder)
+
+| File | DOE title | Wayback address of the original |
+|---|---|---|
+| `DOE_2023_monthly_gross_generation_wayback.pdf` | 2023 Monthly Gross Generation in MWh (Separate Grid and Off-Grid), updated 19 July 2024 | web.archive.org/web/20240925161323/https://doe.gov.ph/sites/default/files/pdf/energy_statistics/10_2023 Monthly Gross Generation in MWh (Separate Grid and Off-Grid).pdf |
+| `DOE_2022_monthly_gross_generation_wayback.pdf` | 2022 Monthly Gross Generation (Separate Grid / Off-Grid) | legacy.doe.gov.ph/sites/default/files/pdf/2022-Gross-Generation-Separate-Grid-and-Off-Grid.pdf |
+| `DOE_2021_monthly_gross_generation_wayback.pdf` | 2021 Monthly Generation per Technology per Grid, updated 8 July 2022 | doe.gov.ph/sites/default/files/pdf/energy_statistics/03_2021 Monthly Generation per Technology per Grid_1.pdf |
+| `DOE_2020_monthly_gross_generation.numbers` | 2020 Monthly Gross Generation (grid + offgrid) per technology per grid (Excel saved as Apple Numbers) | doe.gov.ph/sites/default/files/pdf/energy_statistics/DOE 2020 Power Statistics_Monthly Gross Generation (grid + offgrid) per technology per grid + total PHL (protected).xlsx |
+| `DOE_2001_2019_monthly_peak_demand_wayback.pdf` | Monthly System Peak Demand as of 2019, revised 8 May 2020 | doe.gov.ph/sites/default/files/pdf/energy_statistics/2019_power_statistic_07_monthly_system_peak_demand_per_grid.pdf |
+| `DOE_2000_2018_monthly_peak_demand_wayback.pdf` | Monthly System Peak Demand as of 2018, revised 29 March 2019 | 2018 Power Statistics page of doe.gov.ph |
+| `DOE_2002_2018_annual_generation_by_type_wayback.pdf` | Gross Power Generation by Plant Type, 2018 Power Statistics, revised 29 March 2019 | 2018 Power Statistics page of doe.gov.ph |
+
+The PDFs are browser prints of the archived files. The scripts `parse_doe.py` (PDFs) and `parse_doe_numbers.py`
+(2020 workbook) rebuild the CSVs.
+
+## What is not available
+
+DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
+list annual tables and monthly peak demand, but no monthly generation). No archived copy of the 2024 or 2025
+monthly generation files was found. Monthly peak demand after 2019 was not found either; hourly NGCP load by grid
+for 2013-2025 is in `data/electricity_external/2026-12-30/`.

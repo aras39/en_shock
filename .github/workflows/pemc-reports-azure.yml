@@ -1,0 +1,66 @@
+name: PEMC monthly reports and DOE statistics to Azure
+
+# One-off (1 Jan 2027): downloads the 188 PEMC monthly market reports listed in .github/data/pemc_reports/index.csv
+# from www.wesm.ph, extracts the text of every page (OCR for scanned pages) and uploads PDFs, page texts and the DOE
+# power statistics in .github/data/doe_power_statistics/ to data/electricity_external/2027-01-01/ on Azure.
+# The page texts are also pushed to branch pemc-reports-results, for building the monthly tables.
+# Uploads replace blobs of the same name; nothing is deleted. The SAS URL comes only from the repository secret.
+on:
+  push:
+    branches: [wesm-reports-azure]
+
+permissions:
+  contents: write
+
+concurrency: {group: pemc-reports-azure, cancel-in-progress: false}
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with: {path: tools, fetch-depth: 1}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - name: Install tools
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils tesseract-ocr >/dev/null
+      - name: Download the reports
+        run: |
+          mkdir -p pdf
+          tail -n +2 tools/.github/data/pemc_reports/index.csv | while IFS=, read -r title url rest; do
+            for t in 1 2 3; do
+              curl -sS -L --max-time 900 -o "pdf/$title.pdf" "$url" && pdfinfo "pdf/$title.pdf" >/dev/null 2>&1 && break
+              echo "retry $title"; sleep 10
+            done
+            pdfinfo "pdf/$title.pdf" >/dev/null 2>&1 || { echo "FAILED $title"; rm -f "pdf/$title.pdf"; }
+            sleep 1
+          done
+          echo "downloaded: $(ls pdf/*.pdf | wc -l) of $(($(wc -l < tools/.github/data/pemc_reports/index.csv) - 1))"
+          du -sh pdf
+      - name: Page texts (OCR for scanned pages)
+        run: bash tools/.github/scripts/pemc_reports/page_text.sh pdf page_text
+      - name: Upload to Azure
+        env:
+          AZURE_SAS_URL: ${{ secrets.AZURE_SAS_URL }}
+        run: |
+          P=data/electricity_external/2027-01-01
+          mkdir -p up/pemc_monthly_reports up/doe_power_statistics
+          mv pdf up/pemc_monthly_reports/pdf
+          cp tools/.github/data/pemc_reports/index.csv up/pemc_monthly_reports/
+          cp -r page_text up/pemc_monthly_reports/page_text
+          (cd page_text && zip -qr ../up/pemc_monthly_reports/page_text.zip .)
+          cp tools/.github/data/doe_power_statistics/* up/doe_power_statistics/
+          cp tools/.github/scripts/pemc_reports/README_azure.md up/README.md
+          python3 tools/.github/scripts/azure_blob.py upload up "$P"
+          echo "blobs: $(python3 tools/.github/scripts/azure_blob.py count "$P")"
+      - name: Page texts to branch pemc-reports-results
+        run: |
+          cd tools
+          git config user.name "Alper Aras"; git config user.email "arasa@un.org"
+          git switch -q --orphan pemc-reports-results
+          git rm -rq --cached . 2>/dev/null || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp ../up/pemc_monthly_reports/page_text.zip ../up/pemc_monthly_reports/page_text/manifest.csv .
+          printf 'Page texts of the PEMC monthly market reports (workflow pemc-reports-azure). PDFs and texts are on Azure under data/electricity_external/2027-01-01/.\n' > README.md
+          git add -A && git commit -qm "PEMC monthly reports: page texts" && git push -q -f origin pemc-reports-results
