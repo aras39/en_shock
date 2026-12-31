@@ -24,7 +24,11 @@ FIVE_MIN_DISPATCH = pd.Timestamp("2021-06-26")  # hourly dispatch to 25 Jun 2021
 # 2026). The whole of 26 Mar is dropped. In these days the three grids have the same price (within PHP 0.05/kWh).
 # The dates for the BSP history (e.g. the red-alert suspensions from 1 May 2024) are still to be listed.
 MARKET_SUSPENDED: list[str] = [d.strftime("%Y-%m-%d") for d in pd.date_range("2026-03-26", "2026-04-30")]
-CAP_TOL = 1.0  # PHP/MWh: an interval is at a cap if its price is within this of it
+CAP_TOL = 1.0  # PHP/MWh: an interval is at the offer cap if its price is at least the cap less this
+# An interval is at the secondary cap if its regional LWAP lies between these multiples of the cap: the regional price
+# of a capped interval includes losses (about 1.5-2.6% above the cap; 2026: 7,540-7,610 PHP/MWh for a cap of 7,423).
+# Before 31 Dec 2026 the test was |price - SPC| <= CAP_TOL, which missed almost all capped intervals (change log E21).
+SPC_BAND = (1.015, 1.026)
 DEMAND_FILL_MAX = 24  # longest demand gap filled by interpolation (intervals; 2 hours at five minutes)
 
 
@@ -124,7 +128,7 @@ def daily_prices(iv, system=None, caps=None):
         caps = caps_on(d.date)
     iv = iv.merge(caps[["date", "offer_cap", "spc"]], on="date", how="left")
     iv["at_offer_cap"] = iv.price >= iv.offer_cap - CAP_TOL
-    iv["at_spc"] = (iv.price - iv.spc).abs() <= CAP_TOL
+    iv["at_spc"] = iv.price.between(SPC_BAND[0] * iv.spc, SPC_BAND[1] * iv.spc)
     n = iv.groupby(["grid", "date"])[["at_offer_cap", "at_spc"]].sum().astype(int)
     d = d.merge(n.rename(columns=lambda c: f"n_{c}").reset_index(), on=["grid", "date"], how="left")
     d = d.merge(caps, on="date", how="left")

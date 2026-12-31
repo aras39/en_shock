@@ -27,7 +27,7 @@ import numpy as np
 import pandas as pd
 
 from electricity.cdd import BASES, GRIDS
-from electricity.equations import calendar_terms, choose, fit, search
+from electricity.equations import censored_days, choose, fit, fit_tobit, search, tobit_search
 
 OFFER_CAP = 32.0  # PHP/kWh (WESM offer price cap since 2014; daily price, v8 §4.4 step 3)
 SPC, SPC_TRIGGER = 7.423, 12.413  # PHP/kWh (ERC Res. No. 26 s.2025)
@@ -50,7 +50,8 @@ class GridModel:
     demand: pd.Series
     price: pd.Series
     month_weights: pd.Series  # demand weights of the latest months (for the latest level)
-    resid: pd.DataFrame       # date, u (price), v (log demand) on the 2026 sample days
+    resid: pd.DataFrame       # date, u (price), v (log demand), censored on the 2026 sample days (u a lower bound
+    #                           on censored days)
 
     def _part(self, p, month, day_type, cdd, thr, level):
         x = np.full(len(cdd), p["Intercept"])
@@ -74,31 +75,32 @@ class GridModel:
         return np.exp(self._part(self.demand, month, day_type, cdd, self.thr_demand, level))
 
 
-def estimate(panel, grid, base=None):
-    """Eqs. (7) and (5) for one grid, with the choices of steps 3.1-3.3 (rule b; no censored day in 2026). With
+def estimate(panel, grid, base=None, rule="spc"):
+    """Eqs. (7) and (5) for one grid, with the choices of steps 3.1-3.3 (rule b; price equation as a censored
+    regression on the days with the secondary cap, change log E23; flat-not-falling above the threshold, E16). With
     base=None the base temperature is chosen by the demand equation (as in each bootstrap replicate)."""
-    d = panel[panel.grid == grid].reset_index(drop=True)
+    d = panel[panel.grid == grid].sort_values("date").reset_index(drop=True)
     t = search(d, "lnE", bases=BASES if base is None else [base])
     cd = choose(t)
     b = int(cd.base)
     pd_ = None if pd.isna(cd.pct) else float(cd.pct)
     rd, cE = fit(d, "lnE", b, pd_)
-    cp = choose(search(d, "price", bases=[b], nonneg=True))
+    cp = choose(tobit_search(d, b, rule))
     pp = None if pd.isna(cp.pct) else float(cp.pct)
-    rp, cP = fit(d, "price", b, pp, nonneg=True)
+    fp = fit_tobit(d, b, pp, rule)
     w = d[d.month.isin(LATEST_MONTHS)].groupby("month").demand_mwh.sum()
-    return GridModel(grid, b, cE, cP, rd.params, rp.params, w / w.sum(),
-                     pd.DataFrame({"date": d.date, "u": rp.resid.to_numpy(), "v": rd.resid.to_numpy()}))
+    m = GridModel(grid, b, cE, fp["threshold"], rd.params, fp["params"], w / w.sum(), None)
+    return refit_residuals(m, panel, rule)
 
 
-def refit_residuals(m: GridModel, full):
-    """Residuals of model m (fitted on a replicate) on the original 2026 days."""
-    d = full[full.grid == m.grid].reset_index(drop=True)
+def refit_residuals(m: GridModel, full, rule="spc"):
+    """Residuals of model m (fitted on a replicate) on the original 2026 days; on censored days u is a lower bound."""
+    d = full[full.grid == m.grid].sort_values("date").reset_index(drop=True)
     cdd = d[f"CDD{m.base}"].to_numpy()
     u = d.price.to_numpy() - m.price_hat(d.month.to_numpy(), d.day_type.to_numpy(), cdd, level="pattern")
     v = np.log(d.demand_mwh.to_numpy()) - np.log(m.demand_hat(d.month.to_numpy(), d.day_type.to_numpy(), cdd,
                                                               level="pattern"))
-    m.resid = pd.DataFrame({"date": d.date, "u": u, "v": v})
+    m.resid = pd.DataFrame({"date": d.date, "u": u, "v": v, "censored": censored_days(d, rule).to_numpy()})
     return m
 
 
@@ -123,7 +125,7 @@ def bootstrap_models(panel, n, seed=0):
         sel = replicate_days(days, rng)
         bd = pd.DataFrame({"date": days[sel], "rid": np.arange(len(sel))})
         rp = bd.merge(panel, on="date").sort_values(["grid", "rid"]).reset_index(drop=True)
-        reps.append({g: refit_residuals(estimate(rp, g), panel) for g in GRIDS})
+        reps.append({g: refit_residuals(estimate(rp, g), panel) for g in GRIDS})  # residuals on the 2026 days
     return reps
 
 
@@ -144,6 +146,19 @@ def day_types(dates, grid, cal):
                    dates.strftime("%m-%d").isin(list(fixed)))
     dow = dates.dayofweek
     return np.select([hol, dow == 6, dow == 5], ["holiday", "sunday", "saturday"], "weekday")
+
+
+SEASON_DAYS, MIN_ABOVE = 45, 10  # v8 §4.4: censored-day residuals from uncensored days of the same season
+
+
+def censored_draw(res, day, rng):
+    """Residual for a censored sample day (v8 §4.4): a draw from the uncensored residuals of the same grid within
+    SEASON_DAYS of the calendar date that exceed the lower bound; the bound itself if fewer than MIN_ABOVE."""
+    bound = res.at[day, "u"]
+    doy = res.index.dayofyear
+    dist = np.minimum(np.abs(doy - day.dayofyear), 365 - np.abs(doy - day.dayofyear))
+    pool = res.u[(~res.censored) & (dist <= SEASON_DAYS) & (res.u > bound)]
+    return rng.choice(pool.to_numpy()) if len(pool) >= MIN_ABOVE else bound
 
 
 def match_residuals(sim_draw, models, sample_cdd, rng):
@@ -174,8 +189,9 @@ def match_residuals(sim_draw, models, sample_cdd, rng):
         n = blk.stop - blk.start
         days = sdays[ok[pick]:ok[pick] + n]
         for g in GRIDS:
-            out[g][0][blk] = res[g].u.reindex(days).to_numpy()
-            out[g][1][blk] = res[g].v.reindex(days).to_numpy()
+            r = res[g]
+            out[g][0][blk] = [censored_draw(r, dd, rng) if r.at[dd, "censored"] else r.at[dd, "u"] for dd in days]
+            out[g][1][blk] = r.v.reindex(days).to_numpy()
     return out
 
 

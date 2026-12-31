@@ -1,0 +1,67 @@
+path,check,ok,detail
+observed,1 structure,True,"83,274 rows, 1950-01-02 to 2025-12-31, every day x 3 grids: True; 0 missing; TMEAN 21.0 to 31.1 °C"
+observed,1 structure (hourly),True,"666,208 hours, 1950-01-01 08:00:00 to 2025-12-31 23:00:00 PHT, no gaps: True, 0 missing"
+weights,2 grid weights,True,"sum by grid Luzon 0.999999, Visayas 1.000000, Mindanao 1.000000; MIMAROPA weight 0.0; region -> grid as region_grid_map.csv: True; 349 cells in 501 cell-region pieces"
+observed,"3 CDD falls with the base, by at most 1 per °C",True,step between bases -0.0000 to 1.0000
+observed,"3 CDD >= max(0, TMEAN - T*)",True,min difference -0.00000; mean excess at 24 °C 0.242 (hours and cells above the base on days whose mean is below it)
+observed,3 TMIN <= TMEAN <= TMAX,True,0 violations
+observed,3 TMEAN = daily mean of the hourly grid file,True,"83,274 grid-days, max |difference| 0.0003 °C (hourly file has 3 decimals)"
+observed,3 CDD >= CDD of the grid's hourly mean,True,"CDD24 minus CDD24 of the hourly grid temperature: min -0.0001, mean 0.119, 95th pct 0.245 (cells differ within a grid)"
+forecast,1 structure,True,"73 draws, 31 months 2026-01 to 2028-07, 206,352 rows, 0 duplicate draw-day-grid, 0 missing"
+forecast,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+forecast,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+forecast,4 CDD change within the bounds of the regions' shifts,True,"0 grid-days outside [sum w min(0, shift), sum w max(0, shift)] over 5 bases x 2 runs"
+forecast,7 scenario = neutral 12+ months after the last non-zero RONI,True,"last non-zero RONI 2027-07; 6,789 grid-days after 2028-06, max |diff| 0; lead-in months in path.csv 6"
+1997-98,1 structure,True,"72 draws, 30 months 1996-10 to 1999-03, 196,992 rows, 0 duplicate draw-day-grid, 0 missing"
+1997-98,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+1997-98,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+1997-98,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+1997-98,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 1997-04 to 1998-03; 46,008 grid-days outside, max |diff| 0; table ends 1999-03"
+2015-16,1 structure,True,"72 draws, 30 months 2014-10 to 2017-03, 197,046 rows, 0 duplicate draw-day-grid, 0 missing"
+2015-16,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+2015-16,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+2015-16,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+2015-16,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2015-04 to 2016-03; 46,008 grid-days outside, max |diff| 0; table ends 2017-03"
+2023-24,1 structure,True,"73 draws, 27 months 2023-01 to 2025-03, 179,637 rows, 0 duplicate draw-day-grid, 0 missing"
+2023-24,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+2023-24,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+2023-24,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+2023-24,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2023-07 to 2024-03; 46,428 grid-days outside, max |diff| 0; table ends 2025-03"
+unit,1 structure,True,"73 draws, 30 months 2001-01 to 2003-06, 199,509 rows, 0 duplicate draw-day-grid, 0 missing"
+unit,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+unit,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+unit,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+unit,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2001-07 to 2002-06; 46,209 grid-days outside, max |diff| 0; table ends 2003-06"
+all,6 neutral shift depends only on the historical month,True,"2,685 historical month-grids, 2,682 in more than one path; max spread across paths 0 °C"
+forecast boot,1 structure,True,"73 draws, 31 months 2026-01 to 2028-07, 206,352 rows, 0 duplicate draw-day-grid, 0 missing"
+forecast boot,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+forecast boot,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+forecast boot,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+forecast boot,7 scenario = neutral 12+ months after the last non-zero RONI,True,"last non-zero RONI 2027-07; 6,789 grid-days after 2028-06, max |diff| 0; lead-in months in path.csv 6"
+forecast boot,10 paired with the main draws; range at least as wide,True,"same draw-day-grid rows and hist_date: True; one replicate per draw: True; 73 replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over 67 month-grids 16.75 (min 2.45, max 173.19); max |mean CDD24 effect boot - main| 0.033; boot 10-90 range of the TMEAN effect, median 0.233, max 0.810 °C (main: one shift, range 0)"
+1997-98 boot,1 structure,True,"72 draws, 30 months 1996-10 to 1999-03, 196,992 rows, 0 duplicate draw-day-grid, 0 missing"
+1997-98 boot,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+1997-98 boot,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+1997-98 boot,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+1997-98 boot,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 1997-04 to 1998-03; 46,008 grid-days outside, max |diff| 0; table ends 1999-03"
+1997-98 boot,10 paired with the main draws; range at least as wide,True,"same draw-day-grid rows and hist_date: True; one replicate per draw: True; 72 replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over 63 month-grids 17.39 (min 2.22, max 172.74); max |mean CDD24 effect boot - main| 0.035; boot 10-90 range of the TMEAN effect, median 0.195, max 0.679 °C (main: one shift, range 0)"
+2015-16 boot,1 structure,True,"72 draws, 30 months 2014-10 to 2017-03, 197,046 rows, 0 duplicate draw-day-grid, 0 missing"
+2015-16 boot,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+2015-16 boot,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+2015-16 boot,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+2015-16 boot,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2015-04 to 2016-03; 46,008 grid-days outside, max |diff| 0; table ends 2017-03"
+2015-16 boot,10 paired with the main draws; range at least as wide,True,"same draw-day-grid rows and hist_date: True; one replicate per draw: True; 72 replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over 64 month-grids 16.99 (min 2.22, max 173.63); max |mean CDD24 effect boot - main| 0.033; boot 10-90 range of the TMEAN effect, median 0.180, max 0.636 °C (main: one shift, range 0)"
+2023-24 boot,1 structure,True,"73 draws, 27 months 2023-01 to 2025-03, 179,637 rows, 0 duplicate draw-day-grid, 0 missing"
+2023-24 boot,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+2023-24 boot,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+2023-24 boot,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+2023-24 boot,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2023-07 to 2024-03; 46,428 grid-days outside, max |diff| 0; table ends 2025-03"
+2023-24 boot,10 paired with the main draws; range at least as wide,True,"same draw-day-grid rows and hist_date: True; one replicate per draw: True; 73 replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over 49 month-grids 13.79 (min 2.27, max 100.23); max |mean CDD24 effect boot - main| 0.014; boot 10-90 range of the TMEAN effect, median 0.117, max 0.345 °C (main: one shift, range 0)"
+unit boot,1 structure,True,"73 draws, 30 months 2001-01 to 2003-06, 199,509 rows, 0 duplicate draw-day-grid, 0 missing"
+unit boot,5 same residual days (scenario and neutral share one row),True,hist_date = date shifted by whole years: True; one shift per draw: True; same hist_date in the 3 grids: True; days per month = days of the historical month: True; historical years 1951-2025
+unit boot,4 TMEAN/TMAX/TMIN = observed of hist_date + grid shift,True,0 rows without an observed day or shift; max |error| 0.00010 °C over the 3 variables and 2 runs
+unit boot,4 CDD change against the grid shift (loose: regions' shifts not in the file),True,0 grid-days where the CDD change has the wrong sign or exceeds |shift| by > 0.05
+unit boot,7 scenario = neutral before the episode and 12+ months after it,True,"RONI non-zero 2001-07 to 2002-06; 46,209 grid-days outside, max |diff| 0; table ends 2003-06"
+unit boot,10 paired with the main draws; range at least as wide,True,"same draw-day-grid rows and hist_date: True; one replicate per draw: True; 73 replicates; 10-90 range of the monthly CDD24 effect, boot / main, median over 59 month-grids 12.65 (min 2.38, max 146.80); max |mean CDD24 effect boot - main| 0.017; boot 10-90 range of the TMEAN effect, median 0.150, max 0.430 °C (main: one shift, range 0)"
+forecast,"8 RONI path = reference (path.csv of forecast-test/2026-12, zero before the onset 2026Q2)",True,"37 common months (2025-07 to 2028-07), max |difference| 0"
+forecast,8 simulated months = path months after the lead-in,True,simulated 2026-01 to 2028-07 (31); path 2026-01 to 2028-07 (31)

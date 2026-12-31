@@ -31,14 +31,15 @@ def pending(doc, what):
 
 
 # ---------------------------------------------------------------- numbers from outputs
-def inputs_checks():
-    """Van's CDD files: checks passed, by check number (outputs/tables/electricity_inputs_check.csv)."""
-    c = pd.read_csv(TAB / "electricity_inputs_check.csv")
+def inputs_checks(layout="racc"):
+    """Checks of the CDD files used (Alper's racc files of 30 Dec 2026), by check number
+    (outputs/tables/electricity_inputs_check_<layout>.csv)."""
+    c = pd.read_csv(TAB / f"electricity_inputs_check_{layout}.csv")
     c["no"] = c.check.str.split(" ").str[0].astype(int)
     names = {1: "Structure: rows, dates, draws, missing values", 2: "Population weights by grid",
              3: "Observed CDD consistent with temperatures", 4: "Simulated day = historical day + shift",
              5: "Same historical days in scenario and neutral runs", 6: "Neutral run identical across paths",
-             7: "No effect before the episode or 7+ months after it", 8: "Forecast path = ours (from the onset)",
+             7: "No effect outside the episode and its lags", 8: "Forecast path = Alper's corrected path (onset 2026Q2)",
              9: "Our 2026 CDD reproduces Van's method", 10: "Bootstrap draws paired with the main draws"}
     t = c.groupby("no").ok.agg(["sum", "size"]).reset_index()
     t["Check"] = t.no.map(names)
@@ -46,9 +47,9 @@ def inputs_checks():
     return t[["no", "Check", "Passed"]].rename(columns={"no": "No."}), int(c.ok.sum()), len(c)
 
 
-def boot_range(path="forecast", month="2027-01", grid="Luzon"):
+def boot_range(path="forecast", month="2027-01", grid="Luzon", layout="racc"):
     """10th-90th percentile of the monthly CDD24 effect, main vs bootstrap draws."""
-    e = pd.read_csv(TAB / "electricity_inputs_effects.csv")
+    e = pd.read_csv(TAB / f"electricity_inputs_effects_{layout}.csv")
     e = e[(e.month == month) & (e.grid == grid)].set_index("path")
     return e.loc[path, ["dCDD24_q10", "dCDD24_q90"]].tolist(), e.loc[f"{path} boot", ["dCDD24_q10", "dCDD24_q90"]].tolist()
 
@@ -136,11 +137,37 @@ def price_checks():
     return w.reset_index(), w.loc["Main estimate"], jt
 
 
+def cdd_effects():
+    """Forecast El Niño effect on CDD24 by quarter, Luzon, for the three Stage 1 models."""
+    out = {}
+    for lay, name in (("racc", "racc"), ("roni", "RONI"), ("roni_dmi", "RONI + DMI")):
+        e = pd.read_csv(TAB / f"electricity_inputs_effects_{lay}.csv")
+        e = e[(e.path == "forecast") & (e.grid == "Luzon")].copy()
+        e["q"] = pd.PeriodIndex(e.month, freq="M").asfreq("Q").astype(str)
+        out[name] = e.groupby("q").dCDD24_mean.mean()
+    return pd.DataFrame(out).loc["2026Q4":"2027Q4"]
+
+
+def sensitivity_table():
+    """National forecast shock, central value, for the central run and the sensitivities."""
+    runs = {"Central (racc, secondary cap)": "", "Without the secondary cap": "_nocap",
+            "Current temperature model (RONI)": "_roni"}
+    out = {}
+    for name, sfx in runs.items():
+        f = TAB / f"electricity_shocks_quarterly{sfx}.csv"
+        if f.exists():
+            d = pd.read_csv(f)
+            out[name] = d[(d.path == "forecast") & (d.grid == "National")].set_index("quarter").central * 100
+    t = pd.DataFrame(out)
+    t = t[(t.abs() > 1e-9).any(axis=1)]
+    return t.reset_index().rename(columns={"quarter": "Quarter"})
+
+
 def shock_tables():
     """Forecast table by grid; national shock by path and quarter of the path; the forecast's national series by
     quarter; the largest share of days above the 2026 CDD range; the Sep-Nov 2026 price level by grid."""
     d = pd.read_csv(TAB / "electricity_shocks_quarterly.csv")
-    f = d[(d.path == "forecast") & d.quarter.between("2026Q4", "2027Q4")].copy()
+    f = d[(d.path == "forecast") & (d.central.abs() + d.p95.abs() > 1e-9)].copy()
     pc = lambda x: f"{100 * x + 0.0:.1f}".replace("-0.0", "0.0")  # noqa: E731
     f["v"] = f.apply(lambda r: f"{pc(r.central)} ({pc(r.p05)} to {pc(r.p95)})", axis=1)
     ft = f.pivot(index="quarter", columns="grid", values="v")[GRIDS + ["National"]].reset_index().rename(
@@ -203,7 +230,7 @@ def main():
         ("Weather: ", "Stage 1 of the agricultural note gives the El Niño effect on monthly temperature by "
                       "region; the observed hourly temperatures of each historical block are shifted by it and "
                       "turned into daily cooling degree days (CDD) by grid with population weights (v8 Eqs. 1–3). "
-                      "These are Van's files (section 2.1)."),
+                      "These are Alper's runs of Van's Stage 1 code (section 2.1)."),
         ("Price equation: ", "for each grid, the daily spot price is related to CDD, with a steeper or flatter "
                              "response above a threshold, and to calendar effects; days at the price caps are "
                              "treated as censored (v8 Eq. 5). With one year of public data, the year effects, "
@@ -224,18 +251,35 @@ def main():
     doc.add_heading("2.1 Weather and cooling degree days", level=2)
     chk, ok, n = inputs_checks()
     (m10, m90), (b10, b90) = boot_range()
-    para(doc, f"Van's electricity files (dev_Van 0228614, 3 December 2026) give the daily CDD by grid observed "
-              f"in 1950–2025 and simulated for each path, with 73 draws. The forecast path starts at the El "
-              f"Niño onset in 2026Q2, with RONI set to zero before April 2026, as for agriculture. Before use, "
-              f"the files were checked: {ok} of {n} checks pass (Table 1).")
+    ce = cdd_effects()
+    oth = {lay: inputs_checks(lay)[1:] for lay in ("roni", "roni_dmi")}
+    para(doc, f"The CDD by grid (v8 Eqs. 1–3) come from the Stage 1 runs made by Alper on 30 December 2026 with "
+              f"Van's code (repository aras39/en_shock, branches electricity-cdd-2026-12-racc and "
+              f"electricity-cdd-2026-12). The Stage 1 models are refitted with the global-temperature trend (v8 "
+              f"Section 3.3), and the forecast path is the C3S forecast of December 2026 after the amplitude "
+              f"correction (k = 0.78), starting at the El Niño onset in 2026Q2. Each path has 73 draws, each a "
+              f"historical weather year, in a main and a paired bootstrap version. Before use, the files were "
+              f"checked: {ok} of {n} checks pass for the central files (Table 1), and "
+              f"{oth['roni'][0]} of {oth['roni'][1]} and {oth['roni_dmi'][0]} of {oth['roni_dmi'][1]} for the "
+              f"two sensitivity versions.")
     table(doc, chk, [1.2, 10.5, 2.6],
-          note="Table 1. Checks of the CDD files (scripts/check_electricity_inputs.py). Checks 1, 4, 5 and 7 are "
-               "run on each path and on the bootstrap files.")
-    para(doc, f"The bootstrap files are used for the shocks. Each draw keeps its historical weather year but "
+          note="Table 1. Checks of the central CDD files (scripts/check_electricity_inputs.py --layout racc). Checks "
+               "1, 4, 5 and 7 are run on each path and on the bootstrap files.")
+    para(doc, f"For electricity, the central Stage 1 temperature model uses the positive RONI accumulated over the "
+              f"12 months to each month (racc), as the labour heat models do since the January 2027 revision; the "
+              f"current model, with the RONI of the month and of six months earlier, is the sensitivity (Alper, 31 "
+              f"December 2026). On the strong El Niños since 1970, each left out of the fit, the racc model catches "
+              f"about 96% of the observed warming, against about 77% for the current model (population weights); "
+              f"across all 12 El Niños since 1986 it is slightly less accurate (mean absolute error 0.29 against "
+              f"0.26 °C). The racc model gives a larger and longer effect on CDD: for Luzon, the El Niño effect on "
+              f"daily CDD24 under the forecast is {ce.loc['2027Q1', 'racc']:.2f} in 2027Q1 and "
+              f"{ce.loc['2027Q2', 'racc']:.2f} in 2027Q2, against {ce.loc['2027Q1', 'RONI']:.2f} and "
+              f"{ce.loc['2027Q2', 'RONI']:.2f} with the current model, and it lasts until 12 months after the "
+              f"last El Niño month. Unlike the current model, it gives no cooling in the onset months.")
+    para(doc, f"The bootstrap files are used for the ranges. Each draw keeps its historical weather year but "
               f"uses its own Stage 1 fit, so the range includes the uncertainty in the El Niño effect, not only "
-              f"the weather. The central values barely change, while the range widens: for Luzon in January "
-              f"2027, the 10th–90th percentile range of the El Niño effect on daily CDD24 goes from "
-              f"{m10:.2f}–{m90:.2f} to {b10:.2f}–{b90:.2f}.")
+              f"the weather: for Luzon in January 2027, the 10th–90th percentile range of the El Niño effect on "
+              f"daily CDD24 goes from {m10:.2f}–{m90:.2f} to {b10:.2f}–{b90:.2f}.")
     para(doc, "For 2026, which Van's observed series does not cover, the CDD are computed from ERA5 hourly "
               "temperature with the same method and weights; on November–December 2025 this reproduces his "
               "values to within 0.0001.")
@@ -389,16 +433,25 @@ def main():
               f"censored the days on which the secondary cap applied: the price the market would have set is at "
               f"least the observed one, the equation is estimated as a censored regression, and the cap is put "
               f"back in the simulation (v8 Sections 4.2 and 4.4).")
-    para(doc, f"In 2026 the secondary cap was not imposed. On the {prox.date.nunique()} days on which the 72-hour "
-              f"average of the system price passes the trigger, the highest five-minute price of the day is at "
-              f"least PHP {prox.price_max.min():.1f}/kWh in every grid, and mostly at the offer cap, which would be "
-              f"impossible with every interval held at PHP 7.423; the few intervals at exactly PHP 7.423 on other "
-              f"days are prices passing through that value. No day is therefore censored, and the main estimate equals the OLS estimate of section 3.2. "
-              f"The offer-cap days are not censored: the offer cap is permanent and will apply in any El Niño, so "
-              f"the clipped prices are the prices DEFINE-PH should see, and since no daily price reaches PHP 32/kWh "
-              f"the simulation could not put the cap back if it were removed in the estimation. Treating the days "
-              f"with at least one hour at the offer cap as censored gives the price without the offer cap, reported "
-              f"as a sensitivity (Table 6, last row).")
+    ns = p_[~p_.market_suspended.astype(bool)].groupby("grid").agg(days=("n_at_spc", lambda x: int((x > 0).sum())),
+                                                                   iv=("n_at_spc", "sum"), n=("date", "size"))
+    para(doc, f"In 2026 the secondary cap was applied: according to IEMOP, in the June 2026 billing month it was in "
+              f"force in 11.10% of the trading intervals in Luzon, 14.75% in the Visayas and 15.55% in Mindanao, and "
+              f"in about 3% in July. Until the July billing month the trigger was the system-wide 72-hour average; "
+              f"by the ERC order of 10 September 2026, retroactive to the August billing month, each grid's own "
+              f"average is used. In the five-minute prices, an interval held at the cap shows a regional price "
+              f"1.5–2.6% above it (about PHP 7.56–7.59/kWh, the cap plus losses). Such intervals occur on "
+              f"{ns.loc['Luzon', 'days']} days in Luzon, {ns.loc['Visayas', 'days']} in the Visayas and "
+              f"{ns.loc['Mindanao', 'days']} in Mindanao, of {ns.loc['Luzon', 'n']} ("
+              + ", ".join(f"{100 * ns.loc[g, 'iv'] / (288 * ns.loc[g, 'n']):.1f}%" for g in GRIDS)
+              + " of the intervals), most in June and, in Mindanao, in September. As v8 asks, these days are "
+              f"treated as censored: the price the market would have set is at least the observed one, and the "
+              f"equation is estimated as a censored regression, with the threshold chosen again in it; the cap "
+              f"is put back in the simulation. The offer-cap days are not censored: the offer cap is permanent and "
+              f"will apply in any El Niño, so the clipped prices are the prices DEFINE-PH should see, and since no "
+              f"daily price reaches PHP 32/kWh the simulation could not put the cap back if it were removed in the "
+              f"estimation. Treating also the days with at least one hour at the offer cap as censored gives the "
+              f"price without either cap, reported as a sensitivity (Table 6, last row).")
     def _g(g, php=False):
         lead = f"{'PHP ' if php else ''}{cm[g]:.2f}{'/kWh' if php else ''} in {_the(g)}"
         if pd.isna(pu.loc[g, "pct"]):
@@ -410,7 +463,7 @@ def main():
               f"and gives no consistent sign that heat waves raise the price more than single hot days. Estimated "
               f"together, the Visayas and Mindanao have a common response of PHP {jt['common']:.2f}/kWh; Mindanao's "
               f"is {jt['diff']:+.2f} higher (standard error {jt['se']:.2f}, p = {jt['p']:.2f}), so separate "
-              f"equations are kept. Without the offer cap the response would be larger, by "
+              f"equations are kept. Without either cap the response would be larger, by "
               f"{100 * (ck.iloc[-1]['Mindanao'] / cm['Mindanao'] - 1):.0f}% in Mindanao and "
               f"{100 * (ck.iloc[-1]['Visayas'] / cm['Visayas'] - 1):.0f}% in the Visayas: the cap limits how much "
               f"heat can raise the price.")
@@ -425,7 +478,7 @@ def main():
               "price relative to its level, so the level assumed for December and January, which the public data "
               "do not cover, matters for the shock in those months (section 4). The daily residuals of the price "
               "and demand equations are saved for the simulation.")
-    para(doc, "The DMI is not part of the price equation; it enters through Van's RONI + DMI variant of the CDD and "
+    para(doc, "The DMI is not part of the price equation; it enters through the RONI + DMI variant of the CDD and "
               "is tested out of sample in the simulation (section 4).")
 
     doc.add_heading("3.4 Departures from methodology v8", level=2)
@@ -459,10 +512,7 @@ def main():
     # ------------------------------------------------------------ 4 simulation
     doc.add_heading("4 Simulation and shocks by grid", level=1)
     ft, nt, qf, sc, lev = shock_tables()
-    para(doc, "Provisional: these results use Van's CDD files of 3 December 2026, which do not yet include the "
-              "global-temperature trend of Stage 1 and the corrected December forecast (k = 0.78) of v8. They will "
-              "be re-run on the new files with the same code.", italic=True, color=MUTED)
-    para(doc, "The shock is computed by simulation (v8 Section 4.4). For each of Van's 73 weather draws, the daily "
+    para(doc, "The shock is computed by simulation (v8 Section 4.4). For each of the 73 weather draws, the daily "
               "price and demand of each grid are predicted from the CDD of the El Niño path and of the neutral "
               "path, with the same residuals in both, so that the difference reflects only El Niño. The steps are:")
     bullets(doc, [
@@ -477,10 +527,15 @@ def main():
                         "to one of the five seven-day periods of 2026 that start within 15 days of the same "
                         "date and have the closest neutral CDD, drawn at random, and its price and demand "
                         "residuals are used for the three grids together (v8 Section 4.4). Where 2026 has too few "
-                        "such periods (December to mid-February), the nearest periods by date are used."),
-        ("Caps: ", "the offer cap (PHP 32/kWh) is applied to the daily price. The secondary cap rule is not "
-                   "applied in the central run: in 2026 its trigger was met on 12 days without the cap being "
-                   "imposed (section 3.3); its use is being discussed with Alper."),
+                        "such periods (December to mid-February), the nearest periods by date are used. On days at "
+                        "the secondary cap only a lower bound of the residual is known; the residual is drawn from "
+                        "those of uncapped days of the same grid within 45 days of the date that exceed the bound, "
+                        "or set to the bound if there are fewer than ten (v8 Section 4.4)."),
+        ("Caps: ", "the offer cap (PHP 32/kWh) is applied to the daily price, and the secondary cap with the "
+                   "rule that holds for 2027: when the mean price of a grid over the three previous days exceeds "
+                   "PHP 12.413/kWh, its daily price is capped at PHP 7.423/kWh (each grid's own trigger, ERC order "
+                   "of 10 September 2026; the three-day mean is the daily form of the 72-hour rule). The case "
+                   "without the secondary cap is a sensitivity."),
         ("Quarters and shock: ", "daily prices are weighted by demand into quarterly prices (v8 Eq. 8), and the "
                                  "shock is the El Niño price over the neutral price, minus one (Eq. 9). As for "
                                  "labour productivity, the onset quarters (2026Q2–Q3 of the forecast, 1997Q2–Q3, "
@@ -489,28 +544,30 @@ def main():
         ("Central value and range: ", "the central value is the mean over the draws with the equations "
                                       "estimated on all 2026 days. The range (5th–95th percentile) comes from "
                                       "the paired draws, in which each draw also uses its own Stage 1 refit "
-                                      "(Van's bootstrap files) and its own re-estimate of the price and demand "
+                                      "(the bootstrap CDD files) and its own re-estimate of the price and demand "
                                       "equations on 2026 resampled in seven-day blocks within each month, with "
                                       "the base temperature and thresholds chosen again."),
     ])
     table(doc, ft, [2.0, 3.0, 3.0, 3.0, 3.0],
-          note="Table 7. C3S forecast path (onset 2026Q2): rise in the quarterly spot price by grid and national, "
-               "central value (5th–95th percentile), %. Provisional CDD inputs (3 Dec 2026).")
+          note="Table 7. C3S forecast path (December 2026, corrected; onset 2026Q2): rise in the quarterly spot "
+               "price by grid and national, central value (5th–95th percentile), %. Onset quarters are zero.")
     figure(doc, FIG / "electricity_shocks_forecast.png", 15,
            "Figure 5. C3S forecast path: quarterly shock by grid and national, central value with the 5th–95th "
            "percentile range.")
-    pk = pd.read_csv(TAB / "electricity_shocks_quarterly.csv").query("path == 'forecast' and quarter == '2027Q2'")
+    qpk = qf.idxmax()
+    pk = pd.read_csv(TAB / "electricity_shocks_quarterly.csv").query("path == 'forecast' and quarter == @qpk")
     pk = pk.set_index("grid").central * 100
     steep = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] > 0]
     flatg = [g for g in GRIDS if pd.notna(pu.loc[g, "pct"]) and pu.loc[g, "delta"] < 0]
-    para(doc, f"The shock peaks in 2027Q2, when El Niño adds most to the heat of the hot season, at "
-              f"{qf['2027Q2']:.1f}% nationally ("
+    para(doc, f"The national shock peaks in {qpk} at {qf[qpk]:.1f}% ("
               + ", ".join(f"{_the(g)} {pk[g]:.1f}%" for g in GRIDS) + ")"
               + (f"; it is largest where the price rises faster on the hottest days ("
                  + " and ".join(_the(g) for g in steep) + ")" if steep else "")
               + (f", and smaller where the price flattens above the threshold as the offer cap binds ("
                  + " and ".join(_the(g) for g in flatg) + ")" if flatg else "")
-              + f". The past episodes replayed in today's conditions give peaks of "
+              + f". In the Visayas and Mindanao, where the price level is already close to the trigger of the "
+              f"secondary cap, the cap holds the shock down most. With the accumulated RONI the shock comes early "
+              f"in 2027 and lasts into 2028, as the heat of the El Niño builds up and stays after its peak. The past episodes replayed in today's conditions give peaks of "
               f"{nt['1997-98'].max():.1f}% (1997–98), {nt['2015-16'].max():.1f}% (2015–16) and "
               f"{nt['2023-24'].max():.1f}% (2023–24) (Table 8).")
     table(doc, nt.reset_index().rename(columns={"label": "Quarter of the path"}),
@@ -518,12 +575,34 @@ def main():
           note="Table 8. National shock by path, central value, %, by quarter of the path's calendar years (year 1 "
                "= the onset year; forecast: 2026). Onset quarters are zero and not shown.",
           fmt={c: "{:.1f}" for c in nt.columns})
+    st = sensitivity_table()
+    table(doc, st, [2.4, 4.0, 4.0, 4.0],
+          note="Table 9. C3S forecast path: national shock, central value, %, for the central run and the "
+               "sensitivities (each changes one element).", fmt={c: "{:.1f}" for c in st.columns if c != "Quarter"})
+    stx = st.set_index("Quarter")
+    cen = stx["Central (racc, secondary cap)"]
+    qcap = (stx["Without the secondary cap"] - cen).idxmax()
+    para(doc, f"The secondary cap matters most in {qcap}, when the hottest days of the year come: without it the "
+              f"national shock would be {stx.loc[qcap, 'Without the secondary cap']:.1f}% instead of "
+              f"{cen[qcap]:.1f}%. The temperature model matters as much: with the current Stage 1 model the shock "
+              f"in {qpk} is {stx.loc[qpk, 'Current temperature model (RONI)']:.1f}% instead of {cen[qpk]:.1f}%.")
+    bc = pd.read_csv(TAB / "electricity_bootstrap_choices.csv")
+    br = bc.groupby("grid").base.agg(["min", "max"])
     para(doc, f"Checks. Replacing the El Niño path by the neutral path gives a shock of exactly zero in every draw "
               f"and quarter. The share of simulated days with CDD above the 2026 maximum is at most "
-              f"{100 * sc.max():.1f}% (v8 asks to flag these days, since the price equation is then used outside "
-              f"its range). In the bootstrap, the base temperature is 22 °C in all replicates for Luzon and "
-              f"Mindanao and varies between 22 and 25 °C for the Visayas, where the fit is flat in it "
-              f"(section 3.1); no replicate gives a price that falls with heat.")
+              + ", ".join(f"{100 * sc[f'share_days_above_2026_max_{g}']:.1f}% in {_the(g)}" for g in GRIDS)
+              + " (v8 asks to flag these days, since the price equation is then used outside its range). In the "
+              "bootstrap, the base temperature ranges over "
+              + ", ".join(f"{br.loc[g, 'min']}–{br.loc[g, 'max']} °C in {_the(g)}" if br.loc[g, 'min'] != br.loc[g, 'max']
+                          else f"{br.loc[g, 'min']} °C in {_the(g)}" for g in GRIDS)
+              + "; no replicate gives a price that falls with heat.")
+    para(doc, "Market suspension. From 26 March to 30 April 2026 the market was suspended, with administered prices, "
+              "after the fuel price surge linked to the crisis in the Middle East. These days are left out of the "
+              "estimation, and no suspension is modelled in the shocks: it was a response to the fuel crisis, not "
+              "to El Niño, and one event gives no rule for when it would happen again. If a strong El Niño "
+              "coincided with a fuel price shock, the government could again suspend the market, as in 2026. "
+              "Consumer prices would then rise less than the shock shows, but the cost would move to compensation "
+              "payments to the generators.")
     doc.add_heading("5 National shock for DEFINE-PH", level=1)
     pending(doc, "the national series with demand weights, central value and range, and the delivery file.")
     doc.add_heading("6 Validation", level=1)
@@ -538,15 +617,18 @@ def main():
               "day types of 2024, with the month effects left out, since those of 2026 do not describe 2024. The "
               "rest of the observed change (outages, the market in 2024) is not predicted.")
     table(doc, vt, [2.2, 2.4, 2.4, 3.6, 2.6, 2.6],
-          note="Table 9. March to April 2024: change in the average spot price reported by IEMOP and the part "
+          note="Table 10. March to April 2024: change in the average spot price reported by IEMOP and the part "
                "predicted from the weather and the calendar by the 2026 equation (billing months, 26th to 25th, as "
                "IEMOP reports them; 5th–95th percentile over the 73 bootstrap replicates). Calendar months give "
                "the same pattern.",
           fmt={"Reported (PHP/kWh)": "{:+.2f}", "Reported (%)": "{:+.0f}", "Predicted (%)": "{:+.0f}",
                "Share explained": "{:.1f}"})
-    para(doc, f"The equation predicts more than the whole observed rise in Luzon ({v.loc['Luzon', 'share_explained']:.1f} "
-              f"times) and less than it in the Visayas ({100 * v.loc['Visayas', 'share_explained']:.0f}%) and "
-              f"Mindanao ({100 * v.loc['Mindanao', 'share_explained']:.0f}%). With the grids' demand shares, the "
+    def _sh(g):
+        x = v.loc[g, "share_explained"]
+        return f"{x:.1f} times the observed rise" if x >= 1.15 else (
+            f"about the observed rise ({x:.2f} times)" if x >= 0.85 else f"{100 * x:.0f}% of the observed rise")
+    para(doc, "The equation predicts " + "; ".join(f"{_sh(g)} in {_the(g)}" for g in GRIDS)
+              + f" (Table 10). With the grids' demand shares, the "
               f"predicted national change is {nat['pred']:.2f} PHP/kWh against {nat['obs']:.2f} observed, "
               f"{nat['pred'] / nat['obs']:.1f} times. Part of the Luzon gap comes from the market rules of 2024: "
               f"the secondary cap, then PHP 6.245/kWh with a trigger of PHP 9.0/kWh, applied in about a fifth of "
@@ -556,25 +638,24 @@ def main():
               f"(capped on {sp.loc['Luzon', 'april_days_capped']} of 30 days), against "
               f"{sp.loc['Luzon', 'reported_apr']:.2f} reported, so the cap explains part of the gap but not all; "
               f"the market suspension of 2024 started only on 1 May (ERC order of 30 April), after the April "
-              f"billing month, so it does not affect this comparison. In the Visayas and Mindanao, the "
-              f"grid alerts and plant outages of April 2024 raised the price beyond what the weather explains, "
-              f"and the flattening of the 2026 price at the offer cap, in a year of much higher prices, may "
-              f"understate the response at the lower prices of 2024.")
+              f"billing month, so it does not affect this comparison. With the 2024 cap rule, the predicted April "
+              f"price is PHP {sp.loc['Visayas', 'predicted_apr_spc2024']:.2f}/kWh in the Visayas and "
+              f"{sp.loc['Mindanao', 'predicted_apr_spc2024']:.2f} in Mindanao, against "
+              f"{sp.loc['Visayas', 'reported_apr']:.2f} and {sp.loc['Mindanao', 'reported_apr']:.2f} reported. In "
+              f"Luzon, the steep rise of the 2026 price on the hottest days, estimated from one year, may overstate "
+              f"the response in a month as hot as April 2024, at the top of the range of the 2026 data.")
     para(doc, "This is one month of one episode, under market rules that differ from today's, so it is a rough "
               "check rather than a validation. It suggests that the national shock may be on the high side, "
-              "mainly through Luzon, which carries most of the national weight, and that the treatment of the "
-              "secondary cap in the simulation (section 4) matters for the size of the shock in strong episodes.")
+              "mainly through Luzon, which carries most of the national weight.")
     doc.add_heading("7 Open points", level=1)
     bullets(doc, [
         "The IEMOP history from December 2013 (requested through the BSP) is not available. With it, the year "
         "effects, the reserve-margin interaction and the leave-one-episode-out validation of v8 could be added.",
-        "The public files do not mark the days on which the secondary price cap was imposed or the market was "
-        "suspended. From the prices, the secondary cap was not imposed in 2026; the suspension of 26 March to 30 "
-        "April 2026 is known from the ERC and is dropped from the estimation (section 2.2). How the secondary cap "
-        "rule is applied in the simulation is still to be decided, since in 2026 its trigger was met on 12 days "
-        "without the cap being imposed.",
-        "If the El Niño effect on CDD turns out too weak, the fallback is a scenario based on April 2024, to be "
-        "agreed.",
+        "The public files do not mark the intervals with the secondary cap or the days of market suspension: the "
+        "capped intervals are identified from the prices (section 3.3) and the suspension of 26 March to 30 April "
+        "2026 from the ERC (section 2.2).",
+        "Luzon: the predicted rise in the hot April of 2024 is well above the observed one (section 6); the steep "
+        "response on the hottest days rests on one year of data.",
     ])
     para(doc, "Code and results: repository en_shock (src/electricity/, scripts/check_electricity_inputs.py, "
               "scripts/build_electricity_panel.py, scripts/estimate_electricity_demand.py, "

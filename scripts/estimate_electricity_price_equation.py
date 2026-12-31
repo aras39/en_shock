@@ -141,7 +141,7 @@ def main():
         rows.append(row(g, "without filled-demand days", ff, df_, b, pf, note=f"{len(d) - len(df_)} days"))
         fc, pc = best(d, b, "cap12")
         rows.append(row(g, "offer-cap days censored (sensitivity)", fc, d, b, pc,
-                        note="days with >= 12 intervals at the offer cap: the price without the offer cap"))
+                        note="also days with >= 12 intervals at the offer cap: the price without either cap"))
     common, diff = joint_vm(p, base)
     for g in ("Visayas", "Mindanao"):
         rows.append({"grid": g, "check": "joint Visayas-Mindanao", "base": base[g], "pct": None,

@@ -106,16 +106,18 @@ def choose(t, min_gain=MIN_GAIN):
 # ---------------------------------------------------------------- censored price equation (v8 Section 4.2)
 def censored_days(d, rule):
     """Days treated as censored (true price >= observed daily price), change log E2:
-    - "spc":   days on which the secondary price cap was imposed (v8 as written). The public files do not say
-               when; on the 2026 days where the trigger proxy fires, prices stay far above the SPC, so none.
-    - "cap12": days with at least 12 intervals (one hour) at the offer cap (sensitivity: price without the cap);
-    - "cap1":  days with at least one interval at the offer cap (sensitivity)."""
-    if rule == "spc":
-        return d.get("spc_imposed", pd.Series(False, index=d.index)).astype(bool)
-    if rule == "cap12":
-        return d.n_at_offer_cap >= 12
+    - "spc":   days with at least one interval at the secondary cap (v8 as written): intervals whose regional
+               price lies in the band of panel.SPC_BAND around the cap (change log E21);
+    - "cap12": also the days with at least 12 intervals (one hour) at the offer cap (sensitivity: the price
+               without either cap);
+    - "cap1":  also the days with at least one interval at the offer cap (sensitivity)."""
+    if rule == "spc":  # at least one interval at the secondary cap (v8 §4.2; change log E21)
+        return d.n_at_spc >= 1
+    spc = d.n_at_spc >= 1
+    if rule == "cap12":  # sensitivity: also the days with an hour or more at the offer cap
+        return spc | (d.n_at_offer_cap >= 12)
     if rule == "cap1":
-        return d.n_at_offer_cap >= 1
+        return spc | (d.n_at_offer_cap >= 1)
     raise ValueError(rule)
 
 

@@ -1,8 +1,10 @@
 """Step 4: simulation of the El Niño electricity price shock (methodology v8, electricity note, Section 4.4), by
 grid and national, for the forecast and the four scenario paths, on Van's simulated daily CDD (Eq. 3).
 
-Main (change log E4, E5, E14, E17, E18): calendar effects at their latest level (Sep-Nov 2026), residuals matched by
-week, offer cap applied, secondary cap off, onset quarters zero (as labour). Two runs: "point" (the equations fitted on
+Main (change log E4, E5, E17, E18, E21-E24): Alper's racc CDD files (--cdd; roni and roni_dmi as sensitivities),
+price equation as a censored regression on the secondary-cap days, calendar effects at their latest level
+(Sep-Nov 2026), residuals matched by week (censored days: a draw above the bound, v8 §4.4), offer cap and secondary
+cap applied (2027 rule: each grid's own three-day mean; --no-spc as sensitivity), onset quarters zero (as labour). Two runs: "point" (the equations fitted on
 all 2026 days, Van's main files) gives the central value, the mean over the 73 draws; "paired" (Van's _boot files,
 weather + Stage 1 replicate, with our replicate b of the 2026 price and demand equations for draw b) gives the range
 and percentiles.
@@ -10,7 +12,7 @@ and percentiles.
 Checks: (1) zero test: x_S replaced by x_0 gives S = 0 in every draw and quarter; (2) share of draw-days with CDD
 above the 2026 maximum of the grid (v8 §4.4 flag); (3) replicates: base temperatures and thresholds chosen.
 
-Run:  python scripts/simulate_electricity.py [--van data/reference/van/0228614] [--level latest|pattern] [--spc]
+Run:  python scripts/simulate_electricity.py [--cdd racc|roni|roni_dmi|van] [--level latest|pattern] [--no-spc]
                                              [--paths forecast 1997-98 ...] [--draws N] [--tag NAME]
 Writes outputs/tables/electricity_shocks_quarterly[_tag].csv (delivered: central + paired range),
 electricity_shocks_quarterly_variants[_tag].csv (both runs), electricity_shocks_by_draw[_tag].csv
@@ -45,23 +47,34 @@ PATHS = ["forecast", "1997-98", "2015-16", "2023-24", "unit"]
 N_REPS = 73
 
 
-def sim_file(van, path, boot):
+ALPER = ROOT / "data/reference/alper"
+A_RACC, A_CUR = ALPER / "electricity-cdd-2026-12-racc_58a8e6d", ALPER / "electricity-cdd-2026-12_1d1dc2f"
+VAN = ROOT / "data/reference/van/0228614"
+CDD_FILES = {  # forecast folder, scenario folder (change log E22, E24): racc = central, roni / roni_dmi = sensitivity
+    "racc": (A_RACC / "outputs/shared/variants/elec_racc/electricity", lambda s: A_RACC / "outputs/shared/scenarios" / s / "racc"),
+    "roni": (A_CUR / "outputs/electricity", lambda s: A_CUR / "outputs/shared/scenarios" / s / "roni"),
+    "roni_dmi": (A_CUR / "outputs/shared/variants/roni_dmi/electricity", lambda s: A_CUR / "outputs/shared/scenarios" / s / "roni_dmi"),
+    "van": (VAN / "electricity", lambda s: VAN / "scenarios" / s / "roni"),
+}
+
+
+def sim_file(cdd, path, boot):
     sfx = "_boot" if boot else ""
-    if path == "forecast":
-        return van / "electricity" / f"simulated_daily_3grids{sfx}.csv.gz"
-    return van / "scenarios" / path / "roni" / f"simulated_daily_3grids{sfx}.csv.gz"
+    fc, scen = CDD_FILES[cdd]
+    return (fc if path == "forecast" else scen(path)) / f"simulated_daily_3grids{sfx}.csv.gz"
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--van", default=str(ROOT / "data/reference/van/0228614"))
+    ap.add_argument("--cdd", default="racc", choices=list(CDD_FILES), help="CDD files (racc = central)")
     ap.add_argument("--level", default="latest", choices=["latest", "pattern"])
-    ap.add_argument("--spc", action="store_true", help="apply the secondary cap rule (change log E14)")
+    ap.add_argument("--no-spc", action="store_true", help="sensitivity: no secondary cap (change log E21)")
     ap.add_argument("--paths", nargs="+", default=PATHS)
     ap.add_argument("--draws", type=int, default=None, help="first N draws only (test)")
     ap.add_argument("--tag", default="")
     a = ap.parse_args()
-    van, sfx = Path(a.van), (f"_{a.tag}" if a.tag else "")
+    spc = not a.no_spc
+    sfx = f"_{a.tag}" if a.tag else ""
     t0 = time.time()
     panel = estimation_sample(pd.read_csv(PANEL, parse_dates=["date"])).sort_values(["grid", "date"]).reset_index(drop=True)
     cal = holiday_calendar(HOLIDAYS)
@@ -80,11 +93,11 @@ def main():
     summ, draws, checks = [], [], []
     for path in a.paths:
         for variant, boot in (("paired", True), ("point", False)):
-            sim = pd.read_csv(sim_file(van, path, boot), parse_dates=["date"])
+            sim = pd.read_csv(sim_file(a.cdd, path, boot), parse_dates=["date"])
             if a.draws:
                 sim = sim[sim.draw < a.draws]
             by_draw = (lambda b: reps[b]) if boot else (lambda b: main_models)
-            daily = simulate_path(sim, by_draw, panel, cal, level=a.level, spc=a.spc)
+            daily = simulate_path(sim, by_draw, panel, cal, level=a.level, spc=spc)
             q = zero_onset(quarterly(daily, weights), path)
             s = summarise(q).assign(path=path, variant=variant)
             summ.append(s)
@@ -94,7 +107,7 @@ def main():
                 z = sim.copy()
                 for c in [c for c in z.columns if c.endswith("_scenario")]:
                     z[c] = z[c.replace("_scenario", "_neutral")]
-                zq = quarterly(simulate_path(z, by_draw, panel, cal, level=a.level, spc=a.spc), weights)
+                zq = quarterly(simulate_path(z, by_draw, panel, cal, level=a.level, spc=spc), weights)
                 # check 2: CDD beyond the 2026 range
                 daily["above"] = [cd > smax[g][reps[b][g].base] for cd, g, b in
                                   zip(daily.cdd_scenario, daily.grid, daily.draw)]
@@ -118,7 +131,7 @@ def main():
 
 def figure(deliv):
     """Forecast path: quarterly shock by grid and national, central value with the 5th-95th percentile range."""
-    d = deliv[(deliv.path == "forecast") & deliv.quarter.between("2026Q4", "2027Q4")]
+    d = deliv[(deliv.path == "forecast") & deliv.quarter.between("2026Q4", "2028Q2")]
     qs = sorted(d.quarter.unique())
     fig, ax = plt.subplots(figsize=(11, 4.8))
     names = GRIDS + ["National"]
@@ -138,8 +151,8 @@ def figure(deliv):
         ax.spines[sp].set_visible(False)
     ax.tick_params(colors=MUTED)
     ax.legend(frameon=False, ncol=4, fontsize=9, loc="upper left")
-    ax.set_title("El Niño shock to the spot price, C3S forecast (provisional CDD inputs): central value and 5th-95th "
-                 "percentile range", color=INK, loc="left", fontsize=10)
+    ax.set_title("El Niño shock to the spot price, C3S forecast (December 2026, corrected): central value and "
+                 "5th-95th percentile range", color=INK, loc="left", fontsize=10)
     fig.tight_layout()
     fig.savefig(FIG / "electricity_shocks_forecast.png", dpi=150)
 

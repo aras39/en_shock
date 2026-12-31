@@ -34,11 +34,19 @@ Checks
    files its effect is the same shift in every draw (the weather cancels in scenario - neutral), so the main
    range is ~0 and the boot range of TMEAN (parameter uncertainty only) is reported in degrees instead.
 
-Run:  python scripts/check_electricity_inputs.py [--check-dir ~/data_tmp/era5_2025_check/full]
+Layouts (--layout, change log E22): "van" (Van's 0228614 files, as above); Alper's files of 30 Dec 2026
+(scripts/download_alper_cdd.py): "racc" (central: Stage 1 temperature with the 12-month accumulated positive RONI),
+"roni" and "roni_dmi" (the current model). The observed files (checks 3 and 4) are Van's for every layout: they do
+not depend on the model. For racc, check 7 waits 12 months after the last non-zero RONI month (the predictor sums the
+12 months to the month); check 8 compares the forecast path with Alper's corrected December path
+(forecast-test/2026-12, extras/path.csv); check 9 (our 2026 CDD) runs only with "van".
+
+Run:  python scripts/check_electricity_inputs.py [--layout van|racc|roni|roni_dmi]
+                                                 [--check-dir ~/data_tmp/era5_2025_check/full]
                                                  [--era5-2026 ~/data_tmp/era5_2026]
-Writes outputs/tables/electricity_inputs_check.csv, electricity_inputs_effects.csv,
-data/processed/electricity_observed_daily_3grids_2026.csv, outputs/electricity_inputs_check.md,
-outputs/figures/electricity_inputs_effects.png
+Writes outputs/tables/electricity_inputs_check[_<layout>].csv, electricity_inputs_effects[_<layout>].csv,
+outputs/electricity_inputs_check[_<layout>].md, outputs/figures/electricity_inputs_effects[_<layout>].png (no
+suffix for "van"); with "van" also data/processed/electricity_observed_daily_3grids_2026.csv
 """
 import argparse
 import sys
@@ -58,10 +66,24 @@ from electricity.cdd import BASES, GRIDS, daily_grid, grid_weights, hourly_cells
 
 VAN = ROOT / "data/reference/van/0228614"
 ONSET = pd.Timestamp("2026-04-01")  # forecast path starts at the onset 2026Q2 (Alper, 2 Dec)
-ELEC = VAN / "electricity"
+ELEC = VAN / "electricity"   # observed files (all layouts)
 OURS_PATH = ROOT / "data/processed/c3s_path_2026-11.csv"
+ALPER = ROOT / "data/reference/alper"
+A_RACC, A_CUR = ALPER / "electricity-cdd-2026-12-racc_58a8e6d", ALPER / "electricity-cdd-2026-12_1d1dc2f"
+ALPER_PATH = ALPER / "forecast-test-2026-12_757fcbf/outputs/forecast/2026-12/extras/path.csv"
+LAYOUTS = {  # forecast folder, forecast path file, scenario folder, months after the last non-zero RONI, reference
+    "van": (ELEC, VAN / "shared/path.csv", lambda s: VAN / "scenarios" / s / "roni", 6, OURS_PATH),
+    "racc": (A_RACC / "outputs/shared/variants/elec_racc/electricity", A_RACC / "path_forecast_corrected.csv",
+             lambda s: A_RACC / "outputs/shared/scenarios" / s / "racc", 11, ALPER_PATH),
+    "roni": (A_CUR / "outputs/electricity", A_CUR / "path_forecast_corrected.csv",
+             lambda s: A_CUR / "outputs/shared/scenarios" / s / "roni", 6, ALPER_PATH),
+    "roni_dmi": (A_CUR / "outputs/shared/variants/roni_dmi/electricity", A_CUR / "path_forecast_corrected.csv",
+                 lambda s: A_CUR / "outputs/shared/scenarios" / s / "roni_dmi", 6, ALPER_PATH),
+}
+LAYOUT = "van"
 PROC, TAB, FIG, OUT = (ROOT / "data/processed", ROOT / "outputs/tables", ROOT / "outputs/figures",
                        ROOT / "outputs")
+TAG = ""
 SCEN = ["1997-98", "2015-16", "2023-24", "unit"]
 CDD = [f"CDD{b}" for b in BASES]
 TV = ["TMEAN", "TMAX", "TMIN"]
@@ -82,10 +104,10 @@ def load_paths(boot=False):
     """{name: (simulated daily, grid shifts, RONI path)} for the forecast and the four scenarios (boot: the paired
     bootstrap files, names "<path> boot")."""
     b, sfx = ("_boot", " boot") if boot else ("", "")
-    out = {"forecast" + sfx: (ELEC / f"simulated_daily_3grids{b}.csv.gz", ELEC / f"shift_by_block_3grids{b}.csv",
-                              VAN / "shared/path.csv")}
+    fc, fpath, scen, _, _ = LAYOUTS[LAYOUT]
+    out = {"forecast" + sfx: (fc / f"simulated_daily_3grids{b}.csv.gz", fc / f"shift_by_block_3grids{b}.csv", fpath)}
     for s in SCEN:
-        f = VAN / "scenarios" / s / "roni"
+        f = scen(s)
         out[s + sfx] = (f / f"simulated_daily_3grids{b}.csv.gz", f / f"shift_by_block_3grids{b}.csv", f / "path.csv")
     res = {}
     for k, (fs, fh, fp) in out.items():
@@ -227,17 +249,19 @@ def check_path(name, sim, sh, path, obs, sh17=None, w_all=None):
     lead = p[p.lead_in.astype(str) == "True"]
     if not name.startswith("forecast"):
         first, last = active.month.min(), active.month.max()
-        quiet = (m.month < first) | (m.month > last + pd.DateOffset(months=6))
+        lag = LAYOUTS[LAYOUT][3]
+        quiet = (m.month < first) | (m.month > last + pd.DateOffset(months=lag))
         mx = float(m.loc[quiet, ["dCDD24", "dTMEAN"]].abs().max().max()) if quiet.any() else 0.0
-        add(name, "7 scenario = neutral before the episode and 7+ months after it", mx < 1e-6,
+        add(name, f"7 scenario = neutral before the episode and {lag + 1}+ months after it", mx < 1e-6,
             f"RONI non-zero {first:%Y-%m} to {last:%Y-%m}; {int(quiet.sum()):,} grid-days outside, max |diff| {mx:.2g}; "
             f"table ends {m.month.max():%Y-%m}")
     else:
         last = active.month.max()
-        late = m.month > last + pd.DateOffset(months=6)
+        lag = LAYOUTS[LAYOUT][3]
+        late = m.month > last + pd.DateOffset(months=lag)
         mx = float(m.loc[late, ["dCDD24", "dTMEAN"]].abs().max().max()) if late.any() else 0.0
-        add(name, "7 scenario = neutral 7+ months after the last non-zero RONI", mx < 1e-6,
-            f"last non-zero RONI {last:%Y-%m}; {int(late.sum()):,} grid-days after {last + pd.DateOffset(months=6):%Y-%m}, "
+        add(name, f"7 scenario = neutral {lag + 1}+ months after the last non-zero RONI", mx < 1e-6,
+            f"last non-zero RONI {last:%Y-%m}; {int(late.sum()):,} grid-days after {last + pd.DateOffset(months=lag):%Y-%m}, "
             f"max |diff| {mx:.2g}; lead-in months in path.csv {len(lead)}")
     eff = (m.groupby(["month", "grid"])[["dTMEAN", "dCDD24"]].agg(["mean", lambda x: x.quantile(.1),
                                                                     lambda x: x.quantile(.9)]))
@@ -257,11 +281,12 @@ def check_neutral(paths):
 
 
 def check_forecast_path(sim, path):
-    ours = pd.read_csv(OURS_PATH, parse_dates=["date"])
+    ref = LAYOUTS[LAYOUT][4]
+    ours = pd.read_csv(ref, parse_dates=["date"])
     ours.loc[ours.date < ONSET, "roni"] = 0.0
     m = path.merge(ours, on="date", suffixes=("_van", "_ours"))
     d = float((m.roni_van - m.roni_ours).abs().max())
-    add("forecast", "8 RONI path = ours (c3s_path_2026-11.csv, zero before the onset 2026Q2)",
+    add("forecast", f"8 RONI path = reference ({ref.name} of {ref.parents[0].name if LAYOUT == 'van' else 'forecast-test/2026-12'}, zero before the onset 2026Q2)",
         d < 1e-5 and len(m) == len(path) == len(ours),
         f"{len(m)} common months ({path.date.min():%Y-%m} to {path.date.max():%Y-%m}), max |difference| {d:.2g}")
     sm = set(sim.date.dt.to_period("M").astype(str))
@@ -353,7 +378,7 @@ def report(chk, an):
           "| month | grid | CDD24 2026 | CDD24 - clim | TMEAN - clim | rank |", "|---|---|---|---|---|---|"]
     s += [f"| {r.m} | {r.grid} | {r.CDD24_2026:.2f} | {r.CDD24_minus_1991_2020:+.2f} | {r.TMEAN_minus_1991_2020:+.2f} "
           f"| {r.rank_of_77} |" for r in an.itertuples()]
-    (OUT / "electricity_inputs_check.md").write_text("\n".join(s) + "\n")
+    (OUT / f"electricity_inputs_check{TAG}.md").write_text("\n".join(s) + "\n")
 
 
 def figure(eff):
@@ -377,21 +402,24 @@ def figure(eff):
                  fontsize=9, color=INK)
     fig.tight_layout()
     FIG.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIG / "electricity_inputs_effects.png", dpi=150)
+    fig.savefig(FIG / f"electricity_inputs_effects{TAG}.png", dpi=150)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check-dir", default=str(Path.home() / "data_tmp/era5_2025_check/full"))
     ap.add_argument("--era5-2026", default=str(Path.home() / "data_tmp/era5_2026"))
+    ap.add_argument("--layout", default="van", choices=list(LAYOUTS))
     a = ap.parse_args()
+    global LAYOUT, TAG
+    LAYOUT, TAG = a.layout, ("" if a.layout == "van" else f"_{a.layout}")
     obs = pd.read_csv(ELEC / "observed_daily_3grids.csv", parse_dates=["date"])
     hourly = pd.read_csv(ELEC / "observed_hourly_3grids.csv.gz", parse_dates=["datetime_pht"])
     w_all = pd.read_csv(ELEC / "cell_weights_17regions.csv")
     rmap = pd.read_csv(ELEC / "region_grid_map.csv")
     check_observed(obs, hourly, w_all, rmap)
     paths = load_paths()
-    sh17 = pd.read_csv(ELEC / "shift_by_block_17regions.csv", parse_dates=["date"])
+    sh17 = pd.read_csv(LAYOUTS[LAYOUT][0] / "shift_by_block_17regions.csv", parse_dates=["date"])
     effs = []
     for k, (sim, sh, path) in paths.items():
         _, e = check_path(k, sim, sh, path, obs, sh17 if k == "forecast" else None, w_all)
@@ -402,16 +430,18 @@ def main():
         effs.append(e)
         check_boot(k.removesuffix(" boot"), paths[k.removesuffix(" boot")][0], sim)
     check_forecast_path(paths["forecast"][0], paths["forecast"][2])
-    an = check_2026(obs, grid_weights(), a.check_dir, a.era5_2026, hourly)
+    an = check_2026(obs, grid_weights(), a.check_dir, a.era5_2026, hourly) if LAYOUT == "van" else None
     chk = pd.DataFrame(rows)
     eff = pd.concat(effs)
     TAB.mkdir(parents=True, exist_ok=True)
-    chk.to_csv(TAB / "electricity_inputs_check.csv", index=False)
-    eff.round({c: 5 for c in eff.columns if c.startswith("d")}).to_csv(TAB / "electricity_inputs_effects.csv", index=False, date_format="%Y-%m")
-    report(chk, an)
+    chk.to_csv(TAB / f"electricity_inputs_check{TAG}.csv", index=False)
+    eff.round({c: 5 for c in eff.columns if c.startswith("d")}).to_csv(TAB / f"electricity_inputs_effects{TAG}.csv", index=False, date_format="%Y-%m")
+    if an is not None:
+        report(chk, an)
     figure(eff)
     print(f"\n{int(chk.ok.sum())} of {len(chk)} checks pass")
-    print(an.round(2).to_string(index=False))
+    if an is not None:
+        print(an.round(2).to_string(index=False))
 
 
 if __name__ == "__main__":

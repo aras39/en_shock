@@ -90,7 +90,7 @@ def checks(iv, p):
     trig = sorted(p.loc[p.spc_trigger_proxy, "date"].dt.strftime("%Y-%m-%d").unique())
     add("4 censoring evidence (not yet a rule)", True,
         "grid-days with intervals at or above the offer cap: " + "; ".join(oc)
-        + "; grid-days with intervals at the SPC (within 1 PHP/MWh): " + ", ".join(f"{g} {sp[g]}" for g in GRIDS)
+        + "; grid-days with intervals at the SPC (regional price 1.5-2.6% above the cap, losses): " + ", ".join(f"{g} {sp[g]}" for g in GRIDS)
         + f"; trigger proxy fires on {len(trig)} days: {', '.join(trig) if trig else 'none'}")
 
 
