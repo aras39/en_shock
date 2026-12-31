@@ -8,20 +8,21 @@ on 1 January 2027 and converted to CSV here. Values are as DOE published them; n
 
 | File | Content | Period |
 |---|---|---|
-| `doe_monthly_gross_generation_2020_2023.csv` | Monthly gross generation (MWh) by grid (Luzon, Visayas, Mindanao, Philippines) and plant type (coal, oil-based and its sub-types, natural gas, renewable energy and its sub-types, total) | Jan 2020 to Dec 2023 |
+| `doe_monthly_gross_generation_2020_2025.csv` | Monthly gross generation (MWh) by grid (Luzon, Visayas, Mindanao, Philippines) and plant type (coal, oil-based and its sub-types, natural gas, renewable energy and its sub-types, total) | Jan 2020 to Dec 2025, without 2024 |
 | `doe_monthly_peak_demand_2000_2019.csv` | Monthly system peak demand (MW) by grid | Jan 2000 to Dec 2019 |
 | `doe_annual_gross_generation_by_type_2002_2018.csv` | Annual gross generation (MWh) by grid and plant type | 2002 to 2018 |
 
 Columns of the monthly generation file: `month`, `grid`, `coverage`, `plant_type`, `gross_generation_mwh`.
 `coverage` is `grid`, `off-grid` or `grid + off-grid`:
 
-- 2021-2023: DOE publishes grid and off-grid separately; `grid + off-grid` is their sum, computed here.
+- 2021-2023 and 2025: DOE publishes grid and off-grid separately; `grid + off-grid` is their sum, computed here.
 - 2020: DOE publishes only `grid + off-grid`.
 
-So `grid + off-grid` is the only coverage available for all four years. DOE notes that generation includes
+So `grid + off-grid` is the only coverage available for all years. 2024 is missing: its monthly generation file
+by plant type was not found (see below); for 2024 use the monthly consumption by grid. DOE notes that generation includes
 grid-connected, embedded and off-grid generators and excludes battery storage (BESS).
 
-| `doe_monthly_electricity_sales_consumption_2024.csv` | Monthly electricity sales by sector (residential, commercial, industrial, others), own use, system loss and total consumption (MWh), by grid (Luzon, Visayas, Mindanao, Philippines). Total consumption equals gross generation (Philippines 2024: 126,940,827 MWh) | Jan to Dec 2024 |
+| `doe_monthly_electricity_sales_consumption_2024.csv`, `..._2025.csv` | Monthly electricity sales by sector (residential, commercial, industrial, others), own use, system loss and total consumption (MWh), by grid (Luzon, Visayas, Mindanao, Philippines). Total consumption equals gross generation (Philippines 2024: 126,940,827 MWh) | Jan to Dec 2024; Jan to Dec 2025 |
 | `doe_compendium_electricity_1990_2021.csv` | Annual electricity tables of the DOE Compendium (section 5): generation by source (GWh, Philippines, 1990-2021, with oil and renewable sub-types); generation by grid and source (GWh, Luzon, Visayas, Mindanao and Philippines, 1998-2021); installed capacity by source (MW, 1990-2021); electricity consumption by sector (GWh, incl. manufacturing sub-sectors, own use and losses, 1990-2021); fuel input to power generation (kTOE, 1990-2021) | 1990 to 2021 |
 
 Columns of the compendium file: `year`, `table`, `unit`, `grid`, `item`, `value`. Shares and growth rates printed in
@@ -29,7 +30,10 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 
 ## Checks done
 
-- 2024 monthly sales: sectors add up to total sales, and total sales + own use + system loss to total consumption, within 3 MWh; Luzon + Visayas + Mindanao equals the Philippines within 3 MWh; the 12 months add up to the annual column.
+- Consumption by grid is not generation by grid once the Mindanao-Visayas interconnection operates (2024): in
+  2025 Mindanao generated 20,769 GWh on grid but consumed 18,691 GWh, and Visayas generated 15,994 GWh but consumed
+  17,738 GWh; the Philippines totals agree (126,378 GWh, grid only).
+- 2024 and 2025 monthly sales: sectors add up to total sales, and total sales + own use + system loss to total consumption, within 3 MWh; Luzon + Visayas + Mindanao equals the Philippines within 3 MWh; the 12 months add up to the annual column.
 - Compendium: parts add up to totals within 1 GWh (1.5 kTOE for fuel input) in every table and year: generation =
   coal + natural gas + oil + renewable; oil and renewable = their sub-types; Luzon + Visayas + Mindanao =
   Philippines for every source; installed capacity likewise; total sales = consumption + own use + losses;
@@ -56,15 +60,19 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 | `DOE_2002_2018_annual_generation_by_type_wayback.pdf` | Gross Power Generation by Plant Type, 2018 Power Statistics, revised 29 March 2019 | 2018 Power Statistics page of doe.gov.ph |
 
 | `DOE_2024_monthly_electricity_sales_consumption_wayback.pdf` | 2024 Monthly Electricity Sales and Power Consumption Data | web.archive.org/web/20251118223913/https://legacy.doe.gov.ph/sites/default/files/pdf/energy_statistics/10_2024 Monthly E Sales and Power Consumption Data.pdf |
+| `DOE_2025_monthly_gross_generation.pdf` | 02_2025 Monthly Grid and Off-Grid Gross Generation per Technology, updated 25 June 2026 | DOE 2025 Power Statistics page (published 27 June 2026), file server d24qbtp4vooyzi.cloudfront.net |
+| `DOE_2025_monthly_electricity_sales_consumption.pdf` | 2025 Monthly Electricity Sales and Power Consumption Data | same page |
+| `DOE_2001_2025_annual_peak_demand.pdf` | System Peak Demand per Grid, 2001-2025 (annual; no CSV, the values are in `data/electricity/doe_capacity_peak_by_grid.csv`) | same page |
 | `DOE_Compendium_Energy_Statistics_1990_2021.pdf` | Compendium of Philippine Energy Statistics and Information, Issue No. 2 (1990-2021), DOE Energy Policy and Planning Bureau | old doe.gov.ph Energy Statistics pages (Compendium of Energy Statistics) |
 
 The PDFs are browser prints of the archived files. `parse_compendium.py` (with `parse_compendium_extract.py`)
-rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The scripts `parse_doe.py` (PDFs) and `parse_doe_numbers.py`
-(2020 workbook) rebuild the CSVs.
+rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The scripts `parse_doe.py` (PDFs), `parse_doe_numbers.py`
+(2020 workbook) and `combine_doe_generation.py` rebuild the monthly generation CSV; `parse_doe_sales_2024.py` and
+`parse_doe_sales_2025.py` the sales CSVs.
 
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
 list annual tables and monthly peak demand, but no monthly generation). The 2024 monthly generation file by plant type is listed on DOE's new file server but
-was not found in the archive; for 2024 only monthly total consumption (= generation) by grid is available. No 2025 monthly file was found. Monthly peak demand after 2019 was not found either; hourly NGCP load by grid
+was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand after 2019 was not found either; hourly NGCP load by grid
 for 2013-2025 is in `data/electricity_external/2026-12-30/`.

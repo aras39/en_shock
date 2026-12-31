@@ -7727,3 +7727,2367 @@ month,grid,coverage,plant_type,gross_generation_mwh
 2023-12,Visayas,off-grid,Solar,0
 2023-12,Visayas,off-grid,Total Generation,8611
 2023-12,Visayas,off-grid,Wind,0
+2025-01,Luzon,grid,Biogas,175
+2025-01,Luzon,grid,Biomass,53055
+2025-01,Luzon,grid,Coal,3894620
+2025-01,Luzon,grid,Combined Cycle,10
+2025-01,Luzon,grid,Diesel,820
+2025-01,Luzon,grid,Gas Turbine,0
+2025-01,Luzon,grid,Geothermal,367428
+2025-01,Luzon,grid,Hydro,448022
+2025-01,Luzon,grid,LFG,642
+2025-01,Luzon,grid,Natural Gas,1540140
+2025-01,Luzon,grid,Oil Thermal,0
+2025-01,Luzon,grid,Oil-based,830
+2025-01,Luzon,grid,Renewable Energy,1325919
+2025-01,Luzon,grid,"Rice Husk, Bagasse",52238
+2025-01,Luzon,grid,Solar,325261
+2025-01,Luzon,grid,Total Generation,6761508
+2025-01,Luzon,grid,Wind,132154
+2025-01,Luzon,grid + off-grid,Biogas,175
+2025-01,Luzon,grid + off-grid,Biomass,53055
+2025-01,Luzon,grid + off-grid,Coal,3916433
+2025-01,Luzon,grid + off-grid,Combined Cycle,10
+2025-01,Luzon,grid + off-grid,Diesel,116351
+2025-01,Luzon,grid + off-grid,Gas Turbine,0
+2025-01,Luzon,grid + off-grid,Geothermal,367428
+2025-01,Luzon,grid + off-grid,Hydro,458985
+2025-01,Luzon,grid + off-grid,LFG,642
+2025-01,Luzon,grid + off-grid,Natural Gas,1540140
+2025-01,Luzon,grid + off-grid,Oil Thermal,0
+2025-01,Luzon,grid + off-grid,Oil-based,116361
+2025-01,Luzon,grid + off-grid,Renewable Energy,1344931
+2025-01,Luzon,grid + off-grid,"Rice Husk, Bagasse",52238
+2025-01,Luzon,grid + off-grid,Solar,327307
+2025-01,Luzon,grid + off-grid,Total Generation,6917864
+2025-01,Luzon,grid + off-grid,Wind,138157
+2025-01,Luzon,off-grid,Biomass,0
+2025-01,Luzon,off-grid,Coal,21813
+2025-01,Luzon,off-grid,Combined Cycle,0
+2025-01,Luzon,off-grid,Diesel,115531
+2025-01,Luzon,off-grid,Gas Turbine,0
+2025-01,Luzon,off-grid,Geothermal,0
+2025-01,Luzon,off-grid,Hydro,10963
+2025-01,Luzon,off-grid,LFG,0
+2025-01,Luzon,off-grid,Natural Gas,0
+2025-01,Luzon,off-grid,Oil Thermal,0
+2025-01,Luzon,off-grid,Oil-based,115531
+2025-01,Luzon,off-grid,Renewable Energy,19012
+2025-01,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-01,Luzon,off-grid,Solar,2046
+2025-01,Luzon,off-grid,Total Generation,156356
+2025-01,Luzon,off-grid,Wind,6003
+2025-01,Mindanao,grid,Biogas,1025
+2025-01,Mindanao,grid,Biomass,26921
+2025-01,Mindanao,grid,Coal,1093115
+2025-01,Mindanao,grid,Combined Cycle,0
+2025-01,Mindanao,grid,Diesel,6823
+2025-01,Mindanao,grid,Gas Turbine,0
+2025-01,Mindanao,grid,Geothermal,41123
+2025-01,Mindanao,grid,Hydro,519426
+2025-01,Mindanao,grid,Natural Gas,0
+2025-01,Mindanao,grid,Oil Thermal,0
+2025-01,Mindanao,grid,Oil-based,6823
+2025-01,Mindanao,grid,Renewable Energy,603230
+2025-01,Mindanao,grid,"Rice Husk, Bagasse",25897
+2025-01,Mindanao,grid,Solar,15760
+2025-01,Mindanao,grid,Total Generation,1703168
+2025-01,Mindanao,grid,Wind,0
+2025-01,Mindanao,grid + off-grid,Biogas,1025
+2025-01,Mindanao,grid + off-grid,Biomass,26921
+2025-01,Mindanao,grid + off-grid,Coal,1093115
+2025-01,Mindanao,grid + off-grid,Combined Cycle,0
+2025-01,Mindanao,grid + off-grid,Diesel,30804
+2025-01,Mindanao,grid + off-grid,Gas Turbine,0
+2025-01,Mindanao,grid + off-grid,Geothermal,41123
+2025-01,Mindanao,grid + off-grid,Hydro,519490
+2025-01,Mindanao,grid + off-grid,LFG,0
+2025-01,Mindanao,grid + off-grid,Natural Gas,0
+2025-01,Mindanao,grid + off-grid,Oil Thermal,0
+2025-01,Mindanao,grid + off-grid,Oil-based,30804
+2025-01,Mindanao,grid + off-grid,Renewable Energy,603294
+2025-01,Mindanao,grid + off-grid,"Rice Husk, Bagasse",25897
+2025-01,Mindanao,grid + off-grid,Solar,15760
+2025-01,Mindanao,grid + off-grid,Total Generation,1727213
+2025-01,Mindanao,grid + off-grid,Wind,0
+2025-01,Mindanao,off-grid,Biomass,0
+2025-01,Mindanao,off-grid,Coal,0
+2025-01,Mindanao,off-grid,Combined Cycle,0
+2025-01,Mindanao,off-grid,Diesel,23981
+2025-01,Mindanao,off-grid,Gas Turbine,0
+2025-01,Mindanao,off-grid,Geothermal,0
+2025-01,Mindanao,off-grid,Hydro,64
+2025-01,Mindanao,off-grid,LFG,0
+2025-01,Mindanao,off-grid,Natural Gas,0
+2025-01,Mindanao,off-grid,Oil Thermal,0
+2025-01,Mindanao,off-grid,Oil-based,23981
+2025-01,Mindanao,off-grid,Renewable Energy,64
+2025-01,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-01,Mindanao,off-grid,Solar,0
+2025-01,Mindanao,off-grid,Total Generation,24045
+2025-01,Mindanao,off-grid,Wind,0
+2025-01,Philippines,grid,Biogas,1200
+2025-01,Philippines,grid,Biomass,136065
+2025-01,Philippines,grid,Coal,5584776
+2025-01,Philippines,grid,Combined Cycle,10
+2025-01,Philippines,grid,Diesel,34150
+2025-01,Philippines,grid,Gas Turbine,0
+2025-01,Philippines,grid,Geothermal,866604
+2025-01,Philippines,grid,Hydro,994010
+2025-01,Philippines,grid,LFG,642
+2025-01,Philippines,grid,Natural Gas,1540140
+2025-01,Philippines,grid,Oil Thermal,0
+2025-01,Philippines,grid,Oil-based,34160
+2025-01,Philippines,grid,Renewable Energy,2544702
+2025-01,Philippines,grid,"Rice Husk, Bagasse",134223
+2025-01,Philippines,grid,Solar,389994
+2025-01,Philippines,grid,Total Generation,9703778
+2025-01,Philippines,grid,Wind,158030
+2025-01,Philippines,grid + off-grid,Biogas,1200
+2025-01,Philippines,grid + off-grid,Biomass,136065
+2025-01,Philippines,grid + off-grid,Coal,5606589
+2025-01,Philippines,grid + off-grid,Combined Cycle,10
+2025-01,Philippines,grid + off-grid,Diesel,189268
+2025-01,Philippines,grid + off-grid,Gas Turbine,0
+2025-01,Philippines,grid + off-grid,Geothermal,866604
+2025-01,Philippines,grid + off-grid,Hydro,1005037
+2025-01,Philippines,grid + off-grid,LFG,642
+2025-01,Philippines,grid + off-grid,Natural Gas,1540140
+2025-01,Philippines,grid + off-grid,Oil Thermal,0
+2025-01,Philippines,grid + off-grid,Oil-based,189278
+2025-01,Philippines,grid + off-grid,Renewable Energy,2563778
+2025-01,Philippines,grid + off-grid,"Rice Husk, Bagasse",134223
+2025-01,Philippines,grid + off-grid,Solar,392040
+2025-01,Philippines,grid + off-grid,Total Generation,9899785
+2025-01,Philippines,grid + off-grid,Wind,164033
+2025-01,Philippines,off-grid,Biomass,0
+2025-01,Philippines,off-grid,Coal,21813
+2025-01,Philippines,off-grid,Combined Cycle,0
+2025-01,Philippines,off-grid,Diesel,155118
+2025-01,Philippines,off-grid,Gas Turbine,0
+2025-01,Philippines,off-grid,Geothermal,0
+2025-01,Philippines,off-grid,Hydro,11027
+2025-01,Philippines,off-grid,LFG,0
+2025-01,Philippines,off-grid,Natural Gas,0
+2025-01,Philippines,off-grid,Oil Thermal,0
+2025-01,Philippines,off-grid,Oil-based,155118
+2025-01,Philippines,off-grid,Renewable Energy,19076
+2025-01,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-01,Philippines,off-grid,Solar,2046
+2025-01,Philippines,off-grid,Total Generation,196007
+2025-01,Philippines,off-grid,Wind,6003
+2025-01,Visayas,grid,Biomass,56088
+2025-01,Visayas,grid,Bunker/Diesel,26507
+2025-01,Visayas,grid,Coal,597042
+2025-01,Visayas,grid,Combined Cycle,0
+2025-01,Visayas,grid,Gas Turbine,0
+2025-01,Visayas,grid,Geothermal,458053
+2025-01,Visayas,grid,Hydro,26563
+2025-01,Visayas,grid,LFG,0
+2025-01,Visayas,grid,Natural Gas,0
+2025-01,Visayas,grid,Oil Thermal,0
+2025-01,Visayas,grid,Oil-based,26507
+2025-01,Visayas,grid,Renewable Energy,615553
+2025-01,Visayas,grid,"Rice Husk, Bagasse",56088
+2025-01,Visayas,grid,Solar,48974
+2025-01,Visayas,grid,Total Generation,1239102
+2025-01,Visayas,grid,Wind,25876
+2025-01,Visayas,grid + off-grid,Biomass,56088
+2025-01,Visayas,grid + off-grid,Bunker/Diesel,42112
+2025-01,Visayas,grid + off-grid,Coal,597042
+2025-01,Visayas,grid + off-grid,Combined Cycle,0
+2025-01,Visayas,grid + off-grid,Gas Turbine,0
+2025-01,Visayas,grid + off-grid,Geothermal,458053
+2025-01,Visayas,grid + off-grid,Hydro,26563
+2025-01,Visayas,grid + off-grid,LFG,0
+2025-01,Visayas,grid + off-grid,Natural Gas,0
+2025-01,Visayas,grid + off-grid,Oil Thermal,0
+2025-01,Visayas,grid + off-grid,Oil-based,42112
+2025-01,Visayas,grid + off-grid,Renewable Energy,615553
+2025-01,Visayas,grid + off-grid,"Rice Husk, Bagasse",56088
+2025-01,Visayas,grid + off-grid,Solar,48974
+2025-01,Visayas,grid + off-grid,Total Generation,1254707
+2025-01,Visayas,grid + off-grid,Wind,25876
+2025-01,Visayas,off-grid,Biomass,0
+2025-01,Visayas,off-grid,Bunker/Diesel,15605
+2025-01,Visayas,off-grid,Coal,0
+2025-01,Visayas,off-grid,Combined Cycle,0
+2025-01,Visayas,off-grid,Gas Turbine,0
+2025-01,Visayas,off-grid,Geothermal,0
+2025-01,Visayas,off-grid,Hydro,0
+2025-01,Visayas,off-grid,LFG,0
+2025-01,Visayas,off-grid,Natural Gas,0
+2025-01,Visayas,off-grid,Oil Thermal,0
+2025-01,Visayas,off-grid,Oil-based,15605
+2025-01,Visayas,off-grid,Renewable Energy,0
+2025-01,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-01,Visayas,off-grid,Solar,0
+2025-01,Visayas,off-grid,Total Generation,15605
+2025-01,Visayas,off-grid,Wind,0
+2025-02,Luzon,grid,Biogas,95
+2025-02,Luzon,grid,Biomass,46541
+2025-02,Luzon,grid,Coal,4128883
+2025-02,Luzon,grid,Combined Cycle,905
+2025-02,Luzon,grid,Diesel,3910
+2025-02,Luzon,grid,Gas Turbine,0
+2025-02,Luzon,grid,Geothermal,370248
+2025-02,Luzon,grid,Hydro,444454
+2025-02,Luzon,grid,LFG,627
+2025-02,Luzon,grid,Natural Gas,1637112
+2025-02,Luzon,grid,Oil Thermal,0
+2025-02,Luzon,grid,Oil-based,4815
+2025-02,Luzon,grid,Renewable Energy,1273163
+2025-02,Luzon,grid,"Rice Husk, Bagasse",45819
+2025-02,Luzon,grid,Solar,293457
+2025-02,Luzon,grid,Total Generation,7043973
+2025-02,Luzon,grid,Wind,118463
+2025-02,Luzon,grid + off-grid,Biogas,95
+2025-02,Luzon,grid + off-grid,Biomass,46541
+2025-02,Luzon,grid + off-grid,Coal,4138931
+2025-02,Luzon,grid + off-grid,Combined Cycle,905
+2025-02,Luzon,grid + off-grid,Diesel,124782
+2025-02,Luzon,grid + off-grid,Gas Turbine,0
+2025-02,Luzon,grid + off-grid,Geothermal,370248
+2025-02,Luzon,grid + off-grid,Hydro,456350
+2025-02,Luzon,grid + off-grid,LFG,627
+2025-02,Luzon,grid + off-grid,Natural Gas,1637112
+2025-02,Luzon,grid + off-grid,Oil Thermal,0
+2025-02,Luzon,grid + off-grid,Oil-based,125687
+2025-02,Luzon,grid + off-grid,Renewable Energy,1292427
+2025-02,Luzon,grid + off-grid,"Rice Husk, Bagasse",45819
+2025-02,Luzon,grid + off-grid,Solar,295834
+2025-02,Luzon,grid + off-grid,Total Generation,7194158
+2025-02,Luzon,grid + off-grid,Wind,123454
+2025-02,Luzon,off-grid,Biomass,0
+2025-02,Luzon,off-grid,Coal,10048
+2025-02,Luzon,off-grid,Combined Cycle,0
+2025-02,Luzon,off-grid,Diesel,120872
+2025-02,Luzon,off-grid,Gas Turbine,0
+2025-02,Luzon,off-grid,Geothermal,0
+2025-02,Luzon,off-grid,Hydro,11896
+2025-02,Luzon,off-grid,LFG,0
+2025-02,Luzon,off-grid,Natural Gas,0
+2025-02,Luzon,off-grid,Oil Thermal,0
+2025-02,Luzon,off-grid,Oil-based,120872
+2025-02,Luzon,off-grid,Renewable Energy,19264
+2025-02,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-02,Luzon,off-grid,Solar,2377
+2025-02,Luzon,off-grid,Total Generation,150185
+2025-02,Luzon,off-grid,Wind,4991
+2025-02,Mindanao,grid,Biogas,1172
+2025-02,Mindanao,grid,Biomass,32364
+2025-02,Mindanao,grid,Coal,1063708
+2025-02,Mindanao,grid,Combined Cycle,0
+2025-02,Mindanao,grid,Diesel,10150
+2025-02,Mindanao,grid,Gas Turbine,0
+2025-02,Mindanao,grid,Geothermal,48685
+2025-02,Mindanao,grid,Hydro,521439
+2025-02,Mindanao,grid,Natural Gas,0
+2025-02,Mindanao,grid,Oil Thermal,0
+2025-02,Mindanao,grid,Oil-based,10150
+2025-02,Mindanao,grid,Renewable Energy,617111
+2025-02,Mindanao,grid,"Rice Husk, Bagasse",31192
+2025-02,Mindanao,grid,Solar,14624
+2025-02,Mindanao,grid,Total Generation,1690970
+2025-02,Mindanao,grid,Wind,0
+2025-02,Mindanao,grid + off-grid,Biogas,1172
+2025-02,Mindanao,grid + off-grid,Biomass,32364
+2025-02,Mindanao,grid + off-grid,Coal,1063708
+2025-02,Mindanao,grid + off-grid,Combined Cycle,0
+2025-02,Mindanao,grid + off-grid,Diesel,34156
+2025-02,Mindanao,grid + off-grid,Gas Turbine,0
+2025-02,Mindanao,grid + off-grid,Geothermal,48685
+2025-02,Mindanao,grid + off-grid,Hydro,521525
+2025-02,Mindanao,grid + off-grid,LFG,0
+2025-02,Mindanao,grid + off-grid,Natural Gas,0
+2025-02,Mindanao,grid + off-grid,Oil Thermal,0
+2025-02,Mindanao,grid + off-grid,Oil-based,34156
+2025-02,Mindanao,grid + off-grid,Renewable Energy,617197
+2025-02,Mindanao,grid + off-grid,"Rice Husk, Bagasse",31192
+2025-02,Mindanao,grid + off-grid,Solar,14624
+2025-02,Mindanao,grid + off-grid,Total Generation,1715062
+2025-02,Mindanao,grid + off-grid,Wind,0
+2025-02,Mindanao,off-grid,Biomass,0
+2025-02,Mindanao,off-grid,Coal,0
+2025-02,Mindanao,off-grid,Combined Cycle,0
+2025-02,Mindanao,off-grid,Diesel,24006
+2025-02,Mindanao,off-grid,Gas Turbine,0
+2025-02,Mindanao,off-grid,Geothermal,0
+2025-02,Mindanao,off-grid,Hydro,86
+2025-02,Mindanao,off-grid,LFG,0
+2025-02,Mindanao,off-grid,Natural Gas,0
+2025-02,Mindanao,off-grid,Oil Thermal,0
+2025-02,Mindanao,off-grid,Oil-based,24006
+2025-02,Mindanao,off-grid,Renewable Energy,86
+2025-02,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-02,Mindanao,off-grid,Solar,0
+2025-02,Mindanao,off-grid,Total Generation,24092
+2025-02,Mindanao,off-grid,Wind,0
+2025-02,Philippines,grid,Biogas,1267
+2025-02,Philippines,grid,Biomass,143299
+2025-02,Philippines,grid,Coal,5786636
+2025-02,Philippines,grid,Combined Cycle,905
+2025-02,Philippines,grid,Diesel,43085
+2025-02,Philippines,grid,Gas Turbine,0
+2025-02,Philippines,grid,Geothermal,855872
+2025-02,Philippines,grid,Hydro,990740
+2025-02,Philippines,grid,LFG,627
+2025-02,Philippines,grid,Natural Gas,1637112
+2025-02,Philippines,grid,Oil Thermal,0
+2025-02,Philippines,grid,Oil-based,43990
+2025-02,Philippines,grid,Renewable Energy,2512288
+2025-02,Philippines,grid,"Rice Husk, Bagasse",141405
+2025-02,Philippines,grid,Solar,375361
+2025-02,Philippines,grid,Total Generation,9980026
+2025-02,Philippines,grid,Wind,147016
+2025-02,Philippines,grid + off-grid,Biogas,1267
+2025-02,Philippines,grid + off-grid,Biomass,143299
+2025-02,Philippines,grid + off-grid,Coal,5796684
+2025-02,Philippines,grid + off-grid,Combined Cycle,905
+2025-02,Philippines,grid + off-grid,Diesel,202938
+2025-02,Philippines,grid + off-grid,Gas Turbine,0
+2025-02,Philippines,grid + off-grid,Geothermal,855872
+2025-02,Philippines,grid + off-grid,Hydro,1002722
+2025-02,Philippines,grid + off-grid,LFG,627
+2025-02,Philippines,grid + off-grid,Natural Gas,1637112
+2025-02,Philippines,grid + off-grid,Oil Thermal,0
+2025-02,Philippines,grid + off-grid,Oil-based,203843
+2025-02,Philippines,grid + off-grid,Renewable Energy,2531638
+2025-02,Philippines,grid + off-grid,"Rice Husk, Bagasse",141405
+2025-02,Philippines,grid + off-grid,Solar,377738
+2025-02,Philippines,grid + off-grid,Total Generation,10169277
+2025-02,Philippines,grid + off-grid,Wind,152007
+2025-02,Philippines,off-grid,Biomass,0
+2025-02,Philippines,off-grid,Coal,10048
+2025-02,Philippines,off-grid,Combined Cycle,0
+2025-02,Philippines,off-grid,Diesel,159853
+2025-02,Philippines,off-grid,Gas Turbine,0
+2025-02,Philippines,off-grid,Geothermal,0
+2025-02,Philippines,off-grid,Hydro,11982
+2025-02,Philippines,off-grid,LFG,0
+2025-02,Philippines,off-grid,Natural Gas,0
+2025-02,Philippines,off-grid,Oil Thermal,0
+2025-02,Philippines,off-grid,Oil-based,159853
+2025-02,Philippines,off-grid,Renewable Energy,19350
+2025-02,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-02,Philippines,off-grid,Solar,2377
+2025-02,Philippines,off-grid,Total Generation,189251
+2025-02,Philippines,off-grid,Wind,4991
+2025-02,Visayas,grid,Biomass,64394
+2025-02,Visayas,grid,Bunker/Diesel,29025
+2025-02,Visayas,grid,Coal,594044
+2025-02,Visayas,grid,Combined Cycle,0
+2025-02,Visayas,grid,Gas Turbine,0
+2025-02,Visayas,grid,Geothermal,436939
+2025-02,Visayas,grid,Hydro,24847
+2025-02,Visayas,grid,LFG,0
+2025-02,Visayas,grid,Natural Gas,0
+2025-02,Visayas,grid,Oil Thermal,0
+2025-02,Visayas,grid,Oil-based,29025
+2025-02,Visayas,grid,Renewable Energy,622014
+2025-02,Visayas,grid,"Rice Husk, Bagasse",64394
+2025-02,Visayas,grid,Solar,67280
+2025-02,Visayas,grid,Total Generation,1245084
+2025-02,Visayas,grid,Wind,28553
+2025-02,Visayas,grid + off-grid,Biomass,64394
+2025-02,Visayas,grid + off-grid,Bunker/Diesel,43999
+2025-02,Visayas,grid + off-grid,Coal,594044
+2025-02,Visayas,grid + off-grid,Combined Cycle,0
+2025-02,Visayas,grid + off-grid,Gas Turbine,0
+2025-02,Visayas,grid + off-grid,Geothermal,436939
+2025-02,Visayas,grid + off-grid,Hydro,24847
+2025-02,Visayas,grid + off-grid,LFG,0
+2025-02,Visayas,grid + off-grid,Natural Gas,0
+2025-02,Visayas,grid + off-grid,Oil Thermal,0
+2025-02,Visayas,grid + off-grid,Oil-based,43999
+2025-02,Visayas,grid + off-grid,Renewable Energy,622014
+2025-02,Visayas,grid + off-grid,"Rice Husk, Bagasse",64394
+2025-02,Visayas,grid + off-grid,Solar,67280
+2025-02,Visayas,grid + off-grid,Total Generation,1260058
+2025-02,Visayas,grid + off-grid,Wind,28553
+2025-02,Visayas,off-grid,Biomass,0
+2025-02,Visayas,off-grid,Bunker/Diesel,14974
+2025-02,Visayas,off-grid,Coal,0
+2025-02,Visayas,off-grid,Combined Cycle,0
+2025-02,Visayas,off-grid,Gas Turbine,0
+2025-02,Visayas,off-grid,Geothermal,0
+2025-02,Visayas,off-grid,Hydro,0
+2025-02,Visayas,off-grid,LFG,0
+2025-02,Visayas,off-grid,Natural Gas,0
+2025-02,Visayas,off-grid,Oil Thermal,0
+2025-02,Visayas,off-grid,Oil-based,14974
+2025-02,Visayas,off-grid,Renewable Energy,0
+2025-02,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-02,Visayas,off-grid,Solar,0
+2025-02,Visayas,off-grid,Total Generation,14974
+2025-02,Visayas,off-grid,Wind,0
+2025-03,Luzon,grid,Biogas,692
+2025-03,Luzon,grid,Biomass,43493
+2025-03,Luzon,grid,Coal,3777930
+2025-03,Luzon,grid,Combined Cycle,8761
+2025-03,Luzon,grid,Diesel,24079
+2025-03,Luzon,grid,Gas Turbine,0
+2025-03,Luzon,grid,Geothermal,336032
+2025-03,Luzon,grid,Hydro,443611
+2025-03,Luzon,grid,LFG,480
+2025-03,Luzon,grid,Natural Gas,1705289
+2025-03,Luzon,grid,Oil Thermal,0
+2025-03,Luzon,grid,Oil-based,32840
+2025-03,Luzon,grid,Renewable Energy,1236900
+2025-03,Luzon,grid,"Rice Husk, Bagasse",42320
+2025-03,Luzon,grid,Solar,333510
+2025-03,Luzon,grid,Total Generation,6752960
+2025-03,Luzon,grid,Wind,80254
+2025-03,Luzon,grid + off-grid,Biogas,692
+2025-03,Luzon,grid + off-grid,Biomass,43493
+2025-03,Luzon,grid + off-grid,Coal,3795901
+2025-03,Luzon,grid + off-grid,Combined Cycle,8761
+2025-03,Luzon,grid + off-grid,Diesel,141535
+2025-03,Luzon,grid + off-grid,Gas Turbine,0
+2025-03,Luzon,grid + off-grid,Geothermal,336032
+2025-03,Luzon,grid + off-grid,Hydro,451400
+2025-03,Luzon,grid + off-grid,LFG,480
+2025-03,Luzon,grid + off-grid,Natural Gas,1705289
+2025-03,Luzon,grid + off-grid,Oil Thermal,0
+2025-03,Luzon,grid + off-grid,Oil-based,150296
+2025-03,Luzon,grid + off-grid,Renewable Energy,1252161
+2025-03,Luzon,grid + off-grid,"Rice Husk, Bagasse",42320
+2025-03,Luzon,grid + off-grid,Solar,335887
+2025-03,Luzon,grid + off-grid,Total Generation,6903648
+2025-03,Luzon,grid + off-grid,Wind,85349
+2025-03,Luzon,off-grid,Biomass,0
+2025-03,Luzon,off-grid,Coal,17971
+2025-03,Luzon,off-grid,Combined Cycle,0
+2025-03,Luzon,off-grid,Diesel,117456
+2025-03,Luzon,off-grid,Gas Turbine,0
+2025-03,Luzon,off-grid,Geothermal,0
+2025-03,Luzon,off-grid,Hydro,7789
+2025-03,Luzon,off-grid,LFG,0
+2025-03,Luzon,off-grid,Natural Gas,0
+2025-03,Luzon,off-grid,Oil Thermal,0
+2025-03,Luzon,off-grid,Oil-based,117456
+2025-03,Luzon,off-grid,Renewable Energy,15261
+2025-03,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-03,Luzon,off-grid,Solar,2377
+2025-03,Luzon,off-grid,Total Generation,150688
+2025-03,Luzon,off-grid,Wind,5095
+2025-03,Mindanao,grid,Biogas,1272
+2025-03,Mindanao,grid,Biomass,27527
+2025-03,Mindanao,grid,Coal,1041526
+2025-03,Mindanao,grid,Combined Cycle,0
+2025-03,Mindanao,grid,Diesel,14668
+2025-03,Mindanao,grid,Gas Turbine,0
+2025-03,Mindanao,grid,Geothermal,45607
+2025-03,Mindanao,grid,Hydro,480015
+2025-03,Mindanao,grid,Natural Gas,0
+2025-03,Mindanao,grid,Oil Thermal,0
+2025-03,Mindanao,grid,Oil-based,14668
+2025-03,Mindanao,grid,Renewable Energy,568153
+2025-03,Mindanao,grid,"Rice Husk, Bagasse",26254
+2025-03,Mindanao,grid,Solar,15005
+2025-03,Mindanao,grid,Total Generation,1624347
+2025-03,Mindanao,grid,Wind,0
+2025-03,Mindanao,grid + off-grid,Biogas,1272
+2025-03,Mindanao,grid + off-grid,Biomass,27527
+2025-03,Mindanao,grid + off-grid,Coal,1041526
+2025-03,Mindanao,grid + off-grid,Combined Cycle,0
+2025-03,Mindanao,grid + off-grid,Diesel,37719
+2025-03,Mindanao,grid + off-grid,Gas Turbine,0
+2025-03,Mindanao,grid + off-grid,Geothermal,45607
+2025-03,Mindanao,grid + off-grid,Hydro,480090
+2025-03,Mindanao,grid + off-grid,LFG,0
+2025-03,Mindanao,grid + off-grid,Natural Gas,0
+2025-03,Mindanao,grid + off-grid,Oil Thermal,0
+2025-03,Mindanao,grid + off-grid,Oil-based,37719
+2025-03,Mindanao,grid + off-grid,Renewable Energy,568228
+2025-03,Mindanao,grid + off-grid,"Rice Husk, Bagasse",26254
+2025-03,Mindanao,grid + off-grid,Solar,15005
+2025-03,Mindanao,grid + off-grid,Total Generation,1647473
+2025-03,Mindanao,grid + off-grid,Wind,0
+2025-03,Mindanao,off-grid,Biomass,0
+2025-03,Mindanao,off-grid,Coal,0
+2025-03,Mindanao,off-grid,Combined Cycle,0
+2025-03,Mindanao,off-grid,Diesel,23051
+2025-03,Mindanao,off-grid,Gas Turbine,0
+2025-03,Mindanao,off-grid,Geothermal,0
+2025-03,Mindanao,off-grid,Hydro,75
+2025-03,Mindanao,off-grid,LFG,0
+2025-03,Mindanao,off-grid,Natural Gas,0
+2025-03,Mindanao,off-grid,Oil Thermal,0
+2025-03,Mindanao,off-grid,Oil-based,23051
+2025-03,Mindanao,off-grid,Renewable Energy,75
+2025-03,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-03,Mindanao,off-grid,Solar,0
+2025-03,Mindanao,off-grid,Total Generation,23126
+2025-03,Mindanao,off-grid,Wind,0
+2025-03,Philippines,grid,Biogas,1965
+2025-03,Philippines,grid,Biomass,131466
+2025-03,Philippines,grid,Coal,5382410
+2025-03,Philippines,grid,Combined Cycle,8761
+2025-03,Philippines,grid,Diesel,70870
+2025-03,Philippines,grid,Gas Turbine,0
+2025-03,Philippines,grid,Geothermal,799994
+2025-03,Philippines,grid,Hydro,949596
+2025-03,Philippines,grid,LFG,480
+2025-03,Philippines,grid,Natural Gas,1705289
+2025-03,Philippines,grid,Oil Thermal,0
+2025-03,Philippines,grid,Oil-based,79631
+2025-03,Philippines,grid,Renewable Energy,2415444
+2025-03,Philippines,grid,"Rice Husk, Bagasse",129021
+2025-03,Philippines,grid,Solar,426945
+2025-03,Philippines,grid,Total Generation,9582775
+2025-03,Philippines,grid,Wind,107442
+2025-03,Philippines,grid + off-grid,Biogas,1965
+2025-03,Philippines,grid + off-grid,Biomass,131466
+2025-03,Philippines,grid + off-grid,Coal,5400381
+2025-03,Philippines,grid + off-grid,Combined Cycle,8761
+2025-03,Philippines,grid + off-grid,Diesel,226331
+2025-03,Philippines,grid + off-grid,Gas Turbine,0
+2025-03,Philippines,grid + off-grid,Geothermal,799994
+2025-03,Philippines,grid + off-grid,Hydro,957460
+2025-03,Philippines,grid + off-grid,LFG,480
+2025-03,Philippines,grid + off-grid,Natural Gas,1705289
+2025-03,Philippines,grid + off-grid,Oil Thermal,0
+2025-03,Philippines,grid + off-grid,Oil-based,235092
+2025-03,Philippines,grid + off-grid,Renewable Energy,2430780
+2025-03,Philippines,grid + off-grid,"Rice Husk, Bagasse",129021
+2025-03,Philippines,grid + off-grid,Solar,429322
+2025-03,Philippines,grid + off-grid,Total Generation,9771543
+2025-03,Philippines,grid + off-grid,Wind,112537
+2025-03,Philippines,off-grid,Biomass,0
+2025-03,Philippines,off-grid,Coal,17971
+2025-03,Philippines,off-grid,Combined Cycle,0
+2025-03,Philippines,off-grid,Diesel,155461
+2025-03,Philippines,off-grid,Gas Turbine,0
+2025-03,Philippines,off-grid,Geothermal,0
+2025-03,Philippines,off-grid,Hydro,7864
+2025-03,Philippines,off-grid,LFG,0
+2025-03,Philippines,off-grid,Natural Gas,0
+2025-03,Philippines,off-grid,Oil Thermal,0
+2025-03,Philippines,off-grid,Oil-based,155461
+2025-03,Philippines,off-grid,Renewable Energy,15336
+2025-03,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-03,Philippines,off-grid,Solar,2377
+2025-03,Philippines,off-grid,Total Generation,188768
+2025-03,Philippines,off-grid,Wind,5095
+2025-03,Visayas,grid,Biomass,60447
+2025-03,Visayas,grid,Bunker/Diesel,32123
+2025-03,Visayas,grid,Coal,562954
+2025-03,Visayas,grid,Combined Cycle,0
+2025-03,Visayas,grid,Gas Turbine,0
+2025-03,Visayas,grid,Geothermal,418356
+2025-03,Visayas,grid,Hydro,25970
+2025-03,Visayas,grid,LFG,0
+2025-03,Visayas,grid,Natural Gas,0
+2025-03,Visayas,grid,Oil Thermal,0
+2025-03,Visayas,grid,Oil-based,32123
+2025-03,Visayas,grid,Renewable Energy,610390
+2025-03,Visayas,grid,"Rice Husk, Bagasse",60447
+2025-03,Visayas,grid,Solar,78430
+2025-03,Visayas,grid,Total Generation,1205468
+2025-03,Visayas,grid,Wind,27187
+2025-03,Visayas,grid + off-grid,Biomass,60447
+2025-03,Visayas,grid + off-grid,Bunker/Diesel,47077
+2025-03,Visayas,grid + off-grid,Coal,562954
+2025-03,Visayas,grid + off-grid,Combined Cycle,0
+2025-03,Visayas,grid + off-grid,Gas Turbine,0
+2025-03,Visayas,grid + off-grid,Geothermal,418356
+2025-03,Visayas,grid + off-grid,Hydro,25970
+2025-03,Visayas,grid + off-grid,LFG,0
+2025-03,Visayas,grid + off-grid,Natural Gas,0
+2025-03,Visayas,grid + off-grid,Oil Thermal,0
+2025-03,Visayas,grid + off-grid,Oil-based,47077
+2025-03,Visayas,grid + off-grid,Renewable Energy,610390
+2025-03,Visayas,grid + off-grid,"Rice Husk, Bagasse",60447
+2025-03,Visayas,grid + off-grid,Solar,78430
+2025-03,Visayas,grid + off-grid,Total Generation,1220422
+2025-03,Visayas,grid + off-grid,Wind,27187
+2025-03,Visayas,off-grid,Biomass,0
+2025-03,Visayas,off-grid,Bunker/Diesel,14954
+2025-03,Visayas,off-grid,Coal,0
+2025-03,Visayas,off-grid,Combined Cycle,0
+2025-03,Visayas,off-grid,Gas Turbine,0
+2025-03,Visayas,off-grid,Geothermal,0
+2025-03,Visayas,off-grid,Hydro,0
+2025-03,Visayas,off-grid,LFG,0
+2025-03,Visayas,off-grid,Natural Gas,0
+2025-03,Visayas,off-grid,Oil Thermal,0
+2025-03,Visayas,off-grid,Oil-based,14954
+2025-03,Visayas,off-grid,Renewable Energy,0
+2025-03,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-03,Visayas,off-grid,Solar,0
+2025-03,Visayas,off-grid,Total Generation,14954
+2025-03,Visayas,off-grid,Wind,0
+2025-04,Luzon,grid,Biogas,747
+2025-04,Luzon,grid,Biomass,51413
+2025-04,Luzon,grid,Coal,5000293
+2025-04,Luzon,grid,Combined Cycle,847
+2025-04,Luzon,grid,Diesel,14828
+2025-04,Luzon,grid,Gas Turbine,0
+2025-04,Luzon,grid,Geothermal,385982
+2025-04,Luzon,grid,Hydro,311223
+2025-04,Luzon,grid,LFG,446
+2025-04,Luzon,grid,Natural Gas,1719990
+2025-04,Luzon,grid,Oil Thermal,0
+2025-04,Luzon,grid,Oil-based,15675
+2025-04,Luzon,grid,Renewable Energy,1173809
+2025-04,Luzon,grid,"Rice Husk, Bagasse",50220
+2025-04,Luzon,grid,Solar,394270
+2025-04,Luzon,grid,Total Generation,7909767
+2025-04,Luzon,grid,Wind,30922
+2025-04,Luzon,grid + off-grid,Biogas,747
+2025-04,Luzon,grid + off-grid,Biomass,51413
+2025-04,Luzon,grid + off-grid,Coal,5011451
+2025-04,Luzon,grid + off-grid,Combined Cycle,847
+2025-04,Luzon,grid + off-grid,Diesel,172715
+2025-04,Luzon,grid + off-grid,Gas Turbine,0
+2025-04,Luzon,grid + off-grid,Geothermal,385982
+2025-04,Luzon,grid + off-grid,Hydro,318068
+2025-04,Luzon,grid + off-grid,LFG,446
+2025-04,Luzon,grid + off-grid,Natural Gas,1719990
+2025-04,Luzon,grid + off-grid,Oil Thermal,0
+2025-04,Luzon,grid + off-grid,Oil-based,173562
+2025-04,Luzon,grid + off-grid,Renewable Energy,1188013
+2025-04,Luzon,grid + off-grid,"Rice Husk, Bagasse",50220
+2025-04,Luzon,grid + off-grid,Solar,397031
+2025-04,Luzon,grid + off-grid,Total Generation,8093016
+2025-04,Luzon,grid + off-grid,Wind,35520
+2025-04,Luzon,off-grid,Biomass,0
+2025-04,Luzon,off-grid,Coal,11158
+2025-04,Luzon,off-grid,Combined Cycle,0
+2025-04,Luzon,off-grid,Diesel,157887
+2025-04,Luzon,off-grid,Gas Turbine,0
+2025-04,Luzon,off-grid,Geothermal,0
+2025-04,Luzon,off-grid,Hydro,6845
+2025-04,Luzon,off-grid,LFG,0
+2025-04,Luzon,off-grid,Natural Gas,0
+2025-04,Luzon,off-grid,Oil Thermal,0
+2025-04,Luzon,off-grid,Oil-based,157887
+2025-04,Luzon,off-grid,Renewable Energy,14204
+2025-04,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-04,Luzon,off-grid,Solar,2761
+2025-04,Luzon,off-grid,Total Generation,183249
+2025-04,Luzon,off-grid,Wind,4598
+2025-04,Mindanao,grid,Biogas,700
+2025-04,Mindanao,grid,Biomass,19768
+2025-04,Mindanao,grid,Coal,1155152
+2025-04,Mindanao,grid,Combined Cycle,0
+2025-04,Mindanao,grid,Diesel,13226
+2025-04,Mindanao,grid,Gas Turbine,0
+2025-04,Mindanao,grid,Geothermal,51080
+2025-04,Mindanao,grid,Hydro,495201
+2025-04,Mindanao,grid,Natural Gas,0
+2025-04,Mindanao,grid,Oil Thermal,0
+2025-04,Mindanao,grid,Oil-based,13226
+2025-04,Mindanao,grid,Renewable Energy,583160
+2025-04,Mindanao,grid,"Rice Husk, Bagasse",19067
+2025-04,Mindanao,grid,Solar,17112
+2025-04,Mindanao,grid,Total Generation,1751537
+2025-04,Mindanao,grid,Wind,0
+2025-04,Mindanao,grid + off-grid,Biogas,700
+2025-04,Mindanao,grid + off-grid,Biomass,19768
+2025-04,Mindanao,grid + off-grid,Coal,1155152
+2025-04,Mindanao,grid + off-grid,Combined Cycle,0
+2025-04,Mindanao,grid + off-grid,Diesel,39179
+2025-04,Mindanao,grid + off-grid,Gas Turbine,0
+2025-04,Mindanao,grid + off-grid,Geothermal,51080
+2025-04,Mindanao,grid + off-grid,Hydro,495274
+2025-04,Mindanao,grid + off-grid,LFG,0
+2025-04,Mindanao,grid + off-grid,Natural Gas,0
+2025-04,Mindanao,grid + off-grid,Oil Thermal,0
+2025-04,Mindanao,grid + off-grid,Oil-based,39179
+2025-04,Mindanao,grid + off-grid,Renewable Energy,583233
+2025-04,Mindanao,grid + off-grid,"Rice Husk, Bagasse",19067
+2025-04,Mindanao,grid + off-grid,Solar,17112
+2025-04,Mindanao,grid + off-grid,Total Generation,1777564
+2025-04,Mindanao,grid + off-grid,Wind,0
+2025-04,Mindanao,off-grid,Biomass,0
+2025-04,Mindanao,off-grid,Coal,0
+2025-04,Mindanao,off-grid,Combined Cycle,0
+2025-04,Mindanao,off-grid,Diesel,25953
+2025-04,Mindanao,off-grid,Gas Turbine,0
+2025-04,Mindanao,off-grid,Geothermal,0
+2025-04,Mindanao,off-grid,Hydro,73
+2025-04,Mindanao,off-grid,LFG,0
+2025-04,Mindanao,off-grid,Natural Gas,0
+2025-04,Mindanao,off-grid,Oil Thermal,0
+2025-04,Mindanao,off-grid,Oil-based,25953
+2025-04,Mindanao,off-grid,Renewable Energy,73
+2025-04,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-04,Mindanao,off-grid,Solar,0
+2025-04,Mindanao,off-grid,Total Generation,26027
+2025-04,Mindanao,off-grid,Wind,0
+2025-04,Philippines,grid,Biogas,1447
+2025-04,Philippines,grid,Biomass,127745
+2025-04,Philippines,grid,Coal,6882792
+2025-04,Philippines,grid,Combined Cycle,847
+2025-04,Philippines,grid,Diesel,57513
+2025-04,Philippines,grid,Gas Turbine,0
+2025-04,Philippines,grid,Geothermal,935116
+2025-04,Philippines,grid,Hydro,830387
+2025-04,Philippines,grid,LFG,446
+2025-04,Philippines,grid,Natural Gas,1719990
+2025-04,Philippines,grid,Oil Thermal,0
+2025-04,Philippines,grid,Oil-based,58360
+2025-04,Philippines,grid,Renewable Energy,2452608
+2025-04,Philippines,grid,"Rice Husk, Bagasse",125852
+2025-04,Philippines,grid,Solar,511694
+2025-04,Philippines,grid,Total Generation,11113751
+2025-04,Philippines,grid,Wind,47666
+2025-04,Philippines,grid + off-grid,Biogas,1447
+2025-04,Philippines,grid + off-grid,Biomass,127745
+2025-04,Philippines,grid + off-grid,Coal,6893950
+2025-04,Philippines,grid + off-grid,Combined Cycle,847
+2025-04,Philippines,grid + off-grid,Diesel,260010
+2025-04,Philippines,grid + off-grid,Gas Turbine,0
+2025-04,Philippines,grid + off-grid,Geothermal,935116
+2025-04,Philippines,grid + off-grid,Hydro,837305
+2025-04,Philippines,grid + off-grid,LFG,446
+2025-04,Philippines,grid + off-grid,Natural Gas,1719990
+2025-04,Philippines,grid + off-grid,Oil Thermal,0
+2025-04,Philippines,grid + off-grid,Oil-based,260857
+2025-04,Philippines,grid + off-grid,Renewable Energy,2466885
+2025-04,Philippines,grid + off-grid,"Rice Husk, Bagasse",125852
+2025-04,Philippines,grid + off-grid,Solar,514455
+2025-04,Philippines,grid + off-grid,Total Generation,11341683
+2025-04,Philippines,grid + off-grid,Wind,52264
+2025-04,Philippines,off-grid,Biomass,0
+2025-04,Philippines,off-grid,Coal,11158
+2025-04,Philippines,off-grid,Combined Cycle,0
+2025-04,Philippines,off-grid,Diesel,202497
+2025-04,Philippines,off-grid,Gas Turbine,0
+2025-04,Philippines,off-grid,Geothermal,0
+2025-04,Philippines,off-grid,Hydro,6918
+2025-04,Philippines,off-grid,LFG,0
+2025-04,Philippines,off-grid,Natural Gas,0
+2025-04,Philippines,off-grid,Oil Thermal,0
+2025-04,Philippines,off-grid,Oil-based,202497
+2025-04,Philippines,off-grid,Renewable Energy,14277
+2025-04,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-04,Philippines,off-grid,Solar,2761
+2025-04,Philippines,off-grid,Total Generation,227932
+2025-04,Philippines,off-grid,Wind,4598
+2025-04,Visayas,grid,Biomass,56565
+2025-04,Visayas,grid,Bunker/Diesel,29460
+2025-04,Visayas,grid,Coal,727347
+2025-04,Visayas,grid,Combined Cycle,0
+2025-04,Visayas,grid,Gas Turbine,0
+2025-04,Visayas,grid,Geothermal,498055
+2025-04,Visayas,grid,Hydro,23964
+2025-04,Visayas,grid,LFG,0
+2025-04,Visayas,grid,Natural Gas,0
+2025-04,Visayas,grid,Oil Thermal,0
+2025-04,Visayas,grid,Oil-based,29460
+2025-04,Visayas,grid,Renewable Energy,695639
+2025-04,Visayas,grid,"Rice Husk, Bagasse",56565
+2025-04,Visayas,grid,Solar,100312
+2025-04,Visayas,grid,Total Generation,1452447
+2025-04,Visayas,grid,Wind,16744
+2025-04,Visayas,grid + off-grid,Biomass,56565
+2025-04,Visayas,grid + off-grid,Bunker/Diesel,48117
+2025-04,Visayas,grid + off-grid,Coal,727347
+2025-04,Visayas,grid + off-grid,Combined Cycle,0
+2025-04,Visayas,grid + off-grid,Gas Turbine,0
+2025-04,Visayas,grid + off-grid,Geothermal,498055
+2025-04,Visayas,grid + off-grid,Hydro,23964
+2025-04,Visayas,grid + off-grid,LFG,0
+2025-04,Visayas,grid + off-grid,Natural Gas,0
+2025-04,Visayas,grid + off-grid,Oil Thermal,0
+2025-04,Visayas,grid + off-grid,Oil-based,48117
+2025-04,Visayas,grid + off-grid,Renewable Energy,695639
+2025-04,Visayas,grid + off-grid,"Rice Husk, Bagasse",56565
+2025-04,Visayas,grid + off-grid,Solar,100312
+2025-04,Visayas,grid + off-grid,Total Generation,1471104
+2025-04,Visayas,grid + off-grid,Wind,16744
+2025-04,Visayas,off-grid,Biomass,0
+2025-04,Visayas,off-grid,Bunker/Diesel,18657
+2025-04,Visayas,off-grid,Coal,0
+2025-04,Visayas,off-grid,Combined Cycle,0
+2025-04,Visayas,off-grid,Gas Turbine,0
+2025-04,Visayas,off-grid,Geothermal,0
+2025-04,Visayas,off-grid,Hydro,0
+2025-04,Visayas,off-grid,LFG,0
+2025-04,Visayas,off-grid,Natural Gas,0
+2025-04,Visayas,off-grid,Oil Thermal,0
+2025-04,Visayas,off-grid,Oil-based,18657
+2025-04,Visayas,off-grid,Renewable Energy,0
+2025-04,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-04,Visayas,off-grid,Solar,0
+2025-04,Visayas,off-grid,Total Generation,18657
+2025-04,Visayas,off-grid,Wind,0
+2025-05,Luzon,grid,Biogas,210
+2025-05,Luzon,grid,Biomass,48728
+2025-05,Luzon,grid,Coal,5149432
+2025-05,Luzon,grid,Combined Cycle,0
+2025-05,Luzon,grid,Diesel,18617
+2025-05,Luzon,grid,Gas Turbine,0
+2025-05,Luzon,grid,Geothermal,379549
+2025-05,Luzon,grid,Hydro,336336
+2025-05,Luzon,grid,LFG,511
+2025-05,Luzon,grid,Natural Gas,1780763
+2025-05,Luzon,grid,Oil Thermal,0
+2025-05,Luzon,grid,Oil-based,18617
+2025-05,Luzon,grid,Renewable Energy,1180673
+2025-05,Luzon,grid,"Rice Husk, Bagasse",48006
+2025-05,Luzon,grid,Solar,385166
+2025-05,Luzon,grid,Total Generation,8129485
+2025-05,Luzon,grid,Wind,30895
+2025-05,Luzon,grid + off-grid,Biogas,210
+2025-05,Luzon,grid + off-grid,Biomass,48728
+2025-05,Luzon,grid + off-grid,Coal,5165253
+2025-05,Luzon,grid + off-grid,Combined Cycle,0
+2025-05,Luzon,grid + off-grid,Diesel,169044
+2025-05,Luzon,grid + off-grid,Gas Turbine,0
+2025-05,Luzon,grid + off-grid,Geothermal,379549
+2025-05,Luzon,grid + off-grid,Hydro,343023
+2025-05,Luzon,grid + off-grid,LFG,511
+2025-05,Luzon,grid + off-grid,Natural Gas,1780763
+2025-05,Luzon,grid + off-grid,Oil Thermal,0
+2025-05,Luzon,grid + off-grid,Oil-based,169044
+2025-05,Luzon,grid + off-grid,Renewable Energy,1193970
+2025-05,Luzon,grid + off-grid,"Rice Husk, Bagasse",48006
+2025-05,Luzon,grid + off-grid,Solar,387595
+2025-05,Luzon,grid + off-grid,Total Generation,8309030
+2025-05,Luzon,grid + off-grid,Wind,35076
+2025-05,Luzon,off-grid,Biomass,0
+2025-05,Luzon,off-grid,Coal,15821
+2025-05,Luzon,off-grid,Combined Cycle,0
+2025-05,Luzon,off-grid,Diesel,150427
+2025-05,Luzon,off-grid,Gas Turbine,0
+2025-05,Luzon,off-grid,Geothermal,0
+2025-05,Luzon,off-grid,Hydro,6687
+2025-05,Luzon,off-grid,LFG,0
+2025-05,Luzon,off-grid,Natural Gas,0
+2025-05,Luzon,off-grid,Oil Thermal,0
+2025-05,Luzon,off-grid,Oil-based,150427
+2025-05,Luzon,off-grid,Renewable Energy,13297
+2025-05,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-05,Luzon,off-grid,Solar,2429
+2025-05,Luzon,off-grid,Total Generation,179545
+2025-05,Luzon,off-grid,Wind,4181
+2025-05,Mindanao,grid,Biogas,687
+2025-05,Mindanao,grid,Biomass,19979
+2025-05,Mindanao,grid,Coal,1165157
+2025-05,Mindanao,grid,Combined Cycle,0
+2025-05,Mindanao,grid,Diesel,5115
+2025-05,Mindanao,grid,Gas Turbine,0
+2025-05,Mindanao,grid,Geothermal,53107
+2025-05,Mindanao,grid,Hydro,534283
+2025-05,Mindanao,grid,Natural Gas,0
+2025-05,Mindanao,grid,Oil Thermal,0
+2025-05,Mindanao,grid,Oil-based,5115
+2025-05,Mindanao,grid,Renewable Energy,622519
+2025-05,Mindanao,grid,"Rice Husk, Bagasse",19292
+2025-05,Mindanao,grid,Solar,15150
+2025-05,Mindanao,grid,Total Generation,1792791
+2025-05,Mindanao,grid,Wind,0
+2025-05,Mindanao,grid + off-grid,Biogas,687
+2025-05,Mindanao,grid + off-grid,Biomass,19979
+2025-05,Mindanao,grid + off-grid,Coal,1165157
+2025-05,Mindanao,grid + off-grid,Combined Cycle,0
+2025-05,Mindanao,grid + off-grid,Diesel,29929
+2025-05,Mindanao,grid + off-grid,Gas Turbine,0
+2025-05,Mindanao,grid + off-grid,Geothermal,53107
+2025-05,Mindanao,grid + off-grid,Hydro,534340
+2025-05,Mindanao,grid + off-grid,LFG,0
+2025-05,Mindanao,grid + off-grid,Natural Gas,0
+2025-05,Mindanao,grid + off-grid,Oil Thermal,0
+2025-05,Mindanao,grid + off-grid,Oil-based,29929
+2025-05,Mindanao,grid + off-grid,Renewable Energy,622576
+2025-05,Mindanao,grid + off-grid,"Rice Husk, Bagasse",19292
+2025-05,Mindanao,grid + off-grid,Solar,15150
+2025-05,Mindanao,grid + off-grid,Total Generation,1817662
+2025-05,Mindanao,grid + off-grid,Wind,0
+2025-05,Mindanao,off-grid,Biomass,0
+2025-05,Mindanao,off-grid,Coal,0
+2025-05,Mindanao,off-grid,Combined Cycle,0
+2025-05,Mindanao,off-grid,Diesel,24814
+2025-05,Mindanao,off-grid,Gas Turbine,0
+2025-05,Mindanao,off-grid,Geothermal,0
+2025-05,Mindanao,off-grid,Hydro,57
+2025-05,Mindanao,off-grid,LFG,0
+2025-05,Mindanao,off-grid,Natural Gas,0
+2025-05,Mindanao,off-grid,Oil Thermal,0
+2025-05,Mindanao,off-grid,Oil-based,24814
+2025-05,Mindanao,off-grid,Renewable Energy,57
+2025-05,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-05,Mindanao,off-grid,Solar,0
+2025-05,Mindanao,off-grid,Total Generation,24871
+2025-05,Mindanao,off-grid,Wind,0
+2025-05,Philippines,grid,Biogas,897
+2025-05,Philippines,grid,Biomass,126932
+2025-05,Philippines,grid,Coal,7046689
+2025-05,Philippines,grid,Combined Cycle,0
+2025-05,Philippines,grid,Diesel,44496
+2025-05,Philippines,grid,Gas Turbine,0
+2025-05,Philippines,grid,Geothermal,918112
+2025-05,Philippines,grid,Hydro,891918
+2025-05,Philippines,grid,LFG,511
+2025-05,Philippines,grid,Natural Gas,1780763
+2025-05,Philippines,grid,Oil Thermal,0
+2025-05,Philippines,grid,Oil-based,44496
+2025-05,Philippines,grid,Renewable Energy,2471122
+2025-05,Philippines,grid,"Rice Husk, Bagasse",125523
+2025-05,Philippines,grid,Solar,491561
+2025-05,Philippines,grid,Total Generation,11343070
+2025-05,Philippines,grid,Wind,42600
+2025-05,Philippines,grid + off-grid,Biogas,897
+2025-05,Philippines,grid + off-grid,Biomass,126932
+2025-05,Philippines,grid + off-grid,Coal,7062510
+2025-05,Philippines,grid + off-grid,Combined Cycle,0
+2025-05,Philippines,grid + off-grid,Diesel,238614
+2025-05,Philippines,grid + off-grid,Gas Turbine,0
+2025-05,Philippines,grid + off-grid,Geothermal,918112
+2025-05,Philippines,grid + off-grid,Hydro,898662
+2025-05,Philippines,grid + off-grid,LFG,511
+2025-05,Philippines,grid + off-grid,Natural Gas,1780763
+2025-05,Philippines,grid + off-grid,Oil Thermal,0
+2025-05,Philippines,grid + off-grid,Oil-based,238614
+2025-05,Philippines,grid + off-grid,Renewable Energy,2484476
+2025-05,Philippines,grid + off-grid,"Rice Husk, Bagasse",125523
+2025-05,Philippines,grid + off-grid,Solar,493990
+2025-05,Philippines,grid + off-grid,Total Generation,11566363
+2025-05,Philippines,grid + off-grid,Wind,46781
+2025-05,Philippines,off-grid,Biomass,0
+2025-05,Philippines,off-grid,Coal,15821
+2025-05,Philippines,off-grid,Combined Cycle,0
+2025-05,Philippines,off-grid,Diesel,194118
+2025-05,Philippines,off-grid,Gas Turbine,0
+2025-05,Philippines,off-grid,Geothermal,0
+2025-05,Philippines,off-grid,Hydro,6744
+2025-05,Philippines,off-grid,LFG,0
+2025-05,Philippines,off-grid,Natural Gas,0
+2025-05,Philippines,off-grid,Oil Thermal,0
+2025-05,Philippines,off-grid,Oil-based,194118
+2025-05,Philippines,off-grid,Renewable Energy,13354
+2025-05,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-05,Philippines,off-grid,Solar,2429
+2025-05,Philippines,off-grid,Total Generation,223293
+2025-05,Philippines,off-grid,Wind,4181
+2025-05,Visayas,grid,Biomass,58225
+2025-05,Visayas,grid,Bunker/Diesel,20765
+2025-05,Visayas,grid,Coal,732100
+2025-05,Visayas,grid,Combined Cycle,0
+2025-05,Visayas,grid,Gas Turbine,0
+2025-05,Visayas,grid,Geothermal,485456
+2025-05,Visayas,grid,Hydro,21299
+2025-05,Visayas,grid,LFG,0
+2025-05,Visayas,grid,Natural Gas,0
+2025-05,Visayas,grid,Oil Thermal,0
+2025-05,Visayas,grid,Oil-based,20765
+2025-05,Visayas,grid,Renewable Energy,667930
+2025-05,Visayas,grid,"Rice Husk, Bagasse",58225
+2025-05,Visayas,grid,Solar,91245
+2025-05,Visayas,grid,Total Generation,1420794
+2025-05,Visayas,grid,Wind,11705
+2025-05,Visayas,grid + off-grid,Biomass,58225
+2025-05,Visayas,grid + off-grid,Bunker/Diesel,39642
+2025-05,Visayas,grid + off-grid,Coal,732100
+2025-05,Visayas,grid + off-grid,Combined Cycle,0
+2025-05,Visayas,grid + off-grid,Gas Turbine,0
+2025-05,Visayas,grid + off-grid,Geothermal,485456
+2025-05,Visayas,grid + off-grid,Hydro,21299
+2025-05,Visayas,grid + off-grid,LFG,0
+2025-05,Visayas,grid + off-grid,Natural Gas,0
+2025-05,Visayas,grid + off-grid,Oil Thermal,0
+2025-05,Visayas,grid + off-grid,Oil-based,39642
+2025-05,Visayas,grid + off-grid,Renewable Energy,667930
+2025-05,Visayas,grid + off-grid,"Rice Husk, Bagasse",58225
+2025-05,Visayas,grid + off-grid,Solar,91245
+2025-05,Visayas,grid + off-grid,Total Generation,1439671
+2025-05,Visayas,grid + off-grid,Wind,11705
+2025-05,Visayas,off-grid,Biomass,0
+2025-05,Visayas,off-grid,Bunker/Diesel,18877
+2025-05,Visayas,off-grid,Coal,0
+2025-05,Visayas,off-grid,Combined Cycle,0
+2025-05,Visayas,off-grid,Gas Turbine,0
+2025-05,Visayas,off-grid,Geothermal,0
+2025-05,Visayas,off-grid,Hydro,0
+2025-05,Visayas,off-grid,LFG,0
+2025-05,Visayas,off-grid,Natural Gas,0
+2025-05,Visayas,off-grid,Oil Thermal,0
+2025-05,Visayas,off-grid,Oil-based,18877
+2025-05,Visayas,off-grid,Renewable Energy,0
+2025-05,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-05,Visayas,off-grid,Solar,0
+2025-05,Visayas,off-grid,Total Generation,18877
+2025-05,Visayas,off-grid,Wind,0
+2025-06,Luzon,grid,Biogas,570
+2025-06,Luzon,grid,Biomass,57507
+2025-06,Luzon,grid,Coal,4772164
+2025-06,Luzon,grid,Combined Cycle,0
+2025-06,Luzon,grid,Diesel,12368
+2025-06,Luzon,grid,Gas Turbine,0
+2025-06,Luzon,grid,Geothermal,392013
+2025-06,Luzon,grid,Hydro,429080
+2025-06,Luzon,grid,LFG,609
+2025-06,Luzon,grid,Natural Gas,2133617
+2025-06,Luzon,grid,Oil Thermal,0
+2025-06,Luzon,grid,Oil-based,12368
+2025-06,Luzon,grid,Renewable Energy,1223582
+2025-06,Luzon,grid,"Rice Husk, Bagasse",56328
+2025-06,Luzon,grid,Solar,317150
+2025-06,Luzon,grid,Total Generation,8141731
+2025-06,Luzon,grid,Wind,27831
+2025-06,Luzon,grid + off-grid,Biogas,570
+2025-06,Luzon,grid + off-grid,Biomass,57507
+2025-06,Luzon,grid + off-grid,Coal,4790138
+2025-06,Luzon,grid + off-grid,Combined Cycle,0
+2025-06,Luzon,grid + off-grid,Diesel,158627
+2025-06,Luzon,grid + off-grid,Gas Turbine,0
+2025-06,Luzon,grid + off-grid,Geothermal,392013
+2025-06,Luzon,grid + off-grid,Hydro,437066
+2025-06,Luzon,grid + off-grid,LFG,609
+2025-06,Luzon,grid + off-grid,Natural Gas,2133617
+2025-06,Luzon,grid + off-grid,Oil Thermal,0
+2025-06,Luzon,grid + off-grid,Oil-based,158627
+2025-06,Luzon,grid + off-grid,Renewable Energy,1235328
+2025-06,Luzon,grid + off-grid,"Rice Husk, Bagasse",56328
+2025-06,Luzon,grid + off-grid,Solar,319294
+2025-06,Luzon,grid + off-grid,Total Generation,8317710
+2025-06,Luzon,grid + off-grid,Wind,29447
+2025-06,Luzon,off-grid,Biomass,0
+2025-06,Luzon,off-grid,Coal,17974
+2025-06,Luzon,off-grid,Combined Cycle,0
+2025-06,Luzon,off-grid,Diesel,146259
+2025-06,Luzon,off-grid,Gas Turbine,0
+2025-06,Luzon,off-grid,Geothermal,0
+2025-06,Luzon,off-grid,Hydro,7986
+2025-06,Luzon,off-grid,LFG,0
+2025-06,Luzon,off-grid,Natural Gas,0
+2025-06,Luzon,off-grid,Oil Thermal,0
+2025-06,Luzon,off-grid,Oil-based,146259
+2025-06,Luzon,off-grid,Renewable Energy,11746
+2025-06,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-06,Luzon,off-grid,Solar,2144
+2025-06,Luzon,off-grid,Total Generation,175979
+2025-06,Luzon,off-grid,Wind,1616
+2025-06,Mindanao,grid,Biogas,1880
+2025-06,Mindanao,grid,Biomass,52726
+2025-06,Mindanao,grid,Coal,1176155
+2025-06,Mindanao,grid,Combined Cycle,0
+2025-06,Mindanao,grid,Diesel,6607
+2025-06,Mindanao,grid,Gas Turbine,0
+2025-06,Mindanao,grid,Geothermal,59734
+2025-06,Mindanao,grid,Hydro,522650
+2025-06,Mindanao,grid,Natural Gas,0
+2025-06,Mindanao,grid,Oil Thermal,0
+2025-06,Mindanao,grid,Oil-based,6607
+2025-06,Mindanao,grid,Renewable Energy,650209
+2025-06,Mindanao,grid,"Rice Husk, Bagasse",50846
+2025-06,Mindanao,grid,Solar,15098
+2025-06,Mindanao,grid,Total Generation,1832970
+2025-06,Mindanao,grid,Wind,0
+2025-06,Mindanao,grid + off-grid,Biogas,1880
+2025-06,Mindanao,grid + off-grid,Biomass,52726
+2025-06,Mindanao,grid + off-grid,Coal,1176155
+2025-06,Mindanao,grid + off-grid,Combined Cycle,0
+2025-06,Mindanao,grid + off-grid,Diesel,31902
+2025-06,Mindanao,grid + off-grid,Gas Turbine,0
+2025-06,Mindanao,grid + off-grid,Geothermal,59734
+2025-06,Mindanao,grid + off-grid,Hydro,522697
+2025-06,Mindanao,grid + off-grid,LFG,0
+2025-06,Mindanao,grid + off-grid,Natural Gas,0
+2025-06,Mindanao,grid + off-grid,Oil Thermal,0
+2025-06,Mindanao,grid + off-grid,Oil-based,31902
+2025-06,Mindanao,grid + off-grid,Renewable Energy,650256
+2025-06,Mindanao,grid + off-grid,"Rice Husk, Bagasse",50846
+2025-06,Mindanao,grid + off-grid,Solar,15098
+2025-06,Mindanao,grid + off-grid,Total Generation,1858311
+2025-06,Mindanao,grid + off-grid,Wind,0
+2025-06,Mindanao,off-grid,Biomass,0
+2025-06,Mindanao,off-grid,Coal,0
+2025-06,Mindanao,off-grid,Combined Cycle,0
+2025-06,Mindanao,off-grid,Diesel,25295
+2025-06,Mindanao,off-grid,Gas Turbine,0
+2025-06,Mindanao,off-grid,Geothermal,0
+2025-06,Mindanao,off-grid,Hydro,47
+2025-06,Mindanao,off-grid,LFG,0
+2025-06,Mindanao,off-grid,Natural Gas,0
+2025-06,Mindanao,off-grid,Oil Thermal,0
+2025-06,Mindanao,off-grid,Oil-based,25295
+2025-06,Mindanao,off-grid,Renewable Energy,47
+2025-06,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-06,Mindanao,off-grid,Solar,0
+2025-06,Mindanao,off-grid,Total Generation,25341
+2025-06,Mindanao,off-grid,Wind,0
+2025-06,Philippines,grid,Biogas,2451
+2025-06,Philippines,grid,Biomass,141432
+2025-06,Philippines,grid,Coal,6739855
+2025-06,Philippines,grid,Combined Cycle,0
+2025-06,Philippines,grid,Diesel,44364
+2025-06,Philippines,grid,Gas Turbine,0
+2025-06,Philippines,grid,Geothermal,956588
+2025-06,Philippines,grid,Hydro,973096
+2025-06,Philippines,grid,LFG,609
+2025-06,Philippines,grid,Natural Gas,2133617
+2025-06,Philippines,grid,Oil Thermal,0
+2025-06,Philippines,grid,Oil-based,44364
+2025-06,Philippines,grid,Renewable Energy,2521459
+2025-06,Philippines,grid,"Rice Husk, Bagasse",138372
+2025-06,Philippines,grid,Solar,414055
+2025-06,Philippines,grid,Total Generation,11439295
+2025-06,Philippines,grid,Wind,36288
+2025-06,Philippines,grid + off-grid,Biogas,2451
+2025-06,Philippines,grid + off-grid,Biomass,141432
+2025-06,Philippines,grid + off-grid,Coal,6757829
+2025-06,Philippines,grid + off-grid,Combined Cycle,0
+2025-06,Philippines,grid + off-grid,Diesel,233431
+2025-06,Philippines,grid + off-grid,Gas Turbine,0
+2025-06,Philippines,grid + off-grid,Geothermal,956588
+2025-06,Philippines,grid + off-grid,Hydro,981128
+2025-06,Philippines,grid + off-grid,LFG,609
+2025-06,Philippines,grid + off-grid,Natural Gas,2133617
+2025-06,Philippines,grid + off-grid,Oil Thermal,0
+2025-06,Philippines,grid + off-grid,Oil-based,233431
+2025-06,Philippines,grid + off-grid,Renewable Energy,2533251
+2025-06,Philippines,grid + off-grid,"Rice Husk, Bagasse",138372
+2025-06,Philippines,grid + off-grid,Solar,416199
+2025-06,Philippines,grid + off-grid,Total Generation,11658128
+2025-06,Philippines,grid + off-grid,Wind,37904
+2025-06,Philippines,off-grid,Biomass,0
+2025-06,Philippines,off-grid,Coal,17974
+2025-06,Philippines,off-grid,Combined Cycle,0
+2025-06,Philippines,off-grid,Diesel,189067
+2025-06,Philippines,off-grid,Gas Turbine,0
+2025-06,Philippines,off-grid,Geothermal,0
+2025-06,Philippines,off-grid,Hydro,8032
+2025-06,Philippines,off-grid,LFG,0
+2025-06,Philippines,off-grid,Natural Gas,0
+2025-06,Philippines,off-grid,Oil Thermal,0
+2025-06,Philippines,off-grid,Oil-based,189067
+2025-06,Philippines,off-grid,Renewable Energy,11792
+2025-06,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-06,Philippines,off-grid,Solar,2144
+2025-06,Philippines,off-grid,Total Generation,218833
+2025-06,Philippines,off-grid,Wind,1616
+2025-06,Visayas,grid,Biomass,31198
+2025-06,Visayas,grid,Bunker/Diesel,25389
+2025-06,Visayas,grid,Coal,791536
+2025-06,Visayas,grid,Combined Cycle,0
+2025-06,Visayas,grid,Gas Turbine,0
+2025-06,Visayas,grid,Geothermal,504840
+2025-06,Visayas,grid,Hydro,21366
+2025-06,Visayas,grid,LFG,0
+2025-06,Visayas,grid,Natural Gas,0
+2025-06,Visayas,grid,Oil Thermal,0
+2025-06,Visayas,grid,Oil-based,25389
+2025-06,Visayas,grid,Renewable Energy,647668
+2025-06,Visayas,grid,"Rice Husk, Bagasse",31198
+2025-06,Visayas,grid,Solar,81807
+2025-06,Visayas,grid,Total Generation,1464594
+2025-06,Visayas,grid,Wind,8457
+2025-06,Visayas,grid + off-grid,Biomass,31198
+2025-06,Visayas,grid + off-grid,Bunker/Diesel,42902
+2025-06,Visayas,grid + off-grid,Coal,791536
+2025-06,Visayas,grid + off-grid,Combined Cycle,0
+2025-06,Visayas,grid + off-grid,Gas Turbine,0
+2025-06,Visayas,grid + off-grid,Geothermal,504840
+2025-06,Visayas,grid + off-grid,Hydro,21366
+2025-06,Visayas,grid + off-grid,LFG,0
+2025-06,Visayas,grid + off-grid,Natural Gas,0
+2025-06,Visayas,grid + off-grid,Oil Thermal,0
+2025-06,Visayas,grid + off-grid,Oil-based,42902
+2025-06,Visayas,grid + off-grid,Renewable Energy,647668
+2025-06,Visayas,grid + off-grid,"Rice Husk, Bagasse",31198
+2025-06,Visayas,grid + off-grid,Solar,81807
+2025-06,Visayas,grid + off-grid,Total Generation,1482107
+2025-06,Visayas,grid + off-grid,Wind,8457
+2025-06,Visayas,off-grid,Biomass,0
+2025-06,Visayas,off-grid,Bunker/Diesel,17513
+2025-06,Visayas,off-grid,Coal,0
+2025-06,Visayas,off-grid,Combined Cycle,0
+2025-06,Visayas,off-grid,Gas Turbine,0
+2025-06,Visayas,off-grid,Geothermal,0
+2025-06,Visayas,off-grid,Hydro,0
+2025-06,Visayas,off-grid,LFG,0
+2025-06,Visayas,off-grid,Natural Gas,0
+2025-06,Visayas,off-grid,Oil Thermal,0
+2025-06,Visayas,off-grid,Oil-based,17513
+2025-06,Visayas,off-grid,Renewable Energy,0
+2025-06,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-06,Visayas,off-grid,Solar,0
+2025-06,Visayas,off-grid,Total Generation,17513
+2025-06,Visayas,off-grid,Wind,0
+2025-07,Luzon,grid,Biogas,897
+2025-07,Luzon,grid,Biomass,56471
+2025-07,Luzon,grid,Coal,4071491
+2025-07,Luzon,grid,Combined Cycle,361
+2025-07,Luzon,grid,Diesel,12074
+2025-07,Luzon,grid,Gas Turbine,0
+2025-07,Luzon,grid,Geothermal,319898
+2025-07,Luzon,grid,Hydro,693384
+2025-07,Luzon,grid,LFG,506
+2025-07,Luzon,grid,Natural Gas,2058177
+2025-07,Luzon,grid,Oil Thermal,0
+2025-07,Luzon,grid,Oil-based,12435
+2025-07,Luzon,grid,Renewable Energy,1350392
+2025-07,Luzon,grid,"Rice Husk, Bagasse",55068
+2025-07,Luzon,grid,Solar,231431
+2025-07,Luzon,grid,Total Generation,7492495
+2025-07,Luzon,grid,Wind,49208
+2025-07,Luzon,grid + off-grid,Biogas,897
+2025-07,Luzon,grid + off-grid,Biomass,56471
+2025-07,Luzon,grid + off-grid,Coal,4088110
+2025-07,Luzon,grid + off-grid,Combined Cycle,361
+2025-07,Luzon,grid + off-grid,Diesel,145579
+2025-07,Luzon,grid + off-grid,Gas Turbine,0
+2025-07,Luzon,grid + off-grid,Geothermal,319898
+2025-07,Luzon,grid + off-grid,Hydro,701787
+2025-07,Luzon,grid + off-grid,LFG,506
+2025-07,Luzon,grid + off-grid,Natural Gas,2058177
+2025-07,Luzon,grid + off-grid,Oil Thermal,0
+2025-07,Luzon,grid + off-grid,Oil-based,145940
+2025-07,Luzon,grid + off-grid,Renewable Energy,1361401
+2025-07,Luzon,grid + off-grid,"Rice Husk, Bagasse",55068
+2025-07,Luzon,grid + off-grid,Solar,233198
+2025-07,Luzon,grid + off-grid,Total Generation,7653627
+2025-07,Luzon,grid + off-grid,Wind,50047
+2025-07,Luzon,off-grid,Biomass,0
+2025-07,Luzon,off-grid,Coal,16619
+2025-07,Luzon,off-grid,Combined Cycle,0
+2025-07,Luzon,off-grid,Diesel,133505
+2025-07,Luzon,off-grid,Gas Turbine,0
+2025-07,Luzon,off-grid,Geothermal,0
+2025-07,Luzon,off-grid,Hydro,8403
+2025-07,Luzon,off-grid,LFG,0
+2025-07,Luzon,off-grid,Natural Gas,0
+2025-07,Luzon,off-grid,Oil Thermal,0
+2025-07,Luzon,off-grid,Oil-based,133505
+2025-07,Luzon,off-grid,Renewable Energy,11009
+2025-07,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-07,Luzon,off-grid,Solar,1767
+2025-07,Luzon,off-grid,Total Generation,161132
+2025-07,Luzon,off-grid,Wind,839
+2025-07,Mindanao,grid,Biogas,1751
+2025-07,Mindanao,grid,Biomass,35905
+2025-07,Mindanao,grid,Coal,1060499
+2025-07,Mindanao,grid,Combined Cycle,0
+2025-07,Mindanao,grid,Diesel,7896
+2025-07,Mindanao,grid,Gas Turbine,0
+2025-07,Mindanao,grid,Geothermal,58128
+2025-07,Mindanao,grid,Hydro,552785
+2025-07,Mindanao,grid,Natural Gas,0
+2025-07,Mindanao,grid,Oil Thermal,0
+2025-07,Mindanao,grid,Oil-based,7896
+2025-07,Mindanao,grid,Renewable Energy,661242
+2025-07,Mindanao,grid,"Rice Husk, Bagasse",34154
+2025-07,Mindanao,grid,Solar,14424
+2025-07,Mindanao,grid,Total Generation,1729637
+2025-07,Mindanao,grid,Wind,0
+2025-07,Mindanao,grid + off-grid,Biogas,1751
+2025-07,Mindanao,grid + off-grid,Biomass,35905
+2025-07,Mindanao,grid + off-grid,Coal,1060499
+2025-07,Mindanao,grid + off-grid,Combined Cycle,0
+2025-07,Mindanao,grid + off-grid,Diesel,32661
+2025-07,Mindanao,grid + off-grid,Gas Turbine,0
+2025-07,Mindanao,grid + off-grid,Geothermal,58128
+2025-07,Mindanao,grid + off-grid,Hydro,552843
+2025-07,Mindanao,grid + off-grid,LFG,0
+2025-07,Mindanao,grid + off-grid,Natural Gas,0
+2025-07,Mindanao,grid + off-grid,Oil Thermal,0
+2025-07,Mindanao,grid + off-grid,Oil-based,32661
+2025-07,Mindanao,grid + off-grid,Renewable Energy,661300
+2025-07,Mindanao,grid + off-grid,"Rice Husk, Bagasse",34154
+2025-07,Mindanao,grid + off-grid,Solar,14424
+2025-07,Mindanao,grid + off-grid,Total Generation,1754460
+2025-07,Mindanao,grid + off-grid,Wind,0
+2025-07,Mindanao,off-grid,Biomass,0
+2025-07,Mindanao,off-grid,Coal,0
+2025-07,Mindanao,off-grid,Combined Cycle,0
+2025-07,Mindanao,off-grid,Diesel,24765
+2025-07,Mindanao,off-grid,Gas Turbine,0
+2025-07,Mindanao,off-grid,Geothermal,0
+2025-07,Mindanao,off-grid,Hydro,58
+2025-07,Mindanao,off-grid,LFG,0
+2025-07,Mindanao,off-grid,Natural Gas,0
+2025-07,Mindanao,off-grid,Oil Thermal,0
+2025-07,Mindanao,off-grid,Oil-based,24765
+2025-07,Mindanao,off-grid,Renewable Energy,58
+2025-07,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-07,Mindanao,off-grid,Solar,0
+2025-07,Mindanao,off-grid,Total Generation,24823
+2025-07,Mindanao,off-grid,Wind,0
+2025-07,Philippines,grid,Biogas,2648
+2025-07,Philippines,grid,Biomass,107482
+2025-07,Philippines,grid,Coal,5853218
+2025-07,Philippines,grid,Combined Cycle,361
+2025-07,Philippines,grid,Diesel,47895
+2025-07,Philippines,grid,Gas Turbine,0
+2025-07,Philippines,grid,Geothermal,850599
+2025-07,Philippines,grid,Hydro,1262994
+2025-07,Philippines,grid,LFG,506
+2025-07,Philippines,grid,Natural Gas,2058177
+2025-07,Philippines,grid,Oil Thermal,0
+2025-07,Philippines,grid,Oil-based,48256
+2025-07,Philippines,grid,Renewable Energy,2609759
+2025-07,Philippines,grid,"Rice Husk, Bagasse",104328
+2025-07,Philippines,grid,Solar,321097
+2025-07,Philippines,grid,Total Generation,10569410
+2025-07,Philippines,grid,Wind,67586
+2025-07,Philippines,grid + off-grid,Biogas,2648
+2025-07,Philippines,grid + off-grid,Biomass,107482
+2025-07,Philippines,grid + off-grid,Coal,5869837
+2025-07,Philippines,grid + off-grid,Combined Cycle,361
+2025-07,Philippines,grid + off-grid,Diesel,223309
+2025-07,Philippines,grid + off-grid,Gas Turbine,0
+2025-07,Philippines,grid + off-grid,Geothermal,850599
+2025-07,Philippines,grid + off-grid,Hydro,1271454
+2025-07,Philippines,grid + off-grid,LFG,506
+2025-07,Philippines,grid + off-grid,Natural Gas,2058177
+2025-07,Philippines,grid + off-grid,Oil Thermal,0
+2025-07,Philippines,grid + off-grid,Oil-based,223670
+2025-07,Philippines,grid + off-grid,Renewable Energy,2620825
+2025-07,Philippines,grid + off-grid,"Rice Husk, Bagasse",104328
+2025-07,Philippines,grid + off-grid,Solar,322864
+2025-07,Philippines,grid + off-grid,Total Generation,10772509
+2025-07,Philippines,grid + off-grid,Wind,68425
+2025-07,Philippines,off-grid,Biomass,0
+2025-07,Philippines,off-grid,Coal,16619
+2025-07,Philippines,off-grid,Combined Cycle,0
+2025-07,Philippines,off-grid,Diesel,175414
+2025-07,Philippines,off-grid,Gas Turbine,0
+2025-07,Philippines,off-grid,Geothermal,0
+2025-07,Philippines,off-grid,Hydro,8460
+2025-07,Philippines,off-grid,LFG,0
+2025-07,Philippines,off-grid,Natural Gas,0
+2025-07,Philippines,off-grid,Oil Thermal,0
+2025-07,Philippines,off-grid,Oil-based,175414
+2025-07,Philippines,off-grid,Renewable Energy,11066
+2025-07,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-07,Philippines,off-grid,Solar,1767
+2025-07,Philippines,off-grid,Total Generation,203099
+2025-07,Philippines,off-grid,Wind,839
+2025-07,Visayas,grid,Biomass,15106
+2025-07,Visayas,grid,Bunker/Diesel,27926
+2025-07,Visayas,grid,Coal,721227
+2025-07,Visayas,grid,Combined Cycle,0
+2025-07,Visayas,grid,Gas Turbine,0
+2025-07,Visayas,grid,Geothermal,472573
+2025-07,Visayas,grid,Hydro,16825
+2025-07,Visayas,grid,LFG,0
+2025-07,Visayas,grid,Natural Gas,0
+2025-07,Visayas,grid,Oil Thermal,0
+2025-07,Visayas,grid,Oil-based,27926
+2025-07,Visayas,grid,Renewable Energy,598124
+2025-07,Visayas,grid,"Rice Husk, Bagasse",15106
+2025-07,Visayas,grid,Solar,75242
+2025-07,Visayas,grid,Total Generation,1347277
+2025-07,Visayas,grid,Wind,18378
+2025-07,Visayas,grid + off-grid,Biomass,15106
+2025-07,Visayas,grid + off-grid,Bunker/Diesel,45070
+2025-07,Visayas,grid + off-grid,Coal,721227
+2025-07,Visayas,grid + off-grid,Combined Cycle,0
+2025-07,Visayas,grid + off-grid,Gas Turbine,0
+2025-07,Visayas,grid + off-grid,Geothermal,472573
+2025-07,Visayas,grid + off-grid,Hydro,16825
+2025-07,Visayas,grid + off-grid,LFG,0
+2025-07,Visayas,grid + off-grid,Natural Gas,0
+2025-07,Visayas,grid + off-grid,Oil Thermal,0
+2025-07,Visayas,grid + off-grid,Oil-based,45070
+2025-07,Visayas,grid + off-grid,Renewable Energy,598124
+2025-07,Visayas,grid + off-grid,"Rice Husk, Bagasse",15106
+2025-07,Visayas,grid + off-grid,Solar,75242
+2025-07,Visayas,grid + off-grid,Total Generation,1364421
+2025-07,Visayas,grid + off-grid,Wind,18378
+2025-07,Visayas,off-grid,Biomass,0
+2025-07,Visayas,off-grid,Bunker/Diesel,17144
+2025-07,Visayas,off-grid,Coal,0
+2025-07,Visayas,off-grid,Combined Cycle,0
+2025-07,Visayas,off-grid,Gas Turbine,0
+2025-07,Visayas,off-grid,Geothermal,0
+2025-07,Visayas,off-grid,Hydro,0
+2025-07,Visayas,off-grid,LFG,0
+2025-07,Visayas,off-grid,Natural Gas,0
+2025-07,Visayas,off-grid,Oil Thermal,0
+2025-07,Visayas,off-grid,Oil-based,17144
+2025-07,Visayas,off-grid,Renewable Energy,0
+2025-07,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-07,Visayas,off-grid,Solar,0
+2025-07,Visayas,off-grid,Total Generation,17144
+2025-07,Visayas,off-grid,Wind,0
+2025-08,Luzon,grid,Biogas,736
+2025-08,Luzon,grid,Biomass,49746
+2025-08,Luzon,grid,Coal,3834671
+2025-08,Luzon,grid,Combined Cycle,3137
+2025-08,Luzon,grid,Diesel,10229
+2025-08,Luzon,grid,Gas Turbine,0
+2025-08,Luzon,grid,Geothermal,352903
+2025-08,Luzon,grid,Hydro,926123
+2025-08,Luzon,grid,LFG,489
+2025-08,Luzon,grid,Natural Gas,2221407
+2025-08,Luzon,grid,Oil Thermal,0
+2025-08,Luzon,grid,Oil-based,13366
+2025-08,Luzon,grid,Renewable Energy,1690807
+2025-08,Luzon,grid,"Rice Husk, Bagasse",48520
+2025-08,Luzon,grid,Solar,308886
+2025-08,Luzon,grid,Total Generation,7760251
+2025-08,Luzon,grid,Wind,53149
+2025-08,Luzon,grid + off-grid,Biogas,736
+2025-08,Luzon,grid + off-grid,Biomass,49746
+2025-08,Luzon,grid + off-grid,Coal,3853929
+2025-08,Luzon,grid + off-grid,Combined Cycle,3137
+2025-08,Luzon,grid + off-grid,Diesel,150938
+2025-08,Luzon,grid + off-grid,Gas Turbine,0
+2025-08,Luzon,grid + off-grid,Geothermal,352903
+2025-08,Luzon,grid + off-grid,Hydro,933127
+2025-08,Luzon,grid + off-grid,LFG,489
+2025-08,Luzon,grid + off-grid,Natural Gas,2221407
+2025-08,Luzon,grid + off-grid,Oil Thermal,0
+2025-08,Luzon,grid + off-grid,Oil-based,154075
+2025-08,Luzon,grid + off-grid,Renewable Energy,1701030
+2025-08,Luzon,grid + off-grid,"Rice Husk, Bagasse",48520
+2025-08,Luzon,grid + off-grid,Solar,311219
+2025-08,Luzon,grid + off-grid,Total Generation,7930441
+2025-08,Luzon,grid + off-grid,Wind,54035
+2025-08,Luzon,off-grid,Biomass,0
+2025-08,Luzon,off-grid,Coal,19258
+2025-08,Luzon,off-grid,Combined Cycle,0
+2025-08,Luzon,off-grid,Diesel,140709
+2025-08,Luzon,off-grid,Gas Turbine,0
+2025-08,Luzon,off-grid,Geothermal,0
+2025-08,Luzon,off-grid,Hydro,7004
+2025-08,Luzon,off-grid,LFG,0
+2025-08,Luzon,off-grid,Natural Gas,0
+2025-08,Luzon,off-grid,Oil Thermal,0
+2025-08,Luzon,off-grid,Oil-based,140709
+2025-08,Luzon,off-grid,Renewable Energy,10223
+2025-08,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-08,Luzon,off-grid,Solar,2333
+2025-08,Luzon,off-grid,Total Generation,170190
+2025-08,Luzon,off-grid,Wind,886
+2025-08,Mindanao,grid,Biogas,1180
+2025-08,Mindanao,grid,Biomass,28081
+2025-08,Mindanao,grid,Coal,1093237
+2025-08,Mindanao,grid,Combined Cycle,0
+2025-08,Mindanao,grid,Diesel,30020
+2025-08,Mindanao,grid,Gas Turbine,0
+2025-08,Mindanao,grid,Geothermal,59707
+2025-08,Mindanao,grid,Hydro,546666
+2025-08,Mindanao,grid,Natural Gas,0
+2025-08,Mindanao,grid,Oil Thermal,0
+2025-08,Mindanao,grid,Oil-based,30020
+2025-08,Mindanao,grid,Renewable Energy,651049
+2025-08,Mindanao,grid,"Rice Husk, Bagasse",26900
+2025-08,Mindanao,grid,Solar,16596
+2025-08,Mindanao,grid,Total Generation,1774305
+2025-08,Mindanao,grid,Wind,0
+2025-08,Mindanao,grid + off-grid,Biogas,1180
+2025-08,Mindanao,grid + off-grid,Biomass,28081
+2025-08,Mindanao,grid + off-grid,Coal,1093237
+2025-08,Mindanao,grid + off-grid,Combined Cycle,0
+2025-08,Mindanao,grid + off-grid,Diesel,56017
+2025-08,Mindanao,grid + off-grid,Gas Turbine,0
+2025-08,Mindanao,grid + off-grid,Geothermal,59707
+2025-08,Mindanao,grid + off-grid,Hydro,546731
+2025-08,Mindanao,grid + off-grid,LFG,0
+2025-08,Mindanao,grid + off-grid,Natural Gas,0
+2025-08,Mindanao,grid + off-grid,Oil Thermal,0
+2025-08,Mindanao,grid + off-grid,Oil-based,56017
+2025-08,Mindanao,grid + off-grid,Renewable Energy,651114
+2025-08,Mindanao,grid + off-grid,"Rice Husk, Bagasse",26900
+2025-08,Mindanao,grid + off-grid,Solar,16596
+2025-08,Mindanao,grid + off-grid,Total Generation,1800367
+2025-08,Mindanao,grid + off-grid,Wind,0
+2025-08,Mindanao,off-grid,Biomass,0
+2025-08,Mindanao,off-grid,Coal,0
+2025-08,Mindanao,off-grid,Combined Cycle,0
+2025-08,Mindanao,off-grid,Diesel,25997
+2025-08,Mindanao,off-grid,Gas Turbine,0
+2025-08,Mindanao,off-grid,Geothermal,0
+2025-08,Mindanao,off-grid,Hydro,65
+2025-08,Mindanao,off-grid,LFG,0
+2025-08,Mindanao,off-grid,Natural Gas,0
+2025-08,Mindanao,off-grid,Oil Thermal,0
+2025-08,Mindanao,off-grid,Oil-based,25997
+2025-08,Mindanao,off-grid,Renewable Energy,65
+2025-08,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-08,Mindanao,off-grid,Solar,0
+2025-08,Mindanao,off-grid,Total Generation,26062
+2025-08,Mindanao,off-grid,Wind,0
+2025-08,Philippines,grid,Biogas,1916
+2025-08,Philippines,grid,Biomass,78584
+2025-08,Philippines,grid,Coal,5596498
+2025-08,Philippines,grid,Combined Cycle,3137
+2025-08,Philippines,grid,Diesel,88588
+2025-08,Philippines,grid,Gas Turbine,0
+2025-08,Philippines,grid,Geothermal,838797
+2025-08,Philippines,grid,Hydro,1490928
+2025-08,Philippines,grid,LFG,489
+2025-08,Philippines,grid,Natural Gas,2221407
+2025-08,Philippines,grid,Oil Thermal,0
+2025-08,Philippines,grid,Oil-based,91725
+2025-08,Philippines,grid,Renewable Energy,2887456
+2025-08,Philippines,grid,"Rice Husk, Bagasse",76179
+2025-08,Philippines,grid,Solar,415754
+2025-08,Philippines,grid,Total Generation,10797087
+2025-08,Philippines,grid,Wind,63394
+2025-08,Philippines,grid + off-grid,Biogas,1916
+2025-08,Philippines,grid + off-grid,Biomass,78584
+2025-08,Philippines,grid + off-grid,Coal,5615756
+2025-08,Philippines,grid + off-grid,Combined Cycle,3137
+2025-08,Philippines,grid + off-grid,Diesel,273218
+2025-08,Philippines,grid + off-grid,Gas Turbine,0
+2025-08,Philippines,grid + off-grid,Geothermal,838797
+2025-08,Philippines,grid + off-grid,Hydro,1497997
+2025-08,Philippines,grid + off-grid,LFG,489
+2025-08,Philippines,grid + off-grid,Natural Gas,2221407
+2025-08,Philippines,grid + off-grid,Oil Thermal,0
+2025-08,Philippines,grid + off-grid,Oil-based,276355
+2025-08,Philippines,grid + off-grid,Renewable Energy,2897745
+2025-08,Philippines,grid + off-grid,"Rice Husk, Bagasse",76179
+2025-08,Philippines,grid + off-grid,Solar,418087
+2025-08,Philippines,grid + off-grid,Total Generation,11011263
+2025-08,Philippines,grid + off-grid,Wind,64280
+2025-08,Philippines,off-grid,Biomass,0
+2025-08,Philippines,off-grid,Coal,19258
+2025-08,Philippines,off-grid,Combined Cycle,0
+2025-08,Philippines,off-grid,Diesel,184630
+2025-08,Philippines,off-grid,Gas Turbine,0
+2025-08,Philippines,off-grid,Geothermal,0
+2025-08,Philippines,off-grid,Hydro,7069
+2025-08,Philippines,off-grid,LFG,0
+2025-08,Philippines,off-grid,Natural Gas,0
+2025-08,Philippines,off-grid,Oil Thermal,0
+2025-08,Philippines,off-grid,Oil-based,184630
+2025-08,Philippines,off-grid,Renewable Energy,10289
+2025-08,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-08,Philippines,off-grid,Solar,2333
+2025-08,Philippines,off-grid,Total Generation,214176
+2025-08,Philippines,off-grid,Wind,886
+2025-08,Visayas,grid,Biomass,758
+2025-08,Visayas,grid,Bunker/Diesel,48339
+2025-08,Visayas,grid,Coal,668590
+2025-08,Visayas,grid,Combined Cycle,0
+2025-08,Visayas,grid,Gas Turbine,0
+2025-08,Visayas,grid,Geothermal,426187
+2025-08,Visayas,grid,Hydro,18139
+2025-08,Visayas,grid,LFG,0
+2025-08,Visayas,grid,Natural Gas,0
+2025-08,Visayas,grid,Oil Thermal,0
+2025-08,Visayas,grid,Oil-based,48339
+2025-08,Visayas,grid,Renewable Energy,545601
+2025-08,Visayas,grid,"Rice Husk, Bagasse",758
+2025-08,Visayas,grid,Solar,90272
+2025-08,Visayas,grid,Total Generation,1262530
+2025-08,Visayas,grid,Wind,10245
+2025-08,Visayas,grid + off-grid,Biomass,758
+2025-08,Visayas,grid + off-grid,Bunker/Diesel,66263
+2025-08,Visayas,grid + off-grid,Coal,668590
+2025-08,Visayas,grid + off-grid,Combined Cycle,0
+2025-08,Visayas,grid + off-grid,Gas Turbine,0
+2025-08,Visayas,grid + off-grid,Geothermal,426187
+2025-08,Visayas,grid + off-grid,Hydro,18139
+2025-08,Visayas,grid + off-grid,LFG,0
+2025-08,Visayas,grid + off-grid,Natural Gas,0
+2025-08,Visayas,grid + off-grid,Oil Thermal,0
+2025-08,Visayas,grid + off-grid,Oil-based,66263
+2025-08,Visayas,grid + off-grid,Renewable Energy,545601
+2025-08,Visayas,grid + off-grid,"Rice Husk, Bagasse",758
+2025-08,Visayas,grid + off-grid,Solar,90272
+2025-08,Visayas,grid + off-grid,Total Generation,1280454
+2025-08,Visayas,grid + off-grid,Wind,10245
+2025-08,Visayas,off-grid,Biomass,0
+2025-08,Visayas,off-grid,Bunker/Diesel,17924
+2025-08,Visayas,off-grid,Coal,0
+2025-08,Visayas,off-grid,Combined Cycle,0
+2025-08,Visayas,off-grid,Gas Turbine,0
+2025-08,Visayas,off-grid,Geothermal,0
+2025-08,Visayas,off-grid,Hydro,0
+2025-08,Visayas,off-grid,LFG,0
+2025-08,Visayas,off-grid,Natural Gas,0
+2025-08,Visayas,off-grid,Oil Thermal,0
+2025-08,Visayas,off-grid,Oil-based,17924
+2025-08,Visayas,off-grid,Renewable Energy,0
+2025-08,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-08,Visayas,off-grid,Solar,0
+2025-08,Visayas,off-grid,Total Generation,17924
+2025-08,Visayas,off-grid,Wind,0
+2025-09,Luzon,grid,Biogas,755
+2025-09,Luzon,grid,Biomass,54874
+2025-09,Luzon,grid,Coal,3991816
+2025-09,Luzon,grid,Combined Cycle,729
+2025-09,Luzon,grid,Diesel,7116
+2025-09,Luzon,grid,Gas Turbine,0
+2025-09,Luzon,grid,Geothermal,354554
+2025-09,Luzon,grid,Hydro,995743
+2025-09,Luzon,grid,LFG,603
+2025-09,Luzon,grid,Natural Gas,1836866
+2025-09,Luzon,grid,Oil Thermal,0
+2025-09,Luzon,grid,Oil-based,7845
+2025-09,Luzon,grid,Renewable Energy,1768933
+2025-09,Luzon,grid,"Rice Husk, Bagasse",53515
+2025-09,Luzon,grid,Solar,263600
+2025-09,Luzon,grid,Total Generation,7605460
+2025-09,Luzon,grid,Wind,100162
+2025-09,Luzon,grid + off-grid,Biogas,755
+2025-09,Luzon,grid + off-grid,Biomass,54874
+2025-09,Luzon,grid + off-grid,Coal,4013404
+2025-09,Luzon,grid + off-grid,Combined Cycle,729
+2025-09,Luzon,grid + off-grid,Diesel,135364
+2025-09,Luzon,grid + off-grid,Gas Turbine,0
+2025-09,Luzon,grid + off-grid,Geothermal,354554
+2025-09,Luzon,grid + off-grid,Hydro,1005997
+2025-09,Luzon,grid + off-grid,LFG,603
+2025-09,Luzon,grid + off-grid,Natural Gas,1836866
+2025-09,Luzon,grid + off-grid,Oil Thermal,0
+2025-09,Luzon,grid + off-grid,Oil-based,136093
+2025-09,Luzon,grid + off-grid,Renewable Energy,1782253
+2025-09,Luzon,grid + off-grid,"Rice Husk, Bagasse",53515
+2025-09,Luzon,grid + off-grid,Solar,265452
+2025-09,Luzon,grid + off-grid,Total Generation,7768616
+2025-09,Luzon,grid + off-grid,Wind,101377
+2025-09,Luzon,off-grid,Biomass,0
+2025-09,Luzon,off-grid,Coal,21588
+2025-09,Luzon,off-grid,Combined Cycle,0
+2025-09,Luzon,off-grid,Diesel,128248
+2025-09,Luzon,off-grid,Gas Turbine,0
+2025-09,Luzon,off-grid,Geothermal,0
+2025-09,Luzon,off-grid,Hydro,10254
+2025-09,Luzon,off-grid,LFG,0
+2025-09,Luzon,off-grid,Natural Gas,0
+2025-09,Luzon,off-grid,Oil Thermal,0
+2025-09,Luzon,off-grid,Oil-based,128248
+2025-09,Luzon,off-grid,Renewable Energy,13320
+2025-09,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-09,Luzon,off-grid,Solar,1852
+2025-09,Luzon,off-grid,Total Generation,163156
+2025-09,Luzon,off-grid,Wind,1215
+2025-09,Mindanao,grid,Biogas,756
+2025-09,Mindanao,grid,Biomass,23030
+2025-09,Mindanao,grid,Coal,1065478
+2025-09,Mindanao,grid,Combined Cycle,0
+2025-09,Mindanao,grid,Diesel,13158
+2025-09,Mindanao,grid,Gas Turbine,0
+2025-09,Mindanao,grid,Geothermal,59618
+2025-09,Mindanao,grid,Hydro,544210
+2025-09,Mindanao,grid,Natural Gas,0
+2025-09,Mindanao,grid,Oil Thermal,0
+2025-09,Mindanao,grid,Oil-based,13158
+2025-09,Mindanao,grid,Renewable Energy,641421
+2025-09,Mindanao,grid,"Rice Husk, Bagasse",22273
+2025-09,Mindanao,grid,Solar,14563
+2025-09,Mindanao,grid,Total Generation,1720056
+2025-09,Mindanao,grid,Wind,0
+2025-09,Mindanao,grid + off-grid,Biogas,756
+2025-09,Mindanao,grid + off-grid,Biomass,23030
+2025-09,Mindanao,grid + off-grid,Coal,1065478
+2025-09,Mindanao,grid + off-grid,Combined Cycle,0
+2025-09,Mindanao,grid + off-grid,Diesel,38909
+2025-09,Mindanao,grid + off-grid,Gas Turbine,0
+2025-09,Mindanao,grid + off-grid,Geothermal,59618
+2025-09,Mindanao,grid + off-grid,Hydro,544246
+2025-09,Mindanao,grid + off-grid,LFG,0
+2025-09,Mindanao,grid + off-grid,Natural Gas,0
+2025-09,Mindanao,grid + off-grid,Oil Thermal,0
+2025-09,Mindanao,grid + off-grid,Oil-based,38909
+2025-09,Mindanao,grid + off-grid,Renewable Energy,641457
+2025-09,Mindanao,grid + off-grid,"Rice Husk, Bagasse",22273
+2025-09,Mindanao,grid + off-grid,Solar,14563
+2025-09,Mindanao,grid + off-grid,Total Generation,1745842
+2025-09,Mindanao,grid + off-grid,Wind,0
+2025-09,Mindanao,off-grid,Biomass,0
+2025-09,Mindanao,off-grid,Coal,0
+2025-09,Mindanao,off-grid,Combined Cycle,0
+2025-09,Mindanao,off-grid,Diesel,25751
+2025-09,Mindanao,off-grid,Gas Turbine,0
+2025-09,Mindanao,off-grid,Geothermal,0
+2025-09,Mindanao,off-grid,Hydro,36
+2025-09,Mindanao,off-grid,LFG,0
+2025-09,Mindanao,off-grid,Natural Gas,0
+2025-09,Mindanao,off-grid,Oil Thermal,0
+2025-09,Mindanao,off-grid,Oil-based,25751
+2025-09,Mindanao,off-grid,Renewable Energy,36
+2025-09,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-09,Mindanao,off-grid,Solar,0
+2025-09,Mindanao,off-grid,Total Generation,25786
+2025-09,Mindanao,off-grid,Wind,0
+2025-09,Philippines,grid,Biogas,1512
+2025-09,Philippines,grid,Biomass,77903
+2025-09,Philippines,grid,Coal,5752911
+2025-09,Philippines,grid,Combined Cycle,729
+2025-09,Philippines,grid,Diesel,47046
+2025-09,Philippines,grid,Gas Turbine,0
+2025-09,Philippines,grid,Geothermal,848015
+2025-09,Philippines,grid,Hydro,1558066
+2025-09,Philippines,grid,LFG,603
+2025-09,Philippines,grid,Natural Gas,1836866
+2025-09,Philippines,grid,Oil Thermal,0
+2025-09,Philippines,grid,Oil-based,47775
+2025-09,Philippines,grid,Renewable Energy,2937506
+2025-09,Philippines,grid,"Rice Husk, Bagasse",75789
+2025-09,Philippines,grid,Solar,345070
+2025-09,Philippines,grid,Total Generation,10575058
+2025-09,Philippines,grid,Wind,108452
+2025-09,Philippines,grid + off-grid,Biogas,1512
+2025-09,Philippines,grid + off-grid,Biomass,77903
+2025-09,Philippines,grid + off-grid,Coal,5774499
+2025-09,Philippines,grid + off-grid,Combined Cycle,729
+2025-09,Philippines,grid + off-grid,Diesel,216820
+2025-09,Philippines,grid + off-grid,Gas Turbine,0
+2025-09,Philippines,grid + off-grid,Geothermal,848015
+2025-09,Philippines,grid + off-grid,Hydro,1568355
+2025-09,Philippines,grid + off-grid,LFG,603
+2025-09,Philippines,grid + off-grid,Natural Gas,1836866
+2025-09,Philippines,grid + off-grid,Oil Thermal,0
+2025-09,Philippines,grid + off-grid,Oil-based,217549
+2025-09,Philippines,grid + off-grid,Renewable Energy,2950862
+2025-09,Philippines,grid + off-grid,"Rice Husk, Bagasse",75789
+2025-09,Philippines,grid + off-grid,Solar,346922
+2025-09,Philippines,grid + off-grid,Total Generation,10779776
+2025-09,Philippines,grid + off-grid,Wind,109667
+2025-09,Philippines,off-grid,Biomass,0
+2025-09,Philippines,off-grid,Coal,21588
+2025-09,Philippines,off-grid,Combined Cycle,0
+2025-09,Philippines,off-grid,Diesel,169774
+2025-09,Philippines,off-grid,Gas Turbine,0
+2025-09,Philippines,off-grid,Geothermal,0
+2025-09,Philippines,off-grid,Hydro,10289
+2025-09,Philippines,off-grid,LFG,0
+2025-09,Philippines,off-grid,Natural Gas,0
+2025-09,Philippines,off-grid,Oil Thermal,0
+2025-09,Philippines,off-grid,Oil-based,169774
+2025-09,Philippines,off-grid,Renewable Energy,13356
+2025-09,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-09,Philippines,off-grid,Solar,1852
+2025-09,Philippines,off-grid,Total Generation,204718
+2025-09,Philippines,off-grid,Wind,1215
+2025-09,Visayas,grid,Biomass,0
+2025-09,Visayas,grid,Bunker/Diesel,26773
+2025-09,Visayas,grid,Coal,695617
+2025-09,Visayas,grid,Combined Cycle,0
+2025-09,Visayas,grid,Gas Turbine,0
+2025-09,Visayas,grid,Geothermal,433843
+2025-09,Visayas,grid,Hydro,18113
+2025-09,Visayas,grid,LFG,0
+2025-09,Visayas,grid,Natural Gas,0
+2025-09,Visayas,grid,Oil Thermal,0
+2025-09,Visayas,grid,Oil-based,26773
+2025-09,Visayas,grid,Renewable Energy,527152
+2025-09,Visayas,grid,"Rice Husk, Bagasse",0
+2025-09,Visayas,grid,Solar,66907
+2025-09,Visayas,grid,Total Generation,1249542
+2025-09,Visayas,grid,Wind,8290
+2025-09,Visayas,grid + off-grid,Biomass,0
+2025-09,Visayas,grid + off-grid,Bunker/Diesel,42549
+2025-09,Visayas,grid + off-grid,Coal,695617
+2025-09,Visayas,grid + off-grid,Combined Cycle,0
+2025-09,Visayas,grid + off-grid,Gas Turbine,0
+2025-09,Visayas,grid + off-grid,Geothermal,433843
+2025-09,Visayas,grid + off-grid,Hydro,18113
+2025-09,Visayas,grid + off-grid,LFG,0
+2025-09,Visayas,grid + off-grid,Natural Gas,0
+2025-09,Visayas,grid + off-grid,Oil Thermal,0
+2025-09,Visayas,grid + off-grid,Oil-based,42549
+2025-09,Visayas,grid + off-grid,Renewable Energy,527152
+2025-09,Visayas,grid + off-grid,"Rice Husk, Bagasse",0
+2025-09,Visayas,grid + off-grid,Solar,66907
+2025-09,Visayas,grid + off-grid,Total Generation,1265318
+2025-09,Visayas,grid + off-grid,Wind,8290
+2025-09,Visayas,off-grid,Biomass,0
+2025-09,Visayas,off-grid,Bunker/Diesel,15776
+2025-09,Visayas,off-grid,Coal,0
+2025-09,Visayas,off-grid,Combined Cycle,0
+2025-09,Visayas,off-grid,Gas Turbine,0
+2025-09,Visayas,off-grid,Geothermal,0
+2025-09,Visayas,off-grid,Hydro,0
+2025-09,Visayas,off-grid,LFG,0
+2025-09,Visayas,off-grid,Natural Gas,0
+2025-09,Visayas,off-grid,Oil Thermal,0
+2025-09,Visayas,off-grid,Oil-based,15776
+2025-09,Visayas,off-grid,Renewable Energy,0
+2025-09,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-09,Visayas,off-grid,Solar,0
+2025-09,Visayas,off-grid,Total Generation,15776
+2025-09,Visayas,off-grid,Wind,0
+2025-10,Luzon,grid,Biogas,686
+2025-10,Luzon,grid,Biomass,54641
+2025-10,Luzon,grid,Coal,4227793
+2025-10,Luzon,grid,Combined Cycle,1677
+2025-10,Luzon,grid,Diesel,14111
+2025-10,Luzon,grid,Gas Turbine,0
+2025-10,Luzon,grid,Geothermal,324746
+2025-10,Luzon,grid,Hydro,850893
+2025-10,Luzon,grid,LFG,567
+2025-10,Luzon,grid,Natural Gas,1558610
+2025-10,Luzon,grid,Oil Thermal,0
+2025-10,Luzon,grid,Oil-based,15788
+2025-10,Luzon,grid,Renewable Energy,1564874
+2025-10,Luzon,grid,"Rice Husk, Bagasse",53389
+2025-10,Luzon,grid,Solar,261422
+2025-10,Luzon,grid,Total Generation,7367065
+2025-10,Luzon,grid,Wind,73172
+2025-10,Luzon,grid + off-grid,Biogas,686
+2025-10,Luzon,grid + off-grid,Biomass,54641
+2025-10,Luzon,grid + off-grid,Coal,4238664
+2025-10,Luzon,grid + off-grid,Combined Cycle,1677
+2025-10,Luzon,grid + off-grid,Diesel,132799
+2025-10,Luzon,grid + off-grid,Gas Turbine,0
+2025-10,Luzon,grid + off-grid,Geothermal,324746
+2025-10,Luzon,grid + off-grid,Hydro,864101
+2025-10,Luzon,grid + off-grid,LFG,567
+2025-10,Luzon,grid + off-grid,Natural Gas,1558610
+2025-10,Luzon,grid + off-grid,Oil Thermal,0
+2025-10,Luzon,grid + off-grid,Oil-based,134476
+2025-10,Luzon,grid + off-grid,Renewable Energy,1582076
+2025-10,Luzon,grid + off-grid,"Rice Husk, Bagasse",53389
+2025-10,Luzon,grid + off-grid,Solar,262936
+2025-10,Luzon,grid + off-grid,Total Generation,7513826
+2025-10,Luzon,grid + off-grid,Wind,75652
+2025-10,Luzon,off-grid,Biomass,0
+2025-10,Luzon,off-grid,Coal,10871
+2025-10,Luzon,off-grid,Combined Cycle,0
+2025-10,Luzon,off-grid,Diesel,118688
+2025-10,Luzon,off-grid,Gas Turbine,0
+2025-10,Luzon,off-grid,Geothermal,0
+2025-10,Luzon,off-grid,Hydro,13208
+2025-10,Luzon,off-grid,LFG,0
+2025-10,Luzon,off-grid,Natural Gas,0
+2025-10,Luzon,off-grid,Oil Thermal,0
+2025-10,Luzon,off-grid,Oil-based,118688
+2025-10,Luzon,off-grid,Renewable Energy,17202
+2025-10,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-10,Luzon,off-grid,Solar,1514
+2025-10,Luzon,off-grid,Total Generation,146761
+2025-10,Luzon,off-grid,Wind,2480
+2025-10,Mindanao,grid,Biogas,1231
+2025-10,Mindanao,grid,Biomass,26915
+2025-10,Mindanao,grid,Coal,1112672
+2025-10,Mindanao,grid,Combined Cycle,0
+2025-10,Mindanao,grid,Diesel,23284
+2025-10,Mindanao,grid,Gas Turbine,0
+2025-10,Mindanao,grid,Geothermal,61280
+2025-10,Mindanao,grid,Hydro,498212
+2025-10,Mindanao,grid,Natural Gas,0
+2025-10,Mindanao,grid,Oil Thermal,0
+2025-10,Mindanao,grid,Oil-based,23284
+2025-10,Mindanao,grid,Renewable Energy,601302
+2025-10,Mindanao,grid,"Rice Husk, Bagasse",25685
+2025-10,Mindanao,grid,Solar,14894
+2025-10,Mindanao,grid,Total Generation,1737258
+2025-10,Mindanao,grid,Wind,0
+2025-10,Mindanao,grid + off-grid,Biogas,1231
+2025-10,Mindanao,grid + off-grid,Biomass,26915
+2025-10,Mindanao,grid + off-grid,Coal,1112672
+2025-10,Mindanao,grid + off-grid,Combined Cycle,0
+2025-10,Mindanao,grid + off-grid,Diesel,48361
+2025-10,Mindanao,grid + off-grid,Gas Turbine,0
+2025-10,Mindanao,grid + off-grid,Geothermal,61280
+2025-10,Mindanao,grid + off-grid,Hydro,498266
+2025-10,Mindanao,grid + off-grid,LFG,0
+2025-10,Mindanao,grid + off-grid,Natural Gas,0
+2025-10,Mindanao,grid + off-grid,Oil Thermal,0
+2025-10,Mindanao,grid + off-grid,Oil-based,48361
+2025-10,Mindanao,grid + off-grid,Renewable Energy,601356
+2025-10,Mindanao,grid + off-grid,"Rice Husk, Bagasse",25685
+2025-10,Mindanao,grid + off-grid,Solar,14894
+2025-10,Mindanao,grid + off-grid,Total Generation,1762389
+2025-10,Mindanao,grid + off-grid,Wind,0
+2025-10,Mindanao,off-grid,Biomass,0
+2025-10,Mindanao,off-grid,Coal,0
+2025-10,Mindanao,off-grid,Combined Cycle,0
+2025-10,Mindanao,off-grid,Diesel,25077
+2025-10,Mindanao,off-grid,Gas Turbine,0
+2025-10,Mindanao,off-grid,Geothermal,0
+2025-10,Mindanao,off-grid,Hydro,54
+2025-10,Mindanao,off-grid,LFG,0
+2025-10,Mindanao,off-grid,Natural Gas,0
+2025-10,Mindanao,off-grid,Oil Thermal,0
+2025-10,Mindanao,off-grid,Oil-based,25077
+2025-10,Mindanao,off-grid,Renewable Energy,54
+2025-10,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-10,Mindanao,off-grid,Solar,0
+2025-10,Mindanao,off-grid,Total Generation,25131
+2025-10,Mindanao,off-grid,Wind,0
+2025-10,Philippines,grid,Biogas,1917
+2025-10,Philippines,grid,Biomass,130933
+2025-10,Philippines,grid,Coal,6002686
+2025-10,Philippines,grid,Combined Cycle,1677
+2025-10,Philippines,grid,Diesel,79806
+2025-10,Philippines,grid,Gas Turbine,0
+2025-10,Philippines,grid,Geothermal,824531
+2025-10,Philippines,grid,Hydro,1420627
+2025-10,Philippines,grid,LFG,567
+2025-10,Philippines,grid,Natural Gas,1558610
+2025-10,Philippines,grid,Oil Thermal,0
+2025-10,Philippines,grid,Oil-based,81483
+2025-10,Philippines,grid,Renewable Energy,2810943
+2025-10,Philippines,grid,"Rice Husk, Bagasse",128450
+2025-10,Philippines,grid,Solar,353228
+2025-10,Philippines,grid,Total Generation,10453722
+2025-10,Philippines,grid,Wind,81623
+2025-10,Philippines,grid + off-grid,Biogas,1917
+2025-10,Philippines,grid + off-grid,Biomass,130933
+2025-10,Philippines,grid + off-grid,Coal,6013557
+2025-10,Philippines,grid + off-grid,Combined Cycle,1677
+2025-10,Philippines,grid + off-grid,Diesel,240069
+2025-10,Philippines,grid + off-grid,Gas Turbine,0
+2025-10,Philippines,grid + off-grid,Geothermal,824531
+2025-10,Philippines,grid + off-grid,Hydro,1433889
+2025-10,Philippines,grid + off-grid,LFG,567
+2025-10,Philippines,grid + off-grid,Natural Gas,1558610
+2025-10,Philippines,grid + off-grid,Oil Thermal,0
+2025-10,Philippines,grid + off-grid,Oil-based,241746
+2025-10,Philippines,grid + off-grid,Renewable Energy,2828199
+2025-10,Philippines,grid + off-grid,"Rice Husk, Bagasse",128450
+2025-10,Philippines,grid + off-grid,Solar,354742
+2025-10,Philippines,grid + off-grid,Total Generation,10642112
+2025-10,Philippines,grid + off-grid,Wind,84103
+2025-10,Philippines,off-grid,Biomass,0
+2025-10,Philippines,off-grid,Coal,10871
+2025-10,Philippines,off-grid,Combined Cycle,0
+2025-10,Philippines,off-grid,Diesel,160263
+2025-10,Philippines,off-grid,Gas Turbine,0
+2025-10,Philippines,off-grid,Geothermal,0
+2025-10,Philippines,off-grid,Hydro,13262
+2025-10,Philippines,off-grid,LFG,0
+2025-10,Philippines,off-grid,Natural Gas,0
+2025-10,Philippines,off-grid,Oil Thermal,0
+2025-10,Philippines,off-grid,Oil-based,160263
+2025-10,Philippines,off-grid,Renewable Energy,17256
+2025-10,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-10,Philippines,off-grid,Solar,1514
+2025-10,Philippines,off-grid,Total Generation,188390
+2025-10,Philippines,off-grid,Wind,2480
+2025-10,Visayas,grid,Biomass,49377
+2025-10,Visayas,grid,Bunker/Diesel,42411
+2025-10,Visayas,grid,Coal,662221
+2025-10,Visayas,grid,Combined Cycle,0
+2025-10,Visayas,grid,Gas Turbine,0
+2025-10,Visayas,grid,Geothermal,438505
+2025-10,Visayas,grid,Hydro,71522
+2025-10,Visayas,grid,LFG,0
+2025-10,Visayas,grid,Natural Gas,0
+2025-10,Visayas,grid,Oil Thermal,0
+2025-10,Visayas,grid,Oil-based,42411
+2025-10,Visayas,grid,Renewable Energy,644768
+2025-10,Visayas,grid,"Rice Husk, Bagasse",49377
+2025-10,Visayas,grid,Solar,76912
+2025-10,Visayas,grid,Total Generation,1349399
+2025-10,Visayas,grid,Wind,8451
+2025-10,Visayas,grid + off-grid,Biomass,49377
+2025-10,Visayas,grid + off-grid,Bunker/Diesel,58909
+2025-10,Visayas,grid + off-grid,Coal,662221
+2025-10,Visayas,grid + off-grid,Combined Cycle,0
+2025-10,Visayas,grid + off-grid,Gas Turbine,0
+2025-10,Visayas,grid + off-grid,Geothermal,438505
+2025-10,Visayas,grid + off-grid,Hydro,71522
+2025-10,Visayas,grid + off-grid,LFG,0
+2025-10,Visayas,grid + off-grid,Natural Gas,0
+2025-10,Visayas,grid + off-grid,Oil Thermal,0
+2025-10,Visayas,grid + off-grid,Oil-based,58909
+2025-10,Visayas,grid + off-grid,Renewable Energy,644768
+2025-10,Visayas,grid + off-grid,"Rice Husk, Bagasse",49377
+2025-10,Visayas,grid + off-grid,Solar,76912
+2025-10,Visayas,grid + off-grid,Total Generation,1365897
+2025-10,Visayas,grid + off-grid,Wind,8451
+2025-10,Visayas,off-grid,Biomass,0
+2025-10,Visayas,off-grid,Bunker/Diesel,16498
+2025-10,Visayas,off-grid,Coal,0
+2025-10,Visayas,off-grid,Combined Cycle,0
+2025-10,Visayas,off-grid,Gas Turbine,0
+2025-10,Visayas,off-grid,Geothermal,0
+2025-10,Visayas,off-grid,Hydro,0
+2025-10,Visayas,off-grid,LFG,0
+2025-10,Visayas,off-grid,Natural Gas,0
+2025-10,Visayas,off-grid,Oil Thermal,0
+2025-10,Visayas,off-grid,Oil-based,16498
+2025-10,Visayas,off-grid,Renewable Energy,0
+2025-10,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-10,Visayas,off-grid,Solar,0
+2025-10,Visayas,off-grid,Total Generation,16498
+2025-10,Visayas,off-grid,Wind,0
+2025-11,Luzon,grid,Biogas,609
+2025-11,Luzon,grid,Biomass,58947
+2025-11,Luzon,grid,Coal,4021632
+2025-11,Luzon,grid,Combined Cycle,99
+2025-11,Luzon,grid,Diesel,9233
+2025-11,Luzon,grid,Gas Turbine,0
+2025-11,Luzon,grid,Geothermal,337352
+2025-11,Luzon,grid,Hydro,712778
+2025-11,Luzon,grid,LFG,617
+2025-11,Luzon,grid,Natural Gas,1893596
+2025-11,Luzon,grid,Oil Thermal,0
+2025-11,Luzon,grid,Oil-based,9332
+2025-11,Luzon,grid,Renewable Energy,1534610
+2025-11,Luzon,grid,"Rice Husk, Bagasse",57720
+2025-11,Luzon,grid,Solar,273137
+2025-11,Luzon,grid,Total Generation,7459170
+2025-11,Luzon,grid,Wind,152396
+2025-11,Luzon,grid + off-grid,Biogas,609
+2025-11,Luzon,grid + off-grid,Biomass,58947
+2025-11,Luzon,grid + off-grid,Coal,4038177
+2025-11,Luzon,grid + off-grid,Combined Cycle,99
+2025-11,Luzon,grid + off-grid,Diesel,130833
+2025-11,Luzon,grid + off-grid,Gas Turbine,0
+2025-11,Luzon,grid + off-grid,Geothermal,337352
+2025-11,Luzon,grid + off-grid,Hydro,727156
+2025-11,Luzon,grid + off-grid,LFG,617
+2025-11,Luzon,grid + off-grid,Natural Gas,1893596
+2025-11,Luzon,grid + off-grid,Oil Thermal,0
+2025-11,Luzon,grid + off-grid,Oil-based,130932
+2025-11,Luzon,grid + off-grid,Renewable Energy,1554928
+2025-11,Luzon,grid + off-grid,"Rice Husk, Bagasse",57720
+2025-11,Luzon,grid + off-grid,Solar,274924
+2025-11,Luzon,grid + off-grid,Total Generation,7617633
+2025-11,Luzon,grid + off-grid,Wind,156549
+2025-11,Luzon,off-grid,Biomass,0
+2025-11,Luzon,off-grid,Coal,16545
+2025-11,Luzon,off-grid,Combined Cycle,0
+2025-11,Luzon,off-grid,Diesel,121600
+2025-11,Luzon,off-grid,Gas Turbine,0
+2025-11,Luzon,off-grid,Geothermal,0
+2025-11,Luzon,off-grid,Hydro,14378
+2025-11,Luzon,off-grid,LFG,0
+2025-11,Luzon,off-grid,Natural Gas,0
+2025-11,Luzon,off-grid,Oil Thermal,0
+2025-11,Luzon,off-grid,Oil-based,121600
+2025-11,Luzon,off-grid,Renewable Energy,20318
+2025-11,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-11,Luzon,off-grid,Solar,1787
+2025-11,Luzon,off-grid,Total Generation,158463
+2025-11,Luzon,off-grid,Wind,4153
+2025-11,Mindanao,grid,Biogas,1256
+2025-11,Mindanao,grid,Biomass,26415
+2025-11,Mindanao,grid,Coal,1120529
+2025-11,Mindanao,grid,Combined Cycle,0
+2025-11,Mindanao,grid,Diesel,18856
+2025-11,Mindanao,grid,Gas Turbine,0
+2025-11,Mindanao,grid,Geothermal,62462
+2025-11,Mindanao,grid,Hydro,489802
+2025-11,Mindanao,grid,Natural Gas,0
+2025-11,Mindanao,grid,Oil Thermal,0
+2025-11,Mindanao,grid,Oil-based,18856
+2025-11,Mindanao,grid,Renewable Energy,591412
+2025-11,Mindanao,grid,"Rice Husk, Bagasse",25160
+2025-11,Mindanao,grid,Solar,12732
+2025-11,Mindanao,grid,Total Generation,1730797
+2025-11,Mindanao,grid,Wind,0
+2025-11,Mindanao,grid + off-grid,Biogas,1256
+2025-11,Mindanao,grid + off-grid,Biomass,26415
+2025-11,Mindanao,grid + off-grid,Coal,1120529
+2025-11,Mindanao,grid + off-grid,Combined Cycle,0
+2025-11,Mindanao,grid + off-grid,Diesel,44548
+2025-11,Mindanao,grid + off-grid,Gas Turbine,0
+2025-11,Mindanao,grid + off-grid,Geothermal,62462
+2025-11,Mindanao,grid + off-grid,Hydro,489819
+2025-11,Mindanao,grid + off-grid,LFG,0
+2025-11,Mindanao,grid + off-grid,Natural Gas,0
+2025-11,Mindanao,grid + off-grid,Oil Thermal,0
+2025-11,Mindanao,grid + off-grid,Oil-based,44548
+2025-11,Mindanao,grid + off-grid,Renewable Energy,591429
+2025-11,Mindanao,grid + off-grid,"Rice Husk, Bagasse",25160
+2025-11,Mindanao,grid + off-grid,Solar,12732
+2025-11,Mindanao,grid + off-grid,Total Generation,1756506
+2025-11,Mindanao,grid + off-grid,Wind,0
+2025-11,Mindanao,off-grid,Biomass,0
+2025-11,Mindanao,off-grid,Coal,0
+2025-11,Mindanao,off-grid,Combined Cycle,0
+2025-11,Mindanao,off-grid,Diesel,25692
+2025-11,Mindanao,off-grid,Gas Turbine,0
+2025-11,Mindanao,off-grid,Geothermal,0
+2025-11,Mindanao,off-grid,Hydro,17
+2025-11,Mindanao,off-grid,LFG,0
+2025-11,Mindanao,off-grid,Natural Gas,0
+2025-11,Mindanao,off-grid,Oil Thermal,0
+2025-11,Mindanao,off-grid,Oil-based,25692
+2025-11,Mindanao,off-grid,Renewable Energy,17
+2025-11,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-11,Mindanao,off-grid,Solar,0
+2025-11,Mindanao,off-grid,Total Generation,25709
+2025-11,Mindanao,off-grid,Wind,0
+2025-11,Philippines,grid,Biogas,1865
+2025-11,Philippines,grid,Biomass,140611
+2025-11,Philippines,grid,Coal,5779366
+2025-11,Philippines,grid,Combined Cycle,99
+2025-11,Philippines,grid,Diesel,56375
+2025-11,Philippines,grid,Gas Turbine,0
+2025-11,Philippines,grid,Geothermal,862374
+2025-11,Philippines,grid,Hydro,1276256
+2025-11,Philippines,grid,LFG,617
+2025-11,Philippines,grid,Natural Gas,1893596
+2025-11,Philippines,grid,Oil Thermal,0
+2025-11,Philippines,grid,Oil-based,56474
+2025-11,Philippines,grid,Renewable Energy,2802019
+2025-11,Philippines,grid,"Rice Husk, Bagasse",138129
+2025-11,Philippines,grid,Solar,355593
+2025-11,Philippines,grid,Total Generation,10531456
+2025-11,Philippines,grid,Wind,167185
+2025-11,Philippines,grid + off-grid,Biogas,1865
+2025-11,Philippines,grid + off-grid,Biomass,140611
+2025-11,Philippines,grid + off-grid,Coal,5795911
+2025-11,Philippines,grid + off-grid,Combined Cycle,99
+2025-11,Philippines,grid + off-grid,Diesel,219472
+2025-11,Philippines,grid + off-grid,Gas Turbine,0
+2025-11,Philippines,grid + off-grid,Geothermal,862374
+2025-11,Philippines,grid + off-grid,Hydro,1290650
+2025-11,Philippines,grid + off-grid,LFG,617
+2025-11,Philippines,grid + off-grid,Natural Gas,1893596
+2025-11,Philippines,grid + off-grid,Oil Thermal,0
+2025-11,Philippines,grid + off-grid,Oil-based,219571
+2025-11,Philippines,grid + off-grid,Renewable Energy,2822354
+2025-11,Philippines,grid + off-grid,"Rice Husk, Bagasse",138129
+2025-11,Philippines,grid + off-grid,Solar,357380
+2025-11,Philippines,grid + off-grid,Total Generation,10731432
+2025-11,Philippines,grid + off-grid,Wind,171338
+2025-11,Philippines,off-grid,Biomass,0
+2025-11,Philippines,off-grid,Coal,16545
+2025-11,Philippines,off-grid,Combined Cycle,0
+2025-11,Philippines,off-grid,Diesel,163097
+2025-11,Philippines,off-grid,Gas Turbine,0
+2025-11,Philippines,off-grid,Geothermal,0
+2025-11,Philippines,off-grid,Hydro,14394
+2025-11,Philippines,off-grid,LFG,0
+2025-11,Philippines,off-grid,Natural Gas,0
+2025-11,Philippines,off-grid,Oil Thermal,0
+2025-11,Philippines,off-grid,Oil-based,163097
+2025-11,Philippines,off-grid,Renewable Energy,20335
+2025-11,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-11,Philippines,off-grid,Solar,1787
+2025-11,Philippines,off-grid,Total Generation,199976
+2025-11,Philippines,off-grid,Wind,4153
+2025-11,Visayas,grid,Biomass,55249
+2025-11,Visayas,grid,Bunker/Diesel,28286
+2025-11,Visayas,grid,Coal,637206
+2025-11,Visayas,grid,Combined Cycle,0
+2025-11,Visayas,grid,Gas Turbine,0
+2025-11,Visayas,grid,Geothermal,462561
+2025-11,Visayas,grid,Hydro,73675
+2025-11,Visayas,grid,LFG,0
+2025-11,Visayas,grid,Natural Gas,0
+2025-11,Visayas,grid,Oil Thermal,0
+2025-11,Visayas,grid,Oil-based,28286
+2025-11,Visayas,grid,Renewable Energy,675997
+2025-11,Visayas,grid,"Rice Husk, Bagasse",55249
+2025-11,Visayas,grid,Solar,69723
+2025-11,Visayas,grid,Total Generation,1341489
+2025-11,Visayas,grid,Wind,14789
+2025-11,Visayas,grid + off-grid,Biomass,55249
+2025-11,Visayas,grid + off-grid,Bunker/Diesel,44091
+2025-11,Visayas,grid + off-grid,Coal,637206
+2025-11,Visayas,grid + off-grid,Combined Cycle,0
+2025-11,Visayas,grid + off-grid,Gas Turbine,0
+2025-11,Visayas,grid + off-grid,Geothermal,462561
+2025-11,Visayas,grid + off-grid,Hydro,73675
+2025-11,Visayas,grid + off-grid,LFG,0
+2025-11,Visayas,grid + off-grid,Natural Gas,0
+2025-11,Visayas,grid + off-grid,Oil Thermal,0
+2025-11,Visayas,grid + off-grid,Oil-based,44091
+2025-11,Visayas,grid + off-grid,Renewable Energy,675997
+2025-11,Visayas,grid + off-grid,"Rice Husk, Bagasse",55249
+2025-11,Visayas,grid + off-grid,Solar,69723
+2025-11,Visayas,grid + off-grid,Total Generation,1357294
+2025-11,Visayas,grid + off-grid,Wind,14789
+2025-11,Visayas,off-grid,Biomass,0
+2025-11,Visayas,off-grid,Bunker/Diesel,15805
+2025-11,Visayas,off-grid,Coal,0
+2025-11,Visayas,off-grid,Combined Cycle,0
+2025-11,Visayas,off-grid,Gas Turbine,0
+2025-11,Visayas,off-grid,Geothermal,0
+2025-11,Visayas,off-grid,Hydro,0
+2025-11,Visayas,off-grid,LFG,0
+2025-11,Visayas,off-grid,Natural Gas,0
+2025-11,Visayas,off-grid,Oil Thermal,0
+2025-11,Visayas,off-grid,Oil-based,15805
+2025-11,Visayas,off-grid,Renewable Energy,0
+2025-11,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-11,Visayas,off-grid,Solar,0
+2025-11,Visayas,off-grid,Total Generation,15805
+2025-11,Visayas,off-grid,Wind,0
+2025-12,Luzon,grid,Biogas,1242
+2025-12,Luzon,grid,Biomass,81360
+2025-12,Luzon,grid,Coal,4125849
+2025-12,Luzon,grid,Combined Cycle,0
+2025-12,Luzon,grid,Diesel,2590
+2025-12,Luzon,grid,Gas Turbine,0
+2025-12,Luzon,grid,Geothermal,373154
+2025-12,Luzon,grid,Hydro,467685
+2025-12,Luzon,grid,LFG,701
+2025-12,Luzon,grid,Natural Gas,1635437
+2025-12,Luzon,grid,Oil Thermal,0
+2025-12,Luzon,grid,Oil-based,2590
+2025-12,Luzon,grid,Renewable Energy,1426112
+2025-12,Luzon,grid,"Rice Husk, Bagasse",79418
+2025-12,Luzon,grid,Solar,301127
+2025-12,Luzon,grid,Total Generation,7189988
+2025-12,Luzon,grid,Wind,202786
+2025-12,Luzon,grid + off-grid,Biogas,1242
+2025-12,Luzon,grid + off-grid,Biomass,81360
+2025-12,Luzon,grid + off-grid,Coal,4146665
+2025-12,Luzon,grid + off-grid,Combined Cycle,0
+2025-12,Luzon,grid + off-grid,Diesel,119901
+2025-12,Luzon,grid + off-grid,Gas Turbine,0
+2025-12,Luzon,grid + off-grid,Geothermal,373154
+2025-12,Luzon,grid + off-grid,Hydro,480889
+2025-12,Luzon,grid + off-grid,LFG,701
+2025-12,Luzon,grid + off-grid,Natural Gas,1635437
+2025-12,Luzon,grid + off-grid,Oil Thermal,0
+2025-12,Luzon,grid + off-grid,Oil-based,119901
+2025-12,Luzon,grid + off-grid,Renewable Energy,1446177
+2025-12,Luzon,grid + off-grid,"Rice Husk, Bagasse",79418
+2025-12,Luzon,grid + off-grid,Solar,303116
+2025-12,Luzon,grid + off-grid,Total Generation,7348181
+2025-12,Luzon,grid + off-grid,Wind,207659
+2025-12,Luzon,off-grid,Biomass,0
+2025-12,Luzon,off-grid,Coal,20816
+2025-12,Luzon,off-grid,Combined Cycle,0
+2025-12,Luzon,off-grid,Diesel,117311
+2025-12,Luzon,off-grid,Gas Turbine,0
+2025-12,Luzon,off-grid,Geothermal,0
+2025-12,Luzon,off-grid,Hydro,13204
+2025-12,Luzon,off-grid,LFG,0
+2025-12,Luzon,off-grid,Natural Gas,0
+2025-12,Luzon,off-grid,Oil Thermal,0
+2025-12,Luzon,off-grid,Oil-based,117311
+2025-12,Luzon,off-grid,Renewable Energy,20065
+2025-12,Luzon,off-grid,"Rice Husk, Bagasse",0
+2025-12,Luzon,off-grid,Solar,1989
+2025-12,Luzon,off-grid,Total Generation,158193
+2025-12,Luzon,off-grid,Wind,4873
+2025-12,Mindanao,grid,Biogas,762
+2025-12,Mindanao,grid,Biomass,28871
+2025-12,Mindanao,grid,Coal,1101504
+2025-12,Mindanao,grid,Combined Cycle,0
+2025-12,Mindanao,grid,Diesel,38727
+2025-12,Mindanao,grid,Gas Turbine,0
+2025-12,Mindanao,grid,Geothermal,56752
+2025-12,Mindanao,grid,Hydro,447006
+2025-12,Mindanao,grid,Natural Gas,0
+2025-12,Mindanao,grid,Oil Thermal,0
+2025-12,Mindanao,grid,Oil-based,38727
+2025-12,Mindanao,grid,Renewable Energy,541293
+2025-12,Mindanao,grid,"Rice Husk, Bagasse",28109
+2025-12,Mindanao,grid,Solar,8664
+2025-12,Mindanao,grid,Total Generation,1681524
+2025-12,Mindanao,grid,Wind,0
+2025-12,Mindanao,grid + off-grid,Biogas,762
+2025-12,Mindanao,grid + off-grid,Biomass,28871
+2025-12,Mindanao,grid + off-grid,Coal,1101504
+2025-12,Mindanao,grid + off-grid,Combined Cycle,0
+2025-12,Mindanao,grid + off-grid,Diesel,64808
+2025-12,Mindanao,grid + off-grid,Gas Turbine,0
+2025-12,Mindanao,grid + off-grid,Geothermal,56752
+2025-12,Mindanao,grid + off-grid,Hydro,447006
+2025-12,Mindanao,grid + off-grid,LFG,0
+2025-12,Mindanao,grid + off-grid,Natural Gas,0
+2025-12,Mindanao,grid + off-grid,Oil Thermal,0
+2025-12,Mindanao,grid + off-grid,Oil-based,64808
+2025-12,Mindanao,grid + off-grid,Renewable Energy,541293
+2025-12,Mindanao,grid + off-grid,"Rice Husk, Bagasse",28109
+2025-12,Mindanao,grid + off-grid,Solar,8664
+2025-12,Mindanao,grid + off-grid,Total Generation,1707605
+2025-12,Mindanao,grid + off-grid,Wind,0
+2025-12,Mindanao,off-grid,Biomass,0
+2025-12,Mindanao,off-grid,Coal,0
+2025-12,Mindanao,off-grid,Combined Cycle,0
+2025-12,Mindanao,off-grid,Diesel,26081
+2025-12,Mindanao,off-grid,Gas Turbine,0
+2025-12,Mindanao,off-grid,Geothermal,0
+2025-12,Mindanao,off-grid,Hydro,0
+2025-12,Mindanao,off-grid,LFG,0
+2025-12,Mindanao,off-grid,Natural Gas,0
+2025-12,Mindanao,off-grid,Oil Thermal,0
+2025-12,Mindanao,off-grid,Oil-based,26081
+2025-12,Mindanao,off-grid,Renewable Energy,0
+2025-12,Mindanao,off-grid,"Rice Husk, Bagasse",0
+2025-12,Mindanao,off-grid,Solar,0
+2025-12,Mindanao,off-grid,Total Generation,26081
+2025-12,Mindanao,off-grid,Wind,0
+2025-12,Philippines,grid,Biogas,2003
+2025-12,Philippines,grid,Biomass,184918
+2025-12,Philippines,grid,Coal,5895534
+2025-12,Philippines,grid,Combined Cycle,0
+2025-12,Philippines,grid,Diesel,75273
+2025-12,Philippines,grid,Gas Turbine,0
+2025-12,Philippines,grid,Geothermal,900865
+2025-12,Philippines,grid,Hydro,990593
+2025-12,Philippines,grid,LFG,701
+2025-12,Philippines,grid,Natural Gas,1635437
+2025-12,Philippines,grid,Oil Thermal,0
+2025-12,Philippines,grid,Oil-based,75273
+2025-12,Philippines,grid,Renewable Energy,2681894
+2025-12,Philippines,grid,"Rice Husk, Bagasse",182214
+2025-12,Philippines,grid,Solar,384863
+2025-12,Philippines,grid,Total Generation,10288138
+2025-12,Philippines,grid,Wind,220656
+2025-12,Philippines,grid + off-grid,Biogas,2003
+2025-12,Philippines,grid + off-grid,Biomass,184918
+2025-12,Philippines,grid + off-grid,Coal,5916350
+2025-12,Philippines,grid + off-grid,Combined Cycle,0
+2025-12,Philippines,grid + off-grid,Diesel,235802
+2025-12,Philippines,grid + off-grid,Gas Turbine,0
+2025-12,Philippines,grid + off-grid,Geothermal,900865
+2025-12,Philippines,grid + off-grid,Hydro,1003797
+2025-12,Philippines,grid + off-grid,LFG,701
+2025-12,Philippines,grid + off-grid,Natural Gas,1635437
+2025-12,Philippines,grid + off-grid,Oil Thermal,0
+2025-12,Philippines,grid + off-grid,Oil-based,235802
+2025-12,Philippines,grid + off-grid,Renewable Energy,2701959
+2025-12,Philippines,grid + off-grid,"Rice Husk, Bagasse",182214
+2025-12,Philippines,grid + off-grid,Solar,386852
+2025-12,Philippines,grid + off-grid,Total Generation,10489549
+2025-12,Philippines,grid + off-grid,Wind,225529
+2025-12,Philippines,off-grid,Biomass,0
+2025-12,Philippines,off-grid,Coal,20816
+2025-12,Philippines,off-grid,Combined Cycle,0
+2025-12,Philippines,off-grid,Diesel,160529
+2025-12,Philippines,off-grid,Gas Turbine,0
+2025-12,Philippines,off-grid,Geothermal,0
+2025-12,Philippines,off-grid,Hydro,13204
+2025-12,Philippines,off-grid,LFG,0
+2025-12,Philippines,off-grid,Natural Gas,0
+2025-12,Philippines,off-grid,Oil Thermal,0
+2025-12,Philippines,off-grid,Oil-based,160529
+2025-12,Philippines,off-grid,Renewable Energy,20065
+2025-12,Philippines,off-grid,"Rice Husk, Bagasse",0
+2025-12,Philippines,off-grid,Solar,1989
+2025-12,Philippines,off-grid,Total Generation,201411
+2025-12,Philippines,off-grid,Wind,4873
+2025-12,Visayas,grid,Biomass,74687
+2025-12,Visayas,grid,Bunker/Diesel,33956
+2025-12,Visayas,grid,Coal,668181
+2025-12,Visayas,grid,Combined Cycle,0
+2025-12,Visayas,grid,Gas Turbine,0
+2025-12,Visayas,grid,Geothermal,470959
+2025-12,Visayas,grid,Hydro,75902
+2025-12,Visayas,grid,LFG,0
+2025-12,Visayas,grid,Natural Gas,0
+2025-12,Visayas,grid,Oil Thermal,0
+2025-12,Visayas,grid,Oil-based,33956
+2025-12,Visayas,grid,Renewable Energy,714490
+2025-12,Visayas,grid,"Rice Husk, Bagasse",74687
+2025-12,Visayas,grid,Solar,75071
+2025-12,Visayas,grid,Total Generation,1416627
+2025-12,Visayas,grid,Wind,17870
+2025-12,Visayas,grid + off-grid,Biomass,74687
+2025-12,Visayas,grid + off-grid,Bunker/Diesel,51093
+2025-12,Visayas,grid + off-grid,Coal,668181
+2025-12,Visayas,grid + off-grid,Combined Cycle,0
+2025-12,Visayas,grid + off-grid,Gas Turbine,0
+2025-12,Visayas,grid + off-grid,Geothermal,470959
+2025-12,Visayas,grid + off-grid,Hydro,75902
+2025-12,Visayas,grid + off-grid,LFG,0
+2025-12,Visayas,grid + off-grid,Natural Gas,0
+2025-12,Visayas,grid + off-grid,Oil Thermal,0
+2025-12,Visayas,grid + off-grid,Oil-based,51093
+2025-12,Visayas,grid + off-grid,Renewable Energy,714490
+2025-12,Visayas,grid + off-grid,"Rice Husk, Bagasse",74687
+2025-12,Visayas,grid + off-grid,Solar,75071
+2025-12,Visayas,grid + off-grid,Total Generation,1433764
+2025-12,Visayas,grid + off-grid,Wind,17870
+2025-12,Visayas,off-grid,Biomass,0
+2025-12,Visayas,off-grid,Bunker/Diesel,17137
+2025-12,Visayas,off-grid,Coal,0
+2025-12,Visayas,off-grid,Combined Cycle,0
+2025-12,Visayas,off-grid,Gas Turbine,0
+2025-12,Visayas,off-grid,Geothermal,0
+2025-12,Visayas,off-grid,Hydro,0
+2025-12,Visayas,off-grid,LFG,0
+2025-12,Visayas,off-grid,Natural Gas,0
+2025-12,Visayas,off-grid,Oil Thermal,0
+2025-12,Visayas,off-grid,Oil-based,17137
+2025-12,Visayas,off-grid,Renewable Energy,0
+2025-12,Visayas,off-grid,"Rice Husk, Bagasse",0
+2025-12,Visayas,off-grid,Solar,0
+2025-12,Visayas,off-grid,Total Generation,17137
+2025-12,Visayas,off-grid,Wind,0

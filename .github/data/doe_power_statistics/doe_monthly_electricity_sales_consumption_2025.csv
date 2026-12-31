@@ -1,0 +1,385 @@
+month,grid,item,mwh
+2025-01,Luzon,Residential,2184505
+2025-02,Luzon,Residential,2146961
+2025-03,Luzon,Residential,2215538
+2025-04,Luzon,Residential,2789413
+2025-05,Luzon,Residential,2966859
+2025-06,Luzon,Residential,2857097
+2025-07,Luzon,Residential,2476983
+2025-08,Luzon,Residential,2527203
+2025-09,Luzon,Residential,2435231
+2025-10,Luzon,Residential,2361675
+2025-11,Luzon,Residential,2487998
+2025-12,Luzon,Residential,2314604
+2025-01,Luzon,Commercial,1843325
+2025-02,Luzon,Commercial,1954225
+2025-03,Luzon,Commercial,1869212
+2025-04,Luzon,Commercial,2092865
+2025-05,Luzon,Commercial,2138318
+2025-06,Luzon,Commercial,2172610
+2025-07,Luzon,Commercial,2023759
+2025-08,Luzon,Commercial,2063856
+2025-09,Luzon,Commercial,2052902
+2025-10,Luzon,Commercial,1983928
+2025-11,Luzon,Commercial,2057684
+2025-12,Luzon,Commercial,1986839
+2025-01,Luzon,Industrial,1526742
+2025-02,Luzon,Industrial,1693111
+2025-03,Luzon,Industrial,1590440
+2025-04,Luzon,Industrial,1706684
+2025-05,Luzon,Industrial,1728410
+2025-06,Luzon,Industrial,1818799
+2025-07,Luzon,Industrial,1732435
+2025-08,Luzon,Industrial,1767603
+2025-09,Luzon,Industrial,1805646
+2025-10,Luzon,Industrial,1747633
+2025-11,Luzon,Industrial,1762211
+2025-12,Luzon,Industrial,1702466
+2025-01,Luzon,Others,162913
+2025-02,Luzon,Others,176668
+2025-03,Luzon,Others,166882
+2025-04,Luzon,Others,180827
+2025-05,Luzon,Others,171461
+2025-06,Luzon,Others,186325
+2025-07,Luzon,Others,176125
+2025-08,Luzon,Others,184273
+2025-09,Luzon,Others,186737
+2025-10,Luzon,Others,179707
+2025-11,Luzon,Others,177336
+2025-12,Luzon,Others,170003
+2025-01,Luzon,Total Sales,5717485
+2025-02,Luzon,Total Sales,5970965
+2025-03,Luzon,Total Sales,5842072
+2025-04,Luzon,Total Sales,6769788
+2025-05,Luzon,Total Sales,7005049
+2025-06,Luzon,Total Sales,7034831
+2025-07,Luzon,Total Sales,6409302
+2025-08,Luzon,Total Sales,6542936
+2025-09,Luzon,Total Sales,6480516
+2025-10,Luzon,Total Sales,6272943
+2025-11,Luzon,Total Sales,6485229
+2025-12,Luzon,Total Sales,6173913
+2025-01,Luzon,Own-Use,585907
+2025-02,Luzon,Own-Use,598130
+2025-03,Luzon,Own-Use,527394
+2025-04,Luzon,Own-Use,672829
+2025-05,Luzon,Own-Use,707785
+2025-06,Luzon,Own-Use,674421
+2025-07,Luzon,Own-Use,625062
+2025-08,Luzon,Own-Use,611270
+2025-09,Luzon,Own-Use,559853
+2025-10,Luzon,Own-Use,569134
+2025-11,Luzon,Own-Use,538810
+2025-12,Luzon,Own-Use,552573
+2025-01,Luzon,System Loss,500793
+2025-02,Luzon,System Loss,487871
+2025-03,Luzon,System Loss,486808
+2025-04,Luzon,System Loss,557112
+2025-05,Luzon,System Loss,566442
+2025-06,Luzon,System Loss,533009
+2025-07,Luzon,System Loss,465611
+2025-08,Luzon,System Loss,539326
+2025-09,Luzon,System Loss,487299
+2025-10,Luzon,System Loss,515341
+2025-11,Luzon,System Loss,445009
+2025-12,Luzon,System Loss,435572
+2025-01,Luzon,Total Consumption,6804185
+2025-02,Luzon,Total Consumption,7056966
+2025-03,Luzon,Total Consumption,6856275
+2025-04,Luzon,Total Consumption,7999729
+2025-05,Luzon,Total Consumption,8279276
+2025-06,Luzon,Total Consumption,8242261
+2025-07,Luzon,Total Consumption,7499975
+2025-08,Luzon,Total Consumption,7693532
+2025-09,Luzon,Total Consumption,7527668
+2025-10,Luzon,Total Consumption,7357419
+2025-11,Luzon,Total Consumption,7469048
+2025-12,Luzon,Total Consumption,7162058
+2025-01,Visayas,Residential,475330
+2025-02,Visayas,Residential,463799
+2025-03,Visayas,Residential,442703
+2025-04,Visayas,Residential,529150
+2025-05,Visayas,Residential,548817
+2025-06,Visayas,Residential,541271
+2025-07,Visayas,Residential,509785
+2025-08,Visayas,Residential,529069
+2025-09,Visayas,Residential,501351
+2025-10,Visayas,Residential,495205
+2025-11,Visayas,Residential,480278
+2025-12,Visayas,Residential,500567
+2025-01,Visayas,Commercial,183318
+2025-02,Visayas,Commercial,189498
+2025-03,Visayas,Commercial,178085
+2025-04,Visayas,Commercial,203179
+2025-05,Visayas,Commercial,203755
+2025-06,Visayas,Commercial,203320
+2025-07,Visayas,Commercial,195662
+2025-08,Visayas,Commercial,204595
+2025-09,Visayas,Commercial,198119
+2025-10,Visayas,Commercial,202873
+2025-11,Visayas,Commercial,190506
+2025-12,Visayas,Commercial,197206
+2025-01,Visayas,Industrial,411701
+2025-02,Visayas,Industrial,449679
+2025-03,Visayas,Industrial,402219
+2025-04,Visayas,Industrial,420595
+2025-05,Visayas,Industrial,422041
+2025-06,Visayas,Industrial,439646
+2025-07,Visayas,Industrial,438022
+2025-08,Visayas,Industrial,452924
+2025-09,Visayas,Industrial,440039
+2025-10,Visayas,Industrial,413619
+2025-11,Visayas,Industrial,388578
+2025-12,Visayas,Industrial,417407
+2025-01,Visayas,Others,69091
+2025-02,Visayas,Others,66663
+2025-03,Visayas,Others,71907
+2025-04,Visayas,Others,71782
+2025-05,Visayas,Others,60313
+2025-06,Visayas,Others,70387
+2025-07,Visayas,Others,72115
+2025-08,Visayas,Others,82424
+2025-09,Visayas,Others,80463
+2025-10,Visayas,Others,72902
+2025-11,Visayas,Others,71260
+2025-12,Visayas,Others,72112
+2025-01,Visayas,Total Sales,1139440
+2025-02,Visayas,Total Sales,1169639
+2025-03,Visayas,Total Sales,1094915
+2025-04,Visayas,Total Sales,1224705
+2025-05,Visayas,Total Sales,1234926
+2025-06,Visayas,Total Sales,1254624
+2025-07,Visayas,Total Sales,1215584
+2025-08,Visayas,Total Sales,1269012
+2025-09,Visayas,Total Sales,1219972
+2025-10,Visayas,Total Sales,1184599
+2025-11,Visayas,Total Sales,1130622
+2025-12,Visayas,Total Sales,1187293
+2025-01,Visayas,Own-Use,131086
+2025-02,Visayas,Own-Use,123038
+2025-03,Visayas,Own-Use,114188
+2025-04,Visayas,Own-Use,130941
+2025-05,Visayas,Own-Use,122138
+2025-06,Visayas,Own-Use,132208
+2025-07,Visayas,Own-Use,115483
+2025-08,Visayas,Own-Use,112998
+2025-09,Visayas,Own-Use,124278
+2025-10,Visayas,Own-Use,140064
+2025-11,Visayas,Own-Use,138207
+2025-12,Visayas,Own-Use,143407
+2025-01,Visayas,System Loss,184258
+2025-02,Visayas,System Loss,128570
+2025-03,Visayas,System Loss,142563
+2025-04,Visayas,System Loss,184222
+2025-05,Visayas,System Loss,184464
+2025-06,Visayas,System Loss,177013
+2025-07,Visayas,System Loss,152367
+2025-08,Visayas,System Loss,135071
+2025-09,Visayas,System Loss,106030
+2025-10,Visayas,System Loss,168075
+2025-11,Visayas,System Loss,139573
+2025-12,Visayas,System Loss,182751
+2025-01,Visayas,Total Consumption,1454783
+2025-02,Visayas,Total Consumption,1421247
+2025-03,Visayas,Total Consumption,1351666
+2025-04,Visayas,Total Consumption,1539868
+2025-05,Visayas,Total Consumption,1541528
+2025-06,Visayas,Total Consumption,1563845
+2025-07,Visayas,Total Consumption,1483434
+2025-08,Visayas,Total Consumption,1517081
+2025-09,Visayas,Total Consumption,1450279
+2025-10,Visayas,Total Consumption,1492738
+2025-11,Visayas,Total Consumption,1408403
+2025-12,Visayas,Total Consumption,1513451
+2025-01,Mindanao,Residential,494564
+2025-02,Mindanao,Residential,485256
+2025-03,Mindanao,Residential,459165
+2025-04,Mindanao,Residential,527185
+2025-05,Mindanao,Residential,507128
+2025-06,Mindanao,Residential,524127
+2025-07,Mindanao,Residential,503621
+2025-08,Mindanao,Residential,530588
+2025-09,Mindanao,Residential,512860
+2025-10,Mindanao,Residential,522671
+2025-11,Mindanao,Residential,535525
+2025-12,Mindanao,Residential,535448
+2025-01,Mindanao,Commercial,166435
+2025-02,Mindanao,Commercial,173655
+2025-03,Mindanao,Commercial,164935
+2025-04,Mindanao,Commercial,182414
+2025-05,Mindanao,Commercial,178526
+2025-06,Mindanao,Commercial,183158
+2025-07,Mindanao,Commercial,178508
+2025-08,Mindanao,Commercial,188284
+2025-09,Mindanao,Commercial,184442
+2025-10,Mindanao,Commercial,185836
+2025-11,Mindanao,Commercial,186198
+2025-12,Mindanao,Commercial,187782
+2025-01,Mindanao,Industrial,424296
+2025-02,Mindanao,Industrial,459967
+2025-03,Mindanao,Industrial,431396
+2025-04,Mindanao,Industrial,478418
+2025-05,Mindanao,Industrial,464743
+2025-06,Mindanao,Industrial,491009
+2025-07,Mindanao,Industrial,472832
+2025-08,Mindanao,Industrial,502806
+2025-09,Mindanao,Industrial,500022
+2025-10,Mindanao,Industrial,492024
+2025-11,Mindanao,Industrial,496097
+2025-12,Mindanao,Industrial,483222
+2025-01,Mindanao,Others,54273
+2025-02,Mindanao,Others,58879
+2025-03,Mindanao,Others,55674
+2025-04,Mindanao,Others,57922
+2025-05,Mindanao,Others,55330
+2025-06,Mindanao,Others,56170
+2025-07,Mindanao,Others,60399
+2025-08,Mindanao,Others,63461
+2025-09,Mindanao,Others,62229
+2025-10,Mindanao,Others,62662
+2025-11,Mindanao,Others,64477
+2025-12,Mindanao,Others,64408
+2025-01,Mindanao,Total Sales,1139568
+2025-02,Mindanao,Total Sales,1177757
+2025-03,Mindanao,Total Sales,1111171
+2025-04,Mindanao,Total Sales,1245939
+2025-05,Mindanao,Total Sales,1205726
+2025-06,Mindanao,Total Sales,1254463
+2025-07,Mindanao,Total Sales,1215360
+2025-08,Mindanao,Total Sales,1285138
+2025-09,Mindanao,Total Sales,1259553
+2025-10,Mindanao,Total Sales,1263193
+2025-11,Mindanao,Total Sales,1282296
+2025-12,Mindanao,Total Sales,1270860
+2025-01,Mindanao,Own-Use,143684
+2025-02,Mindanao,Own-Use,139992
+2025-03,Mindanao,Own-Use,135743
+2025-04,Mindanao,Own-Use,145667
+2025-05,Mindanao,Own-Use,147960
+2025-06,Mindanao,Own-Use,148147
+2025-07,Mindanao,Own-Use,129199
+2025-08,Mindanao,Own-Use,122573
+2025-09,Mindanao,Own-Use,132900
+2025-10,Mindanao,Own-Use,137781
+2025-11,Mindanao,Own-Use,137592
+2025-12,Mindanao,Own-Use,134951
+2025-01,Mindanao,System Loss,191558
+2025-02,Mindanao,System Loss,184064
+2025-03,Mindanao,System Loss,127920
+2025-04,Mindanao,System Loss,182547
+2025-05,Mindanao,System Loss,153580
+2025-06,Mindanao,System Loss,215579
+2025-07,Mindanao,System Loss,241441
+2025-08,Mindanao,System Loss,178763
+2025-09,Mindanao,System Loss,204658
+2025-10,Mindanao,System Loss,202591
+2025-11,Mindanao,System Loss,234117
+2025-12,Mindanao,System Loss,206818
+2025-01,Mindanao,Total Consumption,1474810
+2025-02,Mindanao,Total Consumption,1501813
+2025-03,Mindanao,Total Consumption,1374834
+2025-04,Mindanao,Total Consumption,1574154
+2025-05,Mindanao,Total Consumption,1507267
+2025-06,Mindanao,Total Consumption,1618189
+2025-07,Mindanao,Total Consumption,1586001
+2025-08,Mindanao,Total Consumption,1586474
+2025-09,Mindanao,Total Consumption,1597111
+2025-10,Mindanao,Total Consumption,1603565
+2025-11,Mindanao,Total Consumption,1654005
+2025-12,Mindanao,Total Consumption,1612629
+2025-01,Philippines,Residential,3154398
+2025-02,Philippines,Residential,3096015
+2025-03,Philippines,Residential,3117406
+2025-04,Philippines,Residential,3845748
+2025-05,Philippines,Residential,4022804
+2025-06,Philippines,Residential,3922495
+2025-07,Philippines,Residential,3490389
+2025-08,Philippines,Residential,3586860
+2025-09,Philippines,Residential,3449442
+2025-10,Philippines,Residential,3379551
+2025-11,Philippines,Residential,3503801
+2025-12,Philippines,Residential,3350619
+2025-01,Philippines,Commercial,2193079
+2025-02,Philippines,Commercial,2317378
+2025-03,Philippines,Commercial,2212233
+2025-04,Philippines,Commercial,2478458
+2025-05,Philippines,Commercial,2520599
+2025-06,Philippines,Commercial,2559088
+2025-07,Philippines,Commercial,2397929
+2025-08,Philippines,Commercial,2456735
+2025-09,Philippines,Commercial,2435463
+2025-10,Philippines,Commercial,2372637
+2025-11,Philippines,Commercial,2434387
+2025-12,Philippines,Commercial,2371828
+2025-01,Philippines,Industrial,2362739
+2025-02,Philippines,Industrial,2602756
+2025-03,Philippines,Industrial,2424056
+2025-04,Philippines,Industrial,2605697
+2025-05,Philippines,Industrial,2615194
+2025-06,Philippines,Industrial,2749454
+2025-07,Philippines,Industrial,2643289
+2025-08,Philippines,Industrial,2723333
+2025-09,Philippines,Industrial,2745707
+2025-10,Philippines,Industrial,2653276
+2025-11,Philippines,Industrial,2646886
+2025-12,Philippines,Industrial,2603096
+2025-01,Philippines,Others,286277
+2025-02,Philippines,Others,302211
+2025-03,Philippines,Others,294463
+2025-04,Philippines,Others,310531
+2025-05,Philippines,Others,287104
+2025-06,Philippines,Others,312882
+2025-07,Philippines,Others,308639
+2025-08,Philippines,Others,330158
+2025-09,Philippines,Others,329428
+2025-10,Philippines,Others,315271
+2025-11,Philippines,Others,313073
+2025-12,Philippines,Others,306524
+2025-01,Philippines,Total Sales,7996493
+2025-02,Philippines,Total Sales,8318360
+2025-03,Philippines,Total Sales,8048158
+2025-04,Philippines,Total Sales,9240433
+2025-05,Philippines,Total Sales,9445701
+2025-06,Philippines,Total Sales,9543919
+2025-07,Philippines,Total Sales,8840246
+2025-08,Philippines,Total Sales,9097087
+2025-09,Philippines,Total Sales,8960041
+2025-10,Philippines,Total Sales,8720736
+2025-11,Philippines,Total Sales,8898148
+2025-12,Philippines,Total Sales,8632066
+2025-01,Philippines,Own-Use,860676
+2025-02,Philippines,Own-Use,861160
+2025-03,Philippines,Own-Use,777325
+2025-04,Philippines,Own-Use,949437
+2025-05,Philippines,Own-Use,977884
+2025-06,Philippines,Own-Use,954775
+2025-07,Philippines,Own-Use,869745
+2025-08,Philippines,Own-Use,846841
+2025-09,Philippines,Own-Use,817031
+2025-10,Philippines,Own-Use,846979
+2025-11,Philippines,Own-Use,814609
+2025-12,Philippines,Own-Use,830931
+2025-01,Philippines,System Loss,876609
+2025-02,Philippines,System Loss,800505
+2025-03,Philippines,System Loss,757292
+2025-04,Philippines,System Loss,923881
+2025-05,Philippines,System Loss,904485
+2025-06,Philippines,System Loss,925602
+2025-07,Philippines,System Loss,859420
+2025-08,Philippines,System Loss,853159
+2025-09,Philippines,System Loss,797987
+2025-10,Philippines,System Loss,886007
+2025-11,Philippines,System Loss,818700
+2025-12,Philippines,System Loss,825140
+2025-01,Philippines,Total Consumption,9733778
+2025-02,Philippines,Total Consumption,9980026
+2025-03,Philippines,Total Consumption,9582775
+2025-04,Philippines,Total Consumption,11113751
+2025-05,Philippines,Total Consumption,11328070
+2025-06,Philippines,Total Consumption,11424295
+2025-07,Philippines,Total Consumption,10569410
+2025-08,Philippines,Total Consumption,10797087
+2025-09,Philippines,Total Consumption,10575058
+2025-10,Philippines,Total Consumption,10453722
+2025-11,Philippines,Total Consumption,10531456
+2025-12,Philippines,Total Consumption,10288138
