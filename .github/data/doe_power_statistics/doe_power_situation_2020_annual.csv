@@ -1,0 +1,88 @@
+item,grid,year,value,where,source
+peak_demand_mw,Luzon,2020,11103,"p.11, 9 March 2020",DOE 2020 Power Situation Report
+peak_demand_mw,Visayas,2020,2201,"p.17, 1 February 2020",DOE 2020 Power Situation Report
+peak_demand_mw,Mindanao,2020,1978,"p.23, 28 January 2020",DOE 2020 Power Situation Report
+peak_demand_noncoincident_mw,Philippines,2020,15282,p.1,DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Luzon,2020,73504,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Luzon,2019,77687,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Visayas,2020,14399,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Visayas,2019,14549,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Mindanao,2020,13852,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Mindanao,2019,13805,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Philippines,2020,101756,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+electricity_sales_and_consumption_gwh,Philippines,2019,106041,"Table 2 p.5, incl. off-grid",DOE 2020 Power Situation Report
+gross_generation_gwh,Luzon,2020,72419,p.11,DOE 2020 Power Situation Report
+gross_generation_gwh,Visayas,2020,15485,p.17,DOE 2020 Power Situation Report
+gross_generation_gwh,Mindanao,2020,13852,p.23,DOE 2020 Power Situation Report
+gross_generation_gwh,Philippines,2020,101756,Fig.4 p.7,DOE 2020 Power Situation Report
+gross_generation_gwh,Philippines,2019,106041,Fig.4 p.7,DOE 2020 Power Situation Report
+installed_capacity_mw_grid,Luzon,2020,17344,Table 4 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_offgrid,Luzon,2020,496,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Luzon,2020,17840,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_grid,Luzon,2020,15645,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_offgrid,Luzon,2020,365,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Luzon,2020,16010,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_grid,Visayas,2020,3814,Table 4 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_offgrid,Visayas,2020,48,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Visayas,2020,3863,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_grid,Visayas,2020,3333,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_offgrid,Visayas,2020,36,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Visayas,2020,3369,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_grid,Mindanao,2020,4505,Table 4 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_offgrid,Mindanao,2020,79,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Mindanao,2020,4548,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_grid,Mindanao,2020,3976,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_offgrid,Mindanao,2020,56,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Mindanao,2020,4031,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_grid,Philippines,2020,25663,Table 4 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_offgrid,Philippines,2020,623,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Philippines,2020,26286,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_grid,Philippines,2020,22954,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_offgrid,Philippines,2020,457,Table 4,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Philippines,2020,23410,Table 4,DOE 2020 Power Situation Report
+installed_capacity_mw_coal,Philippines,2020,10944,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_coal,Philippines,2019,10417,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_coal,Philippines,2020,10245,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_coal,Philippines,2019,9743,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_oil_based,Philippines,2020,4237,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_oil_based,Philippines,2019,4262,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_oil_based,Philippines,2020,3054,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_oil_based,Philippines,2019,3015,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_natural_gas,Philippines,2020,3453,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_natural_gas,Philippines,2019,3453,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_natural_gas,Philippines,2020,3286,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_natural_gas,Philippines,2019,3286,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_renewable_total,Philippines,2020,7653,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_renewable_total,Philippines,2019,7399,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_renewable_total,Philippines,2020,6825,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_renewable_total,Philippines,2019,6691,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_geothermal,Philippines,2020,1928,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_geothermal,Philippines,2019,1928,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_geothermal,Philippines,2020,1753,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_geothermal,Philippines,2019,1792,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_hydro,Philippines,2020,3779,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_hydro,Philippines,2019,3760,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_hydro,Philippines,2020,3527,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_hydro,Philippines,2019,3508,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_biomass,Philippines,2020,483,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_biomass,Philippines,2019,363,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_biomass,Philippines,2020,285,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_biomass,Philippines,2019,227,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_solar,Philippines,2020,1019,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_solar,Philippines,2019,921,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_solar,Philippines,2020,817,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_solar,Philippines,2019,737,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_wind,Philippines,2020,443,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_wind,Philippines,2019,427,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_wind,Philippines,2020,443,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_wind,Philippines,2019,427,Table 3,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Philippines,2020,26286,Table 3 p.6,DOE 2020 Power Situation Report
+installed_capacity_mw_total,Philippines,2019,25531,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Philippines,2020,23410,Table 3,DOE 2020 Power Situation Report
+dependable_capacity_mw_total,Philippines,2019,22736,Table 3,DOE 2020 Power Situation Report
+alert_yellow_count,Luzon,2020,2,p.16: 16 January and 4 June 2020; the 4 June alert cites higher demand from a mild El Nino,DOE 2020 Power Situation Report
+alert_red_count,Luzon,2020,0,p.16,DOE 2020 Power Situation Report
+alert_yellow_count,Visayas,2020,5,"p.22: 28 January, 7 September, 21, 22 and 23 October 2020",DOE 2020 Power Situation Report
+alert_red_count,Visayas,2020,1,p.22: 24 September 2020,DOE 2020 Power Situation Report
+alert_yellow_count,Mindanao,2020,0,p.28,DOE 2020 Power Situation Report
+alert_red_count,Mindanao,2020,0,p.28,DOE 2020 Power Situation Report
