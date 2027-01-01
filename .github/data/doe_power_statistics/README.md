@@ -9,6 +9,7 @@ on 1 January 2027 and converted to CSV here. Values are as DOE published them; n
 | File | Content | Period |
 |---|---|---|
 | `doe_monthly_gross_generation_2020_2025.csv` | Monthly gross generation (MWh) by grid (Luzon, Visayas, Mindanao, Philippines) and plant type (coal, oil-based and its sub-types, natural gas, renewable energy and its sub-types, total) | Jan 2020 to Dec 2025, without 2024 |
+| `monthly_peak_demand_by_grid_2000_2024.csv` | **Series for the model.** Monthly peak demand (MW) by grid, one value per grid-month, with its source: DOE series 2000-2019, DOE 2020 report for 2020, the NGCP-based estimate for 2021-2022 (`is_estimate` = true), DOE 2024 report for 2023-2024. Do not use NGCP hourly load for Mindanao in late 2023: that series has errors there | Jan 2000 to Dec 2024 |
 | `doe_monthly_peak_demand_2000_2019.csv` | Monthly system peak demand (MW) by grid | Jan 2000 to Dec 2019 |
 | `doe_annual_gross_generation_by_type_2002_2018.csv` | Annual gross generation (MWh) by grid and plant type | 2002 to 2018 |
 

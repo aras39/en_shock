@@ -1,0 +1,901 @@
+month,grid,peak_demand_mw,source,is_estimate
+2000-01,Luzon,4763,DOE monthly system peak demand series (2019 edition),False
+2000-02,Luzon,4858,DOE monthly system peak demand series (2019 edition),False
+2000-03,Luzon,4974,DOE monthly system peak demand series (2019 edition),False
+2000-04,Luzon,5346,DOE monthly system peak demand series (2019 edition),False
+2000-05,Luzon,5450,DOE monthly system peak demand series (2019 edition),False
+2000-06,Luzon,5365,DOE monthly system peak demand series (2019 edition),False
+2000-07,Luzon,5096,DOE monthly system peak demand series (2019 edition),False
+2000-08,Luzon,5317,DOE monthly system peak demand series (2019 edition),False
+2000-09,Luzon,5210,DOE monthly system peak demand series (2019 edition),False
+2000-10,Luzon,5250,DOE monthly system peak demand series (2019 edition),False
+2000-11,Luzon,5199,DOE monthly system peak demand series (2019 edition),False
+2000-12,Luzon,5210,DOE monthly system peak demand series (2019 edition),False
+2001-01,Luzon,5119,DOE monthly system peak demand series (2019 edition),False
+2001-02,Luzon,5157,DOE monthly system peak demand series (2019 edition),False
+2001-03,Luzon,5384,DOE monthly system peak demand series (2019 edition),False
+2001-04,Luzon,5523,DOE monthly system peak demand series (2019 edition),False
+2001-05,Luzon,5646,DOE monthly system peak demand series (2019 edition),False
+2001-06,Luzon,5447,DOE monthly system peak demand series (2019 edition),False
+2001-07,Luzon,5281,DOE monthly system peak demand series (2019 edition),False
+2001-08,Luzon,5313,DOE monthly system peak demand series (2019 edition),False
+2001-09,Luzon,5364,DOE monthly system peak demand series (2019 edition),False
+2001-10,Luzon,5460,DOE monthly system peak demand series (2019 edition),False
+2001-11,Luzon,5319,DOE monthly system peak demand series (2019 edition),False
+2001-12,Luzon,5305,DOE monthly system peak demand series (2019 edition),False
+2002-01,Luzon,5212,DOE monthly system peak demand series (2019 edition),False
+2002-02,Luzon,5056,DOE monthly system peak demand series (2019 edition),False
+2002-03,Luzon,5424,DOE monthly system peak demand series (2019 edition),False
+2002-04,Luzon,5589,DOE monthly system peak demand series (2019 edition),False
+2002-05,Luzon,5823,DOE monthly system peak demand series (2019 edition),False
+2002-06,Luzon,5750,DOE monthly system peak demand series (2019 edition),False
+2002-07,Luzon,5652,DOE monthly system peak demand series (2019 edition),False
+2002-08,Luzon,5604,DOE monthly system peak demand series (2019 edition),False
+2002-09,Luzon,5559,DOE monthly system peak demand series (2019 edition),False
+2002-10,Luzon,5687,DOE monthly system peak demand series (2019 edition),False
+2002-11,Luzon,5712,DOE monthly system peak demand series (2019 edition),False
+2002-12,Luzon,5707,DOE monthly system peak demand series (2019 edition),False
+2003-01,Luzon,5282,DOE monthly system peak demand series (2019 edition),False
+2003-02,Luzon,5345,DOE monthly system peak demand series (2019 edition),False
+2003-03,Luzon,5705,DOE monthly system peak demand series (2019 edition),False
+2003-04,Luzon,6149,DOE monthly system peak demand series (2019 edition),False
+2003-05,Luzon,6109,DOE monthly system peak demand series (2019 edition),False
+2003-06,Luzon,5831,DOE monthly system peak demand series (2019 edition),False
+2003-07,Luzon,5856,DOE monthly system peak demand series (2019 edition),False
+2003-08,Luzon,5813,DOE monthly system peak demand series (2019 edition),False
+2003-09,Luzon,5885,DOE monthly system peak demand series (2019 edition),False
+2003-10,Luzon,5878,DOE monthly system peak demand series (2019 edition),False
+2003-11,Luzon,5957,DOE monthly system peak demand series (2019 edition),False
+2003-12,Luzon,5904,DOE monthly system peak demand series (2019 edition),False
+2004-01,Luzon,5511,DOE monthly system peak demand series (2019 edition),False
+2004-02,Luzon,5701,DOE monthly system peak demand series (2019 edition),False
+2004-03,Luzon,6065,DOE monthly system peak demand series (2019 edition),False
+2004-04,Luzon,6218,DOE monthly system peak demand series (2019 edition),False
+2004-05,Luzon,6323,DOE monthly system peak demand series (2019 edition),False
+2004-06,Luzon,5978,DOE monthly system peak demand series (2019 edition),False
+2004-07,Luzon,6061,DOE monthly system peak demand series (2019 edition),False
+2004-08,Luzon,5906,DOE monthly system peak demand series (2019 edition),False
+2004-09,Luzon,6097,DOE monthly system peak demand series (2019 edition),False
+2004-10,Luzon,5916,DOE monthly system peak demand series (2019 edition),False
+2004-11,Luzon,5987,DOE monthly system peak demand series (2019 edition),False
+2004-12,Luzon,5900,DOE monthly system peak demand series (2019 edition),False
+2005-01,Luzon,5471,DOE monthly system peak demand series (2019 edition),False
+2005-02,Luzon,5853,DOE monthly system peak demand series (2019 edition),False
+2005-03,Luzon,6210,DOE monthly system peak demand series (2019 edition),False
+2005-04,Luzon,6266,DOE monthly system peak demand series (2019 edition),False
+2005-05,Luzon,6443,DOE monthly system peak demand series (2019 edition),False
+2005-06,Luzon,6348,DOE monthly system peak demand series (2019 edition),False
+2005-07,Luzon,6039,DOE monthly system peak demand series (2019 edition),False
+2005-08,Luzon,6107,DOE monthly system peak demand series (2019 edition),False
+2005-09,Luzon,5998,DOE monthly system peak demand series (2019 edition),False
+2005-10,Luzon,5843,DOE monthly system peak demand series (2019 edition),False
+2005-11,Luzon,5889,DOE monthly system peak demand series (2019 edition),False
+2005-12,Luzon,5910,DOE monthly system peak demand series (2019 edition),False
+2006-01,Luzon,5619,DOE monthly system peak demand series (2019 edition),False
+2006-02,Luzon,5776,DOE monthly system peak demand series (2019 edition),False
+2006-03,Luzon,6186,DOE monthly system peak demand series (2019 edition),False
+2006-04,Luzon,6222,DOE monthly system peak demand series (2019 edition),False
+2006-05,Luzon,6466,DOE monthly system peak demand series (2019 edition),False
+2006-06,Luzon,6339,DOE monthly system peak demand series (2019 edition),False
+2006-07,Luzon,6221,DOE monthly system peak demand series (2019 edition),False
+2006-08,Luzon,6094,DOE monthly system peak demand series (2019 edition),False
+2006-09,Luzon,6195,DOE monthly system peak demand series (2019 edition),False
+2006-10,Luzon,5845,DOE monthly system peak demand series (2019 edition),False
+2006-11,Luzon,5974,DOE monthly system peak demand series (2019 edition),False
+2006-12,Luzon,5813,DOE monthly system peak demand series (2019 edition),False
+2007-01,Luzon,5819,DOE monthly system peak demand series (2019 edition),False
+2007-02,Luzon,6115,DOE monthly system peak demand series (2019 edition),False
+2007-03,Luzon,6157,DOE monthly system peak demand series (2019 edition),False
+2007-04,Luzon,6581,DOE monthly system peak demand series (2019 edition),False
+2007-05,Luzon,6643,DOE monthly system peak demand series (2019 edition),False
+2007-06,Luzon,6619,DOE monthly system peak demand series (2019 edition),False
+2007-07,Luzon,6464,DOE monthly system peak demand series (2019 edition),False
+2007-08,Luzon,6369,DOE monthly system peak demand series (2019 edition),False
+2007-09,Luzon,6416,DOE monthly system peak demand series (2019 edition),False
+2007-10,Luzon,6155,DOE monthly system peak demand series (2019 edition),False
+2007-11,Luzon,6137,DOE monthly system peak demand series (2019 edition),False
+2007-12,Luzon,6195,DOE monthly system peak demand series (2019 edition),False
+2008-01,Luzon,5972,DOE monthly system peak demand series (2019 edition),False
+2008-02,Luzon,6094,DOE monthly system peak demand series (2019 edition),False
+2008-03,Luzon,6211,DOE monthly system peak demand series (2019 edition),False
+2008-04,Luzon,6663,DOE monthly system peak demand series (2019 edition),False
+2008-05,Luzon,6485,DOE monthly system peak demand series (2019 edition),False
+2008-06,Luzon,6674,DOE monthly system peak demand series (2019 edition),False
+2008-07,Luzon,6559,DOE monthly system peak demand series (2019 edition),False
+2008-08,Luzon,6403,DOE monthly system peak demand series (2019 edition),False
+2008-09,Luzon,6496,DOE monthly system peak demand series (2019 edition),False
+2008-10,Luzon,6627,DOE monthly system peak demand series (2019 edition),False
+2008-11,Luzon,6492,DOE monthly system peak demand series (2019 edition),False
+2008-12,Luzon,6376,DOE monthly system peak demand series (2019 edition),False
+2009-01,Luzon,6118,DOE monthly system peak demand series (2019 edition),False
+2009-02,Luzon,6452,DOE monthly system peak demand series (2019 edition),False
+2009-03,Luzon,6642,DOE monthly system peak demand series (2019 edition),False
+2009-04,Luzon,6845,DOE monthly system peak demand series (2019 edition),False
+2009-05,Luzon,6829,DOE monthly system peak demand series (2019 edition),False
+2009-06,Luzon,6928,DOE monthly system peak demand series (2019 edition),False
+2009-07,Luzon,6848,DOE monthly system peak demand series (2019 edition),False
+2009-08,Luzon,6863,DOE monthly system peak demand series (2019 edition),False
+2009-09,Luzon,6873,DOE monthly system peak demand series (2019 edition),False
+2009-10,Luzon,6530,DOE monthly system peak demand series (2019 edition),False
+2009-11,Luzon,6662,DOE monthly system peak demand series (2019 edition),False
+2009-12,Luzon,6575,DOE monthly system peak demand series (2019 edition),False
+2010-01,Luzon,6407,DOE monthly system peak demand series (2019 edition),False
+2010-02,Luzon,6878,DOE monthly system peak demand series (2019 edition),False
+2010-03,Luzon,7057,DOE monthly system peak demand series (2019 edition),False
+2010-04,Luzon,7305,DOE monthly system peak demand series (2019 edition),False
+2010-05,Luzon,7656,DOE monthly system peak demand series (2019 edition),False
+2010-06,Luzon,7646,DOE monthly system peak demand series (2019 edition),False
+2010-07,Luzon,7240,DOE monthly system peak demand series (2019 edition),False
+2010-08,Luzon,7009,DOE monthly system peak demand series (2019 edition),False
+2010-09,Luzon,7057,DOE monthly system peak demand series (2019 edition),False
+2010-10,Luzon,7074,DOE monthly system peak demand series (2019 edition),False
+2010-11,Luzon,6851,DOE monthly system peak demand series (2019 edition),False
+2010-12,Luzon,6946,DOE monthly system peak demand series (2019 edition),False
+2011-01,Luzon,6594,DOE monthly system peak demand series (2019 edition),False
+2011-02,Luzon,6877,DOE monthly system peak demand series (2019 edition),False
+2011-03,Luzon,7006,DOE monthly system peak demand series (2019 edition),False
+2011-04,Luzon,7056,DOE monthly system peak demand series (2019 edition),False
+2011-05,Luzon,7538,DOE monthly system peak demand series (2019 edition),False
+2011-06,Luzon,7552,DOE monthly system peak demand series (2019 edition),False
+2011-07,Luzon,7438,DOE monthly system peak demand series (2019 edition),False
+2011-08,Luzon,7200,DOE monthly system peak demand series (2019 edition),False
+2011-09,Luzon,7107,DOE monthly system peak demand series (2019 edition),False
+2011-10,Luzon,7255,DOE monthly system peak demand series (2019 edition),False
+2011-11,Luzon,7223,DOE monthly system peak demand series (2019 edition),False
+2011-12,Luzon,7178,DOE monthly system peak demand series (2019 edition),False
+2012-01,Luzon,7027,DOE monthly system peak demand series (2019 edition),False
+2012-02,Luzon,7162,DOE monthly system peak demand series (2019 edition),False
+2012-03,Luzon,7503,DOE monthly system peak demand series (2019 edition),False
+2012-04,Luzon,7885,DOE monthly system peak demand series (2019 edition),False
+2012-05,Luzon,7889,DOE monthly system peak demand series (2019 edition),False
+2012-06,Luzon,7709,DOE monthly system peak demand series (2019 edition),False
+2012-07,Luzon,7574,DOE monthly system peak demand series (2019 edition),False
+2012-08,Luzon,7242,DOE monthly system peak demand series (2019 edition),False
+2012-09,Luzon,7293,DOE monthly system peak demand series (2019 edition),False
+2012-10,Luzon,7421,DOE monthly system peak demand series (2019 edition),False
+2012-11,Luzon,7425,DOE monthly system peak demand series (2019 edition),False
+2012-12,Luzon,7395,DOE monthly system peak demand series (2019 edition),False
+2013-01,Luzon,7079,DOE monthly system peak demand series (2019 edition),False
+2013-02,Luzon,7214,DOE monthly system peak demand series (2019 edition),False
+2013-03,Luzon,7720,DOE monthly system peak demand series (2019 edition),False
+2013-04,Luzon,8178,DOE monthly system peak demand series (2019 edition),False
+2013-05,Luzon,8305,DOE monthly system peak demand series (2019 edition),False
+2013-06,Luzon,8208,DOE monthly system peak demand series (2019 edition),False
+2013-07,Luzon,8030,DOE monthly system peak demand series (2019 edition),False
+2013-08,Luzon,7755,DOE monthly system peak demand series (2019 edition),False
+2013-09,Luzon,7966,DOE monthly system peak demand series (2019 edition),False
+2013-10,Luzon,7564,DOE monthly system peak demand series (2019 edition),False
+2013-11,Luzon,7488,DOE monthly system peak demand series (2019 edition),False
+2013-12,Luzon,7670,DOE monthly system peak demand series (2019 edition),False
+2014-01,Luzon,7121,DOE monthly system peak demand series (2019 edition),False
+2014-02,Luzon,7545,DOE monthly system peak demand series (2019 edition),False
+2014-03,Luzon,7655,DOE monthly system peak demand series (2019 edition),False
+2014-04,Luzon,8267,DOE monthly system peak demand series (2019 edition),False
+2014-05,Luzon,8717,DOE monthly system peak demand series (2019 edition),False
+2014-06,Luzon,8607,DOE monthly system peak demand series (2019 edition),False
+2014-07,Luzon,8265,DOE monthly system peak demand series (2019 edition),False
+2014-08,Luzon,8230,DOE monthly system peak demand series (2019 edition),False
+2014-09,Luzon,8005,DOE monthly system peak demand series (2019 edition),False
+2014-10,Luzon,7993,DOE monthly system peak demand series (2019 edition),False
+2014-11,Luzon,8033,DOE monthly system peak demand series (2019 edition),False
+2014-12,Luzon,7996,DOE monthly system peak demand series (2019 edition),False
+2015-01,Luzon,7315,DOE monthly system peak demand series (2019 edition),False
+2015-02,Luzon,7610,DOE monthly system peak demand series (2019 edition),False
+2015-03,Luzon,7878,DOE monthly system peak demand series (2019 edition),False
+2015-04,Luzon,8727,DOE monthly system peak demand series (2019 edition),False
+2015-05,Luzon,8928,DOE monthly system peak demand series (2019 edition),False
+2015-06,Luzon,8881,DOE monthly system peak demand series (2019 edition),False
+2015-07,Luzon,8826,DOE monthly system peak demand series (2019 edition),False
+2015-08,Luzon,8889,DOE monthly system peak demand series (2019 edition),False
+2015-09,Luzon,8738,DOE monthly system peak demand series (2019 edition),False
+2015-10,Luzon,8624,DOE monthly system peak demand series (2019 edition),False
+2015-11,Luzon,8498,DOE monthly system peak demand series (2019 edition),False
+2015-12,Luzon,8487,DOE monthly system peak demand series (2019 edition),False
+2016-01,Luzon,8175,DOE monthly system peak demand series (2019 edition),False
+2016-02,Luzon,8229,DOE monthly system peak demand series (2019 edition),False
+2016-03,Luzon,8806,DOE monthly system peak demand series (2019 edition),False
+2016-04,Luzon,9586,DOE monthly system peak demand series (2019 edition),False
+2016-05,Luzon,9726,DOE monthly system peak demand series (2019 edition),False
+2016-06,Luzon,9507,DOE monthly system peak demand series (2019 edition),False
+2016-07,Luzon,9339,DOE monthly system peak demand series (2019 edition),False
+2016-08,Luzon,9379,DOE monthly system peak demand series (2019 edition),False
+2016-09,Luzon,9082,DOE monthly system peak demand series (2019 edition),False
+2016-10,Luzon,9005,DOE monthly system peak demand series (2019 edition),False
+2016-11,Luzon,8900,DOE monthly system peak demand series (2019 edition),False
+2016-12,Luzon,8774,DOE monthly system peak demand series (2019 edition),False
+2017-01,Luzon,8249,DOE monthly system peak demand series (2019 edition),False
+2017-02,Luzon,8668,DOE monthly system peak demand series (2019 edition),False
+2017-03,Luzon,9459,DOE monthly system peak demand series (2019 edition),False
+2017-04,Luzon,9831,DOE monthly system peak demand series (2019 edition),False
+2017-05,Luzon,10054,DOE monthly system peak demand series (2019 edition),False
+2017-06,Luzon,10000,DOE monthly system peak demand series (2019 edition),False
+2017-07,Luzon,9588,DOE monthly system peak demand series (2019 edition),False
+2017-08,Luzon,9957,DOE monthly system peak demand series (2019 edition),False
+2017-09,Luzon,9806,DOE monthly system peak demand series (2019 edition),False
+2017-10,Luzon,9483,DOE monthly system peak demand series (2019 edition),False
+2017-11,Luzon,9590,DOE monthly system peak demand series (2019 edition),False
+2017-12,Luzon,9441,DOE monthly system peak demand series (2019 edition),False
+2018-01,Luzon,9213,DOE monthly system peak demand series (2019 edition),False
+2018-02,Luzon,9579,DOE monthly system peak demand series (2019 edition),False
+2018-03,Luzon,9936,DOE monthly system peak demand series (2019 edition),False
+2018-04,Luzon,10539,DOE monthly system peak demand series (2019 edition),False
+2018-05,Luzon,10750,DOE monthly system peak demand series (2019 edition),False
+2018-06,Luzon,10876,DOE monthly system peak demand series (2019 edition),False
+2018-07,Luzon,9996,DOE monthly system peak demand series (2019 edition),False
+2018-08,Luzon,9843,DOE monthly system peak demand series (2019 edition),False
+2018-09,Luzon,10035,DOE monthly system peak demand series (2019 edition),False
+2018-10,Luzon,10346,DOE monthly system peak demand series (2019 edition),False
+2018-11,Luzon,10088,DOE monthly system peak demand series (2019 edition),False
+2018-12,Luzon,9987,DOE monthly system peak demand series (2019 edition),False
+2019-01,Luzon,9123,DOE monthly system peak demand series (2019 edition),False
+2019-02,Luzon,9309,DOE monthly system peak demand series (2019 edition),False
+2019-03,Luzon,10180,DOE monthly system peak demand series (2019 edition),False
+2019-04,Luzon,10957,DOE monthly system peak demand series (2019 edition),False
+2019-05,Luzon,11245,DOE monthly system peak demand series (2019 edition),False
+2019-06,Luzon,11344,DOE monthly system peak demand series (2019 edition),False
+2019-07,Luzon,10997,DOE monthly system peak demand series (2019 edition),False
+2019-08,Luzon,10687,DOE monthly system peak demand series (2019 edition),False
+2019-09,Luzon,10392,DOE monthly system peak demand series (2019 edition),False
+2019-10,Luzon,10845,DOE monthly system peak demand series (2019 edition),False
+2019-11,Luzon,10413,DOE monthly system peak demand series (2019 edition),False
+2019-12,Luzon,10111,DOE monthly system peak demand series (2019 edition),False
+2020-01,Luzon,9713,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-02,Luzon,9889,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-03,Luzon,11103,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-04,Luzon,8377,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-05,Luzon,9639,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-06,Luzon,10642,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-07,Luzon,10595,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-08,Luzon,10422,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-09,Luzon,10570,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-10,Luzon,10344,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-11,Luzon,9886,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-12,Luzon,9634,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2021-01,Luzon,9149,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-02,Luzon,9669,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-03,Luzon,10523,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-04,Luzon,10413,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-05,Luzon,11663,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-06,Luzon,11345,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-07,Luzon,11094,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-08,Luzon,10306,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-09,Luzon,10796,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-10,Luzon,10640,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-11,Luzon,10588,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-12,Luzon,10013,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-01,Luzon,9930,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-02,Luzon,10052,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-03,Luzon,11657,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-04,Luzon,11619,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-05,Luzon,12071,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-06,Luzon,11832,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-07,Luzon,11285,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-08,Luzon,10910,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-09,Luzon,11419,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-10,Luzon,11301,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-11,Luzon,10996,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-12,Luzon,10641,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2023-01,Luzon,9790,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-02,Luzon,10247,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-03,Luzon,11503,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-04,Luzon,12235,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-05,Luzon,12431,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-06,Luzon,12350,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-07,Luzon,12550,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-08,Luzon,12111,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-09,Luzon,12059,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-10,Luzon,11732,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-11,Luzon,11736,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-12,Luzon,11471,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-01,Luzon,11158,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-02,Luzon,11194,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-03,Luzon,11615,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-04,Luzon,14016,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-05,Luzon,14013,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-06,Luzon,13481,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-07,Luzon,12730,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-08,Luzon,12864,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-09,Luzon,12563,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-10,Luzon,12566,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-11,Luzon,11960,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-12,Luzon,11958,"DOE 2024 Power Situation Report, Figures 2-4",False
+2000-01,Mindanao,831,DOE monthly system peak demand series (2019 edition),False
+2000-02,Mindanao,873,DOE monthly system peak demand series (2019 edition),False
+2000-03,Mindanao,859,DOE monthly system peak demand series (2019 edition),False
+2000-04,Mindanao,858,DOE monthly system peak demand series (2019 edition),False
+2000-05,Mindanao,851,DOE monthly system peak demand series (2019 edition),False
+2000-06,Mindanao,831,DOE monthly system peak demand series (2019 edition),False
+2000-07,Mindanao,858,DOE monthly system peak demand series (2019 edition),False
+2000-08,Mindanao,889,DOE monthly system peak demand series (2019 edition),False
+2000-09,Mindanao,922,DOE monthly system peak demand series (2019 edition),False
+2000-10,Mindanao,901,DOE monthly system peak demand series (2019 edition),False
+2000-11,Mindanao,939,DOE monthly system peak demand series (2019 edition),False
+2000-12,Mindanao,926,DOE monthly system peak demand series (2019 edition),False
+2001-01,Mindanao,887,DOE monthly system peak demand series (2019 edition),False
+2001-02,Mindanao,900,DOE monthly system peak demand series (2019 edition),False
+2001-03,Mindanao,903,DOE monthly system peak demand series (2019 edition),False
+2001-04,Mindanao,887,DOE monthly system peak demand series (2019 edition),False
+2001-05,Mindanao,901,DOE monthly system peak demand series (2019 edition),False
+2001-06,Mindanao,897,DOE monthly system peak demand series (2019 edition),False
+2001-07,Mindanao,894,DOE monthly system peak demand series (2019 edition),False
+2001-08,Mindanao,926,DOE monthly system peak demand series (2019 edition),False
+2001-09,Mindanao,947,DOE monthly system peak demand series (2019 edition),False
+2001-10,Mindanao,954,DOE monthly system peak demand series (2019 edition),False
+2001-11,Mindanao,938,DOE monthly system peak demand series (2019 edition),False
+2001-12,Mindanao,933,DOE monthly system peak demand series (2019 edition),False
+2002-01,Mindanao,911,DOE monthly system peak demand series (2019 edition),False
+2002-02,Mindanao,913,DOE monthly system peak demand series (2019 edition),False
+2002-03,Mindanao,900,DOE monthly system peak demand series (2019 edition),False
+2002-04,Mindanao,927,DOE monthly system peak demand series (2019 edition),False
+2002-05,Mindanao,920,DOE monthly system peak demand series (2019 edition),False
+2002-06,Mindanao,931,DOE monthly system peak demand series (2019 edition),False
+2002-07,Mindanao,924,DOE monthly system peak demand series (2019 edition),False
+2002-08,Mindanao,941,DOE monthly system peak demand series (2019 edition),False
+2002-09,Mindanao,927,DOE monthly system peak demand series (2019 edition),False
+2002-10,Mindanao,950,DOE monthly system peak demand series (2019 edition),False
+2002-11,Mindanao,965,DOE monthly system peak demand series (2019 edition),False
+2002-12,Mindanao,995,DOE monthly system peak demand series (2019 edition),False
+2003-01,Mindanao,946,DOE monthly system peak demand series (2019 edition),False
+2003-02,Mindanao,918,DOE monthly system peak demand series (2019 edition),False
+2003-03,Mindanao,978,DOE monthly system peak demand series (2019 edition),False
+2003-04,Mindanao,985,DOE monthly system peak demand series (2019 edition),False
+2003-05,Mindanao,1001,DOE monthly system peak demand series (2019 edition),False
+2003-06,Mindanao,1021,DOE monthly system peak demand series (2019 edition),False
+2003-07,Mindanao,976,DOE monthly system peak demand series (2019 edition),False
+2003-08,Mindanao,980,DOE monthly system peak demand series (2019 edition),False
+2003-09,Mindanao,995,DOE monthly system peak demand series (2019 edition),False
+2003-10,Mindanao,1019,DOE monthly system peak demand series (2019 edition),False
+2003-11,Mindanao,1051,DOE monthly system peak demand series (2019 edition),False
+2003-12,Mindanao,1131,DOE monthly system peak demand series (2019 edition),False
+2004-01,Mindanao,1058,DOE monthly system peak demand series (2019 edition),False
+2004-02,Mindanao,1044,DOE monthly system peak demand series (2019 edition),False
+2004-03,Mindanao,1027,DOE monthly system peak demand series (2019 edition),False
+2004-04,Mindanao,1051,DOE monthly system peak demand series (2019 edition),False
+2004-05,Mindanao,1099,DOE monthly system peak demand series (2019 edition),False
+2004-06,Mindanao,1035,DOE monthly system peak demand series (2019 edition),False
+2004-07,Mindanao,1025,DOE monthly system peak demand series (2019 edition),False
+2004-08,Mindanao,1086,DOE monthly system peak demand series (2019 edition),False
+2004-09,Mindanao,1102,DOE monthly system peak demand series (2019 edition),False
+2004-10,Mindanao,1134,DOE monthly system peak demand series (2019 edition),False
+2004-11,Mindanao,1155,DOE monthly system peak demand series (2019 edition),False
+2004-12,Mindanao,1177,DOE monthly system peak demand series (2019 edition),False
+2005-01,Mindanao,1082,DOE monthly system peak demand series (2019 edition),False
+2005-02,Mindanao,1082,DOE monthly system peak demand series (2019 edition),False
+2005-03,Mindanao,1082,DOE monthly system peak demand series (2019 edition),False
+2005-04,Mindanao,1087,DOE monthly system peak demand series (2019 edition),False
+2005-05,Mindanao,1055,DOE monthly system peak demand series (2019 edition),False
+2005-06,Mindanao,1072,DOE monthly system peak demand series (2019 edition),False
+2005-07,Mindanao,1045,DOE monthly system peak demand series (2019 edition),False
+2005-08,Mindanao,1061,DOE monthly system peak demand series (2019 edition),False
+2005-09,Mindanao,1078,DOE monthly system peak demand series (2019 edition),False
+2005-10,Mindanao,1122,DOE monthly system peak demand series (2019 edition),False
+2005-11,Mindanao,1149,DOE monthly system peak demand series (2019 edition),False
+2005-12,Mindanao,1105,DOE monthly system peak demand series (2019 edition),False
+2006-01,Mindanao,1062,DOE monthly system peak demand series (2019 edition),False
+2006-02,Mindanao,1077,DOE monthly system peak demand series (2019 edition),False
+2006-03,Mindanao,1088,DOE monthly system peak demand series (2019 edition),False
+2006-04,Mindanao,1090,DOE monthly system peak demand series (2019 edition),False
+2006-05,Mindanao,1118,DOE monthly system peak demand series (2019 edition),False
+2006-06,Mindanao,1100,DOE monthly system peak demand series (2019 edition),False
+2006-07,Mindanao,1093,DOE monthly system peak demand series (2019 edition),False
+2006-08,Mindanao,1119,DOE monthly system peak demand series (2019 edition),False
+2006-09,Mindanao,1090,DOE monthly system peak demand series (2019 edition),False
+2006-10,Mindanao,1130,DOE monthly system peak demand series (2019 edition),False
+2006-11,Mindanao,1147,DOE monthly system peak demand series (2019 edition),False
+2006-12,Mindanao,1228,DOE monthly system peak demand series (2019 edition),False
+2007-01,Mindanao,1108,DOE monthly system peak demand series (2019 edition),False
+2007-02,Mindanao,1141,DOE monthly system peak demand series (2019 edition),False
+2007-03,Mindanao,1177,DOE monthly system peak demand series (2019 edition),False
+2007-04,Mindanao,1167,DOE monthly system peak demand series (2019 edition),False
+2007-05,Mindanao,1109,DOE monthly system peak demand series (2019 edition),False
+2007-06,Mindanao,1145,DOE monthly system peak demand series (2019 edition),False
+2007-07,Mindanao,1141,DOE monthly system peak demand series (2019 edition),False
+2007-08,Mindanao,1141,DOE monthly system peak demand series (2019 edition),False
+2007-09,Mindanao,1203,DOE monthly system peak demand series (2019 edition),False
+2007-10,Mindanao,1193,DOE monthly system peak demand series (2019 edition),False
+2007-11,Mindanao,1158,DOE monthly system peak demand series (2019 edition),False
+2007-12,Mindanao,1241,DOE monthly system peak demand series (2019 edition),False
+2008-01,Mindanao,1158,DOE monthly system peak demand series (2019 edition),False
+2008-02,Mindanao,1146,DOE monthly system peak demand series (2019 edition),False
+2008-03,Mindanao,1162,DOE monthly system peak demand series (2019 edition),False
+2008-04,Mindanao,1190,DOE monthly system peak demand series (2019 edition),False
+2008-05,Mindanao,1159,DOE monthly system peak demand series (2019 edition),False
+2008-06,Mindanao,1188,DOE monthly system peak demand series (2019 edition),False
+2008-07,Mindanao,1163,DOE monthly system peak demand series (2019 edition),False
+2008-08,Mindanao,1147,DOE monthly system peak demand series (2019 edition),False
+2008-09,Mindanao,1163,DOE monthly system peak demand series (2019 edition),False
+2008-10,Mindanao,1156,DOE monthly system peak demand series (2019 edition),False
+2008-11,Mindanao,1204,DOE monthly system peak demand series (2019 edition),False
+2008-12,Mindanao,1175,DOE monthly system peak demand series (2019 edition),False
+2009-01,Mindanao,1143,DOE monthly system peak demand series (2019 edition),False
+2009-02,Mindanao,1163,DOE monthly system peak demand series (2019 edition),False
+2009-03,Mindanao,1158,DOE monthly system peak demand series (2019 edition),False
+2009-04,Mindanao,1186,DOE monthly system peak demand series (2019 edition),False
+2009-05,Mindanao,1194,DOE monthly system peak demand series (2019 edition),False
+2009-06,Mindanao,1220,DOE monthly system peak demand series (2019 edition),False
+2009-07,Mindanao,1198,DOE monthly system peak demand series (2019 edition),False
+2009-08,Mindanao,1208,DOE monthly system peak demand series (2019 edition),False
+2009-09,Mindanao,1217,DOE monthly system peak demand series (2019 edition),False
+2009-10,Mindanao,1292,DOE monthly system peak demand series (2019 edition),False
+2009-11,Mindanao,1303,DOE monthly system peak demand series (2019 edition),False
+2009-12,Mindanao,1282,DOE monthly system peak demand series (2019 edition),False
+2010-01,Mindanao,1240,DOE monthly system peak demand series (2019 edition),False
+2010-02,Mindanao,1180,DOE monthly system peak demand series (2019 edition),False
+2010-03,Mindanao,1026,DOE monthly system peak demand series (2019 edition),False
+2010-04,Mindanao,1009,DOE monthly system peak demand series (2019 edition),False
+2010-05,Mindanao,1211,DOE monthly system peak demand series (2019 edition),False
+2010-06,Mindanao,1238,DOE monthly system peak demand series (2019 edition),False
+2010-07,Mindanao,1214,DOE monthly system peak demand series (2019 edition),False
+2010-08,Mindanao,1221,DOE monthly system peak demand series (2019 edition),False
+2010-09,Mindanao,1235,DOE monthly system peak demand series (2019 edition),False
+2010-10,Mindanao,1263,DOE monthly system peak demand series (2019 edition),False
+2010-11,Mindanao,1286,DOE monthly system peak demand series (2019 edition),False
+2010-12,Mindanao,1288,DOE monthly system peak demand series (2019 edition),False
+2011-01,Mindanao,1250,DOE monthly system peak demand series (2019 edition),False
+2011-02,Mindanao,1231,DOE monthly system peak demand series (2019 edition),False
+2011-03,Mindanao,1219,DOE monthly system peak demand series (2019 edition),False
+2011-04,Mindanao,1253,DOE monthly system peak demand series (2019 edition),False
+2011-05,Mindanao,1253,DOE monthly system peak demand series (2019 edition),False
+2011-06,Mindanao,1264,DOE monthly system peak demand series (2019 edition),False
+2011-07,Mindanao,1298,DOE monthly system peak demand series (2019 edition),False
+2011-08,Mindanao,1290,DOE monthly system peak demand series (2019 edition),False
+2011-09,Mindanao,1288,DOE monthly system peak demand series (2019 edition),False
+2011-10,Mindanao,1290,DOE monthly system peak demand series (2019 edition),False
+2011-11,Mindanao,1326,DOE monthly system peak demand series (2019 edition),False
+2011-12,Mindanao,1346,DOE monthly system peak demand series (2019 edition),False
+2012-01,Mindanao,1270,DOE monthly system peak demand series (2019 edition),False
+2012-02,Mindanao,1191,DOE monthly system peak demand series (2019 edition),False
+2012-03,Mindanao,1244,DOE monthly system peak demand series (2019 edition),False
+2012-04,Mindanao,1232,DOE monthly system peak demand series (2019 edition),False
+2012-05,Mindanao,1301,DOE monthly system peak demand series (2019 edition),False
+2012-06,Mindanao,1309,DOE monthly system peak demand series (2019 edition),False
+2012-07,Mindanao,1289,DOE monthly system peak demand series (2019 edition),False
+2012-08,Mindanao,1306,DOE monthly system peak demand series (2019 edition),False
+2012-09,Mindanao,1268,DOE monthly system peak demand series (2019 edition),False
+2012-10,Mindanao,1319,DOE monthly system peak demand series (2019 edition),False
+2012-11,Mindanao,1321,DOE monthly system peak demand series (2019 edition),False
+2012-12,Mindanao,1318,DOE monthly system peak demand series (2019 edition),False
+2013-01,Mindanao,1284,DOE monthly system peak demand series (2019 edition),False
+2013-02,Mindanao,1244,DOE monthly system peak demand series (2019 edition),False
+2013-03,Mindanao,1245,DOE monthly system peak demand series (2019 edition),False
+2013-04,Mindanao,1226,DOE monthly system peak demand series (2019 edition),False
+2013-05,Mindanao,1366,DOE monthly system peak demand series (2019 edition),False
+2013-06,Mindanao,1364,DOE monthly system peak demand series (2019 edition),False
+2013-07,Mindanao,1384,DOE monthly system peak demand series (2019 edition),False
+2013-08,Mindanao,1326,DOE monthly system peak demand series (2019 edition),False
+2013-09,Mindanao,1256,DOE monthly system peak demand series (2019 edition),False
+2013-10,Mindanao,1219,DOE monthly system peak demand series (2019 edition),False
+2013-11,Mindanao,1397,DOE monthly system peak demand series (2019 edition),False
+2013-12,Mindanao,1428,DOE monthly system peak demand series (2019 edition),False
+2014-01,Mindanao,1354,DOE monthly system peak demand series (2019 edition),False
+2014-02,Mindanao,1351,DOE monthly system peak demand series (2019 edition),False
+2014-03,Mindanao,1344,DOE monthly system peak demand series (2019 edition),False
+2014-04,Mindanao,1310,DOE monthly system peak demand series (2019 edition),False
+2014-05,Mindanao,1339,DOE monthly system peak demand series (2019 edition),False
+2014-06,Mindanao,1416,DOE monthly system peak demand series (2019 edition),False
+2014-07,Mindanao,1390,DOE monthly system peak demand series (2019 edition),False
+2014-08,Mindanao,1386,DOE monthly system peak demand series (2019 edition),False
+2014-09,Mindanao,1391,DOE monthly system peak demand series (2019 edition),False
+2014-10,Mindanao,1441,DOE monthly system peak demand series (2019 edition),False
+2014-11,Mindanao,1469,DOE monthly system peak demand series (2019 edition),False
+2014-12,Mindanao,1453,DOE monthly system peak demand series (2019 edition),False
+2015-01,Mindanao,1387,DOE monthly system peak demand series (2019 edition),False
+2015-02,Mindanao,1380,DOE monthly system peak demand series (2019 edition),False
+2015-03,Mindanao,1370,DOE monthly system peak demand series (2019 edition),False
+2015-04,Mindanao,1406,DOE monthly system peak demand series (2019 edition),False
+2015-05,Mindanao,1438,DOE monthly system peak demand series (2019 edition),False
+2015-06,Mindanao,1435,DOE monthly system peak demand series (2019 edition),False
+2015-07,Mindanao,1397,DOE monthly system peak demand series (2019 edition),False
+2015-08,Mindanao,1446,DOE monthly system peak demand series (2019 edition),False
+2015-09,Mindanao,1453,DOE monthly system peak demand series (2019 edition),False
+2015-10,Mindanao,1507,DOE monthly system peak demand series (2019 edition),False
+2015-11,Mindanao,1517,DOE monthly system peak demand series (2019 edition),False
+2015-12,Mindanao,1510,DOE monthly system peak demand series (2019 edition),False
+2016-01,Mindanao,1497,DOE monthly system peak demand series (2019 edition),False
+2016-02,Mindanao,1472,DOE monthly system peak demand series (2019 edition),False
+2016-03,Mindanao,1485,DOE monthly system peak demand series (2019 edition),False
+2016-04,Mindanao,1514,DOE monthly system peak demand series (2019 edition),False
+2016-05,Mindanao,1590,DOE monthly system peak demand series (2019 edition),False
+2016-06,Mindanao,1585,DOE monthly system peak demand series (2019 edition),False
+2016-07,Mindanao,1536,DOE monthly system peak demand series (2019 edition),False
+2016-08,Mindanao,1582,DOE monthly system peak demand series (2019 edition),False
+2016-09,Mindanao,1592,DOE monthly system peak demand series (2019 edition),False
+2016-10,Mindanao,1645,DOE monthly system peak demand series (2019 edition),False
+2016-11,Mindanao,1642,DOE monthly system peak demand series (2019 edition),False
+2016-12,Mindanao,1653,DOE monthly system peak demand series (2019 edition),False
+2017-01,Mindanao,1589,DOE monthly system peak demand series (2019 edition),False
+2017-02,Mindanao,1613,DOE monthly system peak demand series (2019 edition),False
+2017-03,Mindanao,1633,DOE monthly system peak demand series (2019 edition),False
+2017-04,Mindanao,1697,DOE monthly system peak demand series (2019 edition),False
+2017-05,Mindanao,1692,DOE monthly system peak demand series (2019 edition),False
+2017-06,Mindanao,1675,DOE monthly system peak demand series (2019 edition),False
+2017-07,Mindanao,1624,DOE monthly system peak demand series (2019 edition),False
+2017-08,Mindanao,1705,DOE monthly system peak demand series (2019 edition),False
+2017-09,Mindanao,1708,DOE monthly system peak demand series (2019 edition),False
+2017-10,Mindanao,1699,DOE monthly system peak demand series (2019 edition),False
+2017-11,Mindanao,1726,DOE monthly system peak demand series (2019 edition),False
+2017-12,Mindanao,1760,DOE monthly system peak demand series (2019 edition),False
+2018-01,Mindanao,1665,DOE monthly system peak demand series (2019 edition),False
+2018-02,Mindanao,1704,DOE monthly system peak demand series (2019 edition),False
+2018-03,Mindanao,1729,DOE monthly system peak demand series (2019 edition),False
+2018-04,Mindanao,1781,DOE monthly system peak demand series (2019 edition),False
+2018-05,Mindanao,1847,DOE monthly system peak demand series (2019 edition),False
+2018-06,Mindanao,1741,DOE monthly system peak demand series (2019 edition),False
+2018-07,Mindanao,1762,DOE monthly system peak demand series (2019 edition),False
+2018-08,Mindanao,1821,DOE monthly system peak demand series (2019 edition),False
+2018-09,Mindanao,1794,DOE monthly system peak demand series (2019 edition),False
+2018-10,Mindanao,1835,DOE monthly system peak demand series (2019 edition),False
+2018-11,Mindanao,1833,DOE monthly system peak demand series (2019 edition),False
+2018-12,Mindanao,1853,DOE monthly system peak demand series (2019 edition),False
+2019-01,Mindanao,1775,DOE monthly system peak demand series (2019 edition),False
+2019-02,Mindanao,1726,DOE monthly system peak demand series (2019 edition),False
+2019-03,Mindanao,1817,DOE monthly system peak demand series (2019 edition),False
+2019-04,Mindanao,1892,DOE monthly system peak demand series (2019 edition),False
+2019-05,Mindanao,2013,DOE monthly system peak demand series (2019 edition),False
+2019-06,Mindanao,2001,DOE monthly system peak demand series (2019 edition),False
+2019-07,Mindanao,1943,DOE monthly system peak demand series (2019 edition),False
+2019-08,Mindanao,1977,DOE monthly system peak demand series (2019 edition),False
+2019-09,Mindanao,1960,DOE monthly system peak demand series (2019 edition),False
+2019-10,Mindanao,1987,DOE monthly system peak demand series (2019 edition),False
+2019-11,Mindanao,1995,DOE monthly system peak demand series (2019 edition),False
+2019-12,Mindanao,1992,DOE monthly system peak demand series (2019 edition),False
+2020-01,Mindanao,1960,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-02,Mindanao,1978,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-03,Mindanao,1953,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-04,Mindanao,1673,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-05,Mindanao,1798,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-06,Mindanao,1907,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-07,Mindanao,1867,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-08,Mindanao,1911,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-09,Mindanao,1944,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-10,Mindanao,1896,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-11,Mindanao,1961,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-12,Mindanao,1931,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2021-01,Mindanao,1881,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-02,Mindanao,1942,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-03,Mindanao,2024,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-04,Mindanao,2046,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-05,Mindanao,2104,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-06,Mindanao,2010,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-07,Mindanao,2081,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-08,Mindanao,2099,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-09,Mindanao,2087,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-10,Mindanao,2093,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-11,Mindanao,2108,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-12,Mindanao,2009,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-01,Mindanao,2023,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-02,Mindanao,1991,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-03,Mindanao,2083,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-04,Mindanao,2116,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-05,Mindanao,2155,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-06,Mindanao,2145,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-07,Mindanao,2130,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-08,Mindanao,2115,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-09,Mindanao,2146,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-10,Mindanao,2079,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-11,Mindanao,2045,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-12,Mindanao,2046,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2023-01,Mindanao,1987,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-02,Mindanao,2057,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-03,Mindanao,2184,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-04,Mindanao,2272,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-05,Mindanao,2315,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-06,Mindanao,2234,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-07,Mindanao,2213,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-08,Mindanao,2254,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-09,Mindanao,2212,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-10,Mindanao,2285,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-11,Mindanao,2294,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-12,Mindanao,2323,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-01,Mindanao,2319,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-02,Mindanao,2232,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-03,Mindanao,2376,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-04,Mindanao,2534,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-05,Mindanao,2577,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-06,Mindanao,2531,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-07,Mindanao,2404,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-08,Mindanao,2444,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-09,Mindanao,2451,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-10,Mindanao,2523,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-11,Mindanao,2497,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-12,Mindanao,2438,"DOE 2024 Power Situation Report, Figures 2-4",False
+2000-01,Visayas,699,DOE monthly system peak demand series (2019 edition),False
+2000-02,Visayas,694,DOE monthly system peak demand series (2019 edition),False
+2000-03,Visayas,715,DOE monthly system peak demand series (2019 edition),False
+2000-04,Visayas,724,DOE monthly system peak demand series (2019 edition),False
+2000-05,Visayas,733,DOE monthly system peak demand series (2019 edition),False
+2000-06,Visayas,694,DOE monthly system peak demand series (2019 edition),False
+2000-07,Visayas,695,DOE monthly system peak demand series (2019 edition),False
+2000-08,Visayas,719,DOE monthly system peak demand series (2019 edition),False
+2000-09,Visayas,730,DOE monthly system peak demand series (2019 edition),False
+2000-10,Visayas,739,DOE monthly system peak demand series (2019 edition),False
+2000-11,Visayas,747,DOE monthly system peak demand series (2019 edition),False
+2000-12,Visayas,749,DOE monthly system peak demand series (2019 edition),False
+2001-01,Visayas,761,DOE monthly system peak demand series (2019 edition),False
+2001-02,Visayas,747,DOE monthly system peak demand series (2019 edition),False
+2001-03,Visayas,755,DOE monthly system peak demand series (2019 edition),False
+2001-04,Visayas,794,DOE monthly system peak demand series (2019 edition),False
+2001-05,Visayas,777,DOE monthly system peak demand series (2019 edition),False
+2001-06,Visayas,773,DOE monthly system peak demand series (2019 edition),False
+2001-07,Visayas,780,DOE monthly system peak demand series (2019 edition),False
+2001-08,Visayas,778,DOE monthly system peak demand series (2019 edition),False
+2001-09,Visayas,826,DOE monthly system peak demand series (2019 edition),False
+2001-10,Visayas,798,DOE monthly system peak demand series (2019 edition),False
+2001-11,Visayas,799,DOE monthly system peak demand series (2019 edition),False
+2001-12,Visayas,813,DOE monthly system peak demand series (2019 edition),False
+2002-01,Visayas,781,DOE monthly system peak demand series (2019 edition),False
+2002-02,Visayas,760,DOE monthly system peak demand series (2019 edition),False
+2002-03,Visayas,765,DOE monthly system peak demand series (2019 edition),False
+2002-04,Visayas,826,DOE monthly system peak demand series (2019 edition),False
+2002-05,Visayas,842,DOE monthly system peak demand series (2019 edition),False
+2002-06,Visayas,818,DOE monthly system peak demand series (2019 edition),False
+2002-07,Visayas,803,DOE monthly system peak demand series (2019 edition),False
+2002-08,Visayas,793,DOE monthly system peak demand series (2019 edition),False
+2002-09,Visayas,790,DOE monthly system peak demand series (2019 edition),False
+2002-10,Visayas,780,DOE monthly system peak demand series (2019 edition),False
+2002-11,Visayas,790,DOE monthly system peak demand series (2019 edition),False
+2002-12,Visayas,842,DOE monthly system peak demand series (2019 edition),False
+2003-01,Visayas,797,DOE monthly system peak demand series (2019 edition),False
+2003-02,Visayas,792,DOE monthly system peak demand series (2019 edition),False
+2003-03,Visayas,822,DOE monthly system peak demand series (2019 edition),False
+2003-04,Visayas,828,DOE monthly system peak demand series (2019 edition),False
+2003-05,Visayas,837,DOE monthly system peak demand series (2019 edition),False
+2003-06,Visayas,858,DOE monthly system peak demand series (2019 edition),False
+2003-07,Visayas,817,DOE monthly system peak demand series (2019 edition),False
+2003-08,Visayas,832,DOE monthly system peak demand series (2019 edition),False
+2003-09,Visayas,834,DOE monthly system peak demand series (2019 edition),False
+2003-10,Visayas,857,DOE monthly system peak demand series (2019 edition),False
+2003-11,Visayas,897,DOE monthly system peak demand series (2019 edition),False
+2003-12,Visayas,924,DOE monthly system peak demand series (2019 edition),False
+2004-01,Visayas,866,DOE monthly system peak demand series (2019 edition),False
+2004-02,Visayas,839,DOE monthly system peak demand series (2019 edition),False
+2004-03,Visayas,878,DOE monthly system peak demand series (2019 edition),False
+2004-04,Visayas,889,DOE monthly system peak demand series (2019 edition),False
+2004-05,Visayas,896,DOE monthly system peak demand series (2019 edition),False
+2004-06,Visayas,857,DOE monthly system peak demand series (2019 edition),False
+2004-07,Visayas,880,DOE monthly system peak demand series (2019 edition),False
+2004-08,Visayas,889,DOE monthly system peak demand series (2019 edition),False
+2004-09,Visayas,894,DOE monthly system peak demand series (2019 edition),False
+2004-10,Visayas,904,DOE monthly system peak demand series (2019 edition),False
+2004-11,Visayas,952,DOE monthly system peak demand series (2019 edition),False
+2004-12,Visayas,955,DOE monthly system peak demand series (2019 edition),False
+2005-01,Visayas,890,DOE monthly system peak demand series (2019 edition),False
+2005-02,Visayas,892,DOE monthly system peak demand series (2019 edition),False
+2005-03,Visayas,899,DOE monthly system peak demand series (2019 edition),False
+2005-04,Visayas,916,DOE monthly system peak demand series (2019 edition),False
+2005-05,Visayas,928,DOE monthly system peak demand series (2019 edition),False
+2005-06,Visayas,926,DOE monthly system peak demand series (2019 edition),False
+2005-07,Visayas,931,DOE monthly system peak demand series (2019 edition),False
+2005-08,Visayas,919,DOE monthly system peak demand series (2019 edition),False
+2005-09,Visayas,911,DOE monthly system peak demand series (2019 edition),False
+2005-10,Visayas,917,DOE monthly system peak demand series (2019 edition),False
+2005-11,Visayas,943,DOE monthly system peak demand series (2019 edition),False
+2005-12,Visayas,967,DOE monthly system peak demand series (2019 edition),False
+2006-01,Visayas,906,DOE monthly system peak demand series (2019 edition),False
+2006-02,Visayas,929,DOE monthly system peak demand series (2019 edition),False
+2006-03,Visayas,949,DOE monthly system peak demand series (2019 edition),False
+2006-04,Visayas,964,DOE monthly system peak demand series (2019 edition),False
+2006-05,Visayas,968,DOE monthly system peak demand series (2019 edition),False
+2006-06,Visayas,961,DOE monthly system peak demand series (2019 edition),False
+2006-07,Visayas,977,DOE monthly system peak demand series (2019 edition),False
+2006-08,Visayas,951,DOE monthly system peak demand series (2019 edition),False
+2006-09,Visayas,976,DOE monthly system peak demand series (2019 edition),False
+2006-10,Visayas,967,DOE monthly system peak demand series (2019 edition),False
+2006-11,Visayas,984,DOE monthly system peak demand series (2019 edition),False
+2006-12,Visayas,997,DOE monthly system peak demand series (2019 edition),False
+2007-01,Visayas,946,DOE monthly system peak demand series (2019 edition),False
+2007-02,Visayas,969,DOE monthly system peak demand series (2019 edition),False
+2007-03,Visayas,972,DOE monthly system peak demand series (2019 edition),False
+2007-04,Visayas,1007,DOE monthly system peak demand series (2019 edition),False
+2007-05,Visayas,1015,DOE monthly system peak demand series (2019 edition),False
+2007-06,Visayas,1078,DOE monthly system peak demand series (2019 edition),False
+2007-07,Visayas,1090,DOE monthly system peak demand series (2019 edition),False
+2007-08,Visayas,1100,DOE monthly system peak demand series (2019 edition),False
+2007-09,Visayas,1094,DOE monthly system peak demand series (2019 edition),False
+2007-10,Visayas,1088,DOE monthly system peak demand series (2019 edition),False
+2007-11,Visayas,1101,DOE monthly system peak demand series (2019 edition),False
+2007-12,Visayas,1102,DOE monthly system peak demand series (2019 edition),False
+2008-01,Visayas,1067,DOE monthly system peak demand series (2019 edition),False
+2008-02,Visayas,1069,DOE monthly system peak demand series (2019 edition),False
+2008-03,Visayas,1092,DOE monthly system peak demand series (2019 edition),False
+2008-04,Visayas,1112,DOE monthly system peak demand series (2019 edition),False
+2008-05,Visayas,1090,DOE monthly system peak demand series (2019 edition),False
+2008-06,Visayas,1089,DOE monthly system peak demand series (2019 edition),False
+2008-07,Visayas,1105,DOE monthly system peak demand series (2019 edition),False
+2008-08,Visayas,1127,DOE monthly system peak demand series (2019 edition),False
+2008-09,Visayas,1128,DOE monthly system peak demand series (2019 edition),False
+2008-10,Visayas,1174,DOE monthly system peak demand series (2019 edition),False
+2008-11,Visayas,1176,DOE monthly system peak demand series (2019 edition),False
+2008-12,Visayas,1165,DOE monthly system peak demand series (2019 edition),False
+2009-01,Visayas,1122,DOE monthly system peak demand series (2019 edition),False
+2009-02,Visayas,1159,DOE monthly system peak demand series (2019 edition),False
+2009-03,Visayas,1166,DOE monthly system peak demand series (2019 edition),False
+2009-04,Visayas,1193,DOE monthly system peak demand series (2019 edition),False
+2009-05,Visayas,1204,DOE monthly system peak demand series (2019 edition),False
+2009-06,Visayas,1204,DOE monthly system peak demand series (2019 edition),False
+2009-07,Visayas,1201,DOE monthly system peak demand series (2019 edition),False
+2009-08,Visayas,1214,DOE monthly system peak demand series (2019 edition),False
+2009-09,Visayas,1206,DOE monthly system peak demand series (2019 edition),False
+2009-10,Visayas,1215,DOE monthly system peak demand series (2019 edition),False
+2009-11,Visayas,1241,DOE monthly system peak demand series (2019 edition),False
+2009-12,Visayas,1231,DOE monthly system peak demand series (2019 edition),False
+2010-01,Visayas,1219,DOE monthly system peak demand series (2019 edition),False
+2010-02,Visayas,1199,DOE monthly system peak demand series (2019 edition),False
+2010-03,Visayas,1254,DOE monthly system peak demand series (2019 edition),False
+2010-04,Visayas,1308,DOE monthly system peak demand series (2019 edition),False
+2010-05,Visayas,1364,DOE monthly system peak demand series (2019 edition),False
+2010-06,Visayas,1344,DOE monthly system peak demand series (2019 edition),False
+2010-07,Visayas,1323,DOE monthly system peak demand series (2019 edition),False
+2010-08,Visayas,1310,DOE monthly system peak demand series (2019 edition),False
+2010-09,Visayas,1341,DOE monthly system peak demand series (2019 edition),False
+2010-10,Visayas,1333,DOE monthly system peak demand series (2019 edition),False
+2010-11,Visayas,1402,DOE monthly system peak demand series (2019 edition),False
+2010-12,Visayas,1431,DOE monthly system peak demand series (2019 edition),False
+2011-01,Visayas,1324,DOE monthly system peak demand series (2019 edition),False
+2011-02,Visayas,1356,DOE monthly system peak demand series (2019 edition),False
+2011-03,Visayas,1370,DOE monthly system peak demand series (2019 edition),False
+2011-04,Visayas,1431,DOE monthly system peak demand series (2019 edition),False
+2011-05,Visayas,1405,DOE monthly system peak demand series (2019 edition),False
+2011-06,Visayas,1399,DOE monthly system peak demand series (2019 edition),False
+2011-07,Visayas,1398,DOE monthly system peak demand series (2019 edition),False
+2011-08,Visayas,1415,DOE monthly system peak demand series (2019 edition),False
+2011-09,Visayas,1414,DOE monthly system peak demand series (2019 edition),False
+2011-10,Visayas,1435,DOE monthly system peak demand series (2019 edition),False
+2011-11,Visayas,1462,DOE monthly system peak demand series (2019 edition),False
+2011-12,Visayas,1481,DOE monthly system peak demand series (2019 edition),False
+2012-01,Visayas,1391,DOE monthly system peak demand series (2019 edition),False
+2012-02,Visayas,1386,DOE monthly system peak demand series (2019 edition),False
+2012-03,Visayas,1370,DOE monthly system peak demand series (2019 edition),False
+2012-04,Visayas,1447,DOE monthly system peak demand series (2019 edition),False
+2012-05,Visayas,1464,DOE monthly system peak demand series (2019 edition),False
+2012-06,Visayas,1449,DOE monthly system peak demand series (2019 edition),False
+2012-07,Visayas,1440,DOE monthly system peak demand series (2019 edition),False
+2012-08,Visayas,1480,DOE monthly system peak demand series (2019 edition),False
+2012-09,Visayas,1456,DOE monthly system peak demand series (2019 edition),False
+2012-10,Visayas,1489,DOE monthly system peak demand series (2019 edition),False
+2012-11,Visayas,1502,DOE monthly system peak demand series (2019 edition),False
+2012-12,Visayas,1551,DOE monthly system peak demand series (2019 edition),False
+2013-01,Visayas,1463,DOE monthly system peak demand series (2019 edition),False
+2013-02,Visayas,1446,DOE monthly system peak demand series (2019 edition),False
+2013-03,Visayas,1528,DOE monthly system peak demand series (2019 edition),False
+2013-04,Visayas,1548,DOE monthly system peak demand series (2019 edition),False
+2013-05,Visayas,1572,DOE monthly system peak demand series (2019 edition),False
+2013-06,Visayas,1555,DOE monthly system peak demand series (2019 edition),False
+2013-07,Visayas,1543,DOE monthly system peak demand series (2019 edition),False
+2013-08,Visayas,1207,DOE monthly system peak demand series (2019 edition),False
+2013-09,Visayas,1547,DOE monthly system peak demand series (2019 edition),False
+2013-10,Visayas,1520,DOE monthly system peak demand series (2019 edition),False
+2013-11,Visayas,1518,DOE monthly system peak demand series (2019 edition),False
+2013-12,Visayas,1350,DOE monthly system peak demand series (2019 edition),False
+2014-01,Visayas,1331,DOE monthly system peak demand series (2019 edition),False
+2014-02,Visayas,1362,DOE monthly system peak demand series (2019 edition),False
+2014-03,Visayas,1411,DOE monthly system peak demand series (2019 edition),False
+2014-04,Visayas,1499,DOE monthly system peak demand series (2019 edition),False
+2014-05,Visayas,1606,DOE monthly system peak demand series (2019 edition),False
+2014-06,Visayas,1636,DOE monthly system peak demand series (2019 edition),False
+2014-07,Visayas,1511,DOE monthly system peak demand series (2019 edition),False
+2014-08,Visayas,1579,DOE monthly system peak demand series (2019 edition),False
+2014-09,Visayas,1528,DOE monthly system peak demand series (2019 edition),False
+2014-10,Visayas,1517,DOE monthly system peak demand series (2019 edition),False
+2014-11,Visayas,1610,DOE monthly system peak demand series (2019 edition),False
+2014-12,Visayas,1526,DOE monthly system peak demand series (2019 edition),False
+2015-01,Visayas,1476,DOE monthly system peak demand series (2019 edition),False
+2015-02,Visayas,1479,DOE monthly system peak demand series (2019 edition),False
+2015-03,Visayas,1528,DOE monthly system peak demand series (2019 edition),False
+2015-04,Visayas,1630,DOE monthly system peak demand series (2019 edition),False
+2015-05,Visayas,1618,DOE monthly system peak demand series (2019 edition),False
+2015-06,Visayas,1562,DOE monthly system peak demand series (2019 edition),False
+2015-07,Visayas,1584,DOE monthly system peak demand series (2019 edition),False
+2015-08,Visayas,1596,DOE monthly system peak demand series (2019 edition),False
+2015-09,Visayas,1625,DOE monthly system peak demand series (2019 edition),False
+2015-10,Visayas,1705,DOE monthly system peak demand series (2019 edition),False
+2015-11,Visayas,1768,DOE monthly system peak demand series (2019 edition),False
+2015-12,Visayas,1727,DOE monthly system peak demand series (2019 edition),False
+2016-01,Visayas,1693,DOE monthly system peak demand series (2019 edition),False
+2016-02,Visayas,1669,DOE monthly system peak demand series (2019 edition),False
+2016-03,Visayas,1749,DOE monthly system peak demand series (2019 edition),False
+2016-04,Visayas,1846,DOE monthly system peak demand series (2019 edition),False
+2016-05,Visayas,1893,DOE monthly system peak demand series (2019 edition),False
+2016-06,Visayas,1831,DOE monthly system peak demand series (2019 edition),False
+2016-07,Visayas,1819,DOE monthly system peak demand series (2019 edition),False
+2016-08,Visayas,1825,DOE monthly system peak demand series (2019 edition),False
+2016-09,Visayas,1817,DOE monthly system peak demand series (2019 edition),False
+2016-10,Visayas,1823,DOE monthly system peak demand series (2019 edition),False
+2016-11,Visayas,1838,DOE monthly system peak demand series (2019 edition),False
+2016-12,Visayas,1859,DOE monthly system peak demand series (2019 edition),False
+2017-01,Visayas,1804,DOE monthly system peak demand series (2019 edition),False
+2017-02,Visayas,1747,DOE monthly system peak demand series (2019 edition),False
+2017-03,Visayas,1829,DOE monthly system peak demand series (2019 edition),False
+2017-04,Visayas,1914,DOE monthly system peak demand series (2019 edition),False
+2017-05,Visayas,1933,DOE monthly system peak demand series (2019 edition),False
+2017-06,Visayas,1935,DOE monthly system peak demand series (2019 edition),False
+2017-07,Visayas,1869,DOE monthly system peak demand series (2019 edition),False
+2017-08,Visayas,1965,DOE monthly system peak demand series (2019 edition),False
+2017-09,Visayas,1936,DOE monthly system peak demand series (2019 edition),False
+2017-10,Visayas,1953,DOE monthly system peak demand series (2019 edition),False
+2017-11,Visayas,1975,DOE monthly system peak demand series (2019 edition),False
+2017-12,Visayas,1957,DOE monthly system peak demand series (2019 edition),False
+2018-01,Visayas,1892,DOE monthly system peak demand series (2019 edition),False
+2018-02,Visayas,1913,DOE monthly system peak demand series (2019 edition),False
+2018-03,Visayas,1956,DOE monthly system peak demand series (2019 edition),False
+2018-04,Visayas,2044,DOE monthly system peak demand series (2019 edition),False
+2018-05,Visayas,2053,DOE monthly system peak demand series (2019 edition),False
+2018-06,Visayas,2010,DOE monthly system peak demand series (2019 edition),False
+2018-07,Visayas,1972,DOE monthly system peak demand series (2019 edition),False
+2018-08,Visayas,2015,DOE monthly system peak demand series (2019 edition),False
+2018-09,Visayas,1954,DOE monthly system peak demand series (2019 edition),False
+2018-10,Visayas,2026,DOE monthly system peak demand series (2019 edition),False
+2018-11,Visayas,1980,DOE monthly system peak demand series (2019 edition),False
+2018-12,Visayas,2020,DOE monthly system peak demand series (2019 edition),False
+2019-01,Visayas,1873,DOE monthly system peak demand series (2019 edition),False
+2019-02,Visayas,1919,DOE monthly system peak demand series (2019 edition),False
+2019-03,Visayas,1956,DOE monthly system peak demand series (2019 edition),False
+2019-04,Visayas,2116,DOE monthly system peak demand series (2019 edition),False
+2019-05,Visayas,2224,DOE monthly system peak demand series (2019 edition),False
+2019-06,Visayas,2220,DOE monthly system peak demand series (2019 edition),False
+2019-07,Visayas,2129,DOE monthly system peak demand series (2019 edition),False
+2019-08,Visayas,2148,DOE monthly system peak demand series (2019 edition),False
+2019-09,Visayas,2164,DOE monthly system peak demand series (2019 edition),False
+2019-10,Visayas,2224,DOE monthly system peak demand series (2019 edition),False
+2019-11,Visayas,2168,DOE monthly system peak demand series (2019 edition),False
+2019-12,Visayas,2151,DOE monthly system peak demand series (2019 edition),False
+2020-01,Visayas,2066,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-02,Visayas,2201,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-03,Visayas,2140,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-04,Visayas,1789,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-05,Visayas,1966,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-06,Visayas,2044,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-07,Visayas,1956,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-08,Visayas,2080,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-09,Visayas,2098,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-10,Visayas,2032,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-11,Visayas,2043,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2020-12,Visayas,2027,"DOE 2020 Power Situation Report, Figures 5, 9, 13",False
+2021-01,Visayas,1938,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-02,Visayas,1961,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-03,Visayas,2126,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-04,Visayas,2126,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-05,Visayas,2156,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-06,Visayas,2122,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-07,Visayas,2128,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-08,Visayas,2124,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-09,Visayas,2101,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-10,Visayas,2136,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-11,Visayas,2175,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2021-12,Visayas,2254,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-01,Visayas,1850,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-02,Visayas,1918,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-03,Visayas,2128,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-04,Visayas,2184,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-05,Visayas,2281,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-06,Visayas,2204,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-07,Visayas,2193,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-08,Visayas,2180,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-09,Visayas,2287,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-10,Visayas,2228,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-11,Visayas,2237,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2022-12,Visayas,2135,Estimate: NGCP hourly peak x DOE/NGCP ratio (not a DOE figure),True
+2023-01,Visayas,2058,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-02,Visayas,2085,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-03,Visayas,2248,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-04,Visayas,2392,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-05,Visayas,2458,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-06,Visayas,2389,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-07,Visayas,2344,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-08,Visayas,2431,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-09,Visayas,2389,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-10,Visayas,2397,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-11,Visayas,2381,"DOE 2024 Power Situation Report, Figures 2-4",False
+2023-12,Visayas,2365,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-01,Visayas,2326,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-02,Visayas,2254,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-03,Visayas,2384,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-04,Visayas,2586,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-05,Visayas,2681,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-06,Visayas,2608,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-07,Visayas,2418,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-08,Visayas,2532,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-09,Visayas,2542,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-10,Visayas,2535,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-11,Visayas,2523,"DOE 2024 Power Situation Report, Figures 2-4",False
+2024-12,Visayas,2495,"DOE 2024 Power Situation Report, Figures 2-4",False
