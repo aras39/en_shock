@@ -30,6 +30,7 @@ grid-connected, embedded and off-grid generators and excludes battery storage (B
 | `doe_monthly_peak_demand_2019_2020.csv` | Monthly peak demand (MW) by grid, from the data labels of Figures 5, 9 and 13 of the DOE 2020 Power Situation Report (source NGCP). With the 2000-2019 and 2023-2024 files this leaves only 2021-2022 without monthly peaks | Jan 2019 to Dec 2020 |
 | `doe_power_situation_2020_annual.csv` | Annual 2020 (and some 2019) figures from the 2020 Power Situation Report: peak demand by grid with dates, sales and consumption by grid, gross generation by grid, installed and dependable capacity by grid (grid, off-grid) and by technology, yellow and red alerts by grid with dates | 2019, 2020 |
 | `doe_power_situation_2019_annual.csv` | Annual 2019 figures from the 2019 Power Situation Report: peak demand by grid with dates, gross generation by grid, sales and consumption by grid and sector, installed and dependable capacity by grid (grid, off-grid) and by technology within each grid (incl. hydro: Luzon 2,593, Visayas 19, Mindanao 1,147 MW installed), yellow and red alerts by grid | 2019 |
+| `ngcp_monthly_peak_demand_estimate_2021_2022.csv` | Estimated monthly peak demand (MW) by grid for the two years no DOE source covers: the largest hour of NGCP hourly load in the calendar month, times the grid's median ratio of DOE monthly peak to that hourly peak (Luzon 1.0055, Visayas 1.0011, Mindanao 1.0037, from 2013-2020 and 2023-2024). Not a DOE figure | Jan 2021 to Dec 2022 |
 | `doe_alert_days_by_grid_2013_2024.csv` | Days with red and yellow alert notices per year, by grid, from the data tables under Figures 34-36 of the 2024 Power Situation Report (source NGCP) | 2013 to 2024 |
 | `doe_power_situation_2024_annual.csv` | Annual 2024 figures from the 2024 Power Situation Report: gross generation by grid and (national) by plant type, peak demand by grid (2023 and 2024, and the PDP forecast for 2024), consumption by sector (2023 and 2024, MWh), installed and dependable capacity by grid, grid distribution utility sales by grid. Columns `item`, `grid`, `year`, `value`, `where` (page or figure) | 2023, 2024 |
 
@@ -66,6 +67,11 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
   to each grid's consumption within 2 GWh. Luzon gross generation is 76,176 GWh in the text and 76,167 GWh in the
   summary box; the text value is used. The report counts 46 yellow and 16 red alerts for Luzon in 2019, while the
   2024 report's NGCP chart counts 66 yellow and 17 red alert days: the first counts alert notices, the second days.
+- 2021-2022 peak estimates: in 2013-2020 and 2023-2024, 93% of 360 grid-months have a DOE monthly peak within 3% of
+  the NGCP hourly peak (the rest are mostly Mindanao in late 2023, where the hourly series has errors, e.g. 9,807 MW in
+  December 2023). The estimated annual maxima are within 2% of DOE's actual annual peaks (2024 Power Situation Report,
+  p.12): 2021 Luzon 11,663 vs 11,640, Visayas 2,254 vs 2,252, Mindanao 2,108 vs 2,144; 2022 Luzon 12,071 vs 12,113,
+  Visayas 2,287 vs 2,316, Mindanao 2,155 vs 2,167 MW.
 - Monthly peak demand: in every grid and year the largest monthly value equals DOE's annual maximum; the 2018 and
   2019 editions agree on all 648 overlapping values (2001-2018).
 
@@ -100,7 +106,7 @@ rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The 
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
 list annual tables and monthly peak demand, but no monthly generation). The 2024 monthly generation file by plant type is listed on DOE's new file server but
-was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand for 2021-2022 was not found either (2019-2020 are in the 2020 and 2023-2024 in the 2024 Power Situation Report); hourly NGCP load by grid
+was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand for 2021-2022 was not found either (2019-2020 are in the 2020 and 2023-2024 in the 2024 Power Situation Report); 2021-2022 are estimated from NGCP hourly load (see above); hourly NGCP load by grid
 for 2013-2025 is in `data/electricity_external/2026-12-30/`.
 
 The 2022 Power Situation Report exists (legacy.doe.gov.ph, electric_power) but is not in this folder
