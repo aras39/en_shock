@@ -127,6 +127,14 @@ Both were read from the source PDFs with a web reading tool, because the hosts r
 
 Read from the PDF with a web reading tool (the file host refuses downloads from this environment). Checks, all passed: sectors add to electricity sales, sales + own-use + system loss add to consumption, and the three grids add to the Philippines, within 2 MWh in every year; 2021-2025 values equal the annual sums of the DOE monthly series (`doe_monthly_electricity_sales_consumption_2021_2025.csv`) within 2 MWh. DOE notes that off-grid consumption is excluded from 2021.
 
+## DOE annual gross generation per grid and technology, 2003-2025 (added 1 January 2027)
+
+| File | What it holds | Source |
+|---|---|---|
+| `doe_annual_gross_generation_by_grid_technology_2003_2025.csv` | Gross grid generation, MWh, for Luzon, Visayas, Mindanao and the Philippines: hydro, geothermal, coal, natural gas, oil-based, renewable energy (RE, which includes hydro and geothermal) and total grid generation, 2003-2025 (long form: grid, item, year, mwh) | DOE 2025 Power Statistics, "Gross Generation per Grid and per technology, 2003-2025" (grid data updated 10 June 2026), linked from doe.gov.ph/data-and-prices/energy-statistics/electric-power-industry/2025-power-statistics (file on d24qbtp4vooyzi.cloudfront.net) |
+
+Read from the PDF with a web reading tool, grid by grid; solar, wind and biomass are not split out here (they are inside RE). Checks, all passed: the three grids add to the Philippines for every item and year; coal + natural gas + oil-based + RE equals total grid generation for every grid and year; Philippine total generation equals Philippine electricity consumption in `doe_annual_sales_consumption_by_grid_sector_2003_2025.csv` in every year. By grid, generation differs from consumption by inter-grid transfers (Visayas to Luzon through the Leyte-Luzon link; Mindanao from 2023). Natural gas "-" from 2019 in Visayas and Mindanao is stored as 0. Data only: the hydro channel stays out of the El Niño model.
+
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
