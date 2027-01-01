@@ -1,0 +1,4802 @@
+month,grid,plant_type,gross_generation_mwh
+2013-01,Luzon,Coal,1574987.0
+2013-01,Luzon,Combined Cycle / Natural Gas,1689442.0
+2013-01,Luzon,Diesel,8379.0
+2013-01,Luzon,Gas Turbine,0.0
+2013-01,Luzon,Geothermal,423988.0
+2013-01,Luzon,Hydro,365575.0
+2013-01,Luzon,Renewable (Biomass),0.0
+2013-01,Luzon,Renewable (Wind),7255.0
+2013-01,Luzon,Thermal,0.0
+2013-01,Luzon,Total,4069626.0
+2013-01,Mindanao,Coal,128929.2
+2013-01,Mindanao,Diesel,117529.63
+2013-01,Mindanao,Geothermal,62514.57
+2013-01,Mindanao,Hydro,429208.7
+2013-01,Mindanao,Total,738182.1
+2013-01,Philippines,Total,5761518.151
+2013-01,Visayas,Bio-Gas,4144.0
+2013-01,Visayas,Coal,439528.324
+2013-01,Visayas,Diesel,24959.51
+2013-01,Visayas,Gas Turbine,0.0
+2013-01,Visayas,Geothermal,479435.03
+2013-01,Visayas,Hydro,3696.227
+2013-01,Visayas,Renewable (Biomass),1946.96
+2013-01,Visayas,Total,953710.051
+2013-02,Luzon,Coal,1939489.0
+2013-02,Luzon,Combined Cycle / Natural Gas,1606989.3
+2013-02,Luzon,Diesel,4880.0
+2013-02,Luzon,Gas Turbine,0.0
+2013-02,Luzon,Geothermal,443481.1
+2013-02,Luzon,Hydro,326602.0
+2013-02,Luzon,Renewable (Biomass),0.0
+2013-02,Luzon,Renewable (Wind),7398.0
+2013-02,Luzon,Thermal,0.0
+2013-02,Luzon,Total,4328839.4
+2013-02,Mindanao,Coal,132912.6
+2013-02,Mindanao,Diesel,148638.37
+2013-02,Mindanao,Geothermal,66246.19
+2013-02,Mindanao,Hydro,368308.25
+2013-02,Mindanao,Total,716105.41
+2013-02,Philippines,Total,5955769.917
+2013-02,Visayas,Bio-Gas,5232.3
+2013-02,Visayas,Coal,412551.69
+2013-02,Visayas,Diesel,21673.47
+2013-02,Visayas,Gas Turbine,0.0
+2013-02,Visayas,Geothermal,463954.03
+2013-02,Visayas,Hydro,4008.917
+2013-02,Visayas,Renewable (Biomass),3404.7
+2013-02,Visayas,Total,910825.107
+2013-03,Luzon,Coal,1965943.0
+2013-03,Luzon,Combined Cycle / Natural Gas,1527214.3
+2013-03,Luzon,Diesel,20360.0
+2013-03,Luzon,Gas Turbine,0.0
+2013-03,Luzon,Geothermal,357214.5
+2013-03,Luzon,Hydro,283466.0
+2013-03,Luzon,Renewable (Biomass),9.0
+2013-03,Luzon,Renewable (Wind),5313.0
+2013-03,Luzon,Thermal,0.0
+2013-03,Luzon,Total,4159519.8
+2013-03,Mindanao,Coal,130358.6
+2013-03,Mindanao,Diesel,171821.71
+2013-03,Mindanao,Geothermal,60657.74
+2013-03,Mindanao,Hydro,294153.76
+2013-03,Mindanao,Total,656991.81
+2013-03,Philippines,Total,5702645.186
+2013-03,Visayas,Bio-Gas,4059.54
+2013-03,Visayas,Coal,403881.734
+2013-03,Visayas,Diesel,30660.93
+2013-03,Visayas,Gas Turbine,0.0
+2013-03,Visayas,Geothermal,441993.99
+2013-03,Visayas,Hydro,2193.602
+2013-03,Visayas,Renewable (Biomass),3343.78
+2013-03,Visayas,Total,886133.576
+2013-04,Luzon,Coal,2269141.0
+2013-04,Luzon,Combined Cycle / Natural Gas,1722901.7
+2013-04,Luzon,Diesel,63409.0
+2013-04,Luzon,Gas Turbine,0.0
+2013-04,Luzon,Geothermal,395900.3
+2013-04,Luzon,Hydro,292880.0
+2013-04,Luzon,Renewable (Biomass),1215.0
+2013-04,Luzon,Renewable (Wind),3371.0
+2013-04,Luzon,Thermal,40549.0
+2013-04,Luzon,Total,4789367.0
+2013-04,Mindanao,Coal,165037.0
+2013-04,Mindanao,Diesel,168898.0
+2013-04,Mindanao,Geothermal,62159.0
+2013-04,Mindanao,Hydro,388894.0
+2013-04,Mindanao,Total,784988.0
+2013-04,Philippines,Total,6563642.39
+2013-04,Visayas,Bio-Gas,4552.31
+2013-04,Visayas,Coal,412867.44
+2013-04,Visayas,Diesel,66994.76
+2013-04,Visayas,Gas Turbine,0.0
+2013-04,Visayas,Geothermal,500460.91
+2013-04,Visayas,Hydro,1649.37
+2013-04,Visayas,Renewable (Biomass),2762.6
+2013-04,Visayas,Total,989287.39
+2013-05,Luzon,Coal,2340884.0
+2013-05,Luzon,Combined Cycle / Natural Gas,1727863.2
+2013-05,Luzon,Diesel,48230.0
+2013-05,Luzon,Gas Turbine,0.0
+2013-05,Luzon,Geothermal,373045.0
+2013-05,Luzon,Hydro,301031.0
+2013-05,Luzon,Renewable (Biomass),1146.0
+2013-05,Luzon,Renewable (Wind),1203.0
+2013-05,Luzon,Thermal,43140.0
+2013-05,Luzon,Total,4836542.2
+2013-05,Mindanao,Coal,154807.0
+2013-05,Mindanao,Diesel,184396.0
+2013-05,Mindanao,Geothermal,55714.0
+2013-05,Mindanao,Hydro,397270.0
+2013-05,Mindanao,Renewable (Biomass),2139.0
+2013-05,Mindanao,Total,794326.0
+2013-05,Philippines,Total,6617289.47
+2013-05,Visayas,Bio-Gas,0.0
+2013-05,Visayas,Coal,454284.93
+2013-05,Visayas,Diesel,46594.08
+2013-05,Visayas,Gas Turbine,0.0
+2013-05,Visayas,Geothermal,482372.64
+2013-05,Visayas,Hydro,1907.96
+2013-05,Visayas,Renewable (Biomass),1261.66
+2013-05,Visayas,Total,986421.27
+2013-06,Luzon,Coal,2517268.0
+2013-06,Luzon,Combined Cycle / Natural Gas,1622161.24
+2013-06,Luzon,Diesel,27988.0
+2013-06,Luzon,Gas Turbine,0.0
+2013-06,Luzon,Geothermal,355258.4
+2013-06,Luzon,Hydro,347021.0
+2013-06,Luzon,Renewable (Biomass),1799.0
+2013-06,Luzon,Renewable (Wind),459.0
+2013-06,Luzon,Thermal,25775.0
+2013-06,Luzon,Total,4897729.64
+2013-06,Mindanao,Coal,143477.0
+2013-06,Mindanao,Diesel,160883.0
+2013-06,Mindanao,Geothermal,64205.0
+2013-06,Mindanao,Hydro,442108.0
+2013-06,Mindanao,Renewable (Biomass),3379.0
+2013-06,Mindanao,Total,814052.0
+2013-06,Philippines,Total,6706138.37
+2013-06,Visayas,Coal,448597.03
+2013-06,Visayas,Diesel,43210.58
+2013-06,Visayas,Gas Turbine,0.0
+2013-06,Visayas,Geothermal,498094.39
+2013-06,Visayas,Hydro,3299.43
+2013-06,Visayas,Renewable (Biomass),1155.3
+2013-06,Visayas,Total,994356.73
+2013-07,Luzon,Coal,2476802.0
+2013-07,Luzon,Combined Cycle / Natural Gas,1497337.62
+2013-07,Luzon,Diesel,8569.0
+2013-07,Luzon,Gas Turbine,0.0
+2013-07,Luzon,Geothermal,303840.8
+2013-07,Luzon,Hydro,384005.0
+2013-07,Luzon,Renewable (Biomass),1698.0
+2013-07,Luzon,Renewable (Wind),1119.0
+2013-07,Luzon,Thermal,0.0
+2013-07,Luzon,Total,4673371.42
+2013-07,Mindanao,Coal,115002.0
+2013-07,Mindanao,Diesel,128791.59
+2013-07,Mindanao,Geothermal,66266.0
+2013-07,Mindanao,Hydro,473083.0
+2013-07,Mindanao,Total,783142.59
+2013-07,Philippines,Total,6382058.069
+2013-07,Visayas,Bio-Gas,0.0
+2013-07,Visayas,Coal,418775.45
+2013-07,Visayas,Diesel,21857.059
+2013-07,Visayas,Gas Turbine,0.0
+2013-07,Visayas,Geothermal,481132.47
+2013-07,Visayas,Hydro,3289.38
+2013-07,Visayas,Renewable (Biomass),489.7
+2013-07,Visayas,Total,925544.059
+2013-08,Luzon,Coal,2038204.0
+2013-08,Luzon,Combined Cycle / Natural Gas,1543413.9
+2013-08,Luzon,Diesel,11038.0
+2013-08,Luzon,Gas Turbine,0.0
+2013-08,Luzon,Geothermal,335624.0
+2013-08,Luzon,Hydro,533291.0
+2013-08,Luzon,Renewable (Biomass),176.0
+2013-08,Luzon,Renewable (Wind),2702.0
+2013-08,Luzon,Thermal,0.0
+2013-08,Luzon,Total,4464448.9
+2013-08,Mindanao,Coal,43965.0
+2013-08,Mindanao,Diesel,193411.0
+2013-08,Mindanao,Geothermal,64829.0
+2013-08,Mindanao,Hydro,511939.0
+2013-08,Mindanao,Total,814144.0
+2013-08,Philippines,Total,6202404.304
+2013-08,Visayas,Bio-Gas,0.0
+2013-08,Visayas,Coal,396343.06
+2013-08,Visayas,Diesel,21100.254
+2013-08,Visayas,Gas Turbine,0.0
+2013-08,Visayas,Geothermal,502206.15
+2013-08,Visayas,Hydro,4161.94
+2013-08,Visayas,Renewable (Biomass),0.0
+2013-08,Visayas,Total,923811.404
+2013-09,Luzon,Coal,1928604.0
+2013-09,Luzon,Combined Cycle / Natural Gas,1493663.5
+2013-09,Luzon,Diesel,9819.0
+2013-09,Luzon,Gas Turbine,0.0
+2013-09,Luzon,Geothermal,366369.2
+2013-09,Luzon,Hydro,794051.0
+2013-09,Luzon,Renewable (Biomass),0.0
+2013-09,Luzon,Renewable (Wind),2063.0
+2013-09,Luzon,Thermal,0.0
+2013-09,Luzon,Total,4594569.7
+2013-09,Mindanao,Coal,125464.0
+2013-09,Mindanao,Diesel,230225.89
+2013-09,Mindanao,Geothermal,58659.0
+2013-09,Mindanao,Hydro,369393.0
+2013-09,Mindanao,Total,783741.89
+2013-09,Philippines,Total,6313634.1
+2013-09,Visayas,Bio-Gas,0.0
+2013-09,Visayas,Coal,419649.54
+2013-09,Visayas,Diesel,25571.89
+2013-09,Visayas,Gas Turbine,0.0
+2013-09,Visayas,Geothermal,486142.16
+2013-09,Visayas,Hydro,3427.15
+2013-09,Visayas,Renewable (Biomass),531.77
+2013-09,Visayas,Total,935322.51
+2013-10,Luzon,Coal,1728783.0
+2013-10,Luzon,Combined Cycle / Natural Gas,1648012.0
+2013-10,Luzon,Diesel,55059.0
+2013-10,Luzon,Gas Turbine,0.0
+2013-10,Luzon,Geothermal,342491.9
+2013-10,Luzon,Hydro,613162.0
+2013-10,Luzon,Renewable (Biomass),0.0
+2013-10,Luzon,Renewable (Wind),4436.0
+2013-10,Luzon,Thermal,3692.0
+2013-10,Luzon,Total,4395635.9
+2013-10,Mindanao,Coal,150828.0
+2013-10,Mindanao,Diesel,200649.21
+2013-10,Mindanao,Geothermal,32188.0
+2013-10,Mindanao,Hydro,338145.0
+2013-10,Mindanao,Total,721810.21
+2013-10,Philippines,Total,6030662.97
+2013-10,Visayas,Bio-Gas,0.0
+2013-10,Visayas,Coal,357004.77
+2013-10,Visayas,Diesel,60454.58
+2013-10,Visayas,Gas Turbine,0.0
+2013-10,Visayas,Geothermal,494361.78
+2013-10,Visayas,Hydro,1395.73
+2013-10,Visayas,Renewable (Biomass),0.0
+2013-10,Visayas,Total,913216.86
+2013-11,Luzon,Coal,2247896.0
+2013-11,Luzon,Combined Cycle / Natural Gas,1314225.5
+2013-11,Luzon,Diesel,103592.0
+2013-11,Luzon,Gas Turbine,0.0
+2013-11,Luzon,Geothermal,330896.4
+2013-11,Luzon,Hydro,452334.0
+2013-11,Luzon,Renewable (Biomass),11.0
+2013-11,Luzon,Renewable (Wind),2728.0
+2013-11,Luzon,Thermal,3350.0
+2013-11,Luzon,Total,4455032.9
+2013-11,Mindanao,Coal,124956.0
+2013-11,Mindanao,Diesel,163367.7
+2013-11,Mindanao,Geothermal,66260.45
+2013-11,Mindanao,Hydro,411899.66
+2013-11,Mindanao,Total,766483.81
+2013-11,Philippines,Total,5980955.007
+2013-11,Visayas,Bio-Gas,52.65
+2013-11,Visayas,Coal,434116.16
+2013-11,Visayas,Diesel,56796.743
+2013-11,Visayas,Gas Turbine,0.0
+2013-11,Visayas,Geothermal,267089.69
+2013-11,Visayas,Hydro,1383.054
+2013-11,Visayas,Renewable (Biomass),0.0
+2013-11,Visayas,Total,759438.297
+2013-12,Luzon,Coal,2212033.0
+2013-12,Luzon,Combined Cycle / Natural Gas,1254044.3
+2013-12,Luzon,Diesel,113323.0
+2013-12,Luzon,Gas Turbine,0.0
+2013-12,Luzon,Geothermal,280464.2
+2013-12,Luzon,Hydro,468122.0
+2013-12,Luzon,Renewable (Biomass),118.0
+2013-12,Luzon,Renewable (Wind),0.0
+2013-12,Luzon,Thermal,54545.0
+2013-12,Luzon,Total,4382649.5
+2013-12,Mindanao,Coal,142651.934
+2013-12,Mindanao,Diesel,163402.947
+2013-12,Mindanao,Geothermal,67527.797
+2013-12,Mindanao,Hydro,378509.431
+2013-12,Mindanao,Total,752092.109
+2013-12,Philippines,Total,5826794.385
+2013-12,Visayas,Bio-Gas,0.0
+2013-12,Visayas,Coal,394598.8
+2013-12,Visayas,Diesel,80666.26
+2013-12,Visayas,Gas Turbine,0.0
+2013-12,Visayas,Geothermal,215205.76
+2013-12,Visayas,Hydro,1581.956
+2013-12,Visayas,Renewable (Biomass),0.0
+2013-12,Visayas,Total,692052.776
+2014-01,Luzon,Coal,1906969.0
+2014-01,Luzon,Combined Cycle / Natural Gas,1498871.7
+2014-01,Luzon,Diesel,4896.0
+2014-01,Luzon,Gas Turbine,0.0
+2014-01,Luzon,Geothermal,295345.39
+2014-01,Luzon,Hydro,367371.0
+2014-01,Luzon,Renewable (Biomass),338.0
+2014-01,Luzon,Renewable (Wind),1843.0
+2014-01,Luzon,Thermal,0.0
+2014-01,Luzon,Total,4075634.09
+2014-01,Mindanao,Coal,138324.92
+2014-01,Mindanao,Diesel,124619.94
+2014-01,Mindanao,Geothermal,75060.41
+2014-01,Mindanao,Hydro,404632.28
+2014-01,Mindanao,Total,742637.55
+2014-01,Philippines,Total,5504996.113
+2014-01,Visayas,Coal,354086.39
+2014-01,Visayas,Diesel,24598.973
+2014-01,Visayas,Geothermal,298898.04
+2014-01,Visayas,Hydro,2169.64
+2014-01,Visayas,Renewable (Biomass),6971.43
+2014-01,Visayas,Total,686724.473
+2014-02,Luzon,Coal,2030366.0
+2014-02,Luzon,Combined Cycle / Natural Gas,1541084.9
+2014-02,Luzon,Diesel,3371.0
+2014-02,Luzon,Gas Turbine,0.0
+2014-02,Luzon,Geothermal,398848.82
+2014-02,Luzon,Hydro,344942.0
+2014-02,Luzon,Renewable (Biomass),3036.0
+2014-02,Luzon,Renewable (Wind),6596.0
+2014-02,Luzon,Thermal,0.0
+2014-02,Luzon,Total,4328244.72
+2014-02,Mindanao,Coal,99010.7
+2014-02,Mindanao,Diesel,199689.08
+2014-02,Mindanao,Geothermal,70141.43
+2014-02,Mindanao,Hydro,386067.68
+2014-02,Mindanao,Total,754908.89
+2014-02,Philippines,Total,5859209.45
+2014-02,Visayas,Coal,369360.12
+2014-02,Visayas,Diesel,31028.2
+2014-02,Visayas,Geothermal,364156.33
+2014-02,Visayas,Hydro,3287.62
+2014-02,Visayas,Renewable (Biomass),8223.57
+2014-02,Visayas,Total,776055.84
+2014-03,Luzon,Coal,2041877.0
+2014-03,Luzon,Combined Cycle / Natural Gas,1299812.1
+2014-03,Luzon,Diesel,59426.0
+2014-03,Luzon,Gas Turbine,0.0
+2014-03,Luzon,Geothermal,418653.97
+2014-03,Luzon,Hydro,253710.0
+2014-03,Luzon,Renewable (Biomass),3866.0
+2014-03,Luzon,Renewable (Wind),6011.0
+2014-03,Luzon,Thermal,22273.0
+2014-03,Luzon,Total,4105629.07
+2014-03,Mindanao,Coal,5758.2
+2014-03,Mindanao,Diesel,248519.19
+2014-03,Mindanao,Geothermal,62884.7
+2014-03,Mindanao,Hydro,355129.26
+2014-03,Mindanao,Total,672291.35
+2014-03,Philippines,Total,5613851.74
+2014-03,Visayas,Coal,377078.01
+2014-03,Visayas,Diesel,31151.44
+2014-03,Visayas,Geothermal,417306.47
+2014-03,Visayas,Hydro,1518.41
+2014-03,Visayas,Renewable (Biomass),8876.99
+2014-03,Visayas,Total,835931.32
+2014-04,Luzon,Coal,2301361.0
+2014-04,Luzon,Combined Cycle / Natural Gas,1609439.4
+2014-04,Luzon,Diesel,149393.0
+2014-04,Luzon,Gas Turbine,0.0
+2014-04,Luzon,Geothermal,426833.85
+2014-04,Luzon,Hydro,235754.0
+2014-04,Luzon,Renewable (Biomass),2833.0
+2014-04,Luzon,Renewable (Wind),2571.0
+2014-04,Luzon,Thermal,75177.0
+2014-04,Luzon,Total,4803362.25
+2014-04,Mindanao,Coal,0.0
+2014-04,Mindanao,Diesel,279129.3
+2014-04,Mindanao,Geothermal,58748.93
+2014-04,Mindanao,Hydro,428364.81
+2014-04,Mindanao,Renewable (Biomass),0.0
+2014-04,Mindanao,Total,766243.04
+2014-04,Philippines,Total,6532123.39
+2014-04,Visayas,Bio-Gas,0.0
+2014-04,Visayas,Coal,419868.98
+2014-04,Visayas,Diesel,53349.27
+2014-04,Visayas,Gas Turbine,0.0
+2014-04,Visayas,Geothermal,480450.79
+2014-04,Visayas,Hydro,1777.32
+2014-04,Visayas,Renewable (Biomass),7071.74
+2014-04,Visayas,Total,962518.1
+2014-05,Luzon,Coal,2530149.0
+2014-05,Luzon,Combined Cycle / Natural Gas,1672492.6
+2014-05,Luzon,Diesel,111127.0
+2014-05,Luzon,Gas Turbine,0.0
+2014-05,Luzon,Geothermal,436432.34
+2014-05,Luzon,Hydro,218715.0
+2014-05,Luzon,Renewable (Biomass),4005.0
+2014-05,Luzon,Renewable (Wind),1496.0
+2014-05,Luzon,Thermal,81072.0
+2014-05,Luzon,Total,5055488.94
+2014-05,Mindanao,Coal,48893.48
+2014-05,Mindanao,Diesel,286694.422
+2014-05,Mindanao,Geothermal,70234.89
+2014-05,Mindanao,Hydro,335311.54
+2014-05,Mindanao,Renewable (Biomass),2.944
+2014-05,Mindanao,Total,741137.276
+2014-05,Philippines,Total,6814124.106
+2014-05,Visayas,Bio-Gas,0.0
+2014-05,Visayas,Coal,429391.22
+2014-05,Visayas,Diesel,85510.27
+2014-05,Visayas,Gas Turbine,0.0
+2014-05,Visayas,Geothermal,498169.05
+2014-05,Visayas,Hydro,2091.74
+2014-05,Visayas,Renewable (Biomass),2335.61
+2014-05,Visayas,Total,1017497.89
+2014-06,Luzon,Coal,2424525.0
+2014-06,Luzon,Combined Cycle / Natural Gas,1784429.0
+2014-06,Luzon,Diesel,74640.0
+2014-06,Luzon,Gas Turbine,0.0
+2014-06,Luzon,Geothermal,463445.0
+2014-06,Luzon,Hydro,337805.0
+2014-06,Luzon,Renewable (Biomass),1912.0
+2014-06,Luzon,Renewable (Wind),2125.0
+2014-06,Luzon,Thermal,39287.0
+2014-06,Luzon,Total,5128168.0
+2014-06,Mindanao,Coal,145883.41
+2014-06,Mindanao,Diesel,190802.2
+2014-06,Mindanao,Geothermal,77584.72
+2014-06,Mindanao,Hydro,423567.2
+2014-06,Mindanao,Renewable (Biomass),520.27
+2014-06,Mindanao,Total,838357.8
+2014-06,Philippines,Total,6999475.83
+2014-06,Visayas,Bio-Gas,0.0
+2014-06,Visayas,Coal,424788.92
+2014-06,Visayas,Diesel,80068.35
+2014-06,Visayas,Gas Turbine,0.0
+2014-06,Visayas,Geothermal,523363.86
+2014-06,Visayas,Hydro,3236.59
+2014-06,Visayas,Renewable (Biomass),1492.31
+2014-06,Visayas,Total,1032950.03
+2014-07,Luzon,Coal,1997453.0
+2014-07,Luzon,Combined Cycle / Natural Gas,1509525.7
+2014-07,Luzon,Diesel,166952.0
+2014-07,Luzon,Gas Turbine,0.0
+2014-07,Luzon,Geothermal,385654.5
+2014-07,Luzon,Hydro,304534.0
+2014-07,Luzon,Renewable (Biomass),404.0
+2014-07,Luzon,Renewable (Wind),2319.0
+2014-07,Luzon,Thermal,78972.0
+2014-07,Luzon,Total,4445814.2
+2014-07,Mindanao,Coal,149075.79
+2014-07,Mindanao,Diesel,148380.34
+2014-07,Mindanao,Geothermal,73584.55
+2014-07,Mindanao,Hydro,423766.52
+2014-07,Mindanao,Total,794807.2
+2014-07,Philippines,Total,6091288.47
+2014-07,Visayas,Coal,378538.8
+2014-07,Visayas,Diesel,83465.42
+2014-07,Visayas,Gas Turbine,0.0
+2014-07,Visayas,Geothermal,383850.33
+2014-07,Visayas,Hydro,3507.94
+2014-07,Visayas,Renewable (Biomass),1304.58
+2014-07,Visayas,Total,850667.07
+2014-08,Luzon,Coal,2306381.0
+2014-08,Luzon,Combined Cycle / Natural Gas,1701205.4
+2014-08,Luzon,Diesel,46274.0
+2014-08,Luzon,Gas Turbine,0.0
+2014-08,Luzon,Geothermal,304050.32
+2014-08,Luzon,Hydro,377959.3
+2014-08,Luzon,Renewable (Biomass),0.0
+2014-08,Luzon,Renewable (Wind),4943.0
+2014-08,Luzon,Thermal,0.0
+2014-08,Luzon,Total,4740813.02
+2014-08,Mindanao,Coal,106534.93
+2014-08,Mindanao,Diesel,191865.226
+2014-08,Mindanao,Geothermal,78765.62
+2014-08,Mindanao,Hydro,437485.71
+2014-08,Mindanao,Total,814651.486
+2014-08,Philippines,Total,6456468.956
+2014-08,Visayas,Coal,413785.3
+2014-08,Visayas,Diesel,60893.4
+2014-08,Visayas,Gas Turbine,0.0
+2014-08,Visayas,Geothermal,420960.06
+2014-08,Visayas,Hydro,3160.31
+2014-08,Visayas,Renewable (Biomass),2205.38
+2014-08,Visayas,Total,901004.45
+2014-09,Luzon,Coal,2226182.0
+2014-09,Luzon,Combined Cycle / Natural Gas,1593642.82
+2014-09,Luzon,Diesel,42447.0
+2014-09,Luzon,Gas Turbine,0.0
+2014-09,Luzon,Geothermal,305321.854
+2014-09,Luzon,Hydro,553366.14
+2014-09,Luzon,Renewable (Biomass),0.0
+2014-09,Luzon,Renewable (Wind),3057.0
+2014-09,Luzon,Thermal,8698.38
+2014-09,Luzon,Total,4732715.194
+2014-09,Mindanao,Coal,154722.18
+2014-09,Mindanao,Diesel,174308.34
+2014-09,Mindanao,Geothermal,68731.23
+2014-09,Mindanao,Hydro,415161.08
+2014-09,Mindanao,Total,812922.83
+2014-09,Philippines,Total,6422127.864
+2014-09,Visayas,Coal,381734.95
+2014-09,Visayas,Diesel,43513.34
+2014-09,Visayas,Gas Turbine,0.0
+2014-09,Visayas,Geothermal,444900.93
+2014-09,Visayas,Hydro,3822.57
+2014-09,Visayas,Renewable (Biomass),2518.05
+2014-09,Visayas,Total,876489.84
+2014-10,Luzon,Coal,2157444.0
+2014-10,Luzon,Combined Cycle / Natural Gas,1617085.0
+2014-10,Luzon,Diesel,30762.0
+2014-10,Luzon,Gas Turbine,0.0
+2014-10,Luzon,Geothermal,344717.0
+2014-10,Luzon,Hydro,519204.0
+2014-10,Luzon,Renewable (Biomass),0.0
+2014-10,Luzon,Renewable (Wind),3983.0
+2014-10,Luzon,Thermal,0.0
+2014-10,Luzon,Total,4673195.0
+2014-10,Mindanao,Coal,159451.41
+2014-10,Mindanao,Diesel,184143.88
+2014-10,Mindanao,Geothermal,75060.1
+2014-10,Mindanao,Hydro,395254.89
+2014-10,Mindanao,Renewable (Biomass),124.5
+2014-10,Mindanao,Total,814034.78
+2014-10,Philippines,Total,6312877.78
+2014-10,Visayas,Bio-Gas,0.0
+2014-10,Visayas,Coal,334636.0
+2014-10,Visayas,Diesel,42982.0
+2014-10,Visayas,Gas Turbine,0.0
+2014-10,Visayas,Geothermal,441595.0
+2014-10,Visayas,Hydro,4072.0
+2014-10,Visayas,Renewable (Biomass),2363.0
+2014-10,Visayas,Total,825648.0
+2014-11,Luzon,Coal,2436559.0
+2014-11,Luzon,Combined Cycle / Natural Gas,1556756.0
+2014-11,Luzon,Diesel,13779.0
+2014-11,Luzon,Gas Turbine,0.0
+2014-11,Luzon,Geothermal,399545.0
+2014-11,Luzon,Hydro,330195.0
+2014-11,Luzon,Renewable (Biomass),3978.0
+2014-11,Luzon,Renewable (Wind),36000.0
+2014-11,Luzon,Thermal,0.0
+2014-11,Luzon,Total,4776812.0
+2014-11,Mindanao,Coal,150501.63
+2014-11,Mindanao,Diesel,212745.94
+2014-11,Mindanao,Geothermal,77608.8
+2014-11,Mindanao,Hydro,409633.3
+2014-11,Mindanao,Renewable (Biomass),0.0
+2014-11,Mindanao,Total,850489.67
+2014-11,Philippines,Total,6522525.17
+2014-11,Visayas,Bio-Gas,0.0
+2014-11,Visayas,Coal,390521.45
+2014-11,Visayas,Diesel,56462.31
+2014-11,Visayas,Gas Turbine,0.0
+2014-11,Visayas,Geothermal,440053.35
+2014-11,Visayas,Hydro,2759.9
+2014-11,Visayas,Renewable (Biomass),5426.49
+2014-11,Visayas,Total,895223.5
+2014-12,Luzon,Coal,2187621.0
+2014-12,Luzon,Combined Cycle / Natural Gas,1493520.0
+2014-12,Luzon,Diesel,4697.0
+2014-12,Luzon,Gas Turbine,0.0
+2014-12,Luzon,Geothermal,371706.0
+2014-12,Luzon,Hydro,341959.0
+2014-12,Luzon,Renewable (Biomass),3849.0
+2014-12,Luzon,Renewable (Wind),58030.0
+2014-12,Luzon,Thermal,0.0
+2014-12,Luzon,Total,4461382.0
+2014-12,Mindanao,Coal,146246.1
+2014-12,Mindanao,Diesel,216600.54
+2014-12,Mindanao,Geothermal,75138.05
+2014-12,Mindanao,Hydro,363656.96
+2014-12,Mindanao,Renewable (Biomass),0.0
+2014-12,Mindanao,Total,801641.65
+2014-12,Philippines,Total,6070236.23
+2014-12,Visayas,Bio-Gas,0.0
+2014-12,Visayas,Coal,293947.49
+2014-12,Visayas,Diesel,29754.45
+2014-12,Visayas,Gas Turbine,0.0
+2014-12,Visayas,Geothermal,381561.0
+2014-12,Visayas,Hydro,92736.61
+2014-12,Visayas,Renewable (Biomass),9213.03
+2014-12,Visayas,Total,807212.58
+2015-01,Luzon,Coal,1908048.0
+2015-01,Luzon,Combined Cycle / Natural Gas,1350906.0
+2015-01,Luzon,Diesel,23263.0
+2015-01,Luzon,Gas Turbine,0.0
+2015-01,Luzon,Geothermal,400751.0
+2015-01,Luzon,Hydro,362104.0
+2015-01,Luzon,Renewable (Biomass),4796.0
+2015-01,Luzon,Renewable (Wind/Solar),55723.0
+2015-01,Luzon,Thermal,0.0
+2015-01,Luzon,Total,4105591.0
+2015-01,Mindanao,Coal,160421.34
+2015-01,Mindanao,Diesel,167121.48
+2015-01,Mindanao,Geothermal,77359.28
+2015-01,Mindanao,Hydro,385952.94
+2015-01,Mindanao,Total,790855.04
+2015-01,Philippines,Total,5683999.77
+2015-01,Visayas,Coal,346849.44
+2015-01,Visayas,Diesel,31526.96
+2015-01,Visayas,Gas Turbine,0.0
+2015-01,Visayas,Geothermal,374050.0
+2015-01,Visayas,Hydro,4852.91
+2015-01,Visayas,Renewable (Biomass),10812.0
+2015-01,Visayas,Renewable (Wind/Solar),19462.42
+2015-01,Visayas,Total,787553.73
+2015-02,Luzon,Coal,1989399.0
+2015-02,Luzon,Combined Cycle / Natural Gas,1557477.0
+2015-02,Luzon,Diesel,61810.0
+2015-02,Luzon,Gas Turbine,0.0
+2015-02,Luzon,Geothermal,457185.0
+2015-02,Luzon,Hydro,322076.0
+2015-02,Luzon,Renewable (Biomass),5385.0
+2015-02,Luzon,Renewable (Wind/Solar),54461.0
+2015-02,Luzon,Thermal,3775.0
+2015-02,Luzon,Total,4451568.0
+2015-02,Mindanao,Coal,136416.51
+2015-02,Mindanao,Diesel,240166.86
+2015-02,Mindanao,Geothermal,77808.99
+2015-02,Mindanao,Hydro,369837.46
+2015-02,Mindanao,Total,824229.82
+2015-02,Philippines,Total,6095333.02
+2015-02,Visayas,Coal,345452.19
+2015-02,Visayas,Diesel,68227.02
+2015-02,Visayas,Gas Turbine,0.0
+2015-02,Visayas,Geothermal,368285.19
+2015-02,Visayas,Hydro,3597.14
+2015-02,Visayas,Renewable (Biomass),15730.24
+2015-02,Visayas,Renewable (Wind/Solar),18243.42
+2015-02,Visayas,Total,819535.2
+2015-03,Luzon,Coal,2134858.0
+2015-03,Luzon,Combined Cycle / Natural Gas,1368295.0
+2015-03,Luzon,Diesel,66035.0
+2015-03,Luzon,Gas Turbine,0.0
+2015-03,Luzon,Geothermal,389519.0
+2015-03,Luzon,Hydro,266107.0
+2015-03,Luzon,Renewable (Biomass),5504.0
+2015-03,Luzon,Renewable (Wind/Solar),37209.0
+2015-03,Luzon,Thermal,13799.0
+2015-03,Luzon,Total,4281326.0
+2015-03,Mindanao,Coal,98540.87
+2015-03,Mindanao,Diesel,258659.6
+2015-03,Mindanao,Geothermal,70651.06
+2015-03,Mindanao,Hydro,330287.6
+2015-03,Mindanao,Total,758139.13
+2015-03,Philippines,Total,5811739.82
+2015-03,Visayas,Coal,295757.49
+2015-03,Visayas,Diesel,56823.94
+2015-03,Visayas,Gas Turbine,0.0
+2015-03,Visayas,Geothermal,383564.07
+2015-03,Visayas,Hydro,1551.5
+2015-03,Visayas,Renewable (Biomass),17823.69
+2015-03,Visayas,Renewable (Wind/Solar),16754.0
+2015-03,Visayas,Total,772274.69
+2015-04,Luzon,Coal,2755427.0
+2015-04,Luzon,Combined Cycle / Natural Gas,1384097.0
+2015-04,Luzon,Diesel,28204.0
+2015-04,Luzon,Gas Turbine,0.0
+2015-04,Luzon,Geothermal,458130.0
+2015-04,Luzon,Hydro,236813.0
+2015-04,Luzon,Renewable (Biomass),3502.0
+2015-04,Luzon,Renewable (Wind/Solar),44330.0
+2015-04,Luzon,Thermal,0.0
+2015-04,Luzon,Total,4910503.0
+2015-04,Mindanao,Coal,167266.37
+2015-04,Mindanao,Diesel,289801.02
+2015-04,Mindanao,Geothermal,76701.13
+2015-04,Mindanao,Hydro,322006.39
+2015-04,Mindanao,Renewable (Biomass),0.0
+2015-04,Mindanao,Total,855774.91
+2015-04,Philippines,Total,6663695.425
+2015-04,Visayas,Coal,401672.34
+2015-04,Visayas,Diesel,50191.38
+2015-04,Visayas,Gas Turbine,0.0
+2015-04,Visayas,Geothermal,406481.925
+2015-04,Visayas,Hydro,2070.55
+2015-04,Visayas,Renewable (Biomass),13996.17
+2015-04,Visayas,Renewable (Wind/Solar),23005.15
+2015-04,Visayas,Total,897417.515
+2015-05,Luzon,Coal,2756751.0
+2015-05,Luzon,Combined Cycle / Natural Gas,1703706.0
+2015-05,Luzon,Diesel,69120.0
+2015-05,Luzon,Gas Turbine,0.0
+2015-05,Luzon,Geothermal,423549.0
+2015-05,Luzon,Hydro,193746.0
+2015-05,Luzon,Renewable (Biomass),0.0
+2015-05,Luzon,Renewable (Wind/Solar),25907.0
+2015-05,Luzon,Thermal,1297.0
+2015-05,Luzon,Total,5174076.0
+2015-05,Mindanao,Coal,146196.439
+2015-05,Mindanao,Diesel,313988.29
+2015-05,Mindanao,Geothermal,75175.95
+2015-05,Mindanao,Hydro,323926.47
+2015-05,Mindanao,Renewable (Biomass),1333.25
+2015-05,Mindanao,Total,860620.399
+2015-05,Philippines,Total,6961267.989
+2015-05,Visayas,Coal,412357.55
+2015-05,Visayas,Diesel,75568.72
+2015-05,Visayas,Gas Turbine,0.0
+2015-05,Visayas,Geothermal,423999.56
+2015-05,Visayas,Hydro,1319.63
+2015-05,Visayas,Renewable (Biomass),1890.83
+2015-05,Visayas,Renewable (Wind/Solar),11435.3
+2015-05,Visayas,Total,926571.59
+2015-06,Luzon,Coal,2861120.0
+2015-06,Luzon,Combined Cycle / Natural Gas,1727661.0
+2015-06,Luzon,Diesel,125716.0
+2015-06,Luzon,Gas Turbine,0.0
+2015-06,Luzon,Geothermal,447699.0
+2015-06,Luzon,Hydro,247021.0
+2015-06,Luzon,Renewable (Biomass),0.0
+2015-06,Luzon,Renewable (Wind/Solar),14843.0
+2015-06,Luzon,Thermal,8499.0
+2015-06,Luzon,Total,5432559.0
+2015-06,Mindanao,Coal,166647.51
+2015-06,Mindanao,Diesel,295385.31
+2015-06,Mindanao,Geothermal,76086.407
+2015-06,Mindanao,Hydro,334150.65
+2015-06,Mindanao,Renewable (Biomass),3725.94
+2015-06,Mindanao,Total,875995.817
+2015-06,Philippines,Total,7227613.517
+2015-06,Visayas,Coal,362081.29
+2015-06,Visayas,Diesel,103032.75
+2015-06,Visayas,Gas Turbine,0.0
+2015-06,Visayas,Geothermal,440194.49
+2015-06,Visayas,Hydro,2246.72
+2015-06,Visayas,Renewable (Biomass),2074.47
+2015-06,Visayas,Renewable (Wind/Solar),9428.98
+2015-06,Visayas,Total,919058.7
+2015-07,Luzon,Coal,2510967.0
+2015-07,Luzon,Combined Cycle / Natural Gas,1386386.0
+2015-07,Luzon,Diesel,84929.0
+2015-07,Luzon,Gas Turbine,0.0
+2015-07,Luzon,Geothermal,447431.0
+2015-07,Luzon,Hydro,429237.0
+2015-07,Luzon,Renewable (Biomass),8347.0
+2015-07,Luzon,Renewable (Wind/Solar),49037.0
+2015-07,Luzon,Thermal,19500.0
+2015-07,Luzon,Total,4935834.0
+2015-07,Mindanao,Coal,152205.2
+2015-07,Mindanao,Diesel,299831.95
+2015-07,Mindanao,Geothermal,58188.39
+2015-07,Mindanao,Hydro,301124.37
+2015-07,Mindanao,Renewable (Biomass),154.0
+2015-07,Mindanao,Total,811503.91
+2015-07,Philippines,Total,6614292.85
+2015-07,Visayas,Coal,400255.3
+2015-07,Visayas,Diesel,65172.59
+2015-07,Visayas,Gas Turbine,0.0
+2015-07,Visayas,Geothermal,379746.68
+2015-07,Visayas,Hydro,2516.38
+2015-07,Visayas,Renewable (Biomass),1574.15
+2015-07,Visayas,Renewable (Wind/Solar),17689.84
+2015-07,Visayas,Total,866954.94
+2015-08,Luzon,Coal,2468421.0
+2015-08,Luzon,Combined Cycle / Natural Gas,1660033.0
+2015-08,Luzon,Diesel,46398.0
+2015-08,Luzon,Gas Turbine,0.0
+2015-08,Luzon,Geothermal,411221.0
+2015-08,Luzon,Hydro,522807.0
+2015-08,Luzon,Renewable (Biomass),17340.0
+2015-08,Luzon,Renewable (Wind/Solar),28847.0
+2015-08,Luzon,Thermal,6909.0
+2015-08,Luzon,Total,5161976.0
+2015-08,Mindanao,Coal,204073.42
+2015-08,Mindanao,Diesel,287163.94
+2015-08,Mindanao,Geothermal,54985.47
+2015-08,Mindanao,Hydro,294044.78
+2015-08,Mindanao,Renewable (Biomass),0.0
+2015-08,Mindanao,Total,840267.61
+2015-08,Philippines,Total,6908225.07
+2015-08,Visayas,Coal,391580.73
+2015-08,Visayas,Diesel,71276.47
+2015-08,Visayas,Gas Turbine,0.0
+2015-08,Visayas,Geothermal,426360.81
+2015-08,Visayas,Hydro,3769.71
+2015-08,Visayas,Renewable (Biomass),722.65
+2015-08,Visayas,Renewable (Wind/Solar),12271.09
+2015-08,Visayas,Total,905981.46
+2015-09,Luzon,Coal,2421009.0
+2015-09,Luzon,Combined Cycle / Natural Gas,1702236.0
+2015-09,Luzon,Diesel,16361.0
+2015-09,Luzon,Gas Turbine,0.0
+2015-09,Luzon,Geothermal,428751.0
+2015-09,Luzon,Hydro,577306.0
+2015-09,Luzon,Renewable (Biomass),15359.0
+2015-09,Luzon,Renewable (Wind/Solar),23206.0
+2015-09,Luzon,Thermal,4648.0
+2015-09,Luzon,Total,5188876.0
+2015-09,Mindanao,Coal,220258.7
+2015-09,Mindanao,Diesel,251365.97
+2015-09,Mindanao,Geothermal,77700.49
+2015-09,Mindanao,Hydro,317897.54
+2015-09,Mindanao,Renewable (Biomass),0.0
+2015-09,Mindanao,Total,867222.7
+2015-09,Philippines,Total,6986933.07
+2015-09,Visayas,Coal,397173.07
+2015-09,Visayas,Diesel,56021.01
+2015-09,Visayas,Gas Turbine,0.0
+2015-09,Visayas,Geothermal,448495.1
+2015-09,Visayas,Hydro,4269.01
+2015-09,Visayas,Renewable (Biomass),10732.37
+2015-09,Visayas,Renewable (Wind/Solar),14143.81
+2015-09,Visayas,Total,930834.37
+2015-10,Luzon,Coal,2249356.0
+2015-10,Luzon,Combined Cycle / Natural Gas,1632127.0
+2015-10,Luzon,Diesel,27307.0
+2015-10,Luzon,Gas Turbine,0.0
+2015-10,Luzon,Geothermal,414130.0
+2015-10,Luzon,Hydro,516280.0
+2015-10,Luzon,Renewable (Biomass),23640.0
+2015-10,Luzon,Renewable (Wind/Solar),58613.0
+2015-10,Luzon,Thermal,0.0
+2015-10,Luzon,Total,4921453.0
+2015-10,Mindanao,Coal,248063.75
+2015-10,Mindanao,Diesel,232384.87
+2015-10,Mindanao,Geothermal,64289.66
+2015-10,Mindanao,Hydro,306624.15
+2015-10,Mindanao,Renewable (Biomass),0.0
+2015-10,Mindanao,Total,851362.43
+2015-10,Philippines,Total,6717894.765
+2015-10,Visayas,Coal,436170.14
+2015-10,Visayas,Diesel,53923.45
+2015-10,Visayas,Gas Turbine,0.0
+2015-10,Visayas,Geothermal,408587.845
+2015-10,Visayas,Hydro,4439.72
+2015-10,Visayas,Renewable (Biomass),23406.66
+2015-10,Visayas,Renewable (Wind/Solar),18551.52
+2015-10,Visayas,Total,945079.335
+2015-11,Luzon,Coal,2436305.0
+2015-11,Luzon,Combined Cycle / Natural Gas,1692447.0
+2015-11,Luzon,Diesel,59919.0
+2015-11,Luzon,Gas Turbine,0.0
+2015-11,Luzon,Geothermal,411678.0
+2015-11,Luzon,Hydro,411457.0
+2015-11,Luzon,Renewable (Biomass),26576.0
+2015-11,Luzon,Renewable (Wind/Solar),77925.0
+2015-11,Luzon,Thermal,13257.0
+2015-11,Luzon,Total,5129564.0
+2015-11,Mindanao,Coal,242316.75
+2015-11,Mindanao,Diesel,297361.71
+2015-11,Mindanao,Geothermal,60275.57
+2015-11,Mindanao,Hydro,270663.77
+2015-11,Mindanao,Renewable (Biomass),0.0
+2015-11,Mindanao,Total,870617.8
+2015-11,Philippines,Total,6984324.36
+2015-11,Visayas,Coal,381141.05
+2015-11,Visayas,Diesel,72228.71
+2015-11,Visayas,Gas Turbine,0.0
+2015-11,Visayas,Geothermal,463175.92
+2015-11,Visayas,Hydro,2088.69
+2015-11,Visayas,Renewable (Biomass),30572.89
+2015-11,Visayas,Renewable (Wind/Solar),34935.3
+2015-11,Visayas,Total,984142.56
+2015-12,Luzon,Coal,2090538.0
+2015-12,Luzon,Combined Cycle / Natural Gas,1625642.0
+2015-12,Luzon,Diesel,26312.0
+2015-12,Luzon,Gas Turbine,0.0
+2015-12,Luzon,Geothermal,400753.0
+2015-12,Luzon,Hydro,411691.0
+2015-12,Luzon,Renewable (Biomass),27378.0
+2015-12,Luzon,Renewable (Wind/Solar),106790.0
+2015-12,Luzon,Thermal,0.0
+2015-12,Luzon,Total,4689104.0
+2015-12,Mindanao,Coal,230268.23
+2015-12,Mindanao,Diesel,275068.23
+2015-12,Mindanao,Geothermal,71461.76
+2015-12,Mindanao,Hydro,265166.49
+2015-12,Mindanao,Renewable (Biomass),1389.27
+2015-12,Mindanao,Total,843353.98
+2015-12,Philippines,Total,6427481.79
+2015-12,Visayas,Coal,379374.34
+2015-12,Visayas,Diesel,56731.87
+2015-12,Visayas,Gas Turbine,0.0
+2015-12,Visayas,Geothermal,385588.24
+2015-12,Visayas,Hydro,2161.22
+2015-12,Visayas,Renewable (Biomass),37594.96
+2015-12,Visayas,Renewable (Wind/Solar),33573.18
+2015-12,Visayas,Total,895023.81
+2016-01,Luzon,Coal,2066409.0
+2016-01,Luzon,Combined Cycle / Natural Gas,1622060.0
+2016-01,Luzon,Diesel,14103.0
+2016-01,Luzon,Gas Turbine,0.0
+2016-01,Luzon,Geothermal,446466.0
+2016-01,Luzon,Hydro,416385.0
+2016-01,Luzon,Renewable (Biomass),32607.0
+2016-01,Luzon,Renewable (Solar),5703.0
+2016-01,Luzon,Renewable (Wind),65733.0
+2016-01,Luzon,Thermal,2243.0
+2016-01,Luzon,Total,4671709.0
+2016-01,Mindanao,Coal,343263.5
+2016-01,Mindanao,Diesel,254238.52
+2016-01,Mindanao,Geothermal,73671.57
+2016-01,Mindanao,Hydro,197258.41
+2016-01,Mindanao,Renewable (Biomass),2527.43
+2016-01,Mindanao,Renewable (Solar),1565.29
+2016-01,Mindanao,Total,872524.72
+2016-01,Philippines,Total,6561226.235
+2016-01,Visayas,Coal,362012.04
+2016-01,Visayas,Diesel,72355.69
+2016-01,Visayas,Gas Turbine,0.0
+2016-01,Visayas,Geothermal,513779.24
+2016-01,Visayas,Hydro,1916.77
+2016-01,Visayas,Renewable (Biomass),29820.035
+2016-01,Visayas,Renewable (Solar),10127.63
+2016-01,Visayas,Renewable (Wind),26981.11
+2016-01,Visayas,Total,1016992.515
+2016-02,Luzon,Coal,2223516.0
+2016-02,Luzon,Combined Cycle / Natural Gas,1713529.0
+2016-02,Luzon,Diesel,22512.0
+2016-02,Luzon,Gas Turbine,0.0
+2016-02,Luzon,Geothermal,439268.0
+2016-02,Luzon,Hydro,370636.0
+2016-02,Luzon,Renewable (Biomass),31854.0
+2016-02,Luzon,Renewable (Solar),14661.0
+2016-02,Luzon,Renewable (Wind),87056.0
+2016-02,Luzon,Thermal,0.0
+2016-02,Luzon,Total,4903032.0
+2016-02,Mindanao,Coal,336928.12
+2016-02,Mindanao,Diesel,298151.52
+2016-02,Mindanao,Geothermal,74584.52
+2016-02,Mindanao,Hydro,154982.77
+2016-02,Mindanao,Renewable (Biomass),2252.73
+2016-02,Mindanao,Renewable (Solar),1965.89
+2016-02,Mindanao,Total,868865.55
+2016-02,Philippines,Total,6810682.3
+2016-02,Visayas,Coal,376622.96
+2016-02,Visayas,Diesel,66834.33
+2016-02,Visayas,Gas Turbine,0.0
+2016-02,Visayas,Geothermal,507861.1
+2016-02,Visayas,Hydro,2776.96
+2016-02,Visayas,Renewable (Biomass),38924.97
+2016-02,Visayas,Renewable (Solar),9847.07
+2016-02,Visayas,Renewable (Wind),35917.36
+2016-02,Visayas,Total,1038784.75
+2016-03,Luzon,Coal,2191817.0
+2016-03,Luzon,Combined Cycle / Natural Gas,1737850.0
+2016-03,Luzon,Diesel,59932.0
+2016-03,Luzon,Gas Turbine,0.0
+2016-03,Luzon,Geothermal,412265.0
+2016-03,Luzon,Hydro,315449.0
+2016-03,Luzon,Renewable (Biomass),30426.0
+2016-03,Luzon,Renewable (Solar),34232.0
+2016-03,Luzon,Renewable (Wind),59769.0
+2016-03,Luzon,Thermal,4071.0
+2016-03,Luzon,Total,4845811.0
+2016-03,Mindanao,Coal,333948.56
+2016-03,Mindanao,Diesel,276864.04
+2016-03,Mindanao,Geothermal,70370.85
+2016-03,Mindanao,Hydro,135300.83
+2016-03,Mindanao,Renewable (Biomass),2613.33
+2016-03,Mindanao,Renewable (Solar),2655.32
+2016-03,Mindanao,Total,821752.93
+2016-03,Philippines,Total,6693597.971
+2016-03,Visayas,Coal,377927.46
+2016-03,Visayas,Diesel,76726.23
+2016-03,Visayas,Gas Turbine,0.0
+2016-03,Visayas,Geothermal,479002.65
+2016-03,Visayas,Hydro,1825.88
+2016-03,Visayas,Renewable (Biomass),30234.59
+2016-03,Visayas,Renewable (Solar),39930.991
+2016-03,Visayas,Renewable (Wind),20386.24
+2016-03,Visayas,Total,1026034.041
+2016-04,Luzon,Coal,2893028.0
+2016-04,Luzon,Combined Cycle / Natural Gas,1838369.0
+2016-04,Luzon,Diesel,58884.0
+2016-04,Luzon,Gas Turbine,0.0
+2016-04,Luzon,Geothermal,421875.0
+2016-04,Luzon,Hydro,247612.0
+2016-04,Luzon,Renewable (Biomass),33892.0
+2016-04,Luzon,Renewable (Solar),41189.0
+2016-04,Luzon,Renewable (Wind),37812.0
+2016-04,Luzon,Thermal,26031.0
+2016-04,Luzon,Total,5598692.0
+2016-04,Mindanao,Coal,399710.19
+2016-04,Mindanao,Diesel,300793.2
+2016-04,Mindanao,Geothermal,75103.17
+2016-04,Mindanao,Hydro,130332.24
+2016-04,Mindanao,Renewable (Biomass),2728.05
+2016-04,Mindanao,Renewable (Solar),7229.92
+2016-04,Mindanao,Total,915896.77
+2016-04,Philippines,Total,7627308.255
+2016-04,Visayas,Coal,424633.32
+2016-04,Visayas,Diesel,67909.395
+2016-04,Visayas,Gas Turbine,0.0
+2016-04,Visayas,Geothermal,510710.26
+2016-04,Visayas,Hydro,1854.33
+2016-04,Visayas,Renewable (Biomass),27962.54
+2016-04,Visayas,Renewable (Solar),60213.49
+2016-04,Visayas,Renewable (Wind),19436.15
+2016-04,Visayas,Total,1112719.485
+2016-05,Luzon,Coal,3121002.0
+2016-05,Luzon,Combined Cycle / Natural Gas,1778794.0
+2016-05,Luzon,Diesel,46781.0
+2016-05,Luzon,Gas Turbine,0.0
+2016-05,Luzon,Geothermal,392133.0
+2016-05,Luzon,Hydro,230231.0
+2016-05,Luzon,Renewable (Biomass),34233.0
+2016-05,Luzon,Renewable (Solar),44175.0
+2016-05,Luzon,Renewable (Wind),20978.0
+2016-05,Luzon,Thermal,59917.0
+2016-05,Luzon,Total,5728244.0
+2016-05,Mindanao,Coal,413412.22
+2016-05,Mindanao,Diesel,219109.07
+2016-05,Mindanao,Geothermal,72999.55
+2016-05,Mindanao,Hydro,208649.71
+2016-05,Mindanao,Renewable (Biomass),1247.98
+2016-05,Mindanao,Renewable (Solar),7310.87
+2016-05,Mindanao,Total,922729.4
+2016-05,Philippines,Total,7761854.6
+2016-05,Visayas,Coal,461142.93
+2016-05,Visayas,Diesel,72408.28
+2016-05,Visayas,Gas Turbine,0.0
+2016-05,Visayas,Geothermal,494580.5
+2016-05,Visayas,Hydro,1891.1
+2016-05,Visayas,Renewable (Biomass),8110.42
+2016-05,Visayas,Renewable (Solar),60500.58
+2016-05,Visayas,Renewable (Wind),12247.39
+2016-05,Visayas,Total,1110881.2
+2016-06,Luzon,Coal,2841605.0
+2016-06,Luzon,Combined Cycle / Natural Gas,1936995.0
+2016-06,Luzon,Diesel,117024.0
+2016-06,Luzon,Gas Turbine,0.0
+2016-06,Luzon,Geothermal,393722.0
+2016-06,Luzon,Hydro,378803.0
+2016-06,Luzon,Renewable (Biomass),35318.0
+2016-06,Luzon,Renewable (Solar),41986.0
+2016-06,Luzon,Renewable (Wind),19813.0
+2016-06,Luzon,Thermal,50891.0
+2016-06,Luzon,Total,5816157.0
+2016-06,Mindanao,Coal,348619.5
+2016-06,Mindanao,Diesel,172843.8
+2016-06,Mindanao,Geothermal,73468.23
+2016-06,Mindanao,Hydro,316805.76
+2016-06,Mindanao,Renewable (Biomass),0.0
+2016-06,Mindanao,Renewable (Solar),7424.84
+2016-06,Mindanao,Total,919162.13
+2016-06,Philippines,Total,7827904.91
+2016-06,Visayas,Coal,469789.15
+2016-06,Visayas,Diesel,89253.04
+2016-06,Visayas,Gas Turbine,0.0
+2016-06,Visayas,Geothermal,464869.89
+2016-06,Visayas,Hydro,4480.45
+2016-06,Visayas,Renewable (Biomass),3284.1
+2016-06,Visayas,Renewable (Solar),56895.59
+2016-06,Visayas,Renewable (Wind),4013.56
+2016-06,Visayas,Total,1092585.78
+2016-07,Luzon,Coal,2696860.0
+2016-07,Luzon,Combined Cycle / Natural Gas,1768175.0
+2016-07,Luzon,Diesel,55806.0
+2016-07,Luzon,Gas Turbine,0.0
+2016-07,Luzon,Geothermal,415598.0
+2016-07,Luzon,Hydro,332631.0
+2016-07,Luzon,Renewable (Biomass),37831.0
+2016-07,Luzon,Renewable (Solar),36374.0
+2016-07,Luzon,Renewable (Wind),18457.0
+2016-07,Luzon,Thermal,35197.0
+2016-07,Luzon,Total,5396929.0
+2016-07,Mindanao,Coal,317832.69
+2016-07,Mindanao,Diesel,150924.31
+2016-07,Mindanao,Geothermal,70380.39
+2016-07,Mindanao,Hydro,330804.95
+2016-07,Mindanao,Renewable (Biomass),0.0
+2016-07,Mindanao,Renewable (Solar),8981.32
+2016-07,Mindanao,Total,878923.66
+2016-07,Philippines,Total,7423061.655
+2016-07,Visayas,Coal,475405.98
+2016-07,Visayas,Diesel,54815.63
+2016-07,Visayas,Gas Turbine,0.0
+2016-07,Visayas,Geothermal,545578.33
+2016-07,Visayas,Hydro,7019.25
+2016-07,Visayas,Renewable (Biomass),2195.11
+2016-07,Visayas,Renewable (Solar),56922.705
+2016-07,Visayas,Renewable (Wind),5271.99
+2016-07,Visayas,Total,1147208.995
+2016-08,Luzon,Coal,2858069.0
+2016-08,Luzon,Combined Cycle / Natural Gas,1568579.0
+2016-08,Luzon,Diesel,106170.0
+2016-08,Luzon,Gas Turbine,0.0
+2016-08,Luzon,Geothermal,402897.0
+2016-08,Luzon,Hydro,427864.0
+2016-08,Luzon,Renewable (Biomass),41017.0
+2016-08,Luzon,Renewable (Solar),32701.0
+2016-08,Luzon,Renewable (Wind),37723.0
+2016-08,Luzon,Thermal,62061.0
+2016-08,Luzon,Total,5537081.0
+2016-08,Mindanao,Coal,383892.45
+2016-08,Mindanao,Diesel,145794.97
+2016-08,Mindanao,Geothermal,75272.81
+2016-08,Mindanao,Hydro,310965.25
+2016-08,Mindanao,Renewable (Biomass),0.0
+2016-08,Mindanao,Renewable (Solar),7269.91
+2016-08,Mindanao,Total,923195.39
+2016-08,Philippines,Total,7552893.355
+2016-08,Visayas,Coal,459119.03
+2016-08,Visayas,Diesel,74152.6
+2016-08,Visayas,Gas Turbine,0.0
+2016-08,Visayas,Geothermal,468383.11
+2016-08,Visayas,Hydro,7253.875
+2016-08,Visayas,Renewable (Biomass),2451.87
+2016-08,Visayas,Renewable (Solar),61020.7
+2016-08,Visayas,Renewable (Wind),20235.78
+2016-08,Visayas,Total,1092616.965
+2016-09,Luzon,Coal,2845095.0
+2016-09,Luzon,Combined Cycle / Natural Gas,1618742.0
+2016-09,Luzon,Diesel,45720.0
+2016-09,Luzon,Gas Turbine,0.0
+2016-09,Luzon,Geothermal,413661.0
+2016-09,Luzon,Hydro,467557.0
+2016-09,Luzon,Renewable (Biomass),38275.0
+2016-09,Luzon,Renewable (Solar),37101.0
+2016-09,Luzon,Renewable (Wind),51190.0
+2016-09,Luzon,Thermal,1769.0
+2016-09,Luzon,Total,5519110.0
+2016-09,Mindanao,Coal,433051.45
+2016-09,Mindanao,Diesel,114658.47
+2016-09,Mindanao,Geothermal,74759.88
+2016-09,Mindanao,Hydro,292720.04
+2016-09,Mindanao,Renewable (Biomass),0.0
+2016-09,Mindanao,Renewable (Solar),7783.34
+2016-09,Mindanao,Total,922973.18
+2016-09,Philippines,Total,7545949.49
+2016-09,Visayas,Coal,498549.48
+2016-09,Visayas,Diesel,38402.43
+2016-09,Visayas,Gas Turbine,0.0
+2016-09,Visayas,Geothermal,479897.97
+2016-09,Visayas,Hydro,7621.13
+2016-09,Visayas,Renewable (Biomass),4663.39
+2016-09,Visayas,Renewable (Solar),66154.73
+2016-09,Visayas,Renewable (Wind),8577.18
+2016-09,Visayas,Total,1103866.31
+2016-10,Luzon,Coal,2611970.0
+2016-10,Luzon,Combined Cycle / Natural Gas,1565448.0
+2016-10,Luzon,Diesel,31964.0
+2016-10,Luzon,Gas Turbine,0.0
+2016-10,Luzon,Geothermal,405294.0
+2016-10,Luzon,Hydro,571733.0
+2016-10,Luzon,Renewable (Biomass),34348.0
+2016-10,Luzon,Renewable (Solar),33089.0
+2016-10,Luzon,Renewable (Wind),36569.0
+2016-10,Luzon,Thermal,0.0
+2016-10,Luzon,Total,5290415.0
+2016-10,Mindanao,Coal,455707.97
+2016-10,Mindanao,Diesel,69001.1
+2016-10,Mindanao,Geothermal,68846.74
+2016-10,Mindanao,Hydro,305808.77
+2016-10,Mindanao,Renewable (Biomass),0.0
+2016-10,Mindanao,Renewable (Solar),7277.77
+2016-10,Mindanao,Total,906642.35
+2016-10,Philippines,Total,7260315.98
+2016-10,Visayas,Coal,485430.15
+2016-10,Visayas,Diesel,36228.89
+2016-10,Visayas,Gas Turbine,0.0
+2016-10,Visayas,Geothermal,440013.95
+2016-10,Visayas,Hydro,9654.24
+2016-10,Visayas,Renewable (Biomass),22278.99
+2016-10,Visayas,Renewable (Solar),59089.1
+2016-10,Visayas,Renewable (Wind),10563.31
+2016-10,Visayas,Total,1063258.63
+2016-11,Luzon,Coal,2604608.0
+2016-11,Luzon,Combined Cycle / Natural Gas,1534727.0
+2016-11,Luzon,Diesel,21194.0
+2016-11,Luzon,Gas Turbine,0.0
+2016-11,Luzon,Geothermal,422257.0
+2016-11,Luzon,Hydro,542523.0
+2016-11,Luzon,Renewable (Biomass),32118.0
+2016-11,Luzon,Renewable (Solar),38210.0
+2016-11,Luzon,Renewable (Wind),100358.0
+2016-11,Luzon,Thermal,0.0
+2016-11,Luzon,Total,5295995.0
+2016-11,Mindanao,Coal,458174.54
+2016-11,Mindanao,Diesel,66188.25
+2016-11,Mindanao,Geothermal,72627.5
+2016-11,Mindanao,Hydro,322434.84
+2016-11,Mindanao,Renewable (Biomass),0.0
+2016-11,Mindanao,Renewable (Solar),6779.83
+2016-11,Mindanao,Total,926204.96
+2016-11,Philippines,Total,7311684.09
+2016-11,Visayas,Coal,486727.92
+2016-11,Visayas,Diesel,30469.55
+2016-11,Visayas,Gas Turbine,0.0
+2016-11,Visayas,Geothermal,453901.17
+2016-11,Visayas,Hydro,15847.93
+2016-11,Visayas,Renewable (Biomass),30923.09
+2016-11,Visayas,Renewable (Solar),51504.17
+2016-11,Visayas,Renewable (Wind),20110.3
+2016-11,Visayas,Total,1089484.13
+2016-12,Luzon,Coal,2342592.0
+2016-12,Luzon,Combined Cycle / Natural Gas,1465258.0
+2016-12,Luzon,Diesel,5227.0
+2016-12,Luzon,Gas Turbine,0.0
+2016-12,Luzon,Geothermal,481990.0
+2016-12,Luzon,Hydro,531450.0
+2016-12,Luzon,Renewable (Biomass),28354.0
+2016-12,Luzon,Renewable (Solar),35832.0
+2016-12,Luzon,Renewable (Wind),128886.0
+2016-12,Luzon,Thermal,0.0
+2016-12,Luzon,Total,5019589.0
+2016-12,Mindanao,Coal,416070.02
+2016-12,Mindanao,Diesel,74376.75
+2016-12,Mindanao,Geothermal,63303.16
+2016-12,Mindanao,Hydro,325616.92
+2016-12,Mindanao,Renewable (Biomass),0.0
+2016-12,Mindanao,Renewable (Solar),6445.44
+2016-12,Mindanao,Total,885812.29
+2016-12,Philippines,Total,7040052.85
+2016-12,Visayas,Coal,514021.82
+2016-12,Visayas,Diesel,22930.83
+2016-12,Visayas,Gas Turbine,0.0
+2016-12,Visayas,Geothermal,484943.98
+2016-12,Visayas,Hydro,8053.63
+2016-12,Visayas,Renewable (Biomass),33257.11
+2016-12,Visayas,Renewable (Solar),51748.6
+2016-12,Visayas,Renewable (Wind),19695.59
+2016-12,Visayas,Total,1134651.56
+2017-01,Luzon,Coal,2393556.0
+2017-01,Luzon,Combined Cycle / Natural Gas,1339423.0
+2017-01,Luzon,Diesel,2278.0
+2017-01,Luzon,Gas Turbine,0.0
+2017-01,Luzon,Geothermal,374026.0
+2017-01,Luzon,Hydro,531600.0
+2017-01,Luzon,Renewable (Biomass),28679.0
+2017-01,Luzon,Renewable (Solar),35765.0
+2017-01,Luzon,Renewable (Wind),134795.0
+2017-01,Luzon,Thermal,1896.0
+2017-01,Luzon,Total,4842018.0
+2017-01,Mindanao,Coal,436507.28
+2017-01,Mindanao,Diesel,43673.89
+2017-01,Mindanao,Geothermal,69226.57
+2017-01,Mindanao,Hydro,396196.29
+2017-01,Mindanao,Renewable (Biomass),0.0
+2017-01,Mindanao,Renewable (Solar),5711.68
+2017-01,Mindanao,Total,951315.71
+2017-01,Philippines,Total,6815539.16
+2017-01,Visayas,Coal,484717.0
+2017-01,Visayas,Diesel,33080.0
+2017-01,Visayas,Gas Turbine,0.0
+2017-01,Visayas,Geothermal,384498.45
+2017-01,Visayas,Hydro,8880.0
+2017-01,Visayas,Renewable (Biomass),30940.0
+2017-01,Visayas,Renewable (Solar),45650.0
+2017-01,Visayas,Renewable (Wind),34440.0
+2017-01,Visayas,Total,1022205.45
+2017-02,Luzon,Coal,2324495.0
+2017-02,Luzon,Combined Cycle / Natural Gas,1295585.0
+2017-02,Luzon,Diesel,77198.0
+2017-02,Luzon,Gas Turbine,0.0
+2017-02,Luzon,Geothermal,498443.0
+2017-02,Luzon,Hydro,583199.0
+2017-02,Luzon,Renewable (Biomass),39632.0
+2017-02,Luzon,Renewable (Solar),39412.0
+2017-02,Luzon,Renewable (Wind),133220.0
+2017-02,Luzon,Thermal,13398.0
+2017-02,Luzon,Total,5004582.0
+2017-02,Mindanao,Coal,366108.99
+2017-02,Mindanao,Diesel,71807.58
+2017-02,Mindanao,Geothermal,40305.4
+2017-02,Mindanao,Hydro,382506.92
+2017-02,Mindanao,Renewable (Biomass),1026.0
+2017-02,Mindanao,Renewable (Solar),6166.24
+2017-02,Mindanao,Total,867921.13
+2017-02,Philippines,Total,6860113.13
+2017-02,Visayas,Coal,450150.0
+2017-02,Visayas,Diesel,36520.0
+2017-02,Visayas,Gas Turbine,0.0
+2017-02,Visayas,Geothermal,370300.0
+2017-02,Visayas,Hydro,6440.0
+2017-02,Visayas,Renewable (Biomass),33580.0
+2017-02,Visayas,Renewable (Solar),58240.0
+2017-02,Visayas,Renewable (Wind),32380.0
+2017-02,Visayas,Total,987610.0
+2017-03,Luzon,Coal,2260442.0
+2017-03,Luzon,Combined Cycle / Natural Gas,1544559.0
+2017-03,Luzon,Diesel,78186.0
+2017-03,Luzon,Gas Turbine,0.0
+2017-03,Luzon,Geothermal,451439.0
+2017-03,Luzon,Hydro,399854.0
+2017-03,Luzon,Renewable (Biomass),37259.0
+2017-03,Luzon,Renewable (Solar),42941.0
+2017-03,Luzon,Renewable (Wind),82749.0
+2017-03,Luzon,Thermal,25790.0
+2017-03,Luzon,Total,4923219.0
+2017-03,Mindanao,Coal,385949.28
+2017-03,Mindanao,Diesel,47617.44
+2017-03,Mindanao,Geothermal,44218.17
+2017-03,Mindanao,Hydro,330896.24
+2017-03,Mindanao,Renewable (Biomass),0.0
+2017-03,Mindanao,Renewable (Solar),5557.2
+2017-03,Mindanao,Total,814238.33
+2017-03,Philippines,Total,6749925.78
+2017-03,Visayas,Coal,489700.0
+2017-03,Visayas,Diesel,26650.0
+2017-03,Visayas,Gas Turbine,0.0
+2017-03,Visayas,Geothermal,379918.45
+2017-03,Visayas,Hydro,4920.0
+2017-03,Visayas,Renewable (Biomass),28750.0
+2017-03,Visayas,Renewable (Solar),59090.0
+2017-03,Visayas,Renewable (Wind),23440.0
+2017-03,Visayas,Total,1012468.45
+2017-04,Luzon,Coal,2895365.0
+2017-04,Luzon,Combined Cycle / Natural Gas,1552080.0
+2017-04,Luzon,Diesel,80899.0
+2017-04,Luzon,Gas Turbine,0.0
+2017-04,Luzon,Geothermal,543495.0
+2017-04,Luzon,Hydro,375074.0
+2017-04,Luzon,Renewable (Biomass),41289.0
+2017-04,Luzon,Renewable (Solar),49856.0
+2017-04,Luzon,Renewable (Wind),53704.0
+2017-04,Luzon,Thermal,67081.0
+2017-04,Luzon,Total,5658843.0
+2017-04,Mindanao,Coal,465934.52
+2017-04,Mindanao,Diesel,63387.28
+2017-04,Mindanao,Geothermal,67609.57
+2017-04,Mindanao,Hydro,326420.0
+2017-04,Mindanao,Renewable (Biomass),0.0
+2017-04,Mindanao,Renewable (Solar),7604.14
+2017-04,Mindanao,Total,930955.51
+2017-04,Philippines,Total,7654798.66
+2017-04,Visayas,Coal,575400.0
+2017-04,Visayas,Diesel,39490.0
+2017-04,Visayas,Gas Turbine,0.0
+2017-04,Visayas,Geothermal,328260.15
+2017-04,Visayas,Hydro,5420.0
+2017-04,Visayas,Renewable (Biomass),28300.0
+2017-04,Visayas,Renewable (Solar),65590.0
+2017-04,Visayas,Renewable (Wind),22540.0
+2017-04,Visayas,Total,1065000.15
+2017-05,Luzon,Coal,3098282.0
+2017-05,Luzon,Combined Cycle / Natural Gas,1910284.0
+2017-05,Luzon,Diesel,47357.0
+2017-05,Luzon,Gas Turbine,0.0
+2017-05,Luzon,Geothermal,445936.0
+2017-05,Luzon,Hydro,315360.0
+2017-05,Luzon,Renewable (Biomass),34845.0
+2017-05,Luzon,Renewable (Solar),44533.0
+2017-05,Luzon,Renewable (Wind),18673.0
+2017-05,Luzon,Thermal,81372.0
+2017-05,Luzon,Total,5996642.0
+2017-05,Mindanao,Coal,466324.49
+2017-05,Mindanao,Diesel,190620.5
+2017-05,Mindanao,Geothermal,68773.26
+2017-05,Mindanao,Hydro,280056.88
+2017-05,Mindanao,Renewable (Biomass),0.0
+2017-05,Mindanao,Renewable (Solar),6198.83
+2017-05,Mindanao,Total,1011973.96
+2017-05,Philippines,Total,8122258.26
+2017-05,Visayas,Coal,546560.0
+2017-05,Visayas,Diesel,56860.0
+2017-05,Visayas,Gas Turbine,0.0
+2017-05,Visayas,Geothermal,404972.3
+2017-05,Visayas,Hydro,4930.0
+2017-05,Visayas,Renewable (Biomass),24800.0
+2017-05,Visayas,Renewable (Solar),66880.0
+2017-05,Visayas,Renewable (Wind),8640.0
+2017-05,Visayas,Total,1113642.3
+2017-06,Luzon,Coal,3173156.0
+2017-06,Luzon,Combined Cycle / Natural Gas,1928413.0
+2017-06,Luzon,Diesel,59605.0
+2017-06,Luzon,Gas Turbine,0.0
+2017-06,Luzon,Geothermal,431388.0
+2017-06,Luzon,Hydro,382304.0
+2017-06,Luzon,Renewable (Biomass),42739.0
+2017-06,Luzon,Renewable (Solar),43334.0
+2017-06,Luzon,Renewable (Wind),18320.0
+2017-06,Luzon,Thermal,12737.0
+2017-06,Luzon,Total,6091996.0
+2017-06,Mindanao,Coal,473849.19
+2017-06,Mindanao,Diesel,81541.29
+2017-06,Mindanao,Geothermal,60161.54
+2017-06,Mindanao,Hydro,315538.05
+2017-06,Mindanao,Renewable (Biomass),0.0
+2017-06,Mindanao,Renewable (Solar),6775.97
+2017-06,Mindanao,Total,937866.04
+2017-06,Philippines,Total,8162439.52
+2017-06,Visayas,Coal,598590.0
+2017-06,Visayas,Diesel,40530.0
+2017-06,Visayas,Gas Turbine,0.0
+2017-06,Visayas,Geothermal,404297.48
+2017-06,Visayas,Hydro,6250.0
+2017-06,Visayas,Renewable (Biomass),17200.0
+2017-06,Visayas,Renewable (Solar),63230.0
+2017-06,Visayas,Renewable (Wind),2480.0
+2017-06,Visayas,Total,1132577.48
+2017-07,Luzon,Coal,2910351.0
+2017-07,Luzon,Combined Cycle / Natural Gas,1884848.0
+2017-07,Luzon,Diesel,34688.0
+2017-07,Luzon,Gas Turbine,0.0
+2017-07,Luzon,Geothermal,359474.0
+2017-07,Luzon,Hydro,353047.0
+2017-07,Luzon,Renewable (Biomass),42302.0
+2017-07,Luzon,Renewable (Solar),36483.0
+2017-07,Luzon,Renewable (Wind),9954.0
+2017-07,Luzon,Thermal,0.0
+2017-07,Luzon,Total,5631147.0
+2017-07,Mindanao,Coal,417845.48
+2017-07,Mindanao,Diesel,87165.64
+2017-07,Mindanao,Geothermal,70784.9
+2017-07,Mindanao,Hydro,310619.23
+2017-07,Mindanao,Renewable (Biomass),0.0
+2017-07,Mindanao,Renewable (Solar),6359.4
+2017-07,Mindanao,Total,892774.65
+2017-07,Philippines,Total,7509564.55
+2017-07,Visayas,Coal,535092.9
+2017-07,Visayas,Diesel,84680.0
+2017-07,Visayas,Gas Turbine,0.0
+2017-07,Visayas,Geothermal,301730.0
+2017-07,Visayas,Hydro,7770.0
+2017-07,Visayas,Renewable (Biomass),2780.0
+2017-07,Visayas,Renewable (Solar),48860.0
+2017-07,Visayas,Renewable (Wind),4730.0
+2017-07,Visayas,Total,985642.9
+2017-08,Luzon,Coal,2925420.0
+2017-08,Luzon,Combined Cycle / Natural Gas,1912652.0
+2017-08,Luzon,Diesel,41576.0
+2017-08,Luzon,Gas Turbine,0.0
+2017-08,Luzon,Geothermal,330791.0
+2017-08,Luzon,Hydro,510204.0
+2017-08,Luzon,Renewable (Biomass),42363.0
+2017-08,Luzon,Renewable (Solar),36524.0
+2017-08,Luzon,Renewable (Wind),40773.0
+2017-08,Luzon,Thermal,45735.0
+2017-08,Luzon,Total,5886038.0
+2017-08,Mindanao,Coal,400459.76
+2017-08,Mindanao,Diesel,92722.04
+2017-08,Mindanao,Geothermal,71503.74
+2017-08,Mindanao,Hydro,365759.36
+2017-08,Mindanao,Renewable (Biomass),0.0
+2017-08,Mindanao,Renewable (Solar),7170.14
+2017-08,Mindanao,Total,937615.04
+2017-08,Philippines,Total,7931705.94
+2017-08,Visayas,Coal,609722.9
+2017-08,Visayas,Diesel,93190.0
+2017-08,Visayas,Gas Turbine,0.0
+2017-08,Visayas,Geothermal,326460.0
+2017-08,Visayas,Hydro,8190.0
+2017-08,Visayas,Renewable (Biomass),1440.0
+2017-08,Visayas,Renewable (Solar),56590.0
+2017-08,Visayas,Renewable (Wind),12460.0
+2017-08,Visayas,Total,1108052.9
+2017-09,Luzon,Coal,2757471.0
+2017-09,Luzon,Combined Cycle / Natural Gas,1924986.0
+2017-09,Luzon,Diesel,64558.0
+2017-09,Luzon,Gas Turbine,0.0
+2017-09,Luzon,Geothermal,385143.0
+2017-09,Luzon,Hydro,593519.0
+2017-09,Luzon,Renewable (Biomass),39936.0
+2017-09,Luzon,Renewable (Solar),39375.0
+2017-09,Luzon,Renewable (Wind),36756.0
+2017-09,Luzon,Thermal,3338.0
+2017-09,Luzon,Total,5845082.0
+2017-09,Mindanao,Coal,468006.38
+2017-09,Mindanao,Diesel,93525.39
+2017-09,Mindanao,Geothermal,65444.05
+2017-09,Mindanao,Hydro,312096.24
+2017-09,Mindanao,Renewable (Biomass),0.0
+2017-09,Mindanao,Renewable (Solar),7537.28
+2017-09,Mindanao,Total,946609.34
+2017-09,Philippines,Total,7896267.04
+2017-09,Visayas,Coal,585035.7
+2017-09,Visayas,Diesel,78930.0
+2017-09,Visayas,Gas Turbine,0.0
+2017-09,Visayas,Geothermal,363600.0
+2017-09,Visayas,Hydro,9810.0
+2017-09,Visayas,Renewable (Biomass),5330.0
+2017-09,Visayas,Renewable (Solar),60860.0
+2017-09,Visayas,Renewable (Wind),1010.0
+2017-09,Visayas,Total,1104575.7
+2017-10,Luzon,Coal,2742558.0
+2017-10,Luzon,Combined Cycle / Natural Gas,1817014.0
+2017-10,Luzon,Diesel,64884.0
+2017-10,Luzon,Gas Turbine,0.0
+2017-10,Luzon,Geothermal,423133.0
+2017-10,Luzon,Hydro,446407.0
+2017-10,Luzon,Renewable (Biomass),38760.0
+2017-10,Luzon,Renewable (Solar),32210.0
+2017-10,Luzon,Renewable (Wind),59909.0
+2017-10,Luzon,Thermal,5510.0
+2017-10,Luzon,Total,5630385.0
+2017-10,Mindanao,Coal,519290.17
+2017-10,Mindanao,Diesel,148057.25
+2017-10,Mindanao,Geothermal,66711.73
+2017-10,Mindanao,Hydro,280588.21
+2017-10,Mindanao,Renewable (Biomass),0.0
+2017-10,Mindanao,Renewable (Solar),6827.72
+2017-10,Mindanao,Total,1021475.08
+2017-10,Philippines,Total,7716457.78
+2017-10,Visayas,Coal,464277.7
+2017-10,Visayas,Diesel,57720.0
+2017-10,Visayas,Gas Turbine,0.0
+2017-10,Visayas,Geothermal,457670.0
+2017-10,Visayas,Hydro,9550.0
+2017-10,Visayas,Renewable (Biomass),16020.0
+2017-10,Visayas,Renewable (Solar),58420.0
+2017-10,Visayas,Renewable (Wind),940.0
+2017-10,Visayas,Total,1064597.7
+2017-11,Luzon,Coal,2611944.0
+2017-11,Luzon,Combined Cycle / Natural Gas,1859776.0
+2017-11,Luzon,Diesel,38406.0
+2017-11,Luzon,Gas Turbine,0.0
+2017-11,Luzon,Geothermal,408576.0
+2017-11,Luzon,Hydro,556145.0
+2017-11,Luzon,Renewable (Biomass),40215.0
+2017-11,Luzon,Renewable (Solar),33969.0
+2017-11,Luzon,Renewable (Wind),106277.0
+2017-11,Luzon,Thermal,24050.0
+2017-11,Luzon,Total,5679358.0
+2017-11,Mindanao,Coal,545427.5
+2017-11,Mindanao,Diesel,48821.15
+2017-11,Mindanao,Geothermal,69940.73
+2017-11,Mindanao,Hydro,283744.94
+2017-11,Mindanao,Renewable (Biomass),0.0
+2017-11,Mindanao,Renewable (Solar),6648.11
+2017-11,Mindanao,Total,954582.43
+2017-11,Philippines,Total,7749669.28
+2017-11,Visayas,Coal,491968.85
+2017-11,Visayas,Diesel,50140.0
+2017-11,Visayas,Gas Turbine,0.0
+2017-11,Visayas,Geothermal,470530.0
+2017-11,Visayas,Hydro,9840.0
+2017-11,Visayas,Renewable (Biomass),31900.0
+2017-11,Visayas,Renewable (Solar),60370.0
+2017-11,Visayas,Renewable (Wind),980.0
+2017-11,Visayas,Total,1115728.85
+2017-12,Luzon,Coal,2612017.0
+2017-12,Luzon,Combined Cycle / Natural Gas,1630487.0
+2017-12,Luzon,Diesel,12246.0
+2017-12,Luzon,Gas Turbine,0.0
+2017-12,Luzon,Geothermal,380839.0
+2017-12,Luzon,Hydro,495646.0
+2017-12,Luzon,Renewable (Biomass),41194.0
+2017-12,Luzon,Renewable (Solar),32763.0
+2017-12,Luzon,Renewable (Wind),166988.0
+2017-12,Luzon,Thermal,0.0
+2017-12,Luzon,Total,5372180.0
+2017-12,Mindanao,Coal,511450.37
+2017-12,Mindanao,Diesel,32785.21
+2017-12,Mindanao,Geothermal,57970.75
+2017-12,Mindanao,Hydro,313030.3
+2017-12,Mindanao,Renewable (Biomass),0.0
+2017-12,Mindanao,Renewable (Solar),6305.54
+2017-12,Mindanao,Total,921542.17
+2017-12,Philippines,Total,7354899.92
+2017-12,Visayas,Coal,530237.75
+2017-12,Visayas,Diesel,38430.0
+2017-12,Visayas,Gas Turbine,0.0
+2017-12,Visayas,Geothermal,386760.0
+2017-12,Visayas,Hydro,9620.0
+2017-12,Visayas,Renewable (Biomass),36770.0
+2017-12,Visayas,Renewable (Solar),58420.0
+2017-12,Visayas,Renewable (Wind),940.0
+2017-12,Visayas,Total,1061177.75
+2018-01,Luzon,Coal,2752456.0
+2018-01,Luzon,Combined Cycle / Natural Gas,1539810.0
+2018-01,Luzon,Diesel,9547.0
+2018-01,Luzon,Gas Turbine,0.0
+2018-01,Luzon,Geothermal,347178.0
+2018-01,Luzon,Hydro,507275.0
+2018-01,Luzon,Renewable (Biomass),42460.0
+2018-01,Luzon,Renewable (Solar),37046.0
+2018-01,Luzon,Renewable (Wind),136220.0
+2018-01,Luzon,Thermal,1345.0
+2018-01,Luzon,Total,5373337.0
+2018-01,Mindanao,Coal,528799.8
+2018-01,Mindanao,Diesel,23747.74
+2018-01,Mindanao,Geothermal,68635.39
+2018-01,Mindanao,Hydro,289498.15
+2018-01,Mindanao,Renewable (Biomass),0.0
+2018-01,Mindanao,Renewable (Solar),6021.81
+2018-01,Mindanao,Total,916702.89
+2018-01,Philippines,Total,7326874.62
+2018-01,Visayas,Coal,605811.3
+2018-01,Visayas,Diesel,32120.69
+2018-01,Visayas,Gas Turbine,0.0
+2018-01,Visayas,Geothermal,295164.94
+2018-01,Visayas,Hydro,10139.15
+2018-01,Visayas,Renewable (Biomass),32244.69
+2018-01,Visayas,Renewable (Solar),60378.08
+2018-01,Visayas,Renewable (Wind),975.88
+2018-01,Visayas,Total,1036834.73
+2018-02,Luzon,Coal,2659409.0
+2018-02,Luzon,Combined Cycle / Natural Gas,1822303.0
+2018-02,Luzon,Diesel,42863.0
+2018-02,Luzon,Gas Turbine,0.0
+2018-02,Luzon,Geothermal,410984.0
+2018-02,Luzon,Hydro,435195.0
+2018-02,Luzon,Renewable (Biomass),42628.0
+2018-02,Luzon,Renewable (Solar),39881.0
+2018-02,Luzon,Renewable (Wind),117238.0
+2018-02,Luzon,Thermal,7370.0
+2018-02,Luzon,Total,5577871.0
+2018-02,Mindanao,Coal,511350.7
+2018-02,Mindanao,Diesel,29363.03
+2018-02,Mindanao,Geothermal,73554.03
+2018-02,Mindanao,Hydro,338547.68
+2018-02,Mindanao,Renewable (Biomass),0.0
+2018-02,Mindanao,Renewable (Solar),7290.22
+2018-02,Mindanao,Total,960105.66
+2018-02,Philippines,Total,7635209.02
+2018-02,Visayas,Coal,554771.29
+2018-02,Visayas,Diesel,32208.51
+2018-02,Visayas,Gas Turbine,0.0
+2018-02,Visayas,Geothermal,385217.43
+2018-02,Visayas,Hydro,6950.76
+2018-02,Visayas,Renewable (Biomass),38721.63
+2018-02,Visayas,Renewable (Solar),61377.03
+2018-02,Visayas,Renewable (Wind),17985.71
+2018-02,Visayas,Total,1097232.36
+2018-03,Luzon,Coal,2374304.0
+2018-03,Luzon,Combined Cycle / Natural Gas,1932097.0
+2018-03,Luzon,Diesel,83521.0
+2018-03,Luzon,Gas Turbine,0.0
+2018-03,Luzon,Geothermal,384991.0
+2018-03,Luzon,Hydro,357388.0
+2018-03,Luzon,Renewable (Biomass),33838.0
+2018-03,Luzon,Renewable (Solar),41593.0
+2018-03,Luzon,Renewable (Wind),88672.0
+2018-03,Luzon,Thermal,34540.0
+2018-03,Luzon,Total,5330944.0
+2018-03,Mindanao,Coal,507080.62
+2018-03,Mindanao,Diesel,60891.26
+2018-03,Mindanao,Geothermal,66123.72
+2018-03,Mindanao,Hydro,250259.91
+2018-03,Mindanao,Renewable (Biomass),0.0
+2018-03,Mindanao,Renewable (Solar),7256.52
+2018-03,Mindanao,Total,891612.03
+2018-03,Philippines,Total,7251706.75
+2018-03,Visayas,Coal,480808.36
+2018-03,Visayas,Diesel,49141.31
+2018-03,Visayas,Gas Turbine,0.0
+2018-03,Visayas,Geothermal,370208.18
+2018-03,Visayas,Hydro,4657.79
+2018-03,Visayas,Renewable (Biomass),37198.12
+2018-03,Visayas,Renewable (Solar),64700.67
+2018-03,Visayas,Renewable (Wind),22436.29
+2018-03,Visayas,Total,1029150.72
+2018-04,Luzon,Coal,3136210.0
+2018-04,Luzon,Combined Cycle / Natural Gas,1772761.0
+2018-04,Luzon,Diesel,37498.0
+2018-04,Luzon,Gas Turbine,0.0
+2018-04,Luzon,Geothermal,458677.0
+2018-04,Luzon,Hydro,304121.0
+2018-04,Luzon,Renewable (Biomass),46538.0
+2018-04,Luzon,Renewable (Solar),46668.0
+2018-04,Luzon,Renewable (Wind),87951.0
+2018-04,Luzon,Thermal,51479.0
+2018-04,Luzon,Total,5941903.0
+2018-04,Mindanao,Coal,620099.19
+2018-04,Mindanao,Diesel,39630.18
+2018-04,Mindanao,Geothermal,70995.14
+2018-04,Mindanao,Hydro,248347.5
+2018-04,Mindanao,Renewable (Biomass),0.0
+2018-04,Mindanao,Renewable (Solar),7847.81
+2018-04,Mindanao,Total,986919.82
+2018-04,Philippines,Total,8079716.71
+2018-04,Visayas,Coal,605483.02
+2018-04,Visayas,Diesel,51050.17
+2018-04,Visayas,Gas Turbine,0.0
+2018-04,Visayas,Geothermal,378548.51
+2018-04,Visayas,Hydro,3412.57
+2018-04,Visayas,Renewable (Biomass),20834.33
+2018-04,Visayas,Renewable (Solar),74160.03
+2018-04,Visayas,Renewable (Wind),17405.26
+2018-04,Visayas,Total,1150893.89
+2018-05,Luzon,Coal,3440012.0
+2018-05,Luzon,Combined Cycle / Natural Gas,1968369.0
+2018-05,Luzon,Diesel,35550.0
+2018-05,Luzon,Gas Turbine,0.0
+2018-05,Luzon,Geothermal,420657.0
+2018-05,Luzon,Hydro,298211.0
+2018-05,Luzon,Renewable (Biomass),48084.0
+2018-05,Luzon,Renewable (Solar),44764.0
+2018-05,Luzon,Renewable (Wind),37987.0
+2018-05,Luzon,Thermal,48610.0
+2018-05,Luzon,Total,6342244.0
+2018-05,Mindanao,Coal,579446.86
+2018-05,Mindanao,Diesel,49472.25
+2018-05,Mindanao,Geothermal,65289.17
+2018-05,Mindanao,Hydro,291257.7
+2018-05,Mindanao,Renewable (Biomass),6936.12
+2018-05,Mindanao,Renewable (Solar),7352.96
+2018-05,Mindanao,Total,999755.06
+2018-05,Philippines,Total,8506032.26
+2018-05,Visayas,Coal,624325.48
+2018-05,Visayas,Diesel,43015.58
+2018-05,Visayas,Gas Turbine,0.0
+2018-05,Visayas,Geothermal,399526.68
+2018-05,Visayas,Hydro,3226.61
+2018-05,Visayas,Renewable (Biomass),16619.14
+2018-05,Visayas,Renewable (Solar),69031.59
+2018-05,Visayas,Renewable (Wind),8288.12
+2018-05,Visayas,Total,1164033.2
+2018-06,Luzon,Coal,3438963.0
+2018-06,Luzon,Combined Cycle / Natural Gas,1807497.0
+2018-06,Luzon,Diesel,47567.0
+2018-06,Luzon,Gas Turbine,0.0
+2018-06,Luzon,Geothermal,437852.0
+2018-06,Luzon,Hydro,354700.0
+2018-06,Luzon,Renewable (Biomass),48683.0
+2018-06,Luzon,Renewable (Solar),34440.0
+2018-06,Luzon,Renewable (Wind),51833.0
+2018-06,Luzon,Thermal,0.0
+2018-06,Luzon,Total,6221535.0
+2018-06,Mindanao,Coal,600748.38
+2018-06,Mindanao,Diesel,39953.2
+2018-06,Mindanao,Geothermal,67277.05
+2018-06,Mindanao,Hydro,276824.07
+2018-06,Mindanao,Renewable (Biomass),10352.95
+2018-06,Mindanao,Renewable (Solar),7037.83
+2018-06,Mindanao,Total,1002193.48
+2018-06,Philippines,Total,8369312.62
+2018-06,Visayas,Coal,621943.93
+2018-06,Visayas,Diesel,35044.0
+2018-06,Visayas,Gas Turbine,0.0
+2018-06,Visayas,Geothermal,406879.83
+2018-06,Visayas,Hydro,4878.99
+2018-06,Visayas,Renewable (Biomass),3171.99
+2018-06,Visayas,Renewable (Solar),60879.04
+2018-06,Visayas,Renewable (Wind),12786.36
+2018-06,Visayas,Total,1145584.14
+2018-07,Luzon,Coal,3017143.0
+2018-07,Luzon,Combined Cycle / Natural Gas,1849777.0
+2018-07,Luzon,Diesel,12493.0
+2018-07,Luzon,Gas Turbine,0.0
+2018-07,Luzon,Geothermal,373789.0
+2018-07,Luzon,Hydro,465459.0
+2018-07,Luzon,Renewable (Biomass),43496.0
+2018-07,Luzon,Renewable (Solar),28453.0
+2018-07,Luzon,Renewable (Wind),36014.0
+2018-07,Luzon,Thermal,0.0
+2018-07,Luzon,Total,5826624.0
+2018-07,Mindanao,Coal,538146.05
+2018-07,Mindanao,Diesel,30007.72
+2018-07,Mindanao,Geothermal,66203.3
+2018-07,Mindanao,Hydro,311190.86
+2018-07,Mindanao,Renewable (Biomass),10082.5
+2018-07,Mindanao,Renewable (Solar),6827.49
+2018-07,Mindanao,Total,962457.92
+2018-07,Philippines,Total,7898488.57
+2018-07,Visayas,Coal,563385.8
+2018-07,Visayas,Diesel,33774.21
+2018-07,Visayas,Gas Turbine,0.0
+2018-07,Visayas,Geothermal,436557.45
+2018-07,Visayas,Hydro,6108.62
+2018-07,Visayas,Renewable (Biomass),0.0
+2018-07,Visayas,Renewable (Solar),54550.58
+2018-07,Visayas,Renewable (Wind),15029.99
+2018-07,Visayas,Total,1109406.65
+2018-08,Luzon,Coal,2921784.0
+2018-08,Luzon,Combined Cycle / Natural Gas,1702821.0
+2018-08,Luzon,Diesel,4698.0
+2018-08,Luzon,Gas Turbine,0.0
+2018-08,Luzon,Geothermal,390697.0
+2018-08,Luzon,Hydro,844813.0
+2018-08,Luzon,Renewable (Biomass),43058.0
+2018-08,Luzon,Renewable (Solar),27825.0
+2018-08,Luzon,Renewable (Wind),68159.0
+2018-08,Luzon,Thermal,0.0
+2018-08,Luzon,Total,6003855.0
+2018-08,Mindanao,Coal,551796.48
+2018-08,Mindanao,Diesel,32143.17
+2018-08,Mindanao,Geothermal,69596.65
+2018-08,Mindanao,Hydro,355468.54
+2018-08,Mindanao,Renewable (Biomass),9689.68
+2018-08,Mindanao,Renewable (Solar),7222.44
+2018-08,Mindanao,Total,1025916.96
+2018-08,Philippines,Total,8192317.4
+2018-08,Visayas,Coal,578269.16
+2018-08,Visayas,Diesel,23856.81
+2018-08,Visayas,Gas Turbine,0.0
+2018-08,Visayas,Geothermal,466158.68
+2018-08,Visayas,Hydro,5597.85
+2018-08,Visayas,Renewable (Biomass),32.13
+2018-08,Visayas,Renewable (Solar),66217.47
+2018-08,Visayas,Renewable (Wind),22413.34
+2018-08,Visayas,Total,1162545.44
+2018-09,Luzon,Coal,2831540.0
+2018-09,Luzon,Combined Cycle / Natural Gas,1750689.0
+2018-09,Luzon,Diesel,11281.0
+2018-09,Luzon,Gas Turbine,0.0
+2018-09,Luzon,Geothermal,376440.0
+2018-09,Luzon,Hydro,945362.0
+2018-09,Luzon,Renewable (Biomass),35714.0
+2018-09,Luzon,Renewable (Solar),35371.0
+2018-09,Luzon,Renewable (Wind),30991.0
+2018-09,Luzon,Thermal,446.0
+2018-09,Luzon,Total,6017834.0
+2018-09,Mindanao,Coal,600364.67
+2018-09,Mindanao,Diesel,16654.78
+2018-09,Mindanao,Geothermal,52109.12
+2018-09,Mindanao,Hydro,307451.46
+2018-09,Mindanao,Renewable (Biomass),8691.23
+2018-09,Mindanao,Renewable (Solar),7456.67
+2018-09,Mindanao,Total,992727.93
+2018-09,Philippines,Total,8186731.55
+2018-09,Visayas,Coal,613624.0
+2018-09,Visayas,Diesel,29342.6
+2018-09,Visayas,Gas Turbine,0.0
+2018-09,Visayas,Geothermal,449167.45
+2018-09,Visayas,Hydro,6183.48
+2018-09,Visayas,Renewable (Biomass),9457.52
+2018-09,Visayas,Renewable (Solar),57571.71
+2018-09,Visayas,Renewable (Wind),10822.86
+2018-09,Visayas,Total,1176169.62
+2018-10,Luzon,Coal,3136401.0
+2018-10,Luzon,Combined Cycle / Natural Gas,1938682.0
+2018-10,Luzon,Diesel,9347.0
+2018-10,Luzon,Gas Turbine,0.0
+2018-10,Luzon,Geothermal,399654.0
+2018-10,Luzon,Hydro,522217.0
+2018-10,Luzon,Renewable (Biomass),42595.0
+2018-10,Luzon,Renewable (Solar),42612.0
+2018-10,Luzon,Renewable (Wind),63617.0
+2018-10,Luzon,Thermal,536.0
+2018-10,Luzon,Total,6155661.0
+2018-10,Mindanao,Coal,618946.58
+2018-10,Mindanao,Diesel,21958.73
+2018-10,Mindanao,Geothermal,54189.03
+2018-10,Mindanao,Hydro,298946.97
+2018-10,Mindanao,Renewable (Biomass),9047.74
+2018-10,Mindanao,Renewable (Solar),8340.11
+2018-10,Mindanao,Total,1011429.16
+2018-10,Philippines,Total,8332292.83
+2018-10,Visayas,Coal,625544.39
+2018-10,Visayas,Diesel,24201.95
+2018-10,Visayas,Gas Turbine,0.0
+2018-10,Visayas,Geothermal,405187.01
+2018-10,Visayas,Hydro,21448.99
+2018-10,Visayas,Renewable (Biomass),20458.94
+2018-10,Visayas,Renewable (Solar),59487.58
+2018-10,Visayas,Renewable (Wind),8873.81
+2018-10,Visayas,Total,1165202.67
+2018-11,Luzon,Coal,3281260.0
+2018-11,Luzon,Combined Cycle / Natural Gas,1729054.0
+2018-11,Luzon,Diesel,5308.0
+2018-11,Luzon,Gas Turbine,0.0
+2018-11,Luzon,Geothermal,419539.0
+2018-11,Luzon,Hydro,451254.0
+2018-11,Luzon,Renewable (Biomass),40432.0
+2018-11,Luzon,Renewable (Solar),41317.0
+2018-11,Luzon,Renewable (Wind),94664.0
+2018-11,Luzon,Thermal,0.0
+2018-11,Luzon,Total,6062828.0
+2018-11,Mindanao,Coal,616938.96
+2018-11,Mindanao,Diesel,19809.35
+2018-11,Mindanao,Geothermal,66467.63
+2018-11,Mindanao,Hydro,300192.17
+2018-11,Mindanao,Renewable (Biomass),6423.96
+2018-11,Mindanao,Renewable (Solar),7674.75
+2018-11,Mindanao,Total,1017506.82
+2018-11,Philippines,Total,8229333.03
+2018-11,Visayas,Coal,597306.09
+2018-11,Visayas,Diesel,23271.8
+2018-11,Visayas,Gas Turbine,0.0
+2018-11,Visayas,Geothermal,419812.67
+2018-11,Visayas,Hydro,4649.63
+2018-11,Visayas,Renewable (Biomass),22749.33
+2018-11,Visayas,Renewable (Solar),59455.71
+2018-11,Visayas,Renewable (Wind),21752.98
+2018-11,Visayas,Total,1148998.21
+2018-12,Luzon,Coal,3123708.0
+2018-12,Luzon,Combined Cycle / Natural Gas,1659237.0
+2018-12,Luzon,Diesel,2384.0
+2018-12,Luzon,Gas Turbine,0.0
+2018-12,Luzon,Geothermal,396753.0
+2018-12,Luzon,Hydro,343345.0
+2018-12,Luzon,Renewable (Biomass),36091.0
+2018-12,Luzon,Renewable (Solar),34516.0
+2018-12,Luzon,Renewable (Wind),117499.0
+2018-12,Luzon,Thermal,0.0
+2018-12,Luzon,Total,5713533.0
+2018-12,Mindanao,Coal,626624.94
+2018-12,Mindanao,Diesel,17791.902
+2018-12,Mindanao,Geothermal,68608.6
+2018-12,Mindanao,Hydro,277779.15
+2018-12,Mindanao,Renewable (Biomass),5123.45
+2018-12,Mindanao,Renewable (Solar),6555.95
+2018-12,Mindanao,Total,1002483.992
+2018-12,Philippines,Total,7828215.172
+2018-12,Visayas,Coal,571879.77
+2018-12,Visayas,Diesel,28776.7
+2018-12,Visayas,Gas Turbine,0.0
+2018-12,Visayas,Geothermal,403924.86
+2018-12,Visayas,Hydro,3783.07
+2018-12,Visayas,Renewable (Biomass),24029.98
+2018-12,Visayas,Renewable (Solar),52478.39
+2018-12,Visayas,Renewable (Wind),27325.41
+2018-12,Visayas,Total,1112198.18
+2019-01,Luzon,Coal,2622107.0
+2019-01,Luzon,Combined Cycle / Natural Gas,1730570.0
+2019-01,Luzon,Diesel,19796.0
+2019-01,Luzon,Gas Turbine,0.0
+2019-01,Luzon,Geothermal,356738.0
+2019-01,Luzon,Hydro,449548.0
+2019-01,Luzon,Renewable (Biomass),41471.0
+2019-01,Luzon,Renewable (Solar),36806.0
+2019-01,Luzon,Renewable (Wind),122922.0
+2019-01,Luzon,Thermal,35380.0
+2019-01,Luzon,Total,5415338.0
+2019-01,Mindanao,Coal,626247.54
+2019-01,Mindanao,Diesel,13598.73
+2019-01,Mindanao,Geothermal,65146.17
+2019-01,Mindanao,Hydro,297215.68
+2019-01,Mindanao,Renewable (Biomass),5782.27
+2019-01,Mindanao,Renewable (Solar),6572.13
+2019-01,Mindanao,Total,1014562.52
+2019-01,Philippines,Total,7531671.59
+2019-01,Visayas,Coal,483852.45
+2019-01,Visayas,Diesel,39117.18
+2019-01,Visayas,Gas Turbine,0.0
+2019-01,Visayas,Geothermal,462370.18
+2019-01,Visayas,Hydro,5839.42
+2019-01,Visayas,Renewable (Biomass),21812.78
+2019-01,Visayas,Renewable (Solar),54202.25
+2019-01,Visayas,Renewable (Wind),34576.81
+2019-01,Visayas,Total,1101771.07
+2019-02,Luzon,Coal,2681738.0
+2019-02,Luzon,Combined Cycle / Natural Gas,1895208.0
+2019-02,Luzon,Diesel,10916.0
+2019-02,Luzon,Gas Turbine,0.0
+2019-02,Luzon,Geothermal,433047.0
+2019-02,Luzon,Hydro,374218.0
+2019-02,Luzon,Renewable (Biomass),39790.0
+2019-02,Luzon,Renewable (Solar),45959.0
+2019-02,Luzon,Renewable (Wind),55797.0
+2019-02,Luzon,Thermal,2730.0
+2019-02,Luzon,Total,5539403.0
+2019-02,Mindanao,Coal,630291.06
+2019-02,Mindanao,Diesel,5716.27
+2019-02,Mindanao,Geothermal,68090.83
+2019-02,Mindanao,Hydro,254752.09
+2019-02,Mindanao,Renewable (Biomass),9992.54
+2019-02,Mindanao,Renewable (Solar),7450.15
+2019-02,Mindanao,Total,976292.94
+2019-02,Philippines,Total,7633857.01
+2019-02,Visayas,Coal,566751.83
+2019-02,Visayas,Diesel,28054.15
+2019-02,Visayas,Gas Turbine,0.0
+2019-02,Visayas,Geothermal,392048.53
+2019-02,Visayas,Hydro,3732.27
+2019-02,Visayas,Renewable (Biomass),26155.11
+2019-02,Visayas,Renewable (Solar),69008.53
+2019-02,Visayas,Renewable (Wind),32410.65
+2019-02,Visayas,Total,1118161.07
+2019-03,Luzon,Coal,2871828.0
+2019-03,Luzon,Combined Cycle / Natural Gas,1817241.0
+2019-03,Luzon,Diesel,13074.0
+2019-03,Luzon,Gas Turbine,0.0
+2019-03,Luzon,Geothermal,387098.0
+2019-03,Luzon,Hydro,319021.0
+2019-03,Luzon,Renewable (Biomass),35264.0
+2019-03,Luzon,Renewable (Solar),45053.0
+2019-03,Luzon,Renewable (Wind),56165.0
+2019-03,Luzon,Thermal,40.0
+2019-03,Luzon,Total,5544784.0
+2019-03,Mindanao,Coal,633684.5
+2019-03,Mindanao,Diesel,22866.81
+2019-03,Mindanao,Geothermal,62919.6
+2019-03,Mindanao,Hydro,197539.92
+2019-03,Mindanao,Renewable (Biomass),7861.04
+2019-03,Mindanao,Renewable (Solar),7216.47
+2019-03,Mindanao,Total,932088.34
+2019-03,Philippines,Total,7520242.821
+2019-03,Visayas,Coal,575320.471
+2019-03,Visayas,Diesel,23642.63
+2019-03,Visayas,Gas Turbine,0.0
+2019-03,Visayas,Geothermal,322568.75
+2019-03,Visayas,Hydro,1909.27
+2019-03,Visayas,Renewable (Biomass),34568.56
+2019-03,Visayas,Renewable (Solar),61968.69
+2019-03,Visayas,Renewable (Wind),23392.11
+2019-03,Visayas,Total,1043370.481
+2019-04,Luzon,Coal,3144002.0
+2019-04,Luzon,Combined Cycle / Natural Gas,2266767.0
+2019-04,Luzon,Diesel,62863.0
+2019-04,Luzon,Gas Turbine,0.0
+2019-04,Luzon,Geothermal,487764.0
+2019-04,Luzon,Hydro,331930.0
+2019-04,Luzon,Renewable (Biomass),47961.0
+2019-04,Luzon,Renewable (Solar),49306.0
+2019-04,Luzon,Renewable (Wind),39281.0
+2019-04,Luzon,Thermal,62617.0
+2019-04,Luzon,Total,6492491.0
+2019-04,Mindanao,Coal,788946.15
+2019-04,Mindanao,Diesel,39253.16
+2019-04,Mindanao,Geothermal,65450.6
+2019-04,Mindanao,Hydro,161030.02
+2019-04,Mindanao,Renewable (Biomass),5426.83
+2019-04,Mindanao,Renewable (Solar),8115.78
+2019-04,Mindanao,Total,1068222.54
+2019-04,Philippines,Total,8773226.08
+2019-04,Visayas,Coal,704120.18
+2019-04,Visayas,Diesel,55534.99
+2019-04,Visayas,Gas Turbine,0.0
+2019-04,Visayas,Geothermal,336786.27
+2019-04,Visayas,Hydro,1865.87
+2019-04,Visayas,Renewable (Biomass),27818.35
+2019-04,Visayas,Renewable (Solar),67771.99
+2019-04,Visayas,Renewable (Wind),18614.89
+2019-04,Visayas,Total,1212512.54
+2019-05,Luzon,Coal,3542796.0
+2019-05,Luzon,Combined Cycle / Natural Gas,2177863.0
+2019-05,Luzon,Diesel,74333.0
+2019-05,Luzon,Gas Turbine,0.0
+2019-05,Luzon,Geothermal,491377.0
+2019-05,Luzon,Hydro,239962.0
+2019-05,Luzon,Renewable (Biomass),44430.0
+2019-05,Luzon,Renewable (Solar),40398.0
+2019-05,Luzon,Renewable (Wind),20636.0
+2019-05,Luzon,Thermal,15969.0
+2019-05,Luzon,Total,6647764.0
+2019-05,Mindanao,Coal,844772.15
+2019-05,Mindanao,Diesel,47163.33
+2019-05,Mindanao,Geothermal,61406.62
+2019-05,Mindanao,Hydro,147215.99
+2019-05,Mindanao,Renewable (Biomass),2826.0
+2019-05,Mindanao,Renewable (Solar),7815.51
+2019-05,Mindanao,Total,1111199.6
+2019-05,Philippines,Total,9045927.91
+2019-05,Visayas,Coal,841507.0
+2019-05,Visayas,Diesel,54019.79
+2019-05,Visayas,Gas Turbine,0.0
+2019-05,Visayas,Geothermal,312762.42
+2019-05,Visayas,Hydro,2347.85
+2019-05,Visayas,Renewable (Biomass),6645.65
+2019-05,Visayas,Renewable (Solar),62955.85
+2019-05,Visayas,Renewable (Wind),6725.75
+2019-05,Visayas,Total,1286964.31
+2019-06,Luzon,Coal,3638032.0
+2019-06,Luzon,Combined Cycle / Natural Gas,2305193.0
+2019-06,Luzon,Diesel,120244.0
+2019-06,Luzon,Gas Turbine,0.0
+2019-06,Luzon,Geothermal,426042.0
+2019-06,Luzon,Hydro,349444.0
+2019-06,Luzon,Renewable (Biomass),47895.0
+2019-06,Luzon,Renewable (Solar),44256.0
+2019-06,Luzon,Renewable (Wind),22880.0
+2019-06,Luzon,Thermal,10600.0
+2019-06,Luzon,Total,6964586.0
+2019-06,Mindanao,Coal,671920.13
+2019-06,Mindanao,Diesel,149236.33
+2019-06,Mindanao,Geothermal,67001.58
+2019-06,Mindanao,Hydro,194419.96
+2019-06,Mindanao,Renewable (Biomass),7147.5
+2019-06,Mindanao,Renewable (Solar),7757.22
+2019-06,Mindanao,Total,1097482.72
+2019-06,Philippines,Total,9370056.97
+2019-06,Visayas,Coal,805185.47
+2019-06,Visayas,Diesel,73423.41
+2019-06,Visayas,Gas Turbine,0.0
+2019-06,Visayas,Geothermal,351566.5
+2019-06,Visayas,Hydro,2735.8
+2019-06,Visayas,Renewable (Biomass),601.21
+2019-06,Visayas,Renewable (Solar),67108.0
+2019-06,Visayas,Renewable (Wind),7367.86
+2019-06,Visayas,Total,1307988.25
+2019-07,Luzon,Coal,3424130.0
+2019-07,Luzon,Combined Cycle / Natural Gas,1948033.0
+2019-07,Luzon,Diesel,28695.0
+2019-07,Luzon,Gas Turbine,0.0
+2019-07,Luzon,Geothermal,442531.0
+2019-07,Luzon,Hydro,395299.0
+2019-07,Luzon,Renewable (Biomass),46833.0
+2019-07,Luzon,Renewable (Solar),36883.0
+2019-07,Luzon,Renewable (Wind),36328.0
+2019-07,Luzon,Thermal,21450.0
+2019-07,Luzon,Total,6380182.0
+2019-07,Mindanao,Coal,668905.34
+2019-07,Mindanao,Diesel,31075.76
+2019-07,Mindanao,Geothermal,63282.72
+2019-07,Mindanao,Hydro,266251.5
+2019-07,Mindanao,Renewable (Biomass),7380.89
+2019-07,Mindanao,Renewable (Solar),6181.55
+2019-07,Mindanao,Total,1043077.76
+2019-07,Philippines,Total,8634380.78
+2019-07,Visayas,Coal,763624.8
+2019-07,Visayas,Diesel,28703.96
+2019-07,Visayas,Gas Turbine,0.0
+2019-07,Visayas,Geothermal,347688.32
+2019-07,Visayas,Hydro,5841.47
+2019-07,Visayas,Renewable (Biomass),1468.03
+2019-07,Visayas,Renewable (Solar),53454.09
+2019-07,Visayas,Renewable (Wind),10340.35
+2019-07,Visayas,Total,1211121.02
+2019-08,Luzon,Coal,3647890.0
+2019-08,Luzon,Combined Cycle / Natural Gas,1545808.0
+2019-08,Luzon,Diesel,6303.0
+2019-08,Luzon,Gas Turbine,0.0
+2019-08,Luzon,Geothermal,476187.0
+2019-08,Luzon,Hydro,522022.0
+2019-08,Luzon,Renewable (Biomass),47324.0
+2019-08,Luzon,Renewable (Solar),27823.0
+2019-08,Luzon,Renewable (Wind),68133.0
+2019-08,Luzon,Thermal,0.0
+2019-08,Luzon,Total,6341490.0
+2019-08,Mindanao,Coal,684075.86
+2019-08,Mindanao,Diesel,17919.17
+2019-08,Mindanao,Geothermal,61404.77
+2019-08,Mindanao,Hydro,303799.86
+2019-08,Mindanao,Renewable (Biomass),8945.91
+2019-08,Mindanao,Renewable (Solar),7178.8
+2019-08,Mindanao,Total,1083324.37
+2019-08,Philippines,Total,8641737.21
+2019-08,Visayas,Coal,732677.41
+2019-08,Visayas,Diesel,13571.66
+2019-08,Visayas,Gas Turbine,0.0
+2019-08,Visayas,Geothermal,380577.25
+2019-08,Visayas,Hydro,6070.36
+2019-08,Visayas,Renewable (Biomass),2295.62
+2019-08,Visayas,Renewable (Solar),59469.08
+2019-08,Visayas,Renewable (Wind),22261.46
+2019-08,Visayas,Total,1216922.84
+2019-09,Luzon,Coal,3384501.0
+2019-09,Luzon,Combined Cycle / Natural Gas,1708672.0
+2019-09,Luzon,Diesel,3231.0
+2019-09,Luzon,Gas Turbine,0.0
+2019-09,Luzon,Geothermal,395843.0
+2019-09,Luzon,Hydro,665774.0
+2019-09,Luzon,Renewable (Biomass),41244.0
+2019-09,Luzon,Renewable (Solar),27574.0
+2019-09,Luzon,Renewable (Wind),56457.0
+2019-09,Luzon,Thermal,0.0
+2019-09,Luzon,Total,6283296.0
+2019-09,Mindanao,Coal,716100.87
+2019-09,Mindanao,Diesel,20880.33
+2019-09,Mindanao,Geothermal,57186.32
+2019-09,Mindanao,Hydro,297233.05
+2019-09,Mindanao,Renewable (Biomass),11778.66
+2019-09,Mindanao,Renewable (Solar),7559.67
+2019-09,Mindanao,Total,1110738.9
+2019-09,Philippines,Total,8658788.77
+2019-09,Visayas,Coal,655273.0
+2019-09,Visayas,Diesel,23391.29
+2019-09,Visayas,Gas Turbine,0.0
+2019-09,Visayas,Geothermal,492419.46
+2019-09,Visayas,Hydro,5737.61
+2019-09,Visayas,Renewable (Biomass),5864.59
+2019-09,Visayas,Renewable (Solar),62363.92
+2019-09,Visayas,Renewable (Wind),19704.0
+2019-09,Visayas,Total,1264753.87
+2019-10,Luzon,Coal,3752064.0
+2019-10,Luzon,Combined Cycle / Natural Gas,1595176.0
+2019-10,Luzon,Diesel,230943.0
+2019-10,Luzon,Gas Turbine,0.0
+2019-10,Luzon,Geothermal,455474.0
+2019-10,Luzon,Hydro,450603.0
+2019-10,Luzon,Renewable (Biomass),44947.0
+2019-10,Luzon,Renewable (Solar),38373.0
+2019-10,Luzon,Renewable (Wind),80690.0
+2019-10,Luzon,Thermal,5371.0
+2019-10,Luzon,Total,6653641.0
+2019-10,Mindanao,Coal,740692.38
+2019-10,Mindanao,Diesel,29275.32
+2019-10,Mindanao,Geothermal,62155.26
+2019-10,Mindanao,Hydro,264786.34
+2019-10,Mindanao,Renewable (Biomass),7873.41
+2019-10,Mindanao,Renewable (Solar),7929.98
+2019-10,Mindanao,Total,1112712.69
+2019-10,Philippines,Total,9034062.29
+2019-10,Visayas,Coal,726264.26
+2019-10,Visayas,Diesel,34927.49
+2019-10,Visayas,Gas Turbine,0.0
+2019-10,Visayas,Geothermal,404550.34
+2019-10,Visayas,Hydro,4680.59
+2019-10,Visayas,Renewable (Biomass),23744.78
+2019-10,Visayas,Renewable (Solar),67764.57
+2019-10,Visayas,Renewable (Wind),5776.57
+2019-10,Visayas,Total,1267708.6
+2019-11,Luzon,Coal,3318812.0
+2019-11,Luzon,Combined Cycle / Natural Gas,1890426.0
+2019-11,Luzon,Diesel,29853.0
+2019-11,Luzon,Gas Turbine,0.0
+2019-11,Luzon,Geothermal,511637.0
+2019-11,Luzon,Hydro,398374.0
+2019-11,Luzon,Renewable (Biomass),52168.0
+2019-11,Luzon,Renewable (Solar),33335.0
+2019-11,Luzon,Renewable (Wind),130102.0
+2019-11,Luzon,Thermal,10044.0
+2019-11,Luzon,Total,6374751.0
+2019-11,Mindanao,Coal,740667.06
+2019-11,Mindanao,Diesel,16157.55
+2019-11,Mindanao,Geothermal,31595.52
+2019-11,Mindanao,Hydro,299001.79
+2019-11,Mindanao,Renewable (Biomass),6765.02
+2019-11,Mindanao,Renewable (Solar),6775.14
+2019-11,Mindanao,Total,1100962.08
+2019-11,Philippines,Total,8768414.58
+2019-11,Visayas,Coal,816195.93
+2019-11,Visayas,Diesel,36846.51
+2019-11,Visayas,Gas Turbine,0.0
+2019-11,Visayas,Geothermal,332219.42
+2019-11,Visayas,Hydro,4184.6
+2019-11,Visayas,Renewable (Biomass),31871.05
+2019-11,Visayas,Renewable (Solar),62246.4
+2019-11,Visayas,Renewable (Wind),9137.59
+2019-11,Visayas,Total,1292701.5
+2019-12,Luzon,Coal,2801512.0
+2019-12,Luzon,Combined Cycle / Natural Gas,1855675.0
+2019-12,Luzon,Diesel,62470.0
+2019-12,Luzon,Gas Turbine,0.0
+2019-12,Luzon,Geothermal,398013.0
+2019-12,Luzon,Hydro,411662.0
+2019-12,Luzon,Renewable (Biomass),54056.0
+2019-12,Luzon,Renewable (Solar),38890.0
+2019-12,Luzon,Renewable (Wind),143327.0
+2019-12,Luzon,Thermal,18045.0
+2019-12,Luzon,Total,5783650.0
+2019-12,Mindanao,Coal,725493.32
+2019-12,Mindanao,Diesel,12926.3
+2019-12,Mindanao,Geothermal,56424.45
+2019-12,Mindanao,Hydro,256831.76
+2019-12,Mindanao,Renewable (Biomass),6441.48
+2019-12,Mindanao,Renewable (Solar),6549.47
+2019-12,Mindanao,Total,1064666.78
+2019-12,Philippines,Total,8043426.52
+2019-12,Visayas,Coal,741274.81
+2019-12,Visayas,Diesel,29098.88
+2019-12,Visayas,Gas Turbine,0.0
+2019-12,Visayas,Geothermal,306216.3
+2019-12,Visayas,Hydro,6044.72
+2019-12,Visayas,Renewable (Biomass),41485.07
+2019-12,Visayas,Renewable (Solar),49145.72
+2019-12,Visayas,Renewable (Wind),21844.24
+2019-12,Visayas,Total,1195109.74
+2020-01,Luzon,Battery Energy Storage,78.0
+2020-01,Luzon,Coal,3088078.0
+2020-01,Luzon,Combined Cycle / Natural Gas,1604145.0
+2020-01,Luzon,Diesel,56982.0
+2020-01,Luzon,Gas Turbine,0.0
+2020-01,Luzon,Geothermal,466985.0
+2020-01,Luzon,Hydro,395386.0
+2020-01,Luzon,Renewable (Biomass),53065.0
+2020-01,Luzon,Renewable (Solar),38506.0
+2020-01,Luzon,Renewable (Wind),108213.0
+2020-01,Luzon,Thermal,12040.0
+2020-01,Luzon,Total,5823478.0
+2020-01,Mindanao,Coal,750407.6
+2020-01,Mindanao,Diesel,11033.82
+2020-01,Mindanao,Geothermal,59765.88
+2020-01,Mindanao,Hydro,238870.44
+2020-01,Mindanao,Renewable (Biomass),5002.25
+2020-01,Mindanao,Renewable (Solar),7074.56
+2020-01,Mindanao,Total,1072154.55
+2020-01,Philippines,Total,8122651.74
+2020-01,Visayas,Coal,708267.52
+2020-01,Visayas,Diesel,20709.27
+2020-01,Visayas,Gas Turbine,0.0
+2020-01,Visayas,Geothermal,377914.27
+2020-01,Visayas,Hydro,4498.96
+2020-01,Visayas,Renewable (Biomass),35344.73
+2020-01,Visayas,Renewable (Solar),57367.56
+2020-01,Visayas,Renewable (Wind),22916.88
+2020-01,Visayas,Total,1227019.19
+2020-02,Luzon,Battery Energy Storage,41.0
+2020-02,Luzon,Coal,3008132.0
+2020-02,Luzon,Combined Cycle / Natural Gas,1827132.0
+2020-02,Luzon,Diesel,16906.0
+2020-02,Luzon,Gas Turbine,0.0
+2020-02,Luzon,Geothermal,488139.0
+2020-02,Luzon,Hydro,317650.0
+2020-02,Luzon,Renewable (Biomass),61591.0
+2020-02,Luzon,Renewable (Solar),45707.0
+2020-02,Luzon,Renewable (Wind),112788.0
+2020-02,Luzon,Thermal,0.0
+2020-02,Luzon,Total,5878086.0
+2020-02,Mindanao,Coal,831409.21
+2020-02,Mindanao,Diesel,33976.34
+2020-02,Mindanao,Geothermal,55982.25
+2020-02,Mindanao,Hydro,191690.17
+2020-02,Mindanao,Renewable (Biomass),9895.96
+2020-02,Mindanao,Renewable (Solar),9155.87
+2020-02,Mindanao,Total,1132109.8
+2020-02,Philippines,Total,8251527.7
+2020-02,Visayas,Coal,673868.88
+2020-02,Visayas,Diesel,44701.62
+2020-02,Visayas,Gas Turbine,0.0
+2020-02,Visayas,Geothermal,369754.75
+2020-02,Visayas,Hydro,5202.2
+2020-02,Visayas,Renewable (Biomass),41617.58
+2020-02,Visayas,Renewable (Solar),64824.83
+2020-02,Visayas,Renewable (Wind),41362.04
+2020-02,Visayas,Total,1241331.9
+2020-03,Luzon,Battery Energy Storage,46.0
+2020-03,Luzon,Coal,3129865.0
+2020-03,Luzon,Combined Cycle / Natural Gas,1630045.0
+2020-03,Luzon,Diesel,7235.0
+2020-03,Luzon,Gas Turbine,0.0
+2020-03,Luzon,Geothermal,463808.0
+2020-03,Luzon,Hydro,269114.0
+2020-03,Luzon,Renewable (Biomass),39923.0
+2020-03,Luzon,Renewable (Solar),48240.0
+2020-03,Luzon,Renewable (Wind),57514.0
+2020-03,Luzon,Thermal,0.0
+2020-03,Luzon,Total,5645790.0
+2020-03,Mindanao,Coal,797430.43
+2020-03,Mindanao,Diesel,21892.5
+2020-03,Mindanao,Geothermal,51592.95
+2020-03,Mindanao,Hydro,151560.01
+2020-03,Mindanao,Renewable (Biomass),9844.72
+2020-03,Mindanao,Renewable (Solar),9250.57
+2020-03,Mindanao,Total,1041571.18
+2020-03,Philippines,Total,7854611.51
+2020-03,Visayas,Coal,646803.32
+2020-03,Visayas,Diesel,21561.42
+2020-03,Visayas,Gas Turbine,0.0
+2020-03,Visayas,Geothermal,358064.02
+2020-03,Visayas,Hydro,4203.04
+2020-03,Visayas,Renewable (Biomass),40468.34
+2020-03,Visayas,Renewable (Solar),71848.08
+2020-03,Visayas,Renewable (Wind),24302.11
+2020-03,Visayas,Total,1167250.33
+2020-04,Luzon,Battery Energy Storage,59.0
+2020-04,Luzon,Coal,2437910.0
+2020-04,Luzon,Combined Cycle / Natural Gas,1792545.0
+2020-04,Luzon,Diesel,447.0
+2020-04,Luzon,Gas Turbine,0.0
+2020-04,Luzon,Geothermal,429026.0
+2020-04,Luzon,Hydro,229830.0
+2020-04,Luzon,Renewable (Biomass),70353.0
+2020-04,Luzon,Renewable (Solar),52581.0
+2020-04,Luzon,Renewable (Wind),71538.0
+2020-04,Luzon,Thermal,0.0
+2020-04,Luzon,Total,5084289.0
+2020-04,Mindanao,Coal,764187.29
+2020-04,Mindanao,Diesel,9635.66
+2020-04,Mindanao,Geothermal,62715.43
+2020-04,Mindanao,Hydro,132790.58
+2020-04,Mindanao,Renewable (Biomass),7894.98
+2020-04,Mindanao,Renewable (Solar),11615.57
+2020-04,Mindanao,Total,988839.51
+2020-04,Philippines,Total,7172857.65
+2020-04,Visayas,Coal,501162.22
+2020-04,Visayas,Diesel,13964.05
+2020-04,Visayas,Gas Turbine,0.0
+2020-04,Visayas,Geothermal,442390.29
+2020-04,Visayas,Hydro,2209.54
+2020-04,Visayas,Renewable (Biomass),40067.61
+2020-04,Visayas,Renewable (Solar),79530.29
+2020-04,Visayas,Renewable (Wind),20405.14
+2020-04,Visayas,Total,1099729.14
+2020-05,Luzon,Battery Energy Storage,58.0
+2020-05,Luzon,Coal,2908180.0
+2020-05,Luzon,Combined Cycle / Natural Gas,1929027.0
+2020-05,Luzon,Diesel,5881.0
+2020-05,Luzon,Gas Turbine,0.0
+2020-05,Luzon,Geothermal,394739.0
+2020-05,Luzon,Hydro,219522.0
+2020-05,Luzon,Renewable (Biomass),64476.0
+2020-05,Luzon,Renewable (Solar),45469.0
+2020-05,Luzon,Renewable (Wind),41370.0
+2020-05,Luzon,Thermal,0.0
+2020-05,Luzon,Total,5608722.0
+2020-05,Mindanao,Coal,774572.29
+2020-05,Mindanao,Diesel,21088.03
+2020-05,Mindanao,Geothermal,58398.62
+2020-05,Mindanao,Hydro,147941.92
+2020-05,Mindanao,Renewable (Biomass),8574.23
+2020-05,Mindanao,Renewable (Solar),9283.01
+2020-05,Mindanao,Total,1019858.1
+2020-05,Philippines,Total,7764459.62
+2020-05,Visayas,Coal,609656.7
+2020-05,Visayas,Diesel,15729.2
+2020-05,Visayas,Gas Turbine,0.0
+2020-05,Visayas,Geothermal,405033.99
+2020-05,Visayas,Hydro,2100.48
+2020-05,Visayas,Renewable (Biomass),28743.54
+2020-05,Visayas,Renewable (Solar),65649.05
+2020-05,Visayas,Renewable (Wind),8966.56
+2020-05,Visayas,Total,1135879.52
+2020-06,Luzon,Battery Energy Storage,34.0
+2020-06,Luzon,Coal,3762312.0
+2020-06,Luzon,Combined Cycle / Natural Gas,1732417.0
+2020-06,Luzon,Diesel,15966.0
+2020-06,Luzon,Gas Turbine,0.0
+2020-06,Luzon,Geothermal,463611.0
+2020-06,Luzon,Hydro,295098.0
+2020-06,Luzon,Renewable (Biomass),62577.0
+2020-06,Luzon,Renewable (Solar),50599.0
+2020-06,Luzon,Renewable (Wind),12655.0
+2020-06,Luzon,Thermal,1260.0
+2020-06,Luzon,Total,6396529.0
+2020-06,Mindanao,Coal,799008.53
+2020-06,Mindanao,Diesel,10456.28
+2020-06,Mindanao,Geothermal,58156.86
+2020-06,Mindanao,Hydro,192743.93
+2020-06,Mindanao,Renewable (Biomass),8856.94
+2020-06,Mindanao,Renewable (Solar),9299.11
+2020-06,Mindanao,Total,1078521.65
+2020-06,Philippines,Total,8685420.77
+2020-06,Visayas,Coal,701174.47
+2020-06,Visayas,Diesel,22674.48
+2020-06,Visayas,Gas Turbine,0.0
+2020-06,Visayas,Geothermal,402669.99
+2020-06,Visayas,Hydro,2692.37
+2020-06,Visayas,Renewable (Biomass),13994.23
+2020-06,Visayas,Renewable (Solar),62857.16
+2020-06,Visayas,Renewable (Wind),4307.42
+2020-06,Visayas,Total,1210370.12
+2020-07,Luzon,Battery Energy Storage,22.0
+2020-07,Luzon,Coal,3661593.0
+2020-07,Luzon,Combined Cycle / Natural Gas,1636228.0
+2020-07,Luzon,Diesel,10172.0
+2020-07,Luzon,Gas Turbine,0.0
+2020-07,Luzon,Geothermal,416882.0
+2020-07,Luzon,Hydro,351948.0
+2020-07,Luzon,Renewable (Biomass),66677.0
+2020-07,Luzon,Renewable (Solar),45408.0
+2020-07,Luzon,Renewable (Wind),14376.0
+2020-07,Luzon,Thermal,0.0
+2020-07,Luzon,Total,6203306.0
+2020-07,Mindanao,Coal,690058.38
+2020-07,Mindanao,Diesel,8716.23
+2020-07,Mindanao,Geothermal,58877.71
+2020-07,Mindanao,Hydro,260020.51
+2020-07,Mindanao,Renewable (Biomass),8129.51
+2020-07,Mindanao,Renewable (Solar),8511.54
+2020-07,Mindanao,Total,1034313.88
+2020-07,Philippines,Total,8377389.81
+2020-07,Visayas,Coal,641582.32
+2020-07,Visayas,Diesel,8213.2
+2020-07,Visayas,Gas Turbine,0.0
+2020-07,Visayas,Geothermal,420317.13
+2020-07,Visayas,Hydro,4737.13
+2020-07,Visayas,Renewable (Biomass),1844.8
+2020-07,Visayas,Renewable (Solar),59571.31
+2020-07,Visayas,Renewable (Wind),3504.04
+2020-07,Visayas,Total,1139769.93
+2020-08,Luzon,Battery Energy Storage,37.0
+2020-08,Luzon,Coal,3389275.0
+2020-08,Luzon,Combined Cycle / Natural Gas,1632716.0
+2020-08,Luzon,Diesel,9556.0
+2020-08,Luzon,Gas Turbine,0.0
+2020-08,Luzon,Geothermal,424098.0
+2020-08,Luzon,Hydro,373256.0
+2020-08,Luzon,Renewable (Biomass),66145.0
+2020-08,Luzon,Renewable (Solar),38310.0
+2020-08,Luzon,Renewable (Wind),27228.0
+2020-08,Luzon,Thermal,0.0
+2020-08,Luzon,Total,5960621.0
+2020-08,Mindanao,Coal,719049.92
+2020-08,Mindanao,Diesel,10538.16
+2020-08,Mindanao,Geothermal,62169.94
+2020-08,Mindanao,Hydro,271492.47
+2020-08,Mindanao,Renewable (Biomass),3183.36
+2020-08,Mindanao,Renewable (Solar),8379.0
+2020-08,Mindanao,Total,1074812.85
+2020-08,Philippines,Total,8199221.54
+2020-08,Visayas,Coal,662112.81
+2020-08,Visayas,Diesel,8040.51
+2020-08,Visayas,Gas Turbine,0.0
+2020-08,Visayas,Geothermal,418254.97
+2020-08,Visayas,Hydro,8054.25
+2020-08,Visayas,Renewable (Biomass),0.0
+2020-08,Visayas,Renewable (Solar),59077.94
+2020-08,Visayas,Renewable (Wind),8247.21
+2020-08,Visayas,Total,1163787.69
+2020-09,Luzon,Battery Energy Storage,28.0
+2020-09,Luzon,Coal,3858018.0
+2020-09,Luzon,Combined Cycle / Natural Gas,1558207.0
+2020-09,Luzon,Diesel,17210.0
+2020-09,Luzon,Gas Turbine,0.0
+2020-09,Luzon,Geothermal,453769.0
+2020-09,Luzon,Hydro,361024.0
+2020-09,Luzon,Renewable (Biomass),64518.0
+2020-09,Luzon,Renewable (Solar),43781.0
+2020-09,Luzon,Renewable (Wind),30520.0
+2020-09,Luzon,Thermal,0.0
+2020-09,Luzon,Total,6387075.0
+2020-09,Mindanao,Coal,726208.42
+2020-09,Mindanao,Diesel,10682.91
+2020-09,Mindanao,Geothermal,61014.42
+2020-09,Mindanao,Hydro,284392.39
+2020-09,Mindanao,Renewable (Biomass),7590.32
+2020-09,Mindanao,Renewable (Solar),9645.5
+2020-09,Mindanao,Total,1099533.96
+2020-09,Philippines,Total,8696603.4
+2020-09,Visayas,Coal,718800.16
+2020-09,Visayas,Diesel,23726.47
+2020-09,Visayas,Gas Turbine,0.0
+2020-09,Visayas,Geothermal,388976.62
+2020-09,Visayas,Hydro,7648.37
+2020-09,Visayas,Renewable (Biomass),3820.92
+2020-09,Visayas,Renewable (Solar),61007.86
+2020-09,Visayas,Renewable (Wind),6014.04
+2020-09,Visayas,Total,1209994.44
+2020-10,Luzon,Battery Energy Storage,36.0
+2020-10,Luzon,Coal,3564975.0
+2020-10,Luzon,Combined Cycle / Natural Gas,1448347.0
+2020-10,Luzon,Diesel,3767.0
+2020-10,Luzon,Gas Turbine,0.0
+2020-10,Luzon,Geothermal,350680.0
+2020-10,Luzon,Hydro,396525.0
+2020-10,Luzon,Renewable (Biomass),66130.0
+2020-10,Luzon,Renewable (Solar),38393.0
+2020-10,Luzon,Renewable (Wind),76141.0
+2020-10,Luzon,Thermal,0.0
+2020-10,Luzon,Total,5944994.0
+2020-10,Mindanao,Coal,691241.24
+2020-10,Mindanao,Diesel,9163.73
+2020-10,Mindanao,Geothermal,60556.56
+2020-10,Mindanao,Hydro,279113.15
+2020-10,Mindanao,Renewable (Biomass),7596.72
+2020-10,Mindanao,Renewable (Solar),7827.25
+2020-10,Mindanao,Total,1055498.65
+2020-10,Philippines,Total,8138298.96
+2020-10,Visayas,Coal,611320.1
+2020-10,Visayas,Diesel,23439.51
+2020-10,Visayas,Gas Turbine,0.0
+2020-10,Visayas,Geothermal,410502.23
+2020-10,Visayas,Hydro,8659.57
+2020-10,Visayas,Renewable (Biomass),28009.46
+2020-10,Visayas,Renewable (Solar),50909.15
+2020-10,Visayas,Renewable (Wind),4966.29
+2020-10,Visayas,Total,1137806.31
+2020-11,Luzon,Battery Energy Storage,45.0
+2020-11,Luzon,Coal,3315787.0
+2020-11,Luzon,Combined Cycle / Natural Gas,1383150.0
+2020-11,Luzon,Diesel,4188.0
+2020-11,Luzon,Gas Turbine,0.0
+2020-11,Luzon,Geothermal,236597.0
+2020-11,Luzon,Hydro,564021.0
+2020-11,Luzon,Renewable (Biomass),64775.0
+2020-11,Luzon,Renewable (Solar),41425.0
+2020-11,Luzon,Renewable (Wind),123613.0
+2020-11,Luzon,Thermal,0.0
+2020-11,Luzon,Total,5733601.0
+2020-11,Mindanao,Coal,731517.46
+2020-11,Mindanao,Diesel,11025.24
+2020-11,Mindanao,Geothermal,62514.14
+2020-11,Mindanao,Hydro,282549.81
+2020-11,Mindanao,Renewable (Biomass),7014.89
+2020-11,Mindanao,Renewable (Solar),8526.25
+2020-11,Mindanao,Total,1103147.79
+2020-11,Philippines,Total,8014350.63
+2020-11,Visayas,Coal,584201.22
+2020-11,Visayas,Diesel,26809.89
+2020-11,Visayas,Gas Turbine,0.0
+2020-11,Visayas,Geothermal,448395.46
+2020-11,Visayas,Hydro,6808.61
+2020-11,Visayas,Renewable (Biomass),39591.55
+2020-11,Visayas,Renewable (Solar),56619.06
+2020-11,Visayas,Renewable (Wind),15176.05
+2020-11,Visayas,Total,1177601.84
+2020-12,Luzon,Battery Energy Storage,26.0
+2020-12,Luzon,Coal,2926907.0
+2020-12,Luzon,Combined Cycle / Natural Gas,1497420.0
+2020-12,Luzon,Diesel,4303.0
+2020-12,Luzon,Gas Turbine,0.0
+2020-12,Luzon,Geothermal,359352.0
+2020-12,Luzon,Hydro,557170.0
+2020-12,Luzon,Renewable (Biomass),79397.0
+2020-12,Luzon,Renewable (Solar),39801.0
+2020-12,Luzon,Renewable (Wind),152296.0
+2020-12,Luzon,Thermal,0.0
+2020-12,Luzon,Total,5616672.0
+2020-12,Mindanao,Coal,716309.84
+2020-12,Mindanao,Diesel,11137.2
+2020-12,Mindanao,Geothermal,47741.98
+2020-12,Mindanao,Hydro,270135.39
+2020-12,Mindanao,Renewable (Biomass),7764.25
+2020-12,Mindanao,Renewable (Solar),7618.98
+2020-12,Mindanao,Total,1060707.64
+2020-12,Philippines,Total,7847504.34
+2020-12,Visayas,Coal,654454.1
+2020-12,Visayas,Diesel,17169.75
+2020-12,Visayas,Gas Turbine,0.0
+2020-12,Visayas,Geothermal,371911.35
+2020-12,Visayas,Hydro,17861.24
+2020-12,Visayas,Renewable (Biomass),39793.26
+2020-12,Visayas,Renewable (Solar),52674.76
+2020-12,Visayas,Renewable (Wind),16260.24
+2020-12,Visayas,Total,1170124.7
+2021-01,Luzon,Battery Energy Storage,44.0
+2021-01,Luzon,Coal,2469876.0
+2021-01,Luzon,Combined Cycle / Natural Gas,1574188.0
+2021-01,Luzon,Diesel,10862.0
+2021-01,Luzon,Gas Turbine,0.0
+2021-01,Luzon,Geothermal,461748.0
+2021-01,Luzon,Hydro,590561.0
+2021-01,Luzon,Renewable (Biomass),76584.0
+2021-01,Luzon,Renewable (Solar),44115.0
+2021-01,Luzon,Renewable (Wind),151805.0
+2021-01,Luzon,Thermal,0.0
+2021-01,Luzon,Total,5379783.0
+2021-01,Mindanao,Battery Energy Storage,0.0
+2021-01,Mindanao,Bio-Gas,0.0
+2021-01,Mindanao,Coal,713492.29
+2021-01,Mindanao,Diesel,9568.44
+2021-01,Mindanao,Geothermal,58698.03
+2021-01,Mindanao,Hydro,247400.02
+2021-01,Mindanao,Renewable (Biomass),7567.01
+2021-01,Mindanao,Renewable (Solar),6689.75
+2021-01,Mindanao,Total,1043415.54
+2021-01,Philippines,Total,7549675.49
+2021-01,Visayas,Battery Energy Storage,0.0
+2021-01,Visayas,Coal,694801.85
+2021-01,Visayas,Diesel,14895.76
+2021-01,Visayas,Gas Turbine,0.0
+2021-01,Visayas,Geothermal,309405.45
+2021-01,Visayas,Hydro,8844.98
+2021-01,Visayas,Renewable (Biomass),32391.3
+2021-01,Visayas,Renewable (Solar),42887.51
+2021-01,Visayas,Renewable (Wind),23250.1
+2021-01,Visayas,Total,1126476.95
+2021-02,Luzon,Battery Energy Storage,35.0
+2021-02,Luzon,Coal,3083874.0
+2021-02,Luzon,Combined Cycle / Natural Gas,1456927.0
+2021-02,Luzon,Diesel,7592.0
+2021-02,Luzon,Gas Turbine,430102.0
+2021-02,Luzon,Geothermal,0.0
+2021-02,Luzon,Hydro,415155.0
+2021-02,Luzon,Renewable (Biomass),69059.0
+2021-02,Luzon,Renewable (Solar),49448.0
+2021-02,Luzon,Renewable (Wind),124320.0
+2021-02,Luzon,Thermal,0.0
+2021-02,Luzon,Total,5636512.0
+2021-02,Mindanao,Battery Energy Storage,0.0
+2021-02,Mindanao,Bio-Gas,0.0
+2021-02,Mindanao,Coal,745937.15
+2021-02,Mindanao,Diesel,7468.0
+2021-02,Mindanao,Geothermal,49321.43
+2021-02,Mindanao,Hydro,260074.34
+2021-02,Mindanao,Renewable (Biomass),8805.37
+2021-02,Mindanao,Renewable (Solar),8739.15
+2021-02,Mindanao,Total,1080345.44
+2021-02,Philippines,Total,7856075.298
+2021-02,Visayas,Battery Energy Storage,421.008
+2021-02,Visayas,Coal,666311.69
+2021-02,Visayas,Diesel,9701.57
+2021-02,Visayas,Gas Turbine,0.0
+2021-02,Visayas,Geothermal,333438.74
+2021-02,Visayas,Hydro,9396.2
+2021-02,Visayas,Renewable (Biomass),44393.04
+2021-02,Visayas,Renewable (Solar),51420.65
+2021-02,Visayas,Renewable (Wind),24134.96
+2021-02,Visayas,Total,1139217.858
+2021-03,Luzon,Battery Energy Storage,29.0
+2021-03,Luzon,Coal,3129971.0
+2021-03,Luzon,Combined Cycle / Natural Gas,1553345.0
+2021-03,Luzon,Diesel,38861.0
+2021-03,Luzon,Gas Turbine,0.0
+2021-03,Luzon,Geothermal,374924.0
+2021-03,Luzon,Hydro,371597.0
+2021-03,Luzon,Renewable (Biomass),64565.0
+2021-03,Luzon,Renewable (Solar),45531.0
+2021-03,Luzon,Renewable (Wind),90952.0
+2021-03,Luzon,Thermal,0.0
+2021-03,Luzon,Total,5669775.0
+2021-03,Mindanao,Battery Energy Storage,6.405
+2021-03,Mindanao,Bio-Gas,373.15
+2021-03,Mindanao,Coal,709030.17
+2021-03,Mindanao,Diesel,12693.67
+2021-03,Mindanao,Geothermal,43171.16
+2021-03,Mindanao,Hydro,250901.42
+2021-03,Mindanao,Renewable (Biomass),9342.93
+2021-03,Mindanao,Renewable (Solar),9025.4
+2021-03,Mindanao,Total,1034544.305
+2021-03,Philippines,Total,7822764.445
+2021-03,Visayas,Battery Energy Storage,0.0
+2021-03,Visayas,Coal,632512.55
+2021-03,Visayas,Diesel,32106.37
+2021-03,Visayas,Gas Turbine,0.0
+2021-03,Visayas,Geothermal,325641.01
+2021-03,Visayas,Hydro,5141.94
+2021-03,Visayas,Renewable (Biomass),40943.12
+2021-03,Visayas,Renewable (Solar),62484.16
+2021-03,Visayas,Renewable (Wind),19615.99
+2021-03,Visayas,Total,1118445.14
+2021-04,Luzon,Battery Energy Storage,36.0
+2021-04,Luzon,Coal,3479085.0
+2021-04,Luzon,Combined Cycle / Natural Gas,1755944.0
+2021-04,Luzon,Diesel,34210.0
+2021-04,Luzon,Gas Turbine,0.0
+2021-04,Luzon,Geothermal,494603.0
+2021-04,Luzon,Hydro,340835.0
+2021-04,Luzon,Renewable (Biomass),54877.0
+2021-04,Luzon,Renewable (Solar),54691.0
+2021-04,Luzon,Renewable (Wind),86014.0
+2021-04,Luzon,Thermal,0.0
+2021-04,Luzon,Total,6300295.0
+2021-04,Mindanao,Battery Energy Storage,106.0
+2021-04,Mindanao,Bio-Gas,317.0
+2021-04,Mindanao,Coal,782374.0
+2021-04,Mindanao,Diesel,13075.0
+2021-04,Mindanao,Geothermal,54979.0
+2021-04,Mindanao,Hydro,274861.0
+2021-04,Mindanao,Renewable (Biomass),5940.0
+2021-04,Mindanao,Renewable (Solar),8309.0
+2021-04,Mindanao,Total,1139961.0
+2021-04,Philippines,Total,8691793.0
+2021-04,Visayas,Battery Energy Storage,0.0
+2021-04,Visayas,Coal,790098.0
+2021-04,Visayas,Diesel,21726.0
+2021-04,Visayas,Gas Turbine,0.0
+2021-04,Visayas,Geothermal,301692.0
+2021-04,Visayas,Hydro,4049.0
+2021-04,Visayas,Renewable (Biomass),47414.0
+2021-04,Visayas,Renewable (Solar),69416.0
+2021-04,Visayas,Renewable (Wind),17142.0
+2021-04,Visayas,Total,1251537.0
+2021-05,Luzon,Battery Energy Storage,52.0
+2021-05,Luzon,Coal,3839463.0
+2021-05,Luzon,Combined Cycle / Natural Gas,1897630.0
+2021-05,Luzon,Diesel,100119.0
+2021-05,Luzon,Gas Turbine,0.0
+2021-05,Luzon,Geothermal,489419.0
+2021-05,Luzon,Hydro,241248.0
+2021-05,Luzon,Renewable (Biomass),57213.0
+2021-05,Luzon,Renewable (Solar),65474.0
+2021-05,Luzon,Renewable (Wind),30049.0
+2021-05,Luzon,Thermal,0.0
+2021-05,Luzon,Total,6720667.0
+2021-05,Mindanao,Battery Energy Storage,33.033
+2021-05,Mindanao,Bio-Gas,406.63
+2021-05,Mindanao,Coal,781328.33
+2021-05,Mindanao,Diesel,11429.23
+2021-05,Mindanao,Geothermal,57888.96
+2021-05,Mindanao,Hydro,264487.69
+2021-05,Mindanao,Renewable (Biomass),9353.79
+2021-05,Mindanao,Renewable (Solar),7744.32
+2021-05,Mindanao,Total,1132671.983
+2021-05,Philippines,Total,9132013.983
+2021-05,Visayas,Battery Energy Storage,0.0
+2021-05,Visayas,Coal,806377.0
+2021-05,Visayas,Diesel,53701.0
+2021-05,Visayas,Gas Turbine,0.0
+2021-05,Visayas,Geothermal,290211.0
+2021-05,Visayas,Hydro,3919.0
+2021-05,Visayas,Renewable (Biomass),41377.0
+2021-05,Visayas,Renewable (Solar),67410.0
+2021-05,Visayas,Renewable (Wind),15680.0
+2021-05,Visayas,Total,1278675.0
+2021-06,Luzon,Battery Energy Storage,25.0
+2021-06,Luzon,Coal,4027831.0
+2021-06,Luzon,Combined Cycle / Natural Gas,1891306.0
+2021-06,Luzon,Diesel,108269.0
+2021-06,Luzon,Gas Turbine,0.0
+2021-06,Luzon,Geothermal,447164.0
+2021-06,Luzon,Hydro,317752.0
+2021-06,Luzon,Renewable (Biomass),61387.0
+2021-06,Luzon,Renewable (Solar),58302.0
+2021-06,Luzon,Renewable (Wind),42285.0
+2021-06,Luzon,Thermal,0.0
+2021-06,Luzon,Total,6954321.0
+2021-06,Mindanao,Battery Energy Storage,2.59
+2021-06,Mindanao,Bio-Gas,453.33
+2021-06,Mindanao,Coal,805168.13
+2021-06,Mindanao,Diesel,12244.04
+2021-06,Mindanao,Geothermal,51010.7
+2021-06,Mindanao,Hydro,280544.22
+2021-06,Mindanao,Renewable (Biomass),9527.22
+2021-06,Mindanao,Renewable (Solar),7876.94
+2021-06,Mindanao,Total,1166827.17
+2021-06,Philippines,Total,9390172.17
+2021-06,Visayas,Battery Energy Storage,0.0
+2021-06,Visayas,Coal,750963.0
+2021-06,Visayas,Diesel,57708.0
+2021-06,Visayas,Gas Turbine,0.0
+2021-06,Visayas,Geothermal,368973.0
+2021-06,Visayas,Hydro,7723.0
+2021-06,Visayas,Renewable (Biomass),18782.0
+2021-06,Visayas,Renewable (Solar),60974.0
+2021-06,Visayas,Renewable (Wind),3901.0
+2021-06,Visayas,Total,1269024.0
+2021-07,Luzon,Battery Energy Storage,29.0
+2021-07,Luzon,Coal,3620730.0
+2021-07,Luzon,Combined Cycle / Natural Gas,1632829.0
+2021-07,Luzon,Diesel,55267.0
+2021-07,Luzon,Gas Turbine,0.0
+2021-07,Luzon,Geothermal,456602.6
+2021-07,Luzon,Hydro,315845.0
+2021-07,Luzon,Renewable (Biomass),72273.0
+2021-07,Luzon,Renewable (Solar),52344.0
+2021-07,Luzon,Renewable (Wind),41217.0
+2021-07,Luzon,Thermal,0.0
+2021-07,Luzon,Total,6247136.6
+2021-07,Mindanao,Battery Energy Storage,0.0
+2021-07,Mindanao,Bio-Gas,436.3
+2021-07,Mindanao,Coal,712524.62
+2021-07,Mindanao,Diesel,15935.04
+2021-07,Mindanao,Geothermal,47685.75
+2021-07,Mindanao,Hydro,327030.74
+2021-07,Mindanao,Renewable (Biomass),8951.53
+2021-07,Mindanao,Renewable (Solar),7273.53
+2021-07,Mindanao,Total,1119837.51
+2021-07,Philippines,Total,8594440.736
+2021-07,Visayas,Battery Energy Storage,2366.856
+2021-07,Visayas,Coal,774885.08
+2021-07,Visayas,Diesel,64263.24
+2021-07,Visayas,Gas Turbine,0.0
+2021-07,Visayas,Geothermal,306916.26
+2021-07,Visayas,Hydro,6665.97
+2021-07,Visayas,Renewable (Biomass),2996.6
+2021-07,Visayas,Renewable (Solar),58327.12
+2021-07,Visayas,Renewable (Wind),11045.5
+2021-07,Visayas,Total,1227466.626
+2021-08,Luzon,Battery Energy Storage,35.0
+2021-08,Luzon,Coal,3318313.0
+2021-08,Luzon,Combined Cycle / Natural Gas,1575835.7
+2021-08,Luzon,Diesel,16893.0
+2021-08,Luzon,Gas Turbine,0.0
+2021-08,Luzon,Geothermal,440968.2
+2021-08,Luzon,Hydro,656410.0
+2021-08,Luzon,Renewable (Biomass),63508.0
+2021-08,Luzon,Renewable (Solar),63519.0
+2021-08,Luzon,Renewable (Wind),78324.0
+2021-08,Luzon,Thermal,0.0
+2021-08,Luzon,Total,6213805.9
+2021-08,Mindanao,Battery Energy Storage,0.0
+2021-08,Mindanao,Bio-Gas,324.22
+2021-08,Mindanao,Coal,773037.32
+2021-08,Mindanao,Diesel,18063.25
+2021-08,Mindanao,Geothermal,50122.62
+2021-08,Mindanao,Hydro,337667.45
+2021-08,Mindanao,Renewable (Biomass),9563.64
+2021-08,Mindanao,Renewable (Solar),8254.2
+2021-08,Mindanao,Total,1197032.7
+2021-08,Philippines,Total,8687055.606
+2021-08,Visayas,Battery Energy Storage,1951.416
+2021-08,Visayas,Coal,807797.05
+2021-08,Visayas,Diesel,36034.44
+2021-08,Visayas,Gas Turbine,0.0
+2021-08,Visayas,Geothermal,352025.98
+2021-08,Visayas,Hydro,5890.84
+2021-08,Visayas,Renewable (Biomass),2474.51
+2021-08,Visayas,Renewable (Solar),59450.05
+2021-08,Visayas,Renewable (Wind),10592.72
+2021-08,Visayas,Total,1276217.006
+2021-09,Luzon,Battery Energy Storage,64.0
+2021-09,Luzon,Coal,3449798.0
+2021-09,Luzon,Combined Cycle / Natural Gas,1571464.6
+2021-09,Luzon,Diesel,13105.0
+2021-09,Luzon,Gas Turbine,0.0
+2021-09,Luzon,Geothermal,428589.3
+2021-09,Luzon,Hydro,668114.0
+2021-09,Luzon,Renewable (Biomass),62122.0
+2021-09,Luzon,Renewable (Solar),72124.0
+2021-09,Luzon,Renewable (Wind),37576.0
+2021-09,Luzon,Thermal,0.0
+2021-09,Luzon,Total,6302956.9
+2021-09,Mindanao,Battery Energy Storage,0.0
+2021-09,Mindanao,Bio-Gas,467.81
+2021-09,Mindanao,Coal,760263.55
+2021-09,Mindanao,Diesel,11627.46
+2021-09,Mindanao,Geothermal,45254.67
+2021-09,Mindanao,Hydro,312539.08
+2021-09,Mindanao,Renewable (Biomass),9449.28
+2021-09,Mindanao,Renewable (Solar),8620.48
+2021-09,Mindanao,Total,1148222.33
+2021-09,Philippines,Total,8672980.858
+2021-09,Visayas,Battery Energy Storage,6083.088
+2021-09,Visayas,Coal,771717.41
+2021-09,Visayas,Diesel,13756.51
+2021-09,Visayas,Gas Turbine,0.0
+2021-09,Visayas,Geothermal,354695.98
+2021-09,Visayas,Hydro,8667.0
+2021-09,Visayas,Renewable (Biomass),10071.38
+2021-09,Visayas,Renewable (Solar),52114.68
+2021-09,Visayas,Renewable (Wind),4695.58
+2021-09,Visayas,Total,1221801.628
+2021-10,Luzon,Battery Energy Storage,87.0
+2021-10,Luzon,Coal,4005420.0
+2021-10,Luzon,Combined Cycle / Natural Gas,905864.7
+2021-10,Luzon,Diesel,55569.0
+2021-10,Luzon,Gas Turbine,0.0
+2021-10,Luzon,Geothermal,423346.7
+2021-10,Luzon,Hydro,694325.0
+2021-10,Luzon,Renewable (Biomass),66038.0
+2021-10,Luzon,Renewable (Solar),62627.17
+2021-10,Luzon,Renewable (Wind),77259.0
+2021-10,Luzon,Thermal,0.0
+2021-10,Luzon,Total,6290536.57
+2021-10,Mindanao,Battery Energy Storage,0.0
+2021-10,Mindanao,Bio-Gas,153.41
+2021-10,Mindanao,Coal,794725.7
+2021-10,Mindanao,Diesel,14250.86
+2021-10,Mindanao,Geothermal,46641.18
+2021-10,Mindanao,Hydro,361586.54
+2021-10,Mindanao,Renewable (Biomass),9180.09
+2021-10,Mindanao,Renewable (Solar),8624.92
+2021-10,Mindanao,Total,1235162.7
+2021-10,Philippines,Total,8732047.178
+2021-10,Visayas,Battery Energy Storage,2572.008
+2021-10,Visayas,Coal,760555.9
+2021-10,Visayas,Diesel,32292.68
+2021-10,Visayas,Geothermal,315276.77
+2021-10,Visayas,Hydro,8050.05
+2021-10,Visayas,Renewable (Biomass),34193.48
+2021-10,Visayas,Renewable (Solar),45046.85
+2021-10,Visayas,Renewable (Wind),8360.17
+2021-10,Visayas,Total,1206347.908
+2021-11,Luzon,Battery Energy Storage,234.0
+2021-11,Luzon,Coal,3967486.0
+2021-11,Luzon,Combined Cycle / Natural Gas,1430000.0
+2021-11,Luzon,Diesel,26265.0
+2021-11,Luzon,Gas Turbine,0.0
+2021-11,Luzon,Geothermal,422752.4
+2021-11,Luzon,Hydro,446928.0
+2021-11,Luzon,Renewable (Biomass),66706.0
+2021-11,Luzon,Renewable (Solar),79111.0
+2021-11,Luzon,Renewable (Wind),144843.0
+2021-11,Luzon,Thermal,0.0
+2021-11,Luzon,Total,6584325.4
+2021-11,Mindanao,Battery Energy Storage,0.0
+2021-11,Mindanao,Bio-Gas,156.61
+2021-11,Mindanao,Coal,720469.76
+2021-11,Mindanao,Diesel,13860.25
+2021-11,Mindanao,Geothermal,50888.93
+2021-11,Mindanao,Hydro,390339.58
+2021-11,Mindanao,Renewable (Biomass),8529.26
+2021-11,Mindanao,Renewable (Solar),8757.93
+2021-11,Mindanao,Total,1193002.32
+2021-11,Philippines,Total,9029412.92
+2021-11,Visayas,Battery Energy Storage,0.0
+2021-11,Visayas,Coal,792268.23
+2021-11,Visayas,Diesel,26154.99
+2021-11,Visayas,Geothermal,315543.91
+2021-11,Visayas,Hydro,10300.28
+2021-11,Visayas,Renewable (Biomass),41662.27
+2021-11,Visayas,Renewable (Solar),49002.43
+2021-11,Visayas,Renewable (Wind),17153.09
+2021-11,Visayas,Total,1252085.2
+2021-12,Luzon,Battery Energy Storage,48.0
+2021-12,Luzon,Coal,3198163.0
+2021-12,Luzon,Combined Cycle / Natural Gas,1503286.1
+2021-12,Luzon,Diesel,32599.0
+2021-12,Luzon,Gas Turbine,0.0
+2021-12,Luzon,Geothermal,427242.9
+2021-12,Luzon,Hydro,397826.0
+2021-12,Luzon,Renewable (Biomass),75725.0
+2021-12,Luzon,Renewable (Solar),71986.6
+2021-12,Luzon,Renewable (Wind),139356.0
+2021-12,Luzon,Thermal,1059.0
+2021-12,Luzon,Total,5847291.6
+2021-12,Mindanao,Battery Energy Storage,0.0
+2021-12,Mindanao,Bio-Gas,0.0
+2021-12,Mindanao,Coal,669005.01
+2021-12,Mindanao,Diesel,9720.22
+2021-12,Mindanao,Geothermal,46741.95
+2021-12,Mindanao,Hydro,375003.08
+2021-12,Mindanao,Renewable (Biomass),8068.6
+2021-12,Mindanao,Renewable (Solar),6293.27
+2021-12,Mindanao,Total,1114832.13
+2021-12,Philippines,Total,8032370.0
+2021-12,Visayas,Battery Energy Storage,0.0
+2021-12,Visayas,Coal,633162.18
+2021-12,Visayas,Diesel,23187.69
+2021-12,Visayas,Geothermal,325585.48
+2021-12,Visayas,Hydro,5328.38
+2021-12,Visayas,Renewable (Biomass),33143.2
+2021-12,Visayas,Renewable (Solar),30926.15
+2021-12,Visayas,Renewable (Wind),18913.19
+2021-12,Visayas,Total,1070246.27
+2022-01,Luzon,Battery Energy Storage,531.0
+2022-01,Luzon,Coal,2787597.0
+2022-01,Luzon,Combined Cycle / Natural Gas,1654263.9
+2022-01,Luzon,Diesel,72807.0
+2022-01,Luzon,Gas Turbine,0.0
+2022-01,Luzon,Geothermal,356332.7
+2022-01,Luzon,Hydro,436810.0
+2022-01,Luzon,Renewable (Biomass),64261.0
+2022-01,Luzon,Renewable (Solar),74506.0
+2022-01,Luzon,Renewable (Wind),125342.0
+2022-01,Luzon,Thermal,9704.0
+2022-01,Luzon,Total,5582154.6
+2022-01,Mindanao,Battery Energy Storage,0.0
+2022-01,Mindanao,Bio-Gas,0.0
+2022-01,Mindanao,Coal,658708.61
+2022-01,Mindanao,Diesel,7702.24
+2022-01,Mindanao,Geothermal,50324.21
+2022-01,Mindanao,Hydro,384419.05
+2022-01,Mindanao,Renewable (Biomass),6272.32
+2022-01,Mindanao,Renewable (Solar),7909.24
+2022-01,Mindanao,Total,1115335.67
+2022-01,Philippines,Total,7593461.3
+2022-01,Visayas,Battery Energy Storage,0.0
+2022-01,Visayas,Coal,464537.44
+2022-01,Visayas,Diesel,30767.35
+2022-01,Visayas,Gas Turbine,0.0
+2022-01,Visayas,Geothermal,325462.49
+2022-01,Visayas,Hydro,2446.11
+2022-01,Visayas,Renewable (Biomass),29509.94
+2022-01,Visayas,Renewable (Solar),23331.5
+2022-01,Visayas,Renewable (Wind),19916.2
+2022-01,Visayas,Total,895971.03
+2022-02,Luzon,Battery Energy Storage,746.0
+2022-02,Luzon,Coal,3491952.0
+2022-02,Luzon,Combined Cycle / Natural Gas,1634831.6
+2022-02,Luzon,Diesel,37770.0
+2022-02,Luzon,Gas Turbine,0.0
+2022-02,Luzon,Geothermal,447429.9
+2022-02,Luzon,Hydro,375010.0
+2022-02,Luzon,Renewable (Biomass),67212.0
+2022-02,Luzon,Renewable (Solar),74072.0
+2022-02,Luzon,Renewable (Wind),139269.0
+2022-02,Luzon,Thermal,0.0
+2022-02,Luzon,Total,6268292.5
+2022-02,Mindanao,Battery Energy Storage,0.0
+2022-02,Mindanao,Bio-Gas,0.0
+2022-02,Mindanao,Coal,704869.87
+2022-02,Mindanao,Diesel,9587.17
+2022-02,Mindanao,Geothermal,48421.73
+2022-02,Mindanao,Hydro,355230.37
+2022-02,Mindanao,Renewable (Biomass),9303.97
+2022-02,Mindanao,Renewable (Solar),7816.73
+2022-02,Mindanao,Total,1135229.84
+2022-02,Philippines,Total,8560376.97
+2022-02,Visayas,Battery Energy Storage,1112.53
+2022-02,Visayas,Coal,679018.85
+2022-02,Visayas,Diesel,30238.99
+2022-02,Visayas,Gas Turbine,0.0
+2022-02,Visayas,Geothermal,318670.39
+2022-02,Visayas,Hydro,2147.19
+2022-02,Visayas,Renewable (Biomass),53024.62
+2022-02,Visayas,Renewable (Solar),46271.21
+2022-02,Visayas,Renewable (Wind),26370.85
+2022-02,Visayas,Total,1156854.63
+2022-03,Luzon,Battery Energy Storage,168.48
+2022-03,Luzon,Coal,3704811.0
+2022-03,Luzon,Combined Cycle / Natural Gas,1556401.0
+2022-03,Luzon,Diesel,44280.0
+2022-03,Luzon,Gas Turbine,0.0
+2022-03,Luzon,Geothermal,345711.9
+2022-03,Luzon,Hydro,291413.0
+2022-03,Luzon,Renewable (Biomass),58261.0
+2022-03,Luzon,Renewable (Solar),83819.0
+2022-03,Luzon,Renewable (Wind),73398.0
+2022-03,Luzon,Thermal,6670.0
+2022-03,Luzon,Total,6164933.38
+2022-03,Mindanao,Battery Energy Storage,0.0
+2022-03,Mindanao,Bio-Gas,0.0
+2022-03,Mindanao,Coal,682790.64
+2022-03,Mindanao,Diesel,9450.87
+2022-03,Mindanao,Geothermal,50814.41
+2022-03,Mindanao,Hydro,344987.51
+2022-03,Mindanao,Renewable (Biomass),9788.29
+2022-03,Mindanao,Renewable (Solar),9340.92
+2022-03,Mindanao,Total,1107172.64
+2022-03,Philippines,Total,8373584.91
+2022-03,Visayas,Battery Energy Storage,1203.54
+2022-03,Visayas,Coal,624564.02
+2022-03,Visayas,Diesel,29170.59
+2022-03,Visayas,Gas Turbine,0.0
+2022-03,Visayas,Geothermal,344287.04
+2022-03,Visayas,Hydro,2062.26
+2022-03,Visayas,Renewable (Biomass),39508.18
+2022-03,Visayas,Renewable (Solar),42168.05
+2022-03,Visayas,Renewable (Wind),18515.21
+2022-03,Visayas,Total,1101478.89
+2022-04,Luzon,Battery Energy Storage,102.0
+2022-04,Luzon,Coal,3919288.0
+2022-04,Luzon,Combined Cycle / Natural Gas,1767531.9
+2022-04,Luzon,Diesel,26414.0
+2022-04,Luzon,Gas Turbine,0.0
+2022-04,Luzon,Geothermal,466952.4
+2022-04,Luzon,Hydro,274426.0
+2022-04,Luzon,Renewable (Biomass),57316.0
+2022-04,Luzon,Renewable (Solar),92263.0
+2022-04,Luzon,Renewable (Wind),103566.0
+2022-04,Luzon,Thermal,0.0
+2022-04,Luzon,Total,6707859.3
+2022-04,Mindanao,Battery Energy Storage,0.0
+2022-04,Mindanao,Bio-Gas,1.81
+2022-04,Mindanao,Coal,691514.12
+2022-04,Mindanao,Diesel,14511.76
+2022-04,Mindanao,Geothermal,55678.44
+2022-04,Mindanao,Hydro,386834.94
+2022-04,Mindanao,Renewable (Biomass),8916.68
+2022-04,Mindanao,Renewable (Solar),6099.6
+2022-04,Mindanao,Total,1163557.35
+2022-04,Philippines,Total,9052520.68
+2022-04,Visayas,Battery Energy Storage,1461.66
+2022-04,Visayas,Coal,733400.81
+2022-04,Visayas,Diesel,45644.27
+2022-04,Visayas,Gas Turbine,0.0
+2022-04,Visayas,Geothermal,335463.89
+2022-04,Visayas,Hydro,907.58
+2022-04,Visayas,Renewable (Biomass),27014.58
+2022-04,Visayas,Renewable (Solar),49488.99
+2022-04,Visayas,Renewable (Wind),15908.15
+2022-04,Visayas,Total,1209289.93
+2022-05,Luzon,Battery Energy Storage,84.13
+2022-05,Luzon,Coal,4228031.0
+2022-05,Luzon,Combined Cycle / Natural Gas,1728532.6
+2022-05,Luzon,Diesel,10361.0
+2022-05,Luzon,Gas Turbine,0.0
+2022-05,Luzon,Geothermal,434199.9
+2022-05,Luzon,Hydro,332903.0
+2022-05,Luzon,Renewable (Biomass),61732.0
+2022-05,Luzon,Renewable (Solar),91586.0
+2022-05,Luzon,Renewable (Wind),18463.0
+2022-05,Luzon,Thermal,32892.0
+2022-05,Luzon,Total,6938784.63
+2022-05,Mindanao,Battery Energy Storage,0.0
+2022-05,Mindanao,Bio-Gas,8.38
+2022-05,Mindanao,Coal,716865.6
+2022-05,Mindanao,Diesel,12031.96
+2022-05,Mindanao,Geothermal,53966.42
+2022-05,Mindanao,Hydro,402473.9
+2022-05,Mindanao,Renewable (Biomass),8495.01
+2022-05,Mindanao,Renewable (Solar),9569.64
+2022-05,Mindanao,Total,1203410.91
+2022-05,Philippines,Total,9471611.87
+2022-05,Visayas,Battery Energy Storage,1985.99
+2022-05,Visayas,Coal,803741.57
+2022-05,Visayas,Diesel,25120.79
+2022-05,Visayas,Gas Turbine,0.0
+2022-05,Visayas,Geothermal,381005.02
+2022-05,Visayas,Hydro,1266.48
+2022-05,Visayas,Renewable (Biomass),9671.84
+2022-05,Visayas,Renewable (Solar),62044.92
+2022-05,Visayas,Renewable (Wind),11340.59
+2022-05,Visayas,Total,1296177.2
+2022-06,Luzon,Battery Energy Storage,121.0
+2022-06,Luzon,Coal,4401603.0
+2022-06,Luzon,Combined Cycle / Natural Gas,1661494.4
+2022-06,Luzon,Diesel,81004.0
+2022-06,Luzon,Gas Turbine,0.0
+2022-06,Luzon,Geothermal,494064.9
+2022-06,Luzon,Hydro,360644.0
+2022-06,Luzon,Renewable (Biomass),68671.0
+2022-06,Luzon,Renewable (Solar),94322.0
+2022-06,Luzon,Renewable (Wind),11634.0
+2022-06,Luzon,Thermal,18856.0
+2022-06,Luzon,Total,7192414.3
+2022-06,Mindanao,Battery Energy Storage,0.0
+2022-06,Mindanao,Bio-Gas,0.0
+2022-06,Mindanao,Coal,745392.27
+2022-06,Mindanao,Diesel,12714.74
+2022-06,Mindanao,Geothermal,58750.79
+2022-06,Mindanao,Hydro,397155.16
+2022-06,Mindanao,Renewable (Biomass),8889.78
+2022-06,Mindanao,Renewable (Solar),9276.14
+2022-06,Mindanao,Total,1232178.88
+2022-06,Philippines,Total,9718471.96
+2022-06,Visayas,Battery Energy Storage,2166.58
+2022-06,Visayas,Coal,823289.75
+2022-06,Visayas,Diesel,54938.11
+2022-06,Visayas,Gas Turbine,0.0
+2022-06,Visayas,Geothermal,405008.73
+2022-06,Visayas,Hydro,2533.2
+2022-06,Visayas,Renewable (Biomass),6157.98
+2022-06,Visayas,Renewable (Solar),54698.81
+2022-06,Visayas,Renewable (Wind),2126.59
+2022-06,Visayas,Total,1350919.75
+2022-07,Luzon,Battery Energy Storage,140.0
+2022-07,Luzon,Coal,4243370.0
+2022-07,Luzon,Combined Cycle / Natural Gas,1394112.0
+2022-07,Luzon,Diesel,57329.0
+2022-07,Luzon,Gas Turbine,0.0
+2022-07,Luzon,Geothermal,398120.4
+2022-07,Luzon,Hydro,398592.0
+2022-07,Luzon,Renewable (Biomass),54504.0
+2022-07,Luzon,Renewable (Solar),80444.0
+2022-07,Luzon,Renewable (Wind),13220.0
+2022-07,Luzon,Thermal,0.0
+2022-07,Luzon,Total,6639831.4
+2022-07,Mindanao,Battery Energy Storage,0.0
+2022-07,Mindanao,Bio-Gas,0.0
+2022-07,Mindanao,Coal,685561.52
+2022-07,Mindanao,Diesel,12593.44
+2022-07,Mindanao,Geothermal,51275.8
+2022-07,Mindanao,Hydro,437149.95
+2022-07,Mindanao,Renewable (Biomass),4096.69
+2022-07,Mindanao,Renewable (Solar),8196.86
+2022-07,Mindanao,Total,1198874.26
+2022-07,Philippines,Total,9060557.15
+2022-07,Visayas,Battery Energy Storage,2135.44
+2022-07,Visayas,Coal,681986.83
+2022-07,Visayas,Diesel,54780.62
+2022-07,Visayas,Gas Turbine,0.0
+2022-07,Visayas,Geothermal,424676.51
+2022-07,Visayas,Hydro,3340.79
+2022-07,Visayas,Renewable (Biomass),332.62
+2022-07,Visayas,Renewable (Solar),50850.35
+2022-07,Visayas,Renewable (Wind),3748.33
+2022-07,Visayas,Total,1221851.49
+2022-08,Luzon,Battery Energy Storage,198.0
+2022-08,Luzon,Coal,4164661.0
+2022-08,Luzon,Combined Cycle / Natural Gas,1330615.4
+2022-08,Luzon,Diesel,24212.0
+2022-08,Luzon,Gas Turbine,0.0
+2022-08,Luzon,Geothermal,410120.2
+2022-08,Luzon,Hydro,587292.0
+2022-08,Luzon,Renewable (Biomass),44652.0
+2022-08,Luzon,Renewable (Solar),81103.0
+2022-08,Luzon,Renewable (Wind),18945.0
+2022-08,Luzon,Thermal,0.0
+2022-08,Luzon,Total,6661798.6
+2022-08,Mindanao,Battery Energy Storage,0.0
+2022-08,Mindanao,Bio-Gas,0.0
+2022-08,Mindanao,Coal,663987.84
+2022-08,Mindanao,Diesel,19183.19
+2022-08,Mindanao,Geothermal,60747.32
+2022-08,Mindanao,Hydro,454535.72
+2022-08,Mindanao,Renewable (Biomass),1372.8
+2022-08,Mindanao,Renewable (Solar),8930.96
+2022-08,Mindanao,Total,1208757.83
+2022-08,Philippines,Total,9147251.55
+2022-08,Visayas,Battery Energy Storage,2109.55
+2022-08,Visayas,Coal,750822.79
+2022-08,Visayas,Diesel,33662.22
+2022-08,Visayas,Gas Turbine,0.0
+2022-08,Visayas,Geothermal,416242.57
+2022-08,Visayas,Hydro,4223.52
+2022-08,Visayas,Renewable (Biomass),5490.87
+2022-08,Visayas,Renewable (Solar),57605.23
+2022-08,Visayas,Renewable (Wind),6538.37
+2022-08,Visayas,Total,1276695.12
+2022-09,Luzon,Battery Energy Storage,103.0
+2022-09,Luzon,Coal,3890759.0
+2022-09,Luzon,Combined Cycle / Natural Gas,1473335.0
+2022-09,Luzon,Diesel,93905.0
+2022-09,Luzon,Gas Turbine,0.0
+2022-09,Luzon,Geothermal,423120.0
+2022-09,Luzon,Hydro,578710.0
+2022-09,Luzon,Renewable (Biomass),39897.0
+2022-09,Luzon,Renewable (Solar),96500.0
+2022-09,Luzon,Renewable (Wind),49271.0
+2022-09,Luzon,Thermal,0.0
+2022-09,Luzon,Total,6645600.0
+2022-09,Mindanao,Battery Energy Storage,32.05
+2022-09,Mindanao,Bio-Gas,0.0
+2022-09,Mindanao,Coal,672132.55
+2022-09,Mindanao,Diesel,29531.59
+2022-09,Mindanao,Geothermal,59341.33
+2022-09,Mindanao,Hydro,456422.31
+2022-09,Mindanao,Renewable (Biomass),6394.69
+2022-09,Mindanao,Renewable (Solar),11272.09
+2022-09,Mindanao,Total,1235126.61
+2022-09,Philippines,Total,9164324.04
+2022-09,Visayas,Battery Energy Storage,2037.81
+2022-09,Visayas,Coal,775597.24
+2022-09,Visayas,Diesel,59767.69
+2022-09,Visayas,Gas Turbine,0.0
+2022-09,Visayas,Geothermal,336490.03
+2022-09,Visayas,Hydro,4179.13
+2022-09,Visayas,Renewable (Biomass),40094.39
+2022-09,Visayas,Renewable (Solar),57062.66
+2022-09,Visayas,Renewable (Wind),8368.48
+2022-09,Visayas,Total,1283597.43
+2022-10,Luzon,Battery Energy Storage,3.0
+2022-10,Luzon,Coal,4034219.0
+2022-10,Luzon,Combined Cycle / Natural Gas,1337284.3
+2022-10,Luzon,Diesel,108457.0
+2022-10,Luzon,Gas Turbine,0.0
+2022-10,Luzon,Geothermal,425833.9
+2022-10,Luzon,Hydro,515467.0
+2022-10,Luzon,Renewable (Biomass),48447.0
+2022-10,Luzon,Renewable (Solar),98530.0
+2022-10,Luzon,Renewable (Wind),80228.0
+2022-10,Luzon,Thermal,2354.0
+2022-10,Luzon,Total,6650823.2
+2022-10,Mindanao,Battery Energy Storage,5.82
+2022-10,Mindanao,Bio-Gas,0.0
+2022-10,Mindanao,Coal,679018.42
+2022-10,Mindanao,Diesel,18550.96
+2022-10,Mindanao,Geothermal,54364.58
+2022-10,Mindanao,Hydro,432992.68
+2022-10,Mindanao,Renewable (Biomass),7842.22
+2022-10,Mindanao,Renewable (Solar),10523.85
+2022-10,Mindanao,Total,1203298.53
+2022-10,Philippines,Total,9133723.14
+2022-10,Visayas,Battery Energy Storage,2134.82
+2022-10,Visayas,Coal,698737.57
+2022-10,Visayas,Diesel,89602.93
+2022-10,Visayas,Gas Turbine,0.0
+2022-10,Visayas,Geothermal,364942.63
+2022-10,Visayas,Hydro,4429.36
+2022-10,Visayas,Renewable (Biomass),55150.09
+2022-10,Visayas,Renewable (Solar),58239.75
+2022-10,Visayas,Renewable (Wind),6364.26
+2022-10,Visayas,Total,1279601.41
+2022-11,Luzon,Battery Energy Storage,6.0
+2022-11,Luzon,Coal,3901219.0
+2022-11,Luzon,Combined Cycle / Natural Gas,1345009.8
+2022-11,Luzon,Diesel,45713.0
+2022-11,Luzon,Gas Turbine,0.0
+2022-11,Luzon,Geothermal,414200.3
+2022-11,Luzon,Hydro,584022.0
+2022-11,Luzon,Renewable (Biomass),65008.0
+2022-11,Luzon,Renewable (Solar),95523.0
+2022-11,Luzon,Renewable (Wind),82634.0
+2022-11,Luzon,Thermal,2358.0
+2022-11,Luzon,Total,6535693.1
+2022-11,Mindanao,Battery Energy Storage,0.0
+2022-11,Mindanao,Bio-Gas,0.1
+2022-11,Mindanao,Coal,679006.58
+2022-11,Mindanao,Diesel,22472.24
+2022-11,Mindanao,Geothermal,58084.9
+2022-11,Mindanao,Hydro,412715.9
+2022-11,Mindanao,Renewable (Biomass),8027.8
+2022-11,Mindanao,Renewable (Solar),9530.31
+2022-11,Mindanao,Total,1189837.83
+2022-11,Philippines,Total,9005526.38
+2022-11,Visayas,Battery Energy Storage,2309.15
+2022-11,Visayas,Coal,713805.06
+2022-11,Visayas,Diesel,28038.01
+2022-11,Visayas,Gas Turbine,0.0
+2022-11,Visayas,Geothermal,408899.07
+2022-11,Visayas,Hydro,4491.07
+2022-11,Visayas,Renewable (Biomass),51135.27
+2022-11,Visayas,Renewable (Solar),56299.42
+2022-11,Visayas,Renewable (Wind),15018.4
+2022-11,Visayas,Total,1279995.45
+2022-12,Luzon,Battery Energy Storage,16.0
+2022-12,Luzon,Coal,3490217.0
+2022-12,Luzon,Combined Cycle / Natural Gas,1377572.5
+2022-12,Luzon,Diesel,136888.0
+2022-12,Luzon,Gas Turbine,0.0
+2022-12,Luzon,Geothermal,475054.7
+2022-12,Luzon,Hydro,426613.0
+2022-12,Luzon,Renewable (Biomass),60711.0
+2022-12,Luzon,Renewable (Solar),95180.0
+2022-12,Luzon,Renewable (Wind),124341.0
+2022-12,Luzon,Thermal,25929.0
+2022-12,Luzon,Total,6212522.2
+2022-12,Mindanao,Battery Energy Storage,9.47
+2022-12,Mindanao,Bio-Gas,20.43
+2022-12,Mindanao,Coal,716921.11
+2022-12,Mindanao,Diesel,7231.63
+2022-12,Mindanao,Geothermal,60678.64
+2022-12,Mindanao,Hydro,366117.23
+2022-12,Mindanao,Renewable (Biomass),4225.32
+2022-12,Mindanao,Renewable (Solar),9309.23
+2022-12,Mindanao,Total,1164513.06
+2022-12,Philippines,Total,8605524.21
+2022-12,Visayas,Battery Energy Storage,2389.72
+2022-12,Visayas,Coal,696389.11
+2022-12,Visayas,Diesel,77890.82
+2022-12,Visayas,Gas Turbine,0.0
+2022-12,Visayas,Geothermal,330159.12
+2022-12,Visayas,Hydro,4549.86
+2022-12,Visayas,Renewable (Biomass),47057.17
+2022-12,Visayas,Renewable (Solar),49454.41
+2022-12,Visayas,Renewable (Wind),20598.74
+2022-12,Visayas,Total,1228488.95
+2023-01,Luzon,Battery Energy Storage,10.0
+2023-01,Luzon,Coal,3451389.0
+2023-01,Luzon,Combined Cycle / Natural Gas,1132293.0
+2023-01,Luzon,Diesel,4128.0
+2023-01,Luzon,Gas Turbine,0.0
+2023-01,Luzon,Geothermal,360598.0
+2023-01,Luzon,Hydro,422801.0
+2023-01,Luzon,Renewable (Biomass),46773.0
+2023-01,Luzon,Renewable (Solar),96798.0
+2023-01,Luzon,Renewable (Wind),146974.0
+2023-01,Luzon,Thermal,0.0
+2023-01,Luzon,Total,5661764.0
+2023-01,Mindanao,Battery Energy Storage,1.81
+2023-01,Mindanao,Bio-Gas,1.85
+2023-01,Mindanao,Coal,625898.05
+2023-01,Mindanao,Diesel,5119.87
+2023-01,Mindanao,Geothermal,58381.68
+2023-01,Mindanao,Hydro,401747.12
+2023-01,Mindanao,Renewable (Biomass),4541.62
+2023-01,Mindanao,Renewable (Solar),8349.9
+2023-01,Mindanao,Total,1104041.9
+2023-01,Philippines,Total,8032329.79
+2023-01,Visayas,Battery Energy Storage,2340.19
+2023-01,Visayas,Coal,624328.57
+2023-01,Visayas,Diesel,71845.08
+2023-01,Visayas,Gas Turbine,0.0
+2023-01,Visayas,Geothermal,469396.59
+2023-01,Visayas,Hydro,5866.94
+2023-01,Visayas,Renewable (Biomass),24982.04
+2023-01,Visayas,Renewable (Solar),41603.58
+2023-01,Visayas,Renewable (Wind),26160.9
+2023-01,Visayas,Total,1266523.89
+2023-02,Luzon,Battery Energy Storage,13.0
+2023-02,Luzon,Coal,3978931.0
+2023-02,Luzon,Combined Cycle / Natural Gas,982850.0
+2023-02,Luzon,Diesel,14427.0
+2023-02,Luzon,Gas Turbine,164481.2
+2023-02,Luzon,Geothermal,351105.0
+2023-02,Luzon,Hydro,366989.0
+2023-02,Luzon,Renewable (Biomass),35197.0
+2023-02,Luzon,Renewable (Solar),135677.42
+2023-02,Luzon,Renewable (Wind),115864.0
+2023-02,Luzon,Thermal,3.0
+2023-02,Luzon,Total,6145537.62
+2023-02,Mindanao,Battery Energy Storage,0.0
+2023-02,Mindanao,Bio-Gas,562.75
+2023-02,Mindanao,Coal,713203.66
+2023-02,Mindanao,Diesel,6110.21
+2023-02,Mindanao,Geothermal,52843.02
+2023-02,Mindanao,Hydro,375303.65
+2023-02,Mindanao,Renewable (Biomass),12732.44
+2023-02,Mindanao,Renewable (Solar),9893.96
+2023-02,Mindanao,Total,1170649.69
+2023-02,Philippines,Total,8622611.18
+2023-02,Visayas,Battery Energy Storage,2222.5
+2023-02,Visayas,Coal,695032.77
+2023-02,Visayas,Diesel,28809.6
+2023-02,Visayas,Gas Turbine,0.0
+2023-02,Visayas,Geothermal,464339.44
+2023-02,Visayas,Hydro,6242.39
+2023-02,Visayas,Renewable (Biomass),29814.26
+2023-02,Visayas,Renewable (Solar),55044.81
+2023-02,Visayas,Renewable (Wind),24918.1
+2023-02,Visayas,Total,1306423.87
+2023-03,Luzon,Battery Energy Storage,34.0
+2023-03,Luzon,Coal,3910632.0
+2023-03,Luzon,Combined Cycle / Natural Gas,640257.0
+2023-03,Luzon,Diesel,19824.0
+2023-03,Luzon,Gas Turbine,267913.8
+2023-03,Luzon,Geothermal,305497.2
+2023-03,Luzon,Hydro,299001.0
+2023-03,Luzon,Renewable (Biomass),42502.0
+2023-03,Luzon,Renewable (Solar),142126.0
+2023-03,Luzon,Renewable (Wind),104722.0
+2023-03,Luzon,Thermal,0.0
+2023-03,Luzon,Total,5732509.0
+2023-03,Mindanao,Battery Energy Storage,0.07
+2023-03,Mindanao,Bio-Gas,808.39
+2023-03,Mindanao,Coal,678112.34
+2023-03,Mindanao,Diesel,9874.18
+2023-03,Mindanao,Geothermal,54156.19
+2023-03,Mindanao,Hydro,329713.43
+2023-03,Mindanao,Renewable (Biomass),14597.01
+2023-03,Mindanao,Renewable (Solar),10424.97
+2023-03,Mindanao,Total,1097686.58
+2023-03,Philippines,Total,8102312.11
+2023-03,Visayas,Battery Energy Storage,2083.25
+2023-03,Visayas,Coal,694158.08
+2023-03,Visayas,Diesel,27925.55
+2023-03,Visayas,Gas Turbine,0.0
+2023-03,Visayas,Geothermal,421170.4
+2023-03,Visayas,Hydro,10415.9
+2023-03,Visayas,Renewable (Biomass),29183.94
+2023-03,Visayas,Renewable (Solar),62036.1
+2023-03,Visayas,Renewable (Wind),25143.31
+2023-03,Visayas,Total,1272116.53
+2023-04,Luzon,Battery Energy Storage,190.731
+2023-04,Luzon,Coal,4731413.0
+2023-04,Luzon,Combined Cycle / Natural Gas,971309.0
+2023-04,Luzon,Diesel,72621.0
+2023-04,Luzon,Gas Turbine,244310.0
+2023-04,Luzon,Geothermal,362071.0
+2023-04,Luzon,Hydro,260435.0
+2023-04,Luzon,Renewable (Biomass),62843.0
+2023-04,Luzon,Renewable (Solar),147922.0
+2023-04,Luzon,Renewable (Wind),80451.0
+2023-04,Luzon,Thermal,12774.0
+2023-04,Luzon,Total,6946339.731
+2023-04,Mindanao,Battery Energy Storage,33.824
+2023-04,Mindanao,Bio-Gas,325.98
+2023-04,Mindanao,Coal,779206.86
+2023-04,Mindanao,Diesel,14328.26
+2023-04,Mindanao,Geothermal,58896.89
+2023-04,Mindanao,Hydro,371701.78
+2023-04,Mindanao,Renewable (Biomass),14149.92
+2023-04,Mindanao,Renewable (Solar),11306.16
+2023-04,Mindanao,Total,1249949.674
+2023-04,Philippines,Total,9674651.005
+2023-04,Visayas,Battery Energy Storage,1635.48
+2023-04,Visayas,Coal,840872.25
+2023-04,Visayas,Diesel,40311.47
+2023-04,Visayas,Gas Turbine,0.0
+2023-04,Visayas,Geothermal,474503.39
+2023-04,Visayas,Hydro,8778.44
+2023-04,Visayas,Renewable (Biomass),24873.02
+2023-04,Visayas,Renewable (Solar),75377.89
+2023-04,Visayas,Renewable (Wind),12009.66
+2023-04,Visayas,Total,1478361.6
+2023-05,Luzon,Battery Energy Storage,71.528
+2023-05,Luzon,Coal,4951915.0
+2023-05,Luzon,Combined Cycle / Natural Gas,1086104.0
+2023-05,Luzon,Diesel,115135.0
+2023-05,Luzon,Gas Turbine,288802.0
+2023-05,Luzon,Geothermal,362124.0
+2023-05,Luzon,Hydro,245263.0
+2023-05,Luzon,Renewable (Biomass),59266.0
+2023-05,Luzon,Renewable (Solar),153413.0
+2023-05,Luzon,Renewable (Wind),48697.0
+2023-05,Luzon,Thermal,46764.0
+2023-05,Luzon,Total,7357554.528
+2023-05,Mindanao,Battery Energy Storage,117.099
+2023-05,Mindanao,Bio-Gas,336.57
+2023-05,Mindanao,Coal,819678.92
+2023-05,Mindanao,Diesel,19970.79
+2023-05,Mindanao,Geothermal,59316.76
+2023-05,Mindanao,Hydro,350579.38
+2023-05,Mindanao,Renewable (Biomass),12386.91
+2023-05,Mindanao,Renewable (Solar),10116.85
+2023-05,Mindanao,Total,1272503.279
+2023-05,Philippines,Total,10105548.427
+2023-05,Visayas,Battery Energy Storage,0.0
+2023-05,Visayas,Coal,849283.05
+2023-05,Visayas,Diesel,66309.87
+2023-05,Visayas,Gas Turbine,0.0
+2023-05,Visayas,Geothermal,468979.22
+2023-05,Visayas,Hydro,7909.81
+2023-05,Visayas,Renewable (Biomass),10808.4
+2023-05,Visayas,Renewable (Solar),66090.73
+2023-05,Visayas,Renewable (Wind),6109.54
+2023-05,Visayas,Total,1475490.62
+2023-06,Luzon,Battery Energy Storage,11.731
+2023-06,Luzon,Coal,4819873.0
+2023-06,Luzon,Combined Cycle / Natural Gas,1170824.0
+2023-06,Luzon,Diesel,76063.0
+2023-06,Luzon,Gas Turbine,295469.0
+2023-06,Luzon,Geothermal,380649.2
+2023-06,Luzon,Hydro,332761.0
+2023-06,Luzon,Renewable (Biomass),55114.0
+2023-06,Luzon,Renewable (Solar),144534.0
+2023-06,Luzon,Renewable (Wind),51439.0
+2023-06,Luzon,Thermal,2892.0
+2023-06,Luzon,Total,7329629.931
+2023-06,Mindanao,Battery Energy Storage,306.013
+2023-06,Mindanao,Bio-Gas,252.46
+2023-06,Mindanao,Coal,747003.0
+2023-06,Mindanao,Diesel,15579.71
+2023-06,Mindanao,Geothermal,58287.85
+2023-06,Mindanao,Hydro,414007.22
+2023-06,Mindanao,Renewable (Biomass),11457.89
+2023-06,Mindanao,Renewable (Solar),10361.85
+2023-06,Mindanao,Total,1257255.993
+2023-06,Philippines,Total,10054157.624
+2023-06,Visayas,Battery Energy Storage,0.0
+2023-06,Visayas,Coal,872758.34
+2023-06,Visayas,Diesel,36299.09
+2023-06,Visayas,Gas Turbine,0.0
+2023-06,Visayas,Geothermal,487285.96
+2023-06,Visayas,Hydro,6040.67
+2023-06,Visayas,Renewable (Biomass),971.17
+2023-06,Visayas,Renewable (Solar),56757.02
+2023-06,Visayas,Renewable (Wind),7159.45
+2023-06,Visayas,Total,1467271.7
+2023-07,Luzon,Battery Energy Storage,9.0
+2023-07,Luzon,Coal,4483522.0
+2023-07,Luzon,Combined Cycle / Natural Gas,1117179.4
+2023-07,Luzon,Diesel,57578.0
+2023-07,Luzon,Gas Turbine,270336.0
+2023-07,Luzon,Geothermal,363855.5
+2023-07,Luzon,Hydro,416808.41
+2023-07,Luzon,Renewable (Biomass),53842.0
+2023-07,Luzon,Renewable (Solar),133782.0
+2023-07,Luzon,Renewable (Wind),17243.0
+2023-07,Luzon,Thermal,3384.0
+2023-07,Luzon,Total,6917539.31
+2023-07,Mindanao,Battery Energy Storage,31.003
+2023-07,Mindanao,Bio-Gas,682.38
+2023-07,Mindanao,Coal,696731.73
+2023-07,Mindanao,Diesel,5437.99
+2023-07,Mindanao,Geothermal,52291.32
+2023-07,Mindanao,Hydro,447382.87
+2023-07,Mindanao,Renewable (Biomass),7517.86
+2023-07,Mindanao,Renewable (Solar),8659.73
+2023-07,Mindanao,Total,1218734.883
+2023-07,Philippines,Total,9533565.033
+2023-07,Visayas,Battery Energy Storage,627.58
+2023-07,Visayas,Coal,855408.04
+2023-07,Visayas,Diesel,27643.23
+2023-07,Visayas,Gas Turbine,0.0
+2023-07,Visayas,Geothermal,442778.03
+2023-07,Visayas,Hydro,10677.91
+2023-07,Visayas,Renewable (Biomass),0.0
+2023-07,Visayas,Renewable (Solar),50627.16
+2023-07,Visayas,Renewable (Wind),9528.89
+2023-07,Visayas,Total,1397290.84
+2023-08,Luzon,Battery Energy Storage,3023.0
+2023-08,Luzon,Coal,4146119.0
+2023-08,Luzon,Combined Cycle / Natural Gas,1343593.7
+2023-08,Luzon,Diesel,51184.0
+2023-08,Luzon,Gas Turbine,231814.0
+2023-08,Luzon,Geothermal,365747.1
+2023-08,Luzon,Hydro,736764.0
+2023-08,Luzon,Renewable (Biomass),40853.0
+2023-08,Luzon,Renewable (Solar),127548.0
+2023-08,Luzon,Renewable (Wind),71092.36
+2023-08,Luzon,Thermal,0.0
+2023-08,Luzon,Total,7117738.16
+2023-08,Mindanao,Battery Energy Storage,135.789
+2023-08,Mindanao,Bio-Gas,858.17
+2023-08,Mindanao,Coal,801895.94
+2023-08,Mindanao,Diesel,7899.53
+2023-08,Mindanao,Geothermal,55008.83
+2023-08,Mindanao,Hydro,457354.19
+2023-08,Mindanao,Renewable (Biomass),10111.33
+2023-08,Mindanao,Renewable (Solar),9073.39
+2023-08,Mindanao,Total,1342337.169
+2023-08,Philippines,Total,9835380.569
+2023-08,Visayas,Battery Energy Storage,895.8
+2023-08,Visayas,Coal,799044.15
+2023-08,Visayas,Diesel,28205.28
+2023-08,Visayas,Gas Turbine,0.0
+2023-08,Visayas,Geothermal,461828.49
+2023-08,Visayas,Hydro,10343.72
+2023-08,Visayas,Renewable (Biomass),61.7
+2023-08,Visayas,Renewable (Solar),60471.85
+2023-08,Visayas,Renewable (Wind),14454.25
+2023-08,Visayas,Total,1375305.24
+2023-09,Luzon,Battery Energy Storage,8300.54
+2023-09,Luzon,Coal,4206201.0
+2023-09,Luzon,Combined Cycle / Natural Gas,1422800.0
+2023-09,Luzon,Diesel,9683.0
+2023-09,Luzon,Gas Turbine,191874.0
+2023-09,Luzon,Geothermal,362364.0
+2023-09,Luzon,Hydro,689358.0
+2023-09,Luzon,Renewable (Biomass),31902.0
+2023-09,Luzon,Renewable (Solar),116857.5
+2023-09,Luzon,Renewable (Wind),49107.0
+2023-09,Luzon,Thermal,0.0
+2023-09,Luzon,Total,7088447.04
+2023-09,Mindanao,Battery Energy Storage,909.083
+2023-09,Mindanao,Bio-Gas,775.61
+2023-09,Mindanao,Coal,774101.48
+2023-09,Mindanao,Diesel,9890.11
+2023-09,Mindanao,Geothermal,57085.69
+2023-09,Mindanao,Hydro,460057.55
+2023-09,Mindanao,Renewable (Biomass),16219.62
+2023-09,Mindanao,Renewable (Solar),7763.04
+2023-09,Mindanao,Total,1326802.183
+2023-09,Philippines,Total,9764492.923
+2023-09,Visayas,Battery Energy Storage,710.04
+2023-09,Visayas,Coal,749977.16
+2023-09,Visayas,Diesel,47647.34
+2023-09,Visayas,Gas Turbine,0.0
+2023-09,Visayas,Geothermal,450241.11
+2023-09,Visayas,Hydro,11172.19
+2023-09,Visayas,Renewable (Biomass),22673.69
+2023-09,Visayas,Renewable (Solar),58152.06
+2023-09,Visayas,Renewable (Wind),8670.11
+2023-09,Visayas,Total,1349243.7
+2023-10,Luzon,Battery Energy Storage,9126.0
+2023-10,Luzon,Coal,4149790.0
+2023-10,Luzon,Combined Cycle / Natural Gas,1309155.0
+2023-10,Luzon,Diesel,48263.0
+2023-10,Luzon,Gas Turbine,239332.0
+2023-10,Luzon,Geothermal,360308.0
+2023-10,Luzon,Hydro,486431.0
+2023-10,Luzon,Renewable (Biomass),47116.0
+2023-10,Luzon,Renewable (Solar),128162.0
+2023-10,Luzon,Renewable (Wind),68430.0
+2023-10,Luzon,Thermal,17521.0
+2023-10,Luzon,Total,6863634.0
+2023-10,Mindanao,Battery Energy Storage,693.5
+2023-10,Mindanao,Bio-Gas,758.12
+2023-10,Mindanao,Coal,836767.25
+2023-10,Mindanao,Diesel,10343.52
+2023-10,Mindanao,Geothermal,54865.1
+2023-10,Mindanao,Hydro,474107.41
+2023-10,Mindanao,Renewable (Biomass),11785.96
+2023-10,Mindanao,Renewable (Solar),19087.92
+2023-10,Mindanao,Total,1408408.78
+2023-10,Philippines,Total,9633543.18
+2023-10,Visayas,Battery Energy Storage,615.54
+2023-10,Visayas,Coal,787176.27
+2023-10,Visayas,Diesel,38317.93
+2023-10,Visayas,Gas Turbine,0.0
+2023-10,Visayas,Geothermal,425495.62
+2023-10,Visayas,Hydro,12366.48
+2023-10,Visayas,Renewable (Biomass),39387.39
+2023-10,Visayas,Renewable (Solar),53272.64
+2023-10,Visayas,Renewable (Wind),4868.53
+2023-10,Visayas,Total,1361500.4
+2023-11,Luzon,Battery Energy Storage,8741.0
+2023-11,Luzon,Coal,4228857.43
+2023-11,Luzon,Combined Cycle / Natural Gas,1345202.0
+2023-11,Luzon,Diesel,3319.76
+2023-11,Luzon,Gas Turbine,227999.0
+2023-11,Luzon,Geothermal,363549.0
+2023-11,Luzon,Hydro,352415.0
+2023-11,Luzon,Renewable (Biomass),60435.4
+2023-11,Luzon,Renewable (Solar),155262.0
+2023-11,Luzon,Renewable (Wind),165361.0
+2023-11,Luzon,Thermal,0.0
+2023-11,Luzon,Total,6911141.59
+2023-11,Mindanao,Battery Energy Storage,1728.17
+2023-11,Mindanao,Bio-Gas,854.63
+2023-11,Mindanao,Coal,841418.69
+2023-11,Mindanao,Diesel,11557.97
+2023-11,Mindanao,Geothermal,57846.36
+2023-11,Mindanao,Hydro,495376.02
+2023-11,Mindanao,Renewable (Biomass),9130.36
+2023-11,Mindanao,Renewable (Solar),16476.09
+2023-11,Mindanao,Total,1434388.29
+2023-11,Philippines,Total,9660711.48
+2023-11,Visayas,Battery Energy Storage,650.49
+2023-11,Visayas,Coal,752220.65
+2023-11,Visayas,Diesel,31871.48
+2023-11,Visayas,Gas Turbine,0.0
+2023-11,Visayas,Geothermal,413604.15
+2023-11,Visayas,Hydro,19057.0
+2023-11,Visayas,Renewable (Biomass),31577.62
+2023-11,Visayas,Renewable (Solar),52901.52
+2023-11,Visayas,Renewable (Wind),13298.69
+2023-11,Visayas,Total,1315181.6
+2023-12,Luzon,Battery Energy Storage,7771.0
+2023-12,Luzon,Coal,4030932.0
+2023-12,Luzon,Combined Cycle / Natural Gas,1335942.0
+2023-12,Luzon,Diesel,6800.0
+2023-12,Luzon,Gas Turbine,185601.0
+2023-12,Luzon,Geothermal,351629.0
+2023-12,Luzon,Hydro,308810.0
+2023-12,Luzon,Renewable (Biomass),58168.0
+2023-12,Luzon,Renewable (Solar),139252.0
+2023-12,Luzon,Renewable (Wind),158877.0
+2023-12,Luzon,Thermal,0.0
+2023-12,Luzon,Total,6583782.0
+2023-12,Mindanao,Battery Energy Storage,2877.41
+2023-12,Mindanao,Bio-Gas,1285.91
+2023-12,Mindanao,Coal,837480.79
+2023-12,Mindanao,Diesel,7631.85
+2023-12,Mindanao,Geothermal,38900.96
+2023-12,Mindanao,Hydro,420768.56
+2023-12,Mindanao,Renewable (Biomass),17038.85
+2023-12,Mindanao,Renewable (Solar),16279.63
+2023-12,Mindanao,Total,1342263.96
+2023-12,Philippines,Total,9204889.85
+2023-12,Visayas,Battery Energy Storage,602.19
+2023-12,Visayas,Coal,711112.29
+2023-12,Visayas,Diesel,39338.87
+2023-12,Visayas,Gas Turbine,0.0
+2023-12,Visayas,Geothermal,396584.06
+2023-12,Visayas,Hydro,20646.3
+2023-12,Visayas,Renewable (Biomass),36490.93
+2023-12,Visayas,Renewable (Solar),53594.98
+2023-12,Visayas,Renewable (Wind),20474.27
+2023-12,Visayas,Total,1278843.89
+2024-01,Luzon,Battery Energy Storage,7805.0
+2024-01,Luzon,Coal,3721051.0
+2024-01,Luzon,Combined Cycle / Natural Gas,1390780.0
+2024-01,Luzon,Diesel,8619.0
+2024-01,Luzon,Gas Turbine,172568.0
+2024-01,Luzon,Geothermal,361906.0
+2024-01,Luzon,Hydro,368917.0
+2024-01,Luzon,Natural Gas,0.0
+2024-01,Luzon,Renewable (Biomass),50948.0
+2024-01,Luzon,Renewable (Solar),177620.96
+2024-01,Luzon,Renewable (Wind),184535.0
+2024-01,Luzon,Thermal,0.0
+2024-01,Luzon,Total,6444749.96
+2024-01,Mindanao,Battery Energy Storage,4237.89
+2024-01,Mindanao,Bio-Gas,1177.68
+2024-01,Mindanao,Coal,865248.49
+2024-01,Mindanao,Diesel,10759.77
+2024-01,Mindanao,Geothermal,57838.12
+2024-01,Mindanao,Hydro,424560.02
+2024-01,Mindanao,Renewable (Biomass),17253.57
+2024-01,Mindanao,Renewable (Solar),21155.01
+2024-01,Mindanao,Total,1402230.55
+2024-01,Philippines,Total,9138047.93
+2024-01,Visayas,Battery Energy Storage,0.0
+2024-01,Visayas,Coal,680825.59
+2024-01,Visayas,Diesel,47434.25
+2024-01,Visayas,Gas Turbine,752.99
+2024-01,Visayas,Geothermal,428366.36
+2024-01,Visayas,Hydro,18883.3
+2024-01,Visayas,Renewable (Biomass),34676.29
+2024-01,Visayas,Renewable (Solar),54715.82
+2024-01,Visayas,Renewable (Wind),25412.82
+2024-01,Visayas,Total,1291067.42
+2024-02,Luzon,Battery Energy Storage,8053.0
+2024-02,Luzon,Coal,4161629.0
+2024-02,Luzon,Combined Cycle / Natural Gas,1183413.0
+2024-02,Luzon,Diesel,4508.0
+2024-02,Luzon,Gas Turbine,162300.0
+2024-02,Luzon,Geothermal,381434.0
+2024-02,Luzon,Hydro,343853.0
+2024-02,Luzon,Natural Gas,0.0
+2024-02,Luzon,Renewable (Biomass),37960.0
+2024-02,Luzon,Renewable (Solar),234888.21
+2024-02,Luzon,Renewable (Wind),109843.0
+2024-02,Luzon,Thermal,0.0
+2024-02,Luzon,Total,6627881.21
+2024-02,Mindanao,Battery Energy Storage,5450.66
+2024-02,Mindanao,Bio-Gas,1101.65
+2024-02,Mindanao,Coal,836926.59
+2024-02,Mindanao,Diesel,5564.76
+2024-02,Mindanao,Geothermal,57955.27
+2024-02,Mindanao,Hydro,493187.87
+2024-02,Mindanao,Renewable (Biomass),20432.05
+2024-02,Mindanao,Renewable (Solar),22239.21
+2024-02,Mindanao,Total,1442858.06
+2024-02,Philippines,Total,9260207.57
+2024-02,Visayas,Battery Energy Storage,0.0
+2024-02,Visayas,Coal,586143.12
+2024-02,Visayas,Diesel,28411.89
+2024-02,Visayas,Gas Turbine,697.82
+2024-02,Visayas,Geothermal,429563.49
+2024-02,Visayas,Hydro,20176.35
+2024-02,Visayas,Renewable (Biomass),35546.53
+2024-02,Visayas,Renewable (Solar),57985.5
+2024-02,Visayas,Renewable (Wind),30943.6
+2024-02,Visayas,Total,1189468.3
+2024-03,Luzon,Battery Energy Storage,8904.0
+2024-03,Luzon,Coal,4214510.0
+2024-03,Luzon,Combined Cycle / Natural Gas,1223734.0
+2024-03,Luzon,Diesel,18740.0
+2024-03,Luzon,Gas Turbine,8277.0
+2024-03,Luzon,Geothermal,348756.0
+2024-03,Luzon,Hydro,252519.0
+2024-03,Luzon,Natural Gas,0.0
+2024-03,Luzon,Renewable (Biomass),34326.0
+2024-03,Luzon,Renewable (Solar),220014.4
+2024-03,Luzon,Renewable (Wind),113668.0
+2024-03,Luzon,Thermal,0.0
+2024-03,Luzon,Total,6443448.4
+2024-03,Mindanao,Battery Energy Storage,5074.68
+2024-03,Mindanao,Bio-Gas,1021.53
+2024-03,Mindanao,Coal,980420.71
+2024-03,Mindanao,Diesel,9301.15
+2024-03,Mindanao,Geothermal,58887.7
+2024-03,Mindanao,Hydro,394365.81
+2024-03,Mindanao,Renewable (Biomass),17590.13
+2024-03,Mindanao,Renewable (Solar),17855.73
+2024-03,Mindanao,Total,1484517.44
+2024-03,Philippines,Total,9190594.52
+2024-03,Visayas,Battery Energy Storage,0.0
+2024-03,Visayas,Coal,672955.36
+2024-03,Visayas,Diesel,37505.69
+2024-03,Visayas,Gas Turbine,577.03
+2024-03,Visayas,Geothermal,408666.0
+2024-03,Visayas,Hydro,7580.94
+2024-03,Visayas,Renewable (Biomass),40848.0
+2024-03,Visayas,Renewable (Solar),69199.87
+2024-03,Visayas,Renewable (Wind),25295.79
+2024-03,Visayas,Total,1262628.68
+2024-04,Luzon,Battery Energy Storage,12291.0
+2024-04,Luzon,Coal,4916918.0
+2024-04,Luzon,Combined Cycle / Natural Gas,1549540.0
+2024-04,Luzon,Diesel,64732.0
+2024-04,Luzon,Gas Turbine,177792.0
+2024-04,Luzon,Geothermal,378134.0
+2024-04,Luzon,Hydro,223352.0
+2024-04,Luzon,Natural Gas,0.0
+2024-04,Luzon,Renewable (Biomass),46732.0
+2024-04,Luzon,Renewable (Solar),275989.0
+2024-04,Luzon,Renewable (Wind),43442.0
+2024-04,Luzon,Thermal,7658.0
+2024-04,Luzon,Total,7696580.0
+2024-04,Mindanao,Battery Energy Storage,5701.96
+2024-04,Mindanao,Bio-Gas,1185.19
+2024-04,Mindanao,Coal,1173339.94
+2024-04,Mindanao,Diesel,30702.88
+2024-04,Mindanao,Geothermal,61862.72
+2024-04,Mindanao,Hydro,317044.12
+2024-04,Mindanao,Renewable (Biomass),19236.28
+2024-04,Mindanao,Renewable (Solar),11766.48
+2024-04,Mindanao,Total,1620839.57
+2024-04,Philippines,Total,10698769.61
+2024-04,Visayas,Battery Energy Storage,0.0
+2024-04,Visayas,Coal,780235.75
+2024-04,Visayas,Diesel,55018.08
+2024-04,Visayas,Gas Turbine,840.48
+2024-04,Visayas,Geothermal,414303.73
+2024-04,Visayas,Hydro,5331.12
+2024-04,Visayas,Renewable (Biomass),30179.33
+2024-04,Visayas,Renewable (Solar),76119.61
+2024-04,Visayas,Renewable (Wind),19321.94
+2024-04,Visayas,Total,1381350.04
+2024-05,Luzon,Battery Energy Storage,13341.0
+2024-05,Luzon,Coal,5203719.0
+2024-05,Luzon,Combined Cycle / Natural Gas,1724802.0
+2024-05,Luzon,Diesel,91349.0
+2024-05,Luzon,Gas Turbine,285943.0
+2024-05,Luzon,Geothermal,365742.0
+2024-05,Luzon,Hydro,196627.23
+2024-05,Luzon,Natural Gas,0.0
+2024-05,Luzon,Renewable (Biomass),55101.0
+2024-05,Luzon,Renewable (Solar),277979.61
+2024-05,Luzon,Renewable (Wind),59423.0
+2024-05,Luzon,Thermal,0.0
+2024-05,Luzon,Total,8274026.84
+2024-05,Mindanao,Battery Energy Storage,4118.13
+2024-05,Mindanao,Bio-Gas,862.73
+2024-05,Mindanao,Coal,1234147.45
+2024-05,Mindanao,Diesel,28239.21
+2024-05,Mindanao,Geothermal,54997.73
+2024-05,Mindanao,Hydro,261762.85
+2024-05,Mindanao,Renewable (Biomass),17897.93
+2024-05,Mindanao,Renewable (Solar),10536.96
+2024-05,Mindanao,Total,1612562.99
+2024-05,Philippines,Total,11280234.07
+2024-05,Visayas,Battery Energy Storage,0.0
+2024-05,Visayas,Coal,780235.75
+2024-05,Visayas,Diesel,67014.99
+2024-05,Visayas,Gas Turbine,840.48
+2024-05,Visayas,Geothermal,414303.73
+2024-05,Visayas,Hydro,5331.12
+2024-05,Visayas,Renewable (Biomass),30476.62
+2024-05,Visayas,Renewable (Solar),76119.61
+2024-05,Visayas,Renewable (Wind),19321.94
+2024-05,Visayas,Total,1393644.24
+2024-06,Luzon,Battery Energy Storage,12581.24
+2024-06,Luzon,Coal,5152747.0
+2024-06,Luzon,Combined Cycle / Natural Gas,1504267.0
+2024-06,Luzon,Diesel,66605.0
+2024-06,Luzon,Gas Turbine,195978.0
+2024-06,Luzon,Geothermal,357140.0
+2024-06,Luzon,Hydro,290539.4
+2024-06,Luzon,Natural Gas,0.0
+2024-06,Luzon,Renewable (Biomass),47836.0
+2024-06,Luzon,Renewable (Solar),254475.16
+2024-06,Luzon,Renewable (Wind),22967.35
+2024-06,Luzon,Thermal,0.0
+2024-06,Luzon,Total,7905136.15
+2024-06,Mindanao,Battery Energy Storage,2109.14
+2024-06,Mindanao,Bio-Gas,858.49
+2024-06,Mindanao,Coal,1173918.85
+2024-06,Mindanao,Diesel,14217.22
+2024-06,Mindanao,Geothermal,58302.38
+2024-06,Mindanao,Hydro,397274.95
+2024-06,Mindanao,Renewable (Biomass),11004.02
+2024-06,Mindanao,Renewable (Solar),9811.39
+2024-06,Mindanao,Total,1667496.44
+2024-06,Philippines,Total,10948584.92
+2024-06,Visayas,Battery Energy Storage,0.0
+2024-06,Visayas,Coal,783961.39
+2024-06,Visayas,Diesel,59613.39
+2024-06,Visayas,Gas Turbine,783.88
+2024-06,Visayas,Geothermal,461032.31
+2024-06,Visayas,Hydro,7378.5
+2024-06,Visayas,Renewable (Biomass),1959.33
+2024-06,Visayas,Renewable (Solar),56215.64
+2024-06,Visayas,Renewable (Wind),5007.89
+2024-06,Visayas,Total,1375952.33
+2024-07,Luzon,Battery Energy Storage,13074.89
+2024-07,Luzon,Coal,4672622.0
+2024-07,Luzon,Combined Cycle / Natural Gas,1518772.0
+2024-07,Luzon,Diesel,46686.0
+2024-07,Luzon,Gas Turbine,114649.0
+2024-07,Luzon,Geothermal,348178.0
+2024-07,Luzon,Hydro,312075.0
+2024-07,Luzon,Natural Gas,0.0
+2024-07,Luzon,Renewable (Biomass),44465.0
+2024-07,Luzon,Renewable (Solar),219380.38
+2024-07,Luzon,Renewable (Wind),48812.78
+2024-07,Luzon,Thermal,9980.0
+2024-07,Luzon,Total,7348695.05
+2024-07,Mindanao,Battery Energy Storage,1924.3
+2024-07,Mindanao,Bio-Gas,718.48
+2024-07,Mindanao,Coal,1050823.21
+2024-07,Mindanao,Diesel,7855.97
+2024-07,Mindanao,Geothermal,55462.16
+2024-07,Mindanao,Hydro,430418.41
+2024-07,Mindanao,Renewable (Biomass),8521.6
+2024-07,Mindanao,Renewable (Solar),8553.17
+2024-07,Mindanao,Total,1564277.3
+2024-07,Philippines,Total,10086710.86
+2024-07,Visayas,Battery Energy Storage,542.14
+2024-07,Visayas,Coal,627622.35
+2024-07,Visayas,Diesel,50246.48
+2024-07,Visayas,Gas Turbine,0.0
+2024-07,Visayas,Geothermal,418555.12
+2024-07,Visayas,Hydro,15565.63
+2024-07,Visayas,Renewable (Biomass),2938.46
+2024-07,Visayas,Renewable (Solar),49878.43
+2024-07,Visayas,Renewable (Wind),8389.9
+2024-07,Visayas,Total,1173738.51
+2024-08,Luzon,Battery Energy Storage,12819.77
+2024-08,Luzon,Coal,4757929.0
+2024-08,Luzon,Combined Cycle / Natural Gas,1391363.0
+2024-08,Luzon,Diesel,23900.0
+2024-08,Luzon,Gas Turbine,149416.0
+2024-08,Luzon,Geothermal,349675.0
+2024-08,Luzon,Hydro,552678.65
+2024-08,Luzon,Natural Gas,0.0
+2024-08,Luzon,Renewable (Biomass),51752.0
+2024-08,Luzon,Renewable (Solar),253003.52
+2024-08,Luzon,Renewable (Wind),48700.0
+2024-08,Luzon,Thermal,0.0
+2024-08,Luzon,Total,7591236.94
+2024-08,Mindanao,Battery Energy Storage,1662.46
+2024-08,Mindanao,Bio-Gas,567.41
+2024-08,Mindanao,Coal,1068464.0
+2024-08,Mindanao,Diesel,7410.08
+2024-08,Mindanao,Geothermal,52577.85
+2024-08,Mindanao,Hydro,544446.66
+2024-08,Mindanao,Renewable (Biomass),13165.99
+2024-08,Mindanao,Renewable (Solar),10908.01
+2024-08,Mindanao,Total,1699202.46
+2024-08,Philippines,Total,10578069.5
+2024-08,Visayas,Battery Energy Storage,662.97
+2024-08,Visayas,Coal,753573.86
+2024-08,Visayas,Diesel,40048.94
+2024-08,Visayas,Gas Turbine,0.0
+2024-08,Visayas,Geothermal,414176.94
+2024-08,Visayas,Hydro,14736.82
+2024-08,Visayas,Renewable (Biomass),870.54
+2024-08,Visayas,Renewable (Solar),57440.28
+2024-08,Visayas,Renewable (Wind),6119.75
+2024-08,Visayas,Total,1287630.1
+2024-09,Luzon,Battery Energy Storage,7703.15
+2024-09,Luzon,Coal,4566091.0
+2024-09,Luzon,Combined Cycle / Natural Gas,1324605.0
+2024-09,Luzon,Diesel,20788.0
+2024-09,Luzon,Gas Turbine,40592.0
+2024-09,Luzon,Geothermal,360084.0
+2024-09,Luzon,Hydro,696849.42
+2024-09,Luzon,Natural Gas,77.0
+2024-09,Luzon,Renewable (Biomass),48335.14
+2024-09,Luzon,Renewable (Solar),195604.0
+2024-09,Luzon,Renewable (Wind),34103.0
+2024-09,Luzon,Thermal,0.0
+2024-09,Luzon,Total,7294831.71
+2024-09,Mindanao,Battery Energy Storage,1685.03
+2024-09,Mindanao,Bio-Gas,622.0
+2024-09,Mindanao,Coal,996466.39
+2024-09,Mindanao,Diesel,6842.38
+2024-09,Mindanao,Geothermal,52798.61
+2024-09,Mindanao,Hydro,573505.94
+2024-09,Mindanao,Renewable (Biomass),13611.46
+2024-09,Mindanao,Renewable (Solar),9438.01
+2024-09,Mindanao,Total,1654969.82
+2024-09,Philippines,Total,10225749.25
+2024-09,Visayas,Battery Energy Storage,892.35
+2024-09,Visayas,Coal,748075.37
+2024-09,Visayas,Diesel,24605.18
+2024-09,Visayas,Gas Turbine,0.0
+2024-09,Visayas,Geothermal,418729.59
+2024-09,Visayas,Hydro,13473.24
+2024-09,Visayas,Renewable (Biomass),3436.04
+2024-09,Visayas,Renewable (Solar),50792.18
+2024-09,Visayas,Renewable (Wind),15943.77
+2024-09,Visayas,Total,1275947.72
+2024-10,Luzon,Battery Energy Storage,6228.34
+2024-10,Luzon,Coal,4517294.0
+2024-10,Luzon,Combined Cycle / Natural Gas,1196614.0
+2024-10,Luzon,Diesel,19871.0
+2024-10,Luzon,Gas Turbine,37424.0
+2024-10,Luzon,Geothermal,357705.0
+2024-10,Luzon,Hydro,733787.0
+2024-10,Luzon,Natural Gas,30149.0
+2024-10,Luzon,Renewable (Biomass),50109.5
+2024-10,Luzon,Renewable (Solar),212988.11
+2024-10,Luzon,Renewable (Wind),103168.0
+2024-10,Luzon,Thermal,0.0
+2024-10,Luzon,Total,7265337.95
+2024-10,Mindanao,Battery Energy Storage,1516.32
+2024-10,Mindanao,Bio-Gas,709.64
+2024-10,Mindanao,Coal,945360.44
+2024-10,Mindanao,Diesel,20896.97
+2024-10,Mindanao,Geothermal,50501.99
+2024-10,Mindanao,Hydro,514613.67
+2024-10,Mindanao,Renewable (Biomass),17391.48
+2024-10,Mindanao,Renewable (Solar),10844.46
+2024-10,Mindanao,Total,1560318.65
+2024-10,Philippines,Total,10108866.71
+2024-10,Visayas,Battery Energy Storage,0.0
+2024-10,Visayas,Coal,745853.07
+2024-10,Visayas,Diesel,25800.83
+2024-10,Visayas,Gas Turbine,1147.14
+2024-10,Visayas,Geothermal,401697.86
+2024-10,Visayas,Hydro,10966.98
+2024-10,Visayas,Renewable (Biomass),36744.24
+2024-10,Visayas,Renewable (Solar),54242.44
+2024-10,Visayas,Renewable (Wind),6757.55
+2024-10,Visayas,Total,1283210.11
+2024-11,Luzon,Battery Energy Storage,6603.34
+2024-11,Luzon,Coal,4362813.0
+2024-11,Luzon,Combined Cycle / Natural Gas,1191589.0
+2024-11,Luzon,Diesel,10265.0
+2024-11,Luzon,Gas Turbine,61991.0
+2024-11,Luzon,Geothermal,351767.0
+2024-11,Luzon,Hydro,774584.0
+2024-11,Luzon,Natural Gas,122620.0
+2024-11,Luzon,Renewable (Biomass),60273.0
+2024-11,Luzon,Renewable (Solar),234579.49
+2024-11,Luzon,Renewable (Wind),106392.0
+2024-11,Luzon,Thermal,0.0
+2024-11,Luzon,Total,7283476.83
+2024-11,Mindanao,Battery Energy Storage,1550.96
+2024-11,Mindanao,Bio-Gas,697.27
+2024-11,Mindanao,Coal,1013687.51
+2024-11,Mindanao,Diesel,17217.81
+2024-11,Mindanao,Geothermal,56204.44
+2024-11,Mindanao,Hydro,553902.71
+2024-11,Mindanao,Renewable (Biomass),8703.04
+2024-11,Mindanao,Renewable (Solar),10991.39
+2024-11,Mindanao,Total,1661404.17
+2024-11,Philippines,Total,10214180.69
+2024-11,Visayas,Battery Energy Storage,0.0
+2024-11,Visayas,Coal,709806.19
+2024-11,Visayas,Diesel,25364.26
+2024-11,Visayas,Gas Turbine,917.75
+2024-11,Visayas,Geothermal,402508.84
+2024-11,Visayas,Hydro,20470.36
+2024-11,Visayas,Renewable (Biomass),37095.28
+2024-11,Visayas,Renewable (Solar),60005.11
+2024-11,Visayas,Renewable (Wind),13131.9
+2024-11,Visayas,Total,1269299.69
+2024-12,Luzon,Battery Energy Storage,6542.1
+2024-12,Luzon,Coal,4139789.0
+2024-12,Luzon,Combined Cycle / Natural Gas,1130336.0
+2024-12,Luzon,Diesel,2323.0
+2024-12,Luzon,Gas Turbine,10371.0
+2024-12,Luzon,Geothermal,347460.0
+2024-12,Luzon,Hydro,531803.33
+2024-12,Luzon,Natural Gas,217310.0
+2024-12,Luzon,Renewable (Biomass),59421.0
+2024-12,Luzon,Renewable (Solar),211794.29
+2024-12,Luzon,Renewable (Wind),142633.0
+2024-12,Luzon,Thermal,0.0
+2024-12,Luzon,Total,6799782.72
+2024-12,Mindanao,Battery Energy Storage,1500.77
+2024-12,Mindanao,Bio-Gas,1028.76
+2024-12,Mindanao,Coal,956341.44
+2024-12,Mindanao,Diesel,12352.35
+2024-12,Mindanao,Geothermal,56631.74
+2024-12,Mindanao,Hydro,467608.98
+2024-12,Mindanao,Renewable (Biomass),18162.13
+2024-12,Mindanao,Renewable (Solar),8922.4
+2024-12,Mindanao,Total,1521047.8
+2024-12,Philippines,Total,9578180.55
+2024-12,Visayas,Battery Energy Storage,0.0
+2024-12,Visayas,Coal,678998.38
+2024-12,Visayas,Diesel,23007.61
+2024-12,Visayas,Gas Turbine,1246.42
+2024-12,Visayas,Geothermal,399836.54
+2024-12,Visayas,Hydro,21910.26
+2024-12,Visayas,Renewable (Biomass),59625.69
+2024-12,Visayas,Renewable (Solar),50508.96
+2024-12,Visayas,Renewable (Wind),22216.17
+2024-12,Visayas,Total,1257350.03
+2025-01,Luzon,Battery Energy Storage,6708.3
+2025-01,Luzon,Coal,3680016.0
+2025-01,Luzon,Combined Cycle / Natural Gas,1196221.0
+2025-01,Luzon,Diesel,557.0
+2025-01,Luzon,Gas Turbine,12014.0
+2025-01,Luzon,Geothermal,367314.0
+2025-01,Luzon,Hydro,565312.0
+2025-01,Luzon,Natural Gas,298712.0
+2025-01,Luzon,Renewable (Biomass),49400.0
+2025-01,Luzon,Renewable (Solar),244713.44
+2025-01,Luzon,Renewable (Wind),132232.0
+2025-01,Luzon,Thermal,0.0
+2025-01,Luzon,Total,6553199.74
+2025-01,Mindanao,Battery Energy Storage,1242.38
+2025-01,Mindanao,Bio-Gas,864.33
+2025-01,Mindanao,Coal,994851.88
+2025-01,Mindanao,Diesel,4691.15
+2025-01,Mindanao,Geothermal,41123.29
+2025-01,Mindanao,Hydro,504425.62
+2025-01,Mindanao,Renewable (Biomass),18974.31
+2025-01,Mindanao,Renewable (Solar),9634.52
+2025-01,Mindanao,Total,1575807.48
+2025-01,Philippines,Total,9322708.25
+2025-01,Visayas,Battery Energy Storage,596.99
+2025-01,Visayas,Coal,596161.92
+2025-01,Visayas,Diesel,26828.78
+2025-01,Visayas,Gas Turbine,0.0
+2025-01,Visayas,Geothermal,420886.22
+2025-01,Visayas,Hydro,26542.93
+2025-01,Visayas,Renewable (Biomass),49209.18
+2025-01,Visayas,Renewable (Solar),51539.52
+2025-01,Visayas,Renewable (Wind),21935.49
+2025-01,Visayas,Total,1193701.03
+2025-02,Luzon,Battery Energy Storage,7301.03
+2025-02,Luzon,Coal,3918829.0
+2025-02,Luzon,Combined Cycle / Natural Gas,1174980.0
+2025-02,Luzon,Diesel,3721.57
+2025-02,Luzon,Gas Turbine,783.0
+2025-02,Luzon,Geothermal,369710.0
+2025-02,Luzon,Hydro,459460.0
+2025-02,Luzon,Natural Gas,423029.0
+2025-02,Luzon,Renewable (Biomass),43522.0
+2025-02,Luzon,Renewable (Solar),284262.24
+2025-02,Luzon,Renewable (Wind),143934.0
+2025-02,Luzon,Thermal,0.0
+2025-02,Luzon,Total,6829531.84
+2025-02,Mindanao,Battery Energy Storage,1499.46
+2025-02,Mindanao,Bio-Gas,1359.04
+2025-02,Mindanao,Coal,988137.17
+2025-02,Mindanao,Diesel,5534.19
+2025-02,Mindanao,Geothermal,48684.55
+2025-02,Mindanao,Hydro,521438.51
+2025-02,Mindanao,Renewable (Biomass),21807.43
+2025-02,Mindanao,Renewable (Solar),8954.24
+2025-02,Mindanao,Total,1597414.59
+2025-02,Philippines,Total,9627302.09
+2025-02,Visayas,Battery Energy Storage,711.4
+2025-02,Visayas,Coal,594840.44
+2025-02,Visayas,Diesel,29474.19
+2025-02,Visayas,Gas Turbine,0.0
+2025-02,Visayas,Geothermal,398923.85
+2025-02,Visayas,Hydro,24847.8
+2025-02,Visayas,Renewable (Biomass),56454.11
+2025-02,Visayas,Renewable (Solar),70594.25
+2025-02,Visayas,Renewable (Wind),24509.62
+2025-02,Visayas,Total,1200355.66
+2025-03,Luzon,Battery Energy Storage,5917.27
+2025-03,Luzon,Coal,3606388.0
+2025-03,Luzon,Combined Cycle / Natural Gas,1322136.0
+2025-03,Luzon,Diesel,22588.0
+2025-03,Luzon,Gas Turbine,87868.0
+2025-03,Luzon,Geothermal,334614.0
+2025-03,Luzon,Hydro,424476.0
+2025-03,Luzon,Natural Gas,275021.0
+2025-03,Luzon,Renewable (Biomass),40629.29
+2025-03,Luzon,Renewable (Solar),323666.95
+2025-03,Luzon,Renewable (Wind),79484.0
+2025-03,Luzon,Thermal,0.0
+2025-03,Luzon,Total,6522788.51
+2025-03,Mindanao,Battery Energy Storage,1391.7
+2025-03,Mindanao,Bio-Gas,966.07
+2025-03,Mindanao,Coal,966390.35
+2025-03,Mindanao,Diesel,11979.52
+2025-03,Mindanao,Geothermal,45606.83
+2025-03,Mindanao,Hydro,480014.99
+2025-03,Mindanao,Renewable (Biomass),19441.78
+2025-03,Mindanao,Renewable (Solar),9135.11
+2025-03,Mindanao,Total,1534926.35
+2025-03,Philippines,Total,9218288.54
+2025-03,Visayas,Battery Energy Storage,554.96
+2025-03,Visayas,Coal,562824.61
+2025-03,Visayas,Diesel,33422.96
+2025-03,Visayas,Gas Turbine,0.0
+2025-03,Visayas,Geothermal,380277.14
+2025-03,Visayas,Hydro,25957.25
+2025-03,Visayas,Renewable (Biomass),53239.62
+2025-03,Visayas,Renewable (Solar),80918.76
+2025-03,Visayas,Renewable (Wind),23378.38
+2025-03,Visayas,Total,1160573.68
+2025-04,Luzon,Battery Energy Storage,7519.11
+2025-04,Luzon,Coal,4887941.0
+2025-04,Luzon,Combined Cycle / Natural Gas,1396247.0
+2025-04,Luzon,Diesel,13222.0
+2025-04,Luzon,Gas Turbine,102447.0
+2025-04,Luzon,Geothermal,384277.0
+2025-04,Luzon,Hydro,366505.45
+2025-04,Luzon,Natural Gas,274033.0
+2025-04,Luzon,Renewable (Biomass),48080.2
+2025-04,Luzon,Renewable (Solar),382350.4
+2025-04,Luzon,Renewable (Wind),59988.0
+2025-04,Luzon,Thermal,0.0
+2025-04,Luzon,Total,7922610.16
+2025-04,Mindanao,Battery Energy Storage,1736.07
+2025-04,Mindanao,Bio-Gas,1069.26
+2025-04,Mindanao,Coal,1082939.37
+2025-04,Mindanao,Diesel,9912.53
+2025-04,Mindanao,Geothermal,51079.59
+2025-04,Mindanao,Hydro,495200.59
+2025-04,Mindanao,Renewable (Biomass),23472.34
+2025-04,Mindanao,Renewable (Solar),10627.35
+2025-04,Mindanao,Total,1676037.1
+2025-04,Philippines,Total,10991967.2
+2025-04,Visayas,Battery Energy Storage,631.06
+2025-04,Visayas,Coal,726679.99
+2025-04,Visayas,Diesel,29922.44
+2025-04,Visayas,Gas Turbine,0.0
+2025-04,Visayas,Geothermal,446077.23
+2025-04,Visayas,Hydro,23960.4
+2025-04,Visayas,Renewable (Biomass),49893.62
+2025-04,Visayas,Renewable (Solar),102404.73
+2025-04,Visayas,Renewable (Wind),13750.47
+2025-04,Visayas,Total,1393319.94
+2025-05,Luzon,Battery Energy Storage,6868.25
+2025-05,Luzon,Coal,4929390.0
+2025-05,Luzon,Combined Cycle / Natural Gas,1372329.0
+2025-05,Luzon,Diesel,20205.0
+2025-05,Luzon,Gas Turbine,59985.0
+2025-05,Luzon,Geothermal,377209.0
+2025-05,Luzon,Hydro,361227.0
+2025-05,Luzon,Natural Gas,370343.0
+2025-05,Luzon,Renewable (Biomass),44497.0
+2025-05,Luzon,Renewable (Solar),374164.76
+2025-05,Luzon,Renewable (Wind),30525.2
+2025-05,Luzon,Thermal,0.0
+2025-05,Luzon,Total,7946743.21
+2025-05,Mindanao,Battery Energy Storage,1495.63
+2025-05,Mindanao,Bio-Gas,889.27
+2025-05,Mindanao,Coal,1048945.66
+2025-05,Mindanao,Diesel,2296.27
+2025-05,Mindanao,Geothermal,53106.59
+2025-05,Mindanao,Hydro,549282.91
+2025-05,Mindanao,Renewable (Biomass),19167.77
+2025-05,Mindanao,Renewable (Solar),9350.24
+2025-05,Mindanao,Total,1684534.34
+2025-05,Philippines,Total,11003671.84
+2025-05,Visayas,Battery Energy Storage,643.03
+2025-05,Visayas,Coal,731983.62
+2025-05,Visayas,Diesel,21851.42
+2025-05,Visayas,Gas Turbine,0.0
+2025-05,Visayas,Geothermal,443671.54
+2025-05,Visayas,Hydro,21297.13
+2025-05,Visayas,Renewable (Biomass),51494.67
+2025-05,Visayas,Renewable (Solar),92503.64
+2025-05,Visayas,Renewable (Wind),8949.24
+2025-05,Visayas,Total,1372394.29
+2025-06,Luzon,Battery Energy Storage,8534.31
+2025-06,Luzon,Coal,4487085.0
+2025-06,Luzon,Combined Cycle / Natural Gas,1575102.0
+2025-06,Luzon,Diesel,10833.0
+2025-06,Luzon,Gas Turbine,54449.0
+2025-06,Luzon,Geothermal,389884.45
+2025-06,Luzon,Hydro,399067.98
+2025-06,Luzon,Natural Gas,434658.0
+2025-06,Luzon,Renewable (Biomass),53987.12
+2025-06,Luzon,Renewable (Solar),307548.57
+2025-06,Luzon,Renewable (Wind),27966.0
+2025-06,Luzon,Thermal,0.0
+2025-06,Luzon,Total,7749115.43
+2025-06,Mindanao,Battery Energy Storage,1699.2
+2025-06,Mindanao,Bio-Gas,890.12
+2025-06,Mindanao,Coal,1078784.27
+2025-06,Mindanao,Diesel,4458.08
+2025-06,Mindanao,Geothermal,59734.39
+2025-06,Mindanao,Hydro,522650.14
+2025-06,Mindanao,Renewable (Biomass),20741.63
+2025-06,Mindanao,Renewable (Solar),9254.93
+2025-06,Mindanao,Total,1698212.76
+2025-06,Philippines,Total,10864114.55
+2025-06,Visayas,Battery Energy Storage,842.77
+2025-06,Visayas,Coal,790742.64
+2025-06,Visayas,Diesel,25193.12
+2025-06,Visayas,Gas Turbine,0.0
+2025-06,Visayas,Geothermal,459390.05
+2025-06,Visayas,Hydro,21350.51
+2025-06,Visayas,Renewable (Biomass),30531.73
+2025-06,Visayas,Renewable (Solar),82102.13
+2025-06,Visayas,Renewable (Wind),6633.41
+2025-06,Visayas,Total,1416786.36
+2025-07,Luzon,Battery Energy Storage,5179.22
+2025-07,Luzon,Coal,3810730.0
+2025-07,Luzon,Combined Cycle / Natural Gas,1387128.0
+2025-07,Luzon,Diesel,11452.0
+2025-07,Luzon,Gas Turbine,19570.0
+2025-07,Luzon,Geothermal,318169.95
+2025-07,Luzon,Hydro,576384.0
+2025-07,Luzon,Natural Gas,626787.0
+2025-07,Luzon,Renewable (Biomass),52504.0
+2025-07,Luzon,Renewable (Solar),224286.87
+2025-07,Luzon,Renewable (Wind),48913.0
+2025-07,Luzon,Thermal,0.0
+2025-07,Luzon,Total,7081104.04
+2025-07,Mindanao,Battery Energy Storage,1718.22
+2025-07,Mindanao,Bio-Gas,985.87
+2025-07,Mindanao,Coal,968221.43
+2025-07,Mindanao,Diesel,4425.2
+2025-07,Mindanao,Geothermal,58128.11
+2025-07,Mindanao,Hydro,547607.21
+2025-07,Mindanao,Renewable (Biomass),13249.05
+2025-07,Mindanao,Renewable (Solar),8827.38
+2025-07,Mindanao,Total,1603162.47
+2025-07,Philippines,Total,9987248.44
+2025-07,Visayas,Battery Energy Storage,1236.85
+2025-07,Visayas,Coal,721248.31
+2025-07,Visayas,Diesel,27969.8
+2025-07,Visayas,Gas Turbine,0.0
+2025-07,Visayas,Geothermal,428973.57
+2025-07,Visayas,Hydro,16824.31
+2025-07,Visayas,Renewable (Biomass),15105.64
+2025-07,Visayas,Renewable (Solar),76658.89
+2025-07,Visayas,Renewable (Wind),14964.56
+2025-07,Visayas,Total,1302981.93
+2025-08,Luzon,Battery Energy Storage,5021.03
+2025-08,Luzon,Coal,3700058.0
+2025-08,Luzon,Combined Cycle / Natural Gas,1539856.0
+2025-08,Luzon,Diesel,9263.0
+2025-08,Luzon,Gas Turbine,21485.0
+2025-08,Luzon,Geothermal,350974.0
+2025-08,Luzon,Hydro,847690.0
+2025-08,Luzon,Natural Gas,653779.0
+2025-08,Luzon,Renewable (Biomass),57740.2
+2025-08,Luzon,Renewable (Solar),299325.3
+2025-08,Luzon,Renewable (Wind),61966.0
+2025-08,Luzon,Thermal,0.0
+2025-08,Luzon,Total,7547157.53
+2025-08,Mindanao,Battery Energy Storage,1666.34
+2025-08,Mindanao,Bio-Gas,734.49
+2025-08,Mindanao,Coal,1024798.42
+2025-08,Mindanao,Diesel,29667.44
+2025-08,Mindanao,Geothermal,59706.74
+2025-08,Mindanao,Hydro,545699.01
+2025-08,Mindanao,Renewable (Biomass),14101.22
+2025-08,Mindanao,Renewable (Solar),10416.97
+2025-08,Mindanao,Total,1686790.63
+2025-08,Philippines,Total,10502189.25
+2025-08,Visayas,Battery Energy Storage,1232.69
+2025-08,Visayas,Coal,713343.51
+2025-08,Visayas,Diesel,48283.13
+2025-08,Visayas,Gas Turbine,0.0
+2025-08,Visayas,Geothermal,387716.73
+2025-08,Visayas,Hydro,18136.54
+2025-08,Visayas,Renewable (Biomass),757.99
+2025-08,Visayas,Renewable (Solar),90665.21
+2025-08,Visayas,Renewable (Wind),8105.29
+2025-08,Visayas,Total,1268241.09
+2025-09,Luzon,Battery Energy Storage,10033.01
+2025-09,Luzon,Coal,4025019.0
+2025-09,Luzon,Combined Cycle / Natural Gas,1135054.0
+2025-09,Luzon,Diesel,6398.0
+2025-09,Luzon,Gas Turbine,8651.0
+2025-09,Luzon,Geothermal,352831.0
+2025-09,Luzon,Hydro,888866.48
+2025-09,Luzon,Natural Gas,558577.0
+2025-09,Luzon,Renewable (Biomass),52010.0
+2025-09,Luzon,Renewable (Solar),255960.33
+2025-09,Luzon,Renewable (Wind),34023.76
+2025-09,Luzon,Thermal,0.0
+2025-09,Luzon,Total,7327423.58
+2025-09,Mindanao,Battery Energy Storage,1649.91
+2025-09,Mindanao,Bio-Gas,680.44
+2025-09,Mindanao,Coal,960241.82
+2025-09,Mindanao,Diesel,9195.5
+2025-09,Mindanao,Geothermal,59618.46
+2025-09,Mindanao,Hydro,543453.15
+2025-09,Mindanao,Renewable (Biomass),15271.34
+2025-09,Mindanao,Renewable (Solar),10210.08
+2025-09,Mindanao,Total,1600320.7
+2025-09,Philippines,Total,9738216.14
+2025-09,Visayas,Battery Energy Storage,572.71
+2025-09,Visayas,Coal,459290.88
+2025-09,Visayas,Diesel,24269.32
+2025-09,Visayas,Gas Turbine,0.0
+2025-09,Visayas,Geothermal,249184.63
+2025-09,Visayas,Hydro,17647.16
+2025-09,Visayas,Renewable (Biomass),0.0
+2025-09,Visayas,Renewable (Solar),54628.42
+2025-09,Visayas,Renewable (Wind),4878.74
+2025-09,Visayas,Total,810471.86
+2025-10,Luzon,Battery Energy Storage,9981.84
+2025-10,Luzon,Coal,4024696.0
+2025-10,Luzon,Combined Cycle / Natural Gas,996165.0
+2025-10,Luzon,Diesel,12987.0
+2025-10,Luzon,Gas Turbine,48442.0
+2025-10,Luzon,Geothermal,320697.0
+2025-10,Luzon,Hydro,818671.0
+2025-10,Luzon,Natural Gas,488879.0
+2025-10,Luzon,Renewable (Biomass),51143.98
+2025-10,Luzon,Renewable (Solar),283466.77
+2025-10,Luzon,Renewable (Wind),72021.0
+2025-10,Luzon,Thermal,0.0
+2025-10,Luzon,Total,7127150.59
+2025-10,Mindanao,Battery Energy Storage,1747.69
+2025-10,Mindanao,Bio-Gas,739.7
+2025-10,Mindanao,Coal,1002214.86
+2025-10,Mindanao,Diesel,20107.28
+2025-10,Mindanao,Geothermal,61280.29
+2025-10,Mindanao,Hydro,497209.63
+2025-10,Mindanao,Renewable (Biomass),14097.64
+2025-10,Mindanao,Renewable (Solar),10512.59
+2025-10,Mindanao,Total,1607909.68
+2025-10,Philippines,Total,9994637.74
+2025-10,Visayas,Battery Energy Storage,203758.22
+2025-10,Visayas,Coal,479359.95
+2025-10,Visayas,Diesel,40265.11
+2025-10,Visayas,Gas Turbine,0.0
+2025-10,Visayas,Geothermal,360405.66
+2025-10,Visayas,Hydro,71645.62
+2025-10,Visayas,Renewable (Biomass),20056.52
+2025-10,Visayas,Renewable (Solar),79340.15
+2025-10,Visayas,Renewable (Wind),4746.24
+2025-10,Visayas,Total,1259577.47
+2025-11,Luzon,Battery Energy Storage,9596.57
+2025-11,Luzon,Coal,3803568.0
+2025-11,Luzon,Combined Cycle / Natural Gas,1311397.0
+2025-11,Luzon,Diesel,8498.0
+2025-11,Luzon,Gas Turbine,21255.0
+2025-11,Luzon,Geothermal,332805.0
+2025-11,Luzon,Hydro,689265.7
+2025-11,Luzon,Natural Gas,518633.0
+2025-11,Luzon,Renewable (Biomass),55145.0
+2025-11,Luzon,Renewable (Solar),265473.63
+2025-11,Luzon,Renewable (Wind),155005.0
+2025-11,Luzon,Thermal,0.0
+2025-11,Luzon,Total,7170641.9
+2025-11,Mindanao,Battery Energy Storage,1891.81
+2025-11,Mindanao,Bio-Gas,844.53
+2025-11,Mindanao,Coal,1002853.41
+2025-11,Mindanao,Diesel,16439.12
+2025-11,Mindanao,Geothermal,62461.61
+2025-11,Mindanao,Hydro,483503.88
+2025-11,Mindanao,Renewable (Biomass),14175.39
+2025-11,Mindanao,Renewable (Solar),9032.09
+2025-11,Mindanao,Total,1591201.84
+2025-11,Philippines,Total,9968140.9
+2025-11,Visayas,Battery Energy Storage,192310.62
+2025-11,Visayas,Coal,427528.3
+2025-11,Visayas,Diesel,26284.47
+2025-11,Visayas,Gas Turbine,0.0
+2025-11,Visayas,Geothermal,384196.01
+2025-11,Visayas,Hydro,73657.31
+2025-11,Visayas,Renewable (Biomass),24504.38
+2025-11,Visayas,Renewable (Solar),70795.79
+2025-11,Visayas,Renewable (Wind),7020.28
+2025-11,Visayas,Total,1206297.16
+2025-12,Luzon,Battery Energy Storage,8527.07
+2025-12,Luzon,Coal,3858837.0
+2025-12,Luzon,Combined Cycle / Natural Gas,1149117.0
+2025-12,Luzon,Diesel,2397.0
+2025-12,Luzon,Gas Turbine,14061.0
+2025-12,Luzon,Geothermal,367766.0
+2025-12,Luzon,Hydro,466250.15
+2025-12,Luzon,Natural Gas,406816.0
+2025-12,Luzon,Renewable (Biomass),65069.7
+2025-12,Luzon,Renewable (Solar),263241.59
+2025-12,Luzon,Renewable (Wind),188082.0
+2025-12,Luzon,Thermal,0.0
+2025-12,Luzon,Total,6790164.51
+2025-12,Mindanao,Battery Energy Storage,1924.05
+2025-12,Mindanao,Bio-Gas,731.73
+2025-12,Mindanao,Coal,1017526.68
+2025-12,Mindanao,Diesel,38945.32
+2025-12,Mindanao,Geothermal,56752.21
+2025-12,Mindanao,Hydro,438758.97
+2025-12,Mindanao,Renewable (Biomass),23823.71
+2025-12,Mindanao,Renewable (Solar),9536.85
+2025-12,Mindanao,Total,1587999.52
+2025-12,Philippines,Total,9644140.09
+2025-12,Visayas,Battery Energy Storage,218382.83
+2025-12,Visayas,Coal,428821.28
+2025-12,Visayas,Diesel,36126.86
+2025-12,Visayas,Gas Turbine,0.0
+2025-12,Visayas,Geothermal,379142.46
+2025-12,Visayas,Hydro,81514.95
+2025-12,Visayas,Renewable (Biomass),41864.01
+2025-12,Visayas,Renewable (Solar),73103.06
+2025-12,Visayas,Renewable (Wind),7020.61
+2025-12,Visayas,Total,1265976.06
+2026-01,Luzon,Battery Energy Storage,9180.32
+2026-01,Luzon,Coal,3941754.0
+2026-01,Luzon,Combined Cycle / Natural Gas,969844.0
+2026-01,Luzon,Diesel,5239.0
+2026-01,Luzon,Gas Turbine,53602.0
+2026-01,Luzon,Geothermal,363324.0
+2026-01,Luzon,Hydro,396611.0
+2026-01,Luzon,Natural Gas,170617.0
+2026-01,Luzon,Renewable (Biomass),63426.0
+2026-01,Luzon,Renewable (Solar),284817.18
+2026-01,Luzon,Renewable (Wind),177669.65
+2026-01,Luzon,Thermal,0.0
+2026-01,Luzon,Total,6436084.15
+2026-01,Mindanao,Battery Energy Storage,1844.17
+2026-01,Mindanao,Bio-Gas,509.19
+2026-01,Mindanao,Coal,1017061.59
+2026-01,Mindanao,Diesel,15252.08
+2026-01,Mindanao,Geothermal,66360.62
+2026-01,Mindanao,Hydro,494652.44
+2026-01,Mindanao,Renewable (Biomass),23620.94
+2026-01,Mindanao,Renewable (Solar),9729.02
+2026-01,Mindanao,Total,1629030.05
+2026-01,Philippines,Total,9264374.75
+2026-01,Visayas,Battery Energy Storage,1554.97
+2026-01,Visayas,Coal,544493.39
+2026-01,Visayas,Diesel,36042.44
+2026-01,Visayas,Gas Turbine,0.0
+2026-01,Visayas,Geothermal,434436.05
+2026-01,Visayas,Hydro,38172.49
+2026-01,Visayas,Renewable (Biomass),40922.89
+2026-01,Visayas,Renewable (Solar),83898.27
+2026-01,Visayas,Renewable (Wind),19740.05
+2026-01,Visayas,Total,1199260.55
+2026-02,Luzon,Battery Energy Storage,8706.45
+2026-02,Luzon,Coal,3835510.0
+2026-02,Luzon,Combined Cycle / Natural Gas,1255382.0
+2026-02,Luzon,Diesel,1572.0
+2026-02,Luzon,Gas Turbine,53.0
+2026-02,Luzon,Geothermal,347950.0
+2026-02,Luzon,Hydro,443604.62
+2026-02,Luzon,Natural Gas,360412.0
+2026-02,Luzon,Renewable (Biomass),42468.8
+2026-02,Luzon,Renewable (Solar),324898.5
+2026-02,Luzon,Renewable (Wind),148393.6
+2026-02,Luzon,Thermal,0.0
+2026-02,Luzon,Total,6768950.97
+2026-02,Mindanao,Battery Energy Storage,2082.64
+2026-02,Mindanao,Bio-Gas,611.17
+2026-02,Mindanao,Coal,1003135.79
+2026-02,Mindanao,Diesel,17457.83
+2026-02,Mindanao,Geothermal,68226.67
+2026-02,Mindanao,Hydro,521111.68
+2026-02,Mindanao,Renewable (Biomass),24040.63
+2026-02,Mindanao,Renewable (Solar),9180.07
+2026-02,Mindanao,Total,1645846.48
+2026-02,Philippines,Total,9592686.56
+2026-02,Visayas,Battery Energy Storage,1689.55
+2026-02,Visayas,Coal,492946.79
+2026-02,Visayas,Diesel,30487.38
+2026-02,Visayas,Gas Turbine,0.0
+2026-02,Visayas,Geothermal,453272.75
+2026-02,Visayas,Hydro,36949.03
+2026-02,Visayas,Renewable (Biomass),48083.19
+2026-02,Visayas,Renewable (Solar),86073.4
+2026-02,Visayas,Renewable (Wind),28387.02
+2026-02,Visayas,Total,1177889.11
+2026-03,Luzon,Battery Energy Storage,8503.03
+2026-03,Luzon,Coal,3776934.0
+2026-03,Luzon,Combined Cycle / Natural Gas,1089276.0
+2026-03,Luzon,Diesel,12636.0
+2026-03,Luzon,Gas Turbine,51389.0
+2026-03,Luzon,Geothermal,254274.46
+2026-03,Luzon,Hydro,349745.41
+2026-03,Luzon,Natural Gas,311817.0
+2026-03,Luzon,Renewable (Biomass),44919.0
+2026-03,Luzon,Renewable (Solar),377343.08
+2026-03,Luzon,Renewable (Wind),124949.27
+2026-03,Luzon,Thermal,0.0
+2026-03,Luzon,Total,6401786.25
+2026-03,Mindanao,Battery Energy Storage,1668.28
+2026-03,Mindanao,Bio-Gas,792.2
+2026-03,Mindanao,Coal,882573.83
+2026-03,Mindanao,Diesel,12506.78
+2026-03,Mindanao,Geothermal,62928.59
+2026-03,Mindanao,Hydro,431396.08
+2026-03,Mindanao,Renewable (Biomass),20366.61
+2026-03,Mindanao,Renewable (Solar),9346.11
+2026-03,Mindanao,Total,1421578.48
+2026-03,Philippines,Total,9034942.58
+2026-03,Visayas,Battery Energy Storage,1344.49
+2026-03,Visayas,Coal,601719.01
+2026-03,Visayas,Diesel,16316.5
+2026-03,Visayas,Gas Turbine,0.0
+2026-03,Visayas,Geothermal,385982.14
+2026-03,Visayas,Hydro,32310.84
+2026-03,Visayas,Renewable (Biomass),47519.44
+2026-03,Visayas,Renewable (Solar),107149.27
+2026-03,Visayas,Renewable (Wind),19236.16
+2026-03,Visayas,Total,1211577.85
+2026-04,Luzon,Battery Energy Storage,13535.44
+2026-04,Luzon,Coal,4525277.0
+2026-04,Luzon,Combined Cycle / Natural Gas,1278259.0
+2026-04,Luzon,Diesel,4607.0
+2026-04,Luzon,Gas Turbine,125233.0
+2026-04,Luzon,Geothermal,350066.0
+2026-04,Luzon,Hydro,314795.54
+2026-04,Luzon,Natural Gas,448791.0
+2026-04,Luzon,Renewable (Biomass),60795.0
+2026-04,Luzon,Renewable (Solar),552572.56
+2026-04,Luzon,Renewable (Wind),26601.63
+2026-04,Luzon,Thermal,0.0
+2026-04,Luzon,Total,7700533.17
+2026-04,Mindanao,Battery Energy Storage,2447.83
+2026-04,Mindanao,Bio-Gas,895.5
+2026-04,Mindanao,Coal,1256418.77
+2026-04,Mindanao,Diesel,1113.45
+2026-04,Mindanao,Geothermal,67258.37
+2026-04,Mindanao,Hydro,426993.02
+2026-04,Mindanao,Renewable (Biomass),22706.34
+2026-04,Mindanao,Renewable (Solar),11941.35
+2026-04,Mindanao,Total,1789774.63
+2026-04,Philippines,Total,10840091.27
+2026-04,Visayas,Battery Energy Storage,2437.45
+2026-04,Visayas,Coal,643849.86
+2026-04,Visayas,Diesel,9612.08
+2026-04,Visayas,Gas Turbine,0.0
+2026-04,Visayas,Geothermal,471404.61
+2026-04,Visayas,Hydro,23502.32
+2026-04,Visayas,Renewable (Biomass),46170.5
+2026-04,Visayas,Renewable (Solar),139288.03
+2026-04,Visayas,Renewable (Wind),13518.62
+2026-04,Visayas,Total,1349783.47
+2026-05,Luzon,Battery Energy Storage,14053.48
+2026-05,Luzon,Coal,4947590.0
+2026-05,Luzon,Combined Cycle / Natural Gas,1351886.0
+2026-05,Luzon,Diesel,68101.0
+2026-05,Luzon,Gas Turbine,171234.0
+2026-05,Luzon,Geothermal,345565.0
+2026-05,Luzon,Hydro,275956.0
+2026-05,Luzon,Natural Gas,471971.0
+2026-05,Luzon,Renewable (Biomass),53333.0
+2026-05,Luzon,Renewable (Solar),606408.85
+2026-05,Luzon,Renewable (Wind),49306.11
+2026-05,Luzon,Thermal,0.0
+2026-05,Luzon,Total,8355404.44
+2026-05,Mindanao,Battery Energy Storage,2350.1
+2026-05,Mindanao,Bio-Gas,870.84
+2026-05,Mindanao,Coal,1250968.87
+2026-05,Mindanao,Diesel,41718.85
+2026-05,Mindanao,Geothermal,61702.28
+2026-05,Mindanao,Hydro,435946.8
+2026-05,Mindanao,Renewable (Biomass),16360.76
+2026-05,Mindanao,Renewable (Solar),12946.39
+2026-05,Mindanao,Total,1822864.89
+2026-05,Philippines,Total,11482866.53
+2026-05,Visayas,Battery Energy Storage,2414.0
+2026-05,Visayas,Coal,591598.09
+2026-05,Visayas,Diesel,64757.52
+2026-05,Visayas,Gas Turbine,0.0
+2026-05,Visayas,Geothermal,459839.71
+2026-05,Visayas,Hydro,19730.49
+2026-05,Visayas,Renewable (Biomass),34991.3
+2026-05,Visayas,Renewable (Solar),120703.98
+2026-05,Visayas,Renewable (Wind),10562.11
+2026-05,Visayas,Total,1304597.2
+2026-06,Luzon,Battery Energy Storage,13767.18
+2026-06,Luzon,Coal,5071807.0
+2026-06,Luzon,Combined Cycle / Natural Gas,1440128.0
+2026-06,Luzon,Diesel,60210.0
+2026-06,Luzon,Gas Turbine,91698.0
+2026-06,Luzon,Geothermal,359188.0
+2026-06,Luzon,Hydro,305414.5
+2026-06,Luzon,Natural Gas,488686.0
+2026-06,Luzon,Renewable (Biomass),46887.2
+2026-06,Luzon,Renewable (Solar),559879.84
+2026-06,Luzon,Renewable (Wind),47351.65
+2026-06,Luzon,Thermal,0.0
+2026-06,Luzon,Total,8485017.37
+2026-06,Mindanao,Battery Energy Storage,2540.24
+2026-06,Mindanao,Bio-Gas,838.25
+2026-06,Mindanao,Coal,1184736.23
+2026-06,Mindanao,Diesel,89628.93
+2026-06,Mindanao,Geothermal,66691.65
+2026-06,Mindanao,Hydro,493264.61
+2026-06,Mindanao,Renewable (Biomass),8585.21
+2026-06,Mindanao,Renewable (Solar),12324.05
+2026-06,Mindanao,Total,1858609.17
+2026-06,Philippines,Total,11648223.74
+2026-06,Visayas,Battery Energy Storage,2414.0
+2026-06,Visayas,Coal,591598.09
+2026-06,Visayas,Diesel,64757.52
+2026-06,Visayas,Gas Turbine,0.0
+2026-06,Visayas,Geothermal,459839.71
+2026-06,Visayas,Hydro,19730.49
+2026-06,Visayas,Renewable (Biomass),34991.3
+2026-06,Visayas,Renewable (Solar),120703.98
+2026-06,Visayas,Renewable (Wind),10562.11
+2026-06,Visayas,Total,1304597.2
+2026-07,Luzon,Battery Energy Storage,14631.0
+2026-07,Luzon,Coal,4814832.0
+2026-07,Luzon,Combined Cycle / Natural Gas,1277781.0
+2026-07,Luzon,Diesel,49075.0
+2026-07,Luzon,Gas Turbine,43654.0
+2026-07,Luzon,Geothermal,299738.0
+2026-07,Luzon,Hydro,244774.53
+2026-07,Luzon,Natural Gas,484605.0
+2026-07,Luzon,Renewable (Biomass),44688.6
+2026-07,Luzon,Renewable (Solar),593340.66
+2026-07,Luzon,Renewable (Wind),48732.61
+2026-07,Luzon,Thermal,0.0
+2026-07,Luzon,Total,7915852.4
+2026-07,Mindanao,Battery Energy Storage,2340.75
+2026-07,Mindanao,Bio-Gas,762.87
+2026-07,Mindanao,Coal,1104693.77
+2026-07,Mindanao,Diesel,51163.89
+2026-07,Mindanao,Geothermal,63422.31
+2026-07,Mindanao,Hydro,491667.18
+2026-07,Mindanao,Renewable (Biomass),8784.19
+2026-07,Mindanao,Renewable (Solar),11105.25
+2026-07,Mindanao,Total,1733940.21
+2026-07,Philippines,Total,10886799.1
+2026-07,Visayas,Battery Energy Storage,3271.3
+2026-07,Visayas,Coal,587371.06
+2026-07,Visayas,Diesel,45556.61
+2026-07,Visayas,Gas Turbine,0.0
+2026-07,Visayas,Geothermal,461561.46
+2026-07,Visayas,Hydro,21725.1
+2026-07,Visayas,Renewable (Biomass),8172.94
+2026-07,Visayas,Renewable (Solar),102462.66
+2026-07,Visayas,Renewable (Wind),6885.36
+2026-07,Visayas,Total,1237006.49
+2026-08,Luzon,Battery Energy Storage,17501.53
+2026-08,Luzon,Coal,4252014.0
+2026-08,Luzon,Combined Cycle / Natural Gas,1175292.0
+2026-08,Luzon,Diesel,30958.0
+2026-08,Luzon,Gas Turbine,23678.0
+2026-08,Luzon,Geothermal,328846.0
+2026-08,Luzon,Hydro,549445.0
+2026-08,Luzon,Natural Gas,423748.0
+2026-08,Luzon,Renewable (Biomass),38463.0
+2026-08,Luzon,Renewable (Solar),404769.03
+2026-08,Luzon,Renewable (Wind),98841.0
+2026-08,Luzon,Thermal,0.0
+2026-08,Luzon,Total,7343555.56
+2026-08,Mindanao,Battery Energy Storage,2738.06
+2026-08,Mindanao,Bio-Gas,851.51
+2026-08,Mindanao,Coal,1101680.7
+2026-08,Mindanao,Diesel,128256.71
+2026-08,Mindanao,Geothermal,66738.95
+2026-08,Mindanao,Hydro,470260.98
+2026-08,Mindanao,Renewable (Biomass),15955.61
+2026-08,Mindanao,Renewable (Solar),21422.6
+2026-08,Mindanao,Total,1807905.12
+2026-08,Philippines,Total,10461518.07
+2026-08,Visayas,Battery Energy Storage,3624.0
+2026-08,Visayas,Coal,579961.69
+2026-08,Visayas,Diesel,93298.08
+2026-08,Visayas,Gas Turbine,0.0
+2026-08,Visayas,Geothermal,472036.06
+2026-08,Visayas,Hydro,27979.34
+2026-08,Visayas,Renewable (Biomass),0.0
+2026-08,Visayas,Renewable (Solar),117560.95
+2026-08,Visayas,Renewable (Wind),15597.27
+2026-08,Visayas,Total,1310057.39
+2026-09,Luzon,Battery Energy Storage,19288.8
+2026-09,Luzon,Coal,3831103.0
+2026-09,Luzon,Combined Cycle / Natural Gas,1293259.0
+2026-09,Luzon,Diesel,27073.0
+2026-09,Luzon,Gas Turbine,60839.0
+2026-09,Luzon,Geothermal,353574.0
+2026-09,Luzon,Hydro,816519.0
+2026-09,Luzon,Natural Gas,432337.0
+2026-09,Luzon,Renewable (Biomass),41098.0
+2026-09,Luzon,Renewable (Solar),553140.49
+2026-09,Luzon,Renewable (Wind),82855.57
+2026-09,Luzon,Thermal,0.0
+2026-09,Luzon,Total,7511086.86
+2026-09,Mindanao,Battery Energy Storage,2695.11
+2026-09,Mindanao,Bio-Gas,823.1
+2026-09,Mindanao,Coal,1122687.19
+2026-09,Mindanao,Diesel,126750.45
+2026-09,Mindanao,Geothermal,64271.65
+2026-09,Mindanao,Hydro,408767.34
+2026-09,Mindanao,Renewable (Biomass),13842.88
+2026-09,Mindanao,Renewable (Solar),33701.84
+2026-09,Mindanao,Total,1773539.56
+2026-09,Philippines,Total,10653613.87
+2026-09,Visayas,Battery Energy Storage,3703.21
+2026-09,Visayas,Coal,635755.86
+2026-09,Visayas,Diesel,93085.96
+2026-09,Visayas,Gas Turbine,0.0
+2026-09,Visayas,Geothermal,482745.72
+2026-09,Visayas,Hydro,26092.04
+2026-09,Visayas,Renewable (Biomass),85.19
+2026-09,Visayas,Renewable (Solar),117894.83
+2026-09,Visayas,Renewable (Wind),9624.64
+2026-09,Visayas,Total,1368987.45
