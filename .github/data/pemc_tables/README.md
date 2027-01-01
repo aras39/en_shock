@@ -9,6 +9,9 @@ Built 1 January 2027 for the El Niño electricity model (Philippines).
 | `pemc_monthly_by_grid_2011_2026.csv` | Main table. One row per WESM billing month (26th of the previous month to the 25th), January 2011 to September 2026 (189 rows; January 2018 has no report). |
 | `pemc_monthly_raw_answers.csv` | The values as read from each report, before the steps below, with the reader's note and a quoted phrase from the report. |
 | `pemc_monthly_task.md` | The reading instructions used for every report. |
+| `pemc_hydro_outage_by_month.csv` | Hydro plant outages by billing month from the outage lists of the reports (58 reports, mostly July 2022 to September 2026; earlier lists are in another layout and not parsed): number of hydro outage rows, rows whose cause is lack of water, and average MW out (all causes; water-related only). |
+| `pemc_hydro_outage_rows.csv` | Each hydro outage row: report, page, plant and unit, MW, date out and in, cause as printed, water-related flag. |
+| `build_hydro_outage.py` | Rebuilds the two hydro outage files from the page texts. |
 | `ngcp_billing_month_mean.csv` | Billing-month mean of NGCP hourly load by grid (MW), 2013 to 2025, used for checks and gap filling. |
 
 Source documents: the 188 PEMC monthly reports (MMAR 2011 to June 2023, MMAH July 2023 to July 2024, MMS 2025 to September 2026) and their page texts, in `data/electricity_external/2027-01-01/pemc_monthly_reports/` on Azure.
@@ -42,6 +45,20 @@ Source documents: the 188 PEMC monthly reports (MMAR 2011 to June 2023, MMAH Jul
 - **July to September 2017:** Visayas market suspension and HVDC outage; September 2017 has only sub-period averages and is empty.
 - **March to May 2020:** COVID-19 lockdown.
 - **April 2026:** the market was suspended by the regulator; administered prices in all intervals. **May 2026:** the market restarted on 1 May; part of the month at administered prices.
+
+## Hydro outages for lack of water
+
+Water-related means the printed cause mentions insufficient water supply, low water or forebay elevation, low
+reservoir level, low inflow, hydrological constraints, rule curve or drought; water leaks and cooling water are
+excluded. Overlapping outages of the same unit are merged; an outage with no return date counts to the end of the
+billing period. Average MW out = MW-days within the billing period / days in the period.
+
+El Niño 2023-24 shows clearly: water-related hydro outages averaged 85 MW in March 2024, 240 MW in April, 355 MW in
+May and 76 MW in June (mostly Agus and Pulangi in Mindanao, and Bakun, Ambuklao and Binga in Luzon), against a
+March-June average of 17 MW in 2023, 1 MW in 2025 and 3 MW in 2026. The April 2024 report also says that hydro plants
+posted a significant increase in capacity on outage with the reduced water availability under El Niño.
+Limits: the lists record plant outages as the reports print them; derating short of an outage is not in them, and
+months before July 2022 are not covered.
 
 ## Gaps
 
