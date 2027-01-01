@@ -1,0 +1,29 @@
+period,year,residential_gwh,commercial_gwh,industrial_gwh,streetlight_gwh,total_gwh,source_kind,source_url
+Q1,2015,2262,3213,2584,33,8092,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/documents/pdf_listing/2017-11/1494838720.e3f9a47ae4901bc4ecb33ca90c9e6d30.pdf
+Q1,2016,2714,3620,2709,34,9077,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/documents/pdf_listing/2017-11/1494838720.e3f9a47ae4901bc4ecb33ca90c9e6d30.pdf
+Q1,2017,2746,3742,2795,34,9317,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1q_2019_mer_secform17q.pdf
+Q1,2018,2999,4036,3076,34,10145,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1q_2019_mer_secform17q.pdf
+Q1,2019,3010,4124,3212,35,10381,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1q_2019_mer_secform17q.pdf
+Q1,2020,3366,4343,3135,35,10879,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-05/1q_2022_mer_secform17q.pdf
+Q1,2021,3616,3560,3262,35,10473,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-05/1q_2022_mer_secform17q.pdf
+H1,2014,5147,6753,5334,65,17299,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/documents/pdf_listing/2017-11/1439779371.2f188fed467e09f4021966554128183f.pdf
+H1,2015,5289,6997,5401,66,17753,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/documents/pdf_listing/2017-11/1439779371.2f188fed467e09f4021966554128183f.pdf
+H1,2016,6173,,,,19717,press report of Meralco H1 release (residential and total only),https://poweredbycoal.blogspot.com/2016/08/meralco-h1-net-income-drops-8-to-p108b.html
+H1,2017,6333,8045,5892,,20338,press report of Meralco H1 release,https://poweredbycoal.blogspot.com/2017/08/revenue-rise-fails-to-lift-meralcos.html
+H1,2018,6715,8502,6379,69,21665,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1h_2020_mer_secform17q.pdf
+H1,2019,7146,8951,6656,70,22823,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1h_2020_mer_secform17q.pdf
+H1,2020,8115,7430,5523,71,21139,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/1h_2020_mer_secform17q.pdf
+9M,2014,7796,10278,8081,98,26253,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2018-03/1488265022.daa1958429fcac04ff6af90ff17a30a7.pdf
+9M,2015,8240,10849,8308,99,27496,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2018-03/1488265022.daa1958429fcac04ff6af90ff17a30a7.pdf
+9M,2016,9412,11856,8735,100,30103,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2018-03/1488265022.daa1958429fcac04ff6af90ff17a30a7.pdf
+9M,2017,9815,12382,9102,102,31401,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2018-11/sec_17-q_quarterly_report_3q_2018.pdf
+9M,2018,10111,12938,9768,104,32921,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2018-11/sec_17-q_quarterly_report_3q_2018.pdf
+9M,2019,10920,13712,10268,105,35005,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/9m_2020_mer_secform17q.pdf
+9M,2020,12543,11063,8827,106,32539,SEC 17-Q table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-02/9m_2020_mer_secform17q.pdf
+FY,2014,10364,13814,10850,,35160,Annual report five-year table (total from 2015 release),https://meralcomain.s3.ap-southeast-1.amazonaws.com/2019-05/meralco_unified_2018_ar_spreads_for_website.pdf
+FY,2015,11121,14654,11216,,37124,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2019-05/meralco_unified_2018_ar_spreads_for_website.pdf
+FY,2016,12444,15867,11697,,40142,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2019-05/meralco_unified_2018_ar_spreads_for_website.pdf
+FY,2017,13060,16597,12309,136,42102,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-06/2021_meralco_ar_-_digital_060322.pdf
+FY,2018,13555,17463,13156,139,44313,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-06/2021_meralco_ar_-_digital_060322.pdf
+FY,2019,14589,18483,13659,140,46871,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-06/2021_meralco_ar_-_digital_060322.pdf
+FY,2020,16488,14766,12176,142,43572,Annual report five-year table,https://meralcomain.s3.ap-southeast-1.amazonaws.com/2022-06/2021_meralco_ar_-_digital_060322.pdf

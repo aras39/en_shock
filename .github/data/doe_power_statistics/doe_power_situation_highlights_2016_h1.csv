@@ -1,0 +1,5 @@
+period,grid,residential_mwh,commercial_mwh,industrial_mwh,others_mwh,own_use_mwh,system_loss_mwh,electricity_consumption_mwh,source_url
+2016-H1,Luzon,7465905,7478511,6592978,1105503,4779351,2918793,30341041,https://legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2016_power_situation_highlight_jan_to_june.pdf
+2016-H1,Visayas,1421865,476071,596405,337560,6822,894360,3733082,https://legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2016_power_situation_highlight_jan_to_june.pdf
+2016-H1,Mindanao,1438119,596920,1229184,238224,8734,424392,3935573,https://legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2016_power_situation_highlight_jan_to_june.pdf
+2016-H1,Philippines,10325888,8551502,8418568,1681287,4794906,4237545,38009696,https://legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2016_power_situation_highlight_jan_to_june.pdf

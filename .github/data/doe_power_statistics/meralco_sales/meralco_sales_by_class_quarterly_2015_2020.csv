@@ -1,0 +1,99 @@
+year,quarter,customer_class,gwh,derivation
+2015,Q1,res,2262,reported
+2015,Q1,com,3213,reported
+2015,Q1,ind,2584,reported
+2015,Q1,tot,8092,reported
+2015,Q2,res,3027,H1 minus Q1
+2015,Q2,com,3784,H1 minus Q1
+2015,Q2,ind,2817,H1 minus Q1
+2015,Q2,tot,9661,H1 minus Q1
+2015,Q3,res,2951,9M minus H1
+2015,Q3,com,3852,9M minus H1
+2015,Q3,ind,2907,9M minus H1
+2015,Q3,tot,9743,9M minus H1
+2015,Q4,res,2881,FY minus 9M
+2015,Q4,com,3805,FY minus 9M
+2015,Q4,ind,2908,FY minus 9M
+2015,Q4,tot,9628,FY minus 9M
+2016,Q1,res,2714,reported
+2016,Q1,com,3620,reported
+2016,Q1,ind,2709,reported
+2016,Q1,tot,9077,reported
+2016,Q2,res,3459,H1 minus Q1
+2016,Q2,com,,H1 minus Q1
+2016,Q2,ind,,H1 minus Q1
+2016,Q2,tot,10640,H1 minus Q1
+2016,Q3,res,3239,9M minus H1
+2016,Q3,com,,9M minus H1
+2016,Q3,ind,,9M minus H1
+2016,Q3,tot,10386,9M minus H1
+2016,Q4,res,3032,FY minus 9M
+2016,Q4,com,4011,FY minus 9M
+2016,Q4,ind,2962,FY minus 9M
+2016,Q4,tot,10039,FY minus 9M
+2017,Q1,res,2746,reported
+2017,Q1,com,3742,reported
+2017,Q1,ind,2795,reported
+2017,Q1,tot,9317,reported
+2017,Q2,res,3587,H1 minus Q1
+2017,Q2,com,4303,H1 minus Q1
+2017,Q2,ind,3097,H1 minus Q1
+2017,Q2,tot,11021,H1 minus Q1
+2017,Q3,res,3482,9M minus H1
+2017,Q3,com,4337,9M minus H1
+2017,Q3,ind,3210,9M minus H1
+2017,Q3,tot,11063,9M minus H1
+2017,Q4,res,3245,FY minus 9M
+2017,Q4,com,4215,FY minus 9M
+2017,Q4,ind,3207,FY minus 9M
+2017,Q4,tot,10701,FY minus 9M
+2018,Q1,res,2999,reported
+2018,Q1,com,4036,reported
+2018,Q1,ind,3076,reported
+2018,Q1,tot,10145,reported
+2018,Q2,res,3716,H1 minus Q1
+2018,Q2,com,4466,H1 minus Q1
+2018,Q2,ind,3303,H1 minus Q1
+2018,Q2,tot,11520,H1 minus Q1
+2018,Q3,res,3396,9M minus H1
+2018,Q3,com,4436,9M minus H1
+2018,Q3,ind,3389,9M minus H1
+2018,Q3,tot,11256,9M minus H1
+2018,Q4,res,3444,FY minus 9M
+2018,Q4,com,4525,FY minus 9M
+2018,Q4,ind,3388,FY minus 9M
+2018,Q4,tot,11392,FY minus 9M
+2019,Q1,res,3010,reported
+2019,Q1,com,4124,reported
+2019,Q1,ind,3212,reported
+2019,Q1,tot,10381,reported
+2019,Q2,res,4136,H1 minus Q1
+2019,Q2,com,4827,H1 minus Q1
+2019,Q2,ind,3444,H1 minus Q1
+2019,Q2,tot,12442,H1 minus Q1
+2019,Q3,res,3774,9M minus H1
+2019,Q3,com,4761,9M minus H1
+2019,Q3,ind,3612,9M minus H1
+2019,Q3,tot,12182,9M minus H1
+2019,Q4,res,3669,FY minus 9M
+2019,Q4,com,4771,FY minus 9M
+2019,Q4,ind,3391,FY minus 9M
+2019,Q4,tot,11866,FY minus 9M
+2020,Q1,res,3366,reported
+2020,Q1,com,4343,reported
+2020,Q1,ind,3135,reported
+2020,Q1,tot,10879,reported
+2020,Q2,res,4749,H1 minus Q1
+2020,Q2,com,3087,H1 minus Q1
+2020,Q2,ind,2388,H1 minus Q1
+2020,Q2,tot,10260,H1 minus Q1
+2020,Q3,res,4428,9M minus H1
+2020,Q3,com,3633,9M minus H1
+2020,Q3,ind,3304,9M minus H1
+2020,Q3,tot,11400,9M minus H1
+2020,Q4,res,3945,FY minus 9M
+2020,Q4,com,3703,FY minus 9M
+2020,Q4,ind,3349,FY minus 9M
+2020,Q4,tot,11033,FY minus 9M
+2016,Q2+Q3,com,8236,9M minus Q1 (H1 split not published in sources found)
+2016,Q2+Q3,ind,6026,9M minus Q1 (H1 split not published in sources found)

@@ -109,6 +109,15 @@ rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The 
 (2020 workbook) and `combine_doe_generation.py` rebuild the monthly generation CSV; `parse_doe_sales_2024.py` and
 `parse_doe_sales_2025.py` the sales CSVs; `parse_doe_rates.py` the rates CSV ("NDA" cells and blanks left out).
 
+## Meralco sales by customer class and DOE first-half 2016 sales by grid (added 1 January 2027)
+
+| File | What it holds | Source |
+|---|---|---|
+| `meralco_sales/` | Meralco and Clark Electric sales by customer class, GWh: year-to-date 2014-2021 and derived quarters 2015-2020 (see its README) | Meralco SEC Form 17-Q reports and annual reports on meralcomain.s3.ap-southeast-1.amazonaws.com; press reports for H1 2016 and H1 2017 |
+| `doe_power_situation_highlights_2016_h1.csv` | Electricity sales by sector, own-use, system loss and consumption per grid, January-June 2016, MWh | DOE 1st Half 2016 Power Situation Highlights, legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2016_power_situation_highlight_jan_to_june.pdf |
+
+Both were read from the source PDFs with a web reading tool, because the hosts refuse downloads from this environment. Sectors add to the printed totals (within 1 MWh for DOE). DOE monthly sectoral sales for 2015-2020 were not found: the eFOI portal holding a published DOE reply (monthly by sector and grid, January 2015 to June 2020, tracking no. DOE-102899750463) has been under maintenance since October 2026, and no archived copy was found.
+
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
