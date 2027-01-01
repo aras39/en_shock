@@ -35,3 +35,23 @@ El Niño 2023-24 against 2025, same week of the year (RWL, m):
 Angat fell to 180.07 m on 22 May 2024, at its minimum operating level of 180 m.
 
 `parse_pagasa_dams.py` rebuilds the CSV from `page_texts/`.
+
+## August 2016 (after the 2015-16 El Niño), from a table image
+
+`pagasa_dam_levels_image_2016.csv`: same columns, nine dams, 3 and 4 August 2016 (table dated 4 August 2016, 6:00 AM).
+In 2015-2016 PAGASA posted the table as an image, not as text. The image the Wayback Machine holds is saved as
+`images/damstatus_20160804.gif` (saved by Alper Aras on 1 January 2027); the values were read from it by eye.
+Every value was checked against the table's own columns (24-hour change, deviation from NHWL, deviation from rule
+curve): all agree to 0.01 m. No image from January-June 2016, the driest months of that El Niño, was found in the archive.
+
+Two Augusts after an El Niño (RWL, m, 4 Aug 2016 against 24 Aug 2024):
+
+| Dam | 4 Aug 2016 | 24 Aug 2024 | Rule curve 2016 |
+|---|---|---|---|
+| Angat | 175.18 | 184.78 | 180.45 |
+| San Roque | 231.69 | 251.93 | 240.14 |
+| Pantabangan | 184.32 | 188.39 | 204.84 |
+| Magat | 160.45 | 183.92 | 179.19 |
+
+In August 2016 Angat was 4.8 m below its 180 m minimum operating level, and Pantabangan and Magat were about 20 m
+below their rule curves: the 2015-16 drawdown was deeper and lasted longer into the wet season than the 2023-24 one.
