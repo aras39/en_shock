@@ -139,6 +139,16 @@ Read from the PDF with a web reading tool, grid by grid; solar, wind and biomass
 
 `meralco_rates/`: Meralco average generation, transmission and distribution charges and average retail rate for 2014-2019 from its SEC Form 17-Q reports (official), plus a secondary monthly residential rate series for 2015-2018. See its README for the conflicts found in Meralco's own reports and why the two series should not be spliced with the DOE rates file.
 
+## DOE installed and dependable capacity per grid and technology, 2003-2025 (added 1 January 2027)
+
+| File | What it holds | Source |
+|---|---|---|
+| `doe_annual_capacity_by_grid_technology_2003_2025.csv` | Installed (nameplate) and dependable capacity, MW, for Luzon, Visayas, Mindanao and the Philippines (on-grid): hydro, geothermal, coal, natural gas, oil-based, renewable energy (RE, which includes hydro and geothermal) and total, 2003-2025 (long form: grid, capacity_type, item, year, mw) | DOE 2025 Power Statistics, "Installed and Dependable Capacity per Grid and per technology, 2003-2025" (based on the List of Existing Power Plants as of December 2025; updated 10 June 2026), linked from doe.gov.ph/data-and-prices/energy-statistics/electric-power-industry/2025-power-statistics (file on d24qbtp4vooyzi.cloudfront.net) |
+
+Read from the PDF with a web reading tool, grid by grid. Checks, all passed: the three grids add to the Philippines; coal + natural gas + oil-based + RE equals total; hydro + geothermal never exceeds RE; dependable never exceeds installed. The 2019 installed hydro values (Luzon 2,593, Visayas 19, Mindanao 1,147 MW) equal those in the 2019 Power Situation Report. Grid-connected and embedded plants are included; off-grid capacity is separated from 2021. "-" is stored as 0.
+
+Use for the hydro channel: divide hydro generation (`doe_annual_gross_generation_by_grid_technology_2003_2025.csv`) by installed hydro capacity x 8,760 hours to get the hydro capacity factor, which removes capacity additions. Mindanao's factor falls in El Nino years (about 48-53% in normal years; 41% in 2010, 41.5% and 32.7% in 2015-2016, 28.7% and 25.6% in 2019-2020), but the 2017-2020 lows are also affected by non-weather problems, so the model needs care there. Whether the hydro channel enters the model is not yet decided.
+
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
