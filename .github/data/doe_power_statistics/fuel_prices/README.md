@@ -19,3 +19,13 @@ usual benchmark for Philippine coal imports), `coal_south_africa_usd_mt`, `natga
 
 Use in the model: cost controls in the WESM price equation (coal about 60% of Philippine generation; natural gas from
 Malampaya and, since 2023, imported LNG; oil for peaking and off-grid).
+
+## Peso per US dollar, January 2000 to November 2026
+
+`bsp_php_per_usd_monthly_2000_2026.csv`: `php_per_usd_avg` (monthly average of the Bangko Sentral ng Pilipinas (BSP)
+reference rate) and `php_per_usd_end` (end of month). Source: BSP table "Philippine Peso per US Dollar Rate, for
+periods indicated" (1945 to November 2026), kept here as `BSP_PHP_per_USD_monthly_to_Nov2026.xlsx`. The BSP site is not
+reachable from the working environment; the workbook was taken from a public copy in the GitHub repository
+erinacuna-ustdsa/DSA4153-Group3-The-Peso-Pipeline (data/raw/, committed 4 December 2026). Check: annual averages from
+the monthly values equal BSP's published annual averages (2015 45.50, 2016 47.49, 2019 51.80, 2023 55.63, 2024 57.29).
+Rebuilt by `extract_php_usd.py`. Peso fuel cost = USD price x `php_per_usd_avg` for the same month.
