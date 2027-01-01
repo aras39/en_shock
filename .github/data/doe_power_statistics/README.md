@@ -135,6 +135,10 @@ Read from the PDF with a web reading tool (the file host refuses downloads from 
 
 Read from the PDF with a web reading tool, grid by grid; solar, wind and biomass are not split out here (they are inside RE). Checks, all passed: the three grids add to the Philippines for every item and year; coal + natural gas + oil-based + RE equals total grid generation for every grid and year; Philippine total generation equals Philippine electricity consumption in `doe_annual_sales_consumption_by_grid_sector_2003_2025.csv` in every year. By grid, generation differs from consumption by inter-grid transfers (Visayas to Luzon through the Leyte-Luzon link; Mindanao from 2023). Natural gas "-" from 2019 in Visayas and Mindanao is stored as 0. Data only: the hydro channel stays out of the El Niño model.
 
+## Meralco retail rates before 2018 (added 1 January 2027)
+
+`meralco_rates/`: Meralco average generation, transmission and distribution charges and average retail rate for 2014-2019 from its SEC Form 17-Q reports (official), plus a secondary monthly residential rate series for 2015-2018. See its README for the conflicts found in Meralco's own reports and why the two series should not be spliced with the DOE rates file.
+
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
