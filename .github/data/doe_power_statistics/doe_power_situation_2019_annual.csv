@@ -1,0 +1,121 @@
+item,grid,year,value,where,source
+peak_demand_mw,Luzon,2019,11344,"p.13, 21 June 2019; 11,476 with 132 MW of interruptible load added back",DOE 2019 Power Situation Report
+peak_demand_mw,Luzon,2018,10876,p.13,DOE 2019 Power Situation Report
+peak_demand_mw,Visayas,2019,2224,p.17,DOE 2019 Power Situation Report
+peak_demand_mw,Mindanao,2019,2013,"p.21, 8 May 2019",DOE 2019 Power Situation Report
+peak_demand_noncoincident_mw,Philippines,2019,15581,p.1,DOE 2019 Power Situation Report
+gross_generation_gwh,Luzon,2019,76176,"p.13 text (76,167 in the summary box, p.12)",DOE 2019 Power Situation Report
+gross_generation_gwh,Visayas,2019,16059,p.17,DOE 2019 Power Situation Report
+gross_generation_gwh,Mindanao,2019,13805,p.21,DOE 2019 Power Situation Report
+gross_generation_gwh,Philippines,2019,106041,p.1,DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_residential,Luzon,2019,22207,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_commercial,Luzon,2019,21912,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_industrial,Luzon,2019,19444,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_others,Luzon,2019,1229,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_own_use,Luzon,2019,6173,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_systems_loss,Luzon,2019,6722,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_total,Luzon,2019,77687,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_residential,Visayas,2019,4198,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_commercial,Visayas,2019,1887,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_industrial,Visayas,2019,4382,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_others,Visayas,2019,1072,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_own_use,Visayas,2019,1670,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_systems_loss,Visayas,2019,1340,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_total,Visayas,2019,14549,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_residential,Mindanao,2019,4146,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_commercial,Mindanao,2019,1677,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_industrial,Mindanao,2019,4368,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_others,Mindanao,2019,595,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_own_use,Mindanao,2019,1085,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_systems_loss,Mindanao,2019,1932,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+electricity_sales_and_consumption_gwh_total,Mindanao,2019,13805,"Figures 6, 9, 12 (pp.12, 16, 20)",DOE 2019 Power Situation Report
+installed_capacity_mw_grid,Luzon,2019,16870,Table 4 p.7,DOE 2019 Power Situation Report
+installed_capacity_mw_offgrid,Luzon,2019,416,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Luzon,2019,17286,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_grid,Luzon,2019,15261,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_offgrid,Luzon,2019,336,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Luzon,2019,15598,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_grid,Visayas,2019,3770,Table 4 p.7,DOE 2019 Power Situation Report
+installed_capacity_mw_offgrid,Visayas,2019,40,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Visayas,2019,3809,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_grid,Visayas,2019,3276,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_offgrid,Visayas,2019,30,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Visayas,2019,3306,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_grid,Mindanao,2019,4366,Table 4 p.7,DOE 2019 Power Situation Report
+installed_capacity_mw_offgrid,Mindanao,2019,70,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Mindanao,2019,4436,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_grid,Mindanao,2019,3780,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_offgrid,Mindanao,2019,52,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Mindanao,2019,3832,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_grid,Philippines,2019,25006,Table 4 p.7,DOE 2019 Power Situation Report
+installed_capacity_mw_offgrid,Philippines,2019,526,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Philippines,2019,25531,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_grid,Philippines,2019,22317,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_offgrid,Philippines,2019,419,Table 4,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Philippines,2019,22736,Table 4,DOE 2019 Power Situation Report
+installed_capacity_mw_coal,Luzon,2019,6929,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_coal,Luzon,2019,6520,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_oil_based,Luzon,2019,2585,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_oil_based,Luzon,2019,1739,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_natural_gas,Luzon,2019,3452,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_natural_gas,Luzon,2019,3286,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_renewable_total,Luzon,2019,4320,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_renewable_total,Luzon,2019,4053,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_geothermal,Luzon,2019,865,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_geothermal,Luzon,2019,824,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_hydro,Luzon,2019,2593,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_hydro,Luzon,2019,2498,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_biomass,Luzon,2019,164,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_biomass,Luzon,2019,105,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_solar,Luzon,2019,362,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_solar,Luzon,2019,289,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_wind,Luzon,2019,337,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_wind,Luzon,2019,337,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Luzon,2019,17286,Table 7 p.12,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Luzon,2019,15598,Table 7 p.12,DOE 2019 Power Situation Report
+installed_capacity_mw_coal,Visayas,2019,1399,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_coal,Visayas,2019,1349,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_oil_based,Visayas,2019,742,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_oil_based,Visayas,2019,505,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_natural_gas,Visayas,2019,1,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_natural_gas,Visayas,2019,0,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_renewable_total,Visayas,2019,1667,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_renewable_total,Visayas,2019,1452,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_geothermal,Visayas,2019,955,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_geothermal,Visayas,2019,865,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_hydro,Visayas,2019,19,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_hydro,Visayas,2019,19,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_biomass,Visayas,2019,127,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_biomass,Visayas,2019,97,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_solar,Visayas,2019,476,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_solar,Visayas,2019,381,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_wind,Visayas,2019,90,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_wind,Visayas,2019,90,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Visayas,2019,3809,Table 10 p.16,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Visayas,2019,3306,Table 10 p.16,DOE 2019 Power Situation Report
+installed_capacity_mw_coal,Mindanao,2019,2089,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_coal,Mindanao,2019,1874,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_oil_based,Mindanao,2019,936,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_oil_based,Mindanao,2019,771,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_natural_gas,Mindanao,2019,0,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_natural_gas,Mindanao,2019,0,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_renewable_total,Mindanao,2019,1412,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_renewable_total,Mindanao,2019,1186,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_geothermal,Mindanao,2019,108,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_geothermal,Mindanao,2019,103,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_hydro,Mindanao,2019,1147,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_hydro,Mindanao,2019,991,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_biomass,Mindanao,2019,73,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_biomass,Mindanao,2019,25,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_solar,Mindanao,2019,84,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_solar,Mindanao,2019,67,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_wind,Mindanao,2019,0,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_wind,Mindanao,2019,0,Table 13 p.20,DOE 2019 Power Situation Report
+installed_capacity_mw_total,Mindanao,2019,4436,Table 13 p.20,DOE 2019 Power Situation Report
+dependable_capacity_mw_total,Mindanao,2019,3832,Table 13 p.20,DOE 2019 Power Situation Report
+alert_yellow_count,Luzon,2019,46,"p.9: mainly high demand with the mild El Nino, which also lowered hydro capacity in the summer months",DOE 2019 Power Situation Report
+alert_red_count,Luzon,2019,16,p.9; red alerts led to load dropping and the Interruptible Load Program,DOE 2019 Power Situation Report
+alert_yellow_count,Visayas,2019,186,p.10 (alert notices),DOE 2019 Power Situation Report
+alert_red_count,Visayas,2019,10,p.10,DOE 2019 Power Situation Report
+alert_yellow_count,Mindanao,2019,0,p.10; the mild El Nino depleted Agus-Pulangi hydro capacity,DOE 2019 Power Situation Report
+alert_red_count,Mindanao,2019,0,p.10,DOE 2019 Power Situation Report

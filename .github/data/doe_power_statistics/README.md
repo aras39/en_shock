@@ -29,6 +29,7 @@ grid-connected, embedded and off-grid generators and excludes battery storage (B
 | `doe_monthly_peak_demand_2023_2024.csv` | Monthly peak demand (MW) by grid (Luzon, Visayas, Mindanao), from the data labels of Figures 2-4 of the DOE 2024 Power Situation Report (source NGCP) | Jan 2023 to Dec 2024 |
 | `doe_monthly_peak_demand_2019_2020.csv` | Monthly peak demand (MW) by grid, from the data labels of Figures 5, 9 and 13 of the DOE 2020 Power Situation Report (source NGCP). With the 2000-2019 and 2023-2024 files this leaves only 2021-2022 without monthly peaks | Jan 2019 to Dec 2020 |
 | `doe_power_situation_2020_annual.csv` | Annual 2020 (and some 2019) figures from the 2020 Power Situation Report: peak demand by grid with dates, sales and consumption by grid, gross generation by grid, installed and dependable capacity by grid (grid, off-grid) and by technology, yellow and red alerts by grid with dates | 2019, 2020 |
+| `doe_power_situation_2019_annual.csv` | Annual 2019 figures from the 2019 Power Situation Report: peak demand by grid with dates, gross generation by grid, sales and consumption by grid and sector, installed and dependable capacity by grid (grid, off-grid) and by technology within each grid (incl. hydro: Luzon 2,593, Visayas 19, Mindanao 1,147 MW installed), yellow and red alerts by grid | 2019 |
 | `doe_alert_days_by_grid_2013_2024.csv` | Days with red and yellow alert notices per year, by grid, from the data tables under Figures 34-36 of the 2024 Power Situation Report (source NGCP) | 2013 to 2024 |
 | `doe_power_situation_2024_annual.csv` | Annual 2024 figures from the 2024 Power Situation Report: gross generation by grid and (national) by plant type, peak demand by grid (2023 and 2024, and the PDP forecast for 2024), consumption by sector (2023 and 2024, MWh), installed and dependable capacity by grid, grid distribution utility sales by grid. Columns `item`, `grid`, `year`, `value`, `where` (page or figure) | 2023, 2024 |
 
@@ -61,6 +62,10 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
   grid-months; the exception is Visayas, March 2019 (2,010 MW in the report, 1,956 MW in the DOE series). The largest
   monthly value equals the annual peak in the text for each grid and year (2020: Luzon 11,103, Visayas 2,201, Mindanao
   1,978 MW). Sales by grid add up to the Philippines total within 1 GWh; capacity by technology within 1 MW.
+- 2019 Power Situation Report: capacity by technology adds up to each grid's total within 1 MW, and sectors add up
+  to each grid's consumption within 2 GWh. Luzon gross generation is 76,176 GWh in the text and 76,167 GWh in the
+  summary box; the text value is used. The report counts 46 yellow and 16 red alerts for Luzon in 2019, while the
+  2024 report's NGCP chart counts 66 yellow and 17 red alert days: the first counts alert notices, the second days.
 - Monthly peak demand: in every grid and year the largest monthly value equals DOE's annual maximum; the 2018 and
   2019 editions agree on all 648 overlapping values (2001-2018).
 
@@ -82,6 +87,7 @@ the Compendium are left out (they can be computed). An empty value is a blank ce
 | `DOE_2001_2025_annual_peak_demand.pdf` | System Peak Demand per Grid, 2001-2025 (annual; no CSV, the values are in `data/electricity/doe_capacity_peak_by_grid.csv`) | same page |
 | `DOE_rates_per_customer_class_DU_region.xlsx` | Rates per Customer Class, Per DU, Per Region (Google Sheet linked from the DOE Electricity Rates page, doe.gov.ph/data-and-prices/electricity, last reviewed 27 July 2026), exported 1 January 2027 | docs.google.com/spreadsheets/d/1oGc1iGpacELS6tkHjesvAeKZo8v2iv4UkYFY04e0p-I |
 | `DOE_2024_Power_Situation_Report.pdf` | 2024 Power Situation Report, DOE Electric Power Industry Management Bureau (48 pages) | DOE file server d24qbtp4vooyzi.cloudfront.net (2024 Power Situation Report.pdf), downloaded by Alper Aras |
+| `DOE_2019_Power_Situation_Report.pdf` | 2019 Power Situation Report, DOE EPIMB (62 pages) | legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2019-power-situation-report.pdf, downloaded by Alper Aras |
 | `DOE_2020_Power_Situation_Report.pdf` | 2020 Power Situation Report, as of 9 September 2021, DOE EPIMB (52 pages) | legacy.doe.gov.ph/sites/default/files/pdf/electric_power/2020_power-situation-report_as_of_09-september-2021.pdf, downloaded by Alper Aras |
 | `DOE_Compendium_Energy_Statistics_1990_2021.pdf` | Compendium of Philippine Energy Statistics and Information, Issue No. 2 (1990-2021), DOE Energy Policy and Planning Bureau | old doe.gov.ph Energy Statistics pages (Compendium of Energy Statistics) |
 
@@ -97,10 +103,12 @@ list annual tables and monthly peak demand, but no monthly generation). The 2024
 was not found in the archive; for 2024 only monthly consumption by grid is available. Monthly peak demand for 2021-2022 was not found either (2019-2020 are in the 2020 and 2023-2024 in the 2024 Power Situation Report); hourly NGCP load by grid
 for 2013-2025 is in `data/electricity_external/2026-12-30/`.
 
-The 2019 and 2022 Power Situation Reports exist (legacy.doe.gov.ph, electric_power) but are not in this folder
+The 2022 Power Situation Report exists (legacy.doe.gov.ph, electric_power) but is not in this folder
 yet. DOE lists no Power Situation Report for 2021 or 2023.
 
-The 2024 Power Situation Report links the year to El Niño: PAGASA dates the event July 2023 to June 2024; the 11.2%
+The 2019 report attributes Luzon's 2019 alerts mainly to high demand with the mild El Niño, which also lowered the
+available hydro capacity in the summer months, and says the mild El Niño depleted the Agus-Pulangi hydro capacity in
+Mindanao (pp.9-10). The 2024 Power Situation Report links the year to El Niño: PAGASA dates the event July 2023 to June 2024; the 11.2%
 rise in the national peak is attributed mainly to El Niño-driven electricity use with record heat index (p.10); wind
 generation fell 5.3% because of an El Niño-related wind drought (p.16); and the rise in yellow and red alerts in Luzon
 and Visayas is attributed to a demand surge together with reduced hydro availability, mostly in the summer months
