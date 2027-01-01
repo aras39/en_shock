@@ -8,6 +8,7 @@ on 1 January 2027 and converted to CSV here. Values are as DOE published them; n
 
 | File | Content | Period |
 |---|---|---|
+| `doe_monthly_electricity_sales_consumption_2022_2025.csv` | **Series for the model.** Monthly electricity sales by sector (residential, commercial, industrial, others), own-use, system loss and total consumption (MWh), by grid and Philippines; 2022-2023 from the DOE PDFs below (`parse_doe_sales_2022_2023.py`, also `doe_monthly_electricity_sales_consumption_2022_2023.csv`), 2024-2025 from the existing tables. Checks: sectors add to total sales, sales + own-use + loss add to consumption, grids add to Philippines (all within 1 MWh rounding); 2022 and 2023 total consumption equal DOE total gross generation (111,515,669 and 118,003,909 MWh) | Jan 2022 to Dec 2025 |
 | `doe_monthly_gross_generation_2020_2025.csv` | Monthly gross generation (MWh) by grid (Luzon, Visayas, Mindanao, Philippines) and plant type (coal, oil-based and its sub-types, natural gas, renewable energy and its sub-types, total) | Jan 2020 to Dec 2025, without 2024 |
 | `monthly_peak_demand_by_grid_2000_2024.csv` | **Series for the model.** Monthly peak demand (MW) by grid, one value per grid-month, with its source: DOE series 2000-2019, DOE 2020 report for 2020, the NGCP-based estimate for 2021-2022 (`is_estimate` = true), DOE 2024 report for 2023-2024. Do not use NGCP hourly load for Mindanao in late 2023: that series has errors there | Jan 2000 to Dec 2024 |
 | `doe_monthly_peak_demand_2000_2019.csv` | Monthly system peak demand (MW) by grid | Jan 2000 to Dec 2019 |
@@ -125,3 +126,6 @@ rise in the national peak is attributed mainly to El Niño-driven electricity us
 generation fell 5.3% because of an El Niño-related wind drought (p.16); and the rise in yellow and red alerts in Luzon
 and Visayas is attributed to a demand surge together with reduced hydro availability, mostly in the summer months
 (p.45). Visayas had 36 alert notices (28 yellow, 8 red), mainly April to May, with rotating brownouts (p.11).
+
+| `DOE_2022_monthly_electricity_sales_consumption_wayback.pdf` | 2022 Monthly Electricity Sales and Power Consumption by Sector, per grid, as of 21 June 2023 (final, 29 Aug 2023) | web.archive.org copy of www.doe.gov.ph/sites/default/files/pdf/energy_statistics/2022-MONTHLY-Electricity-Sales-and-Consumption_LVM PHL-final-08292023.pdf |
+| `DOE_2023_monthly_electricity_sales_consumption_wayback.pdf` | 2023 Monthly Electricity Sales and Power Consumption by Sector, per grid (file 08_PHL_Summary_Electricity_Sales_and_Consumption_rev1.pdf) | web.archive.org copy of doe.gov.ph/sites/default/files/pdf/energy_statistics/08_PHL_Summary_Electricity_Sales_and_Consumption_rev1.pdf |
