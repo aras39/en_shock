@@ -1,0 +1,737 @@
+grid,item,year,mwh
+Luzon,Residential,2003,11795920
+Luzon,Residential,2004,12114757
+Luzon,Residential,2005,12037503
+Luzon,Residential,2006,11801709
+Luzon,Residential,2007,12129245
+Luzon,Residential,2008,12235803
+Luzon,Residential,2009,12801337
+Luzon,Residential,2010,13865105
+Luzon,Residential,2011,13558194
+Luzon,Residential,2012,14262257
+Luzon,Residential,2013,15055561
+Luzon,Residential,2014,15304067
+Luzon,Residential,2015,16527747
+Luzon,Residential,2016,18650032
+Luzon,Residential,2017,19626457
+Luzon,Residential,2018,20557265
+Luzon,Residential,2019,22207228
+Luzon,Residential,2020,24992520
+Luzon,Residential,2021,25358808
+Luzon,Residential,2022,25691925
+Luzon,Residential,2023,26782632
+Luzon,Residential,2024,29656835
+Luzon,Residential,2025,29764066
+Luzon,Commercial,2003,9649022
+Luzon,Commercial,2004,10138137
+Luzon,Commercial,2005,10495060
+Luzon,Commercial,2006,10865084
+Luzon,Commercial,2007,11503251
+Luzon,Commercial,2008,12065744
+Luzon,Commercial,2009,12519046
+Luzon,Commercial,2010,13684231
+Luzon,Commercial,2011,13975287
+Luzon,Commercial,2012,14905458
+Luzon,Commercial,2013,15509869
+Luzon,Commercial,2014,16102599
+Luzon,Commercial,2015,17272475
+Luzon,Commercial,2016,18726890
+Luzon,Commercial,2017,19600604
+Luzon,Commercial,2018,20691045
+Luzon,Commercial,2019,21911666
+Luzon,Commercial,2020,17787676
+Luzon,Commercial,2021,18163993
+Luzon,Commercial,2022,20951225
+Luzon,Commercial,2023,22501471
+Luzon,Commercial,2024,23904218
+Luzon,Commercial,2025,24239525
+Luzon,Industrial,2003,10476442
+Luzon,Industrial,2004,10148988
+Luzon,Industrial,2005,10669917
+Luzon,Industrial,2006,10562722
+Luzon,Industrial,2007,11033946
+Luzon,Industrial,2008,11522202
+Luzon,Industrial,2009,11745017
+Luzon,Industrial,2010,13030042
+Luzon,Industrial,2011,13393636
+Luzon,Industrial,2012,14085532
+Luzon,Industrial,2013,14378824
+Luzon,Industrial,2014,14939121
+Luzon,Industrial,2015,15875875
+Luzon,Industrial,2016,17094048
+Luzon,Industrial,2017,18028994
+Luzon,Industrial,2018,19352877
+Luzon,Industrial,2019,19443904
+Luzon,Industrial,2020,17161923
+Luzon,Industrial,2021,19002657
+Luzon,Industrial,2022,19285187
+Luzon,Industrial,2023,19471728
+Luzon,Industrial,2024,20305933
+Luzon,Industrial,2025,20582181
+Luzon,Others,2003,547072
+Luzon,Others,2004,622797
+Luzon,Others,2005,588557
+Luzon,Others,2006,711883
+Luzon,Others,2007,768443
+Luzon,Others,2008,791669
+Luzon,Others,2009,794033
+Luzon,Others,2010,809417
+Luzon,Others,2011,779129
+Luzon,Others,2012,810429
+Luzon,Others,2013,858922
+Luzon,Others,2014,894719
+Luzon,Others,2015,913226
+Luzon,Others,2016,942178
+Luzon,Others,2017,991390
+Luzon,Others,2018,940124
+Luzon,Others,2019,1228833
+Luzon,Others,2020,1170022
+Luzon,Others,2021,1895004
+Luzon,Others,2022,1607214
+Luzon,Others,2023,1730105
+Luzon,Others,2024,2078315
+Luzon,Others,2025,2119259
+Luzon,Electricity Sales,2003,32468456
+Luzon,Electricity Sales,2004,33024680
+Luzon,Electricity Sales,2005,33791038
+Luzon,Electricity Sales,2006,33941398
+Luzon,Electricity Sales,2007,35434885
+Luzon,Electricity Sales,2008,36615419
+Luzon,Electricity Sales,2009,37859434
+Luzon,Electricity Sales,2010,41388794
+Luzon,Electricity Sales,2011,41706246
+Luzon,Electricity Sales,2012,44063677
+Luzon,Electricity Sales,2013,45803175
+Luzon,Electricity Sales,2014,47240505
+Luzon,Electricity Sales,2015,50589323
+Luzon,Electricity Sales,2016,55413149
+Luzon,Electricity Sales,2017,58247445
+Luzon,Electricity Sales,2018,61541312
+Luzon,Electricity Sales,2019,64791630
+Luzon,Electricity Sales,2020,61112142
+Luzon,Electricity Sales,2021,64420461
+Luzon,Electricity Sales,2022,67535552
+Luzon,Electricity Sales,2023,70485936
+Luzon,Electricity Sales,2024,75945302
+Luzon,Electricity Sales,2025,76705030
+Luzon,Own-Use,2003,2825775
+Luzon,Own-Use,2004,3856057
+Luzon,Own-Use,2005,3738405
+Luzon,Own-Use,2006,3443789
+Luzon,Own-Use,2007,3140721
+Luzon,Own-Use,2008,3069218
+Luzon,Own-Use,2009,2666262
+Luzon,Own-Use,2010,3729375
+Luzon,Own-Use,2011,4113775
+Luzon,Own-Use,2012,3952498
+Luzon,Own-Use,2013,4549543
+Luzon,Own-Use,2014,5040459
+Luzon,Own-Use,2015,5598130
+Luzon,Own-Use,2016,6517613
+Luzon,Own-Use,2017,5940167
+Luzon,Own-Use,2018,5668573
+Luzon,Own-Use,2019,6173460
+Luzon,Own-Use,2020,5753871
+Luzon,Own-Use,2021,5540988
+Luzon,Own-Use,2022,6461129
+Luzon,Own-Use,2023,7132726
+Luzon,Own-Use,2024,7251669
+Luzon,Own-Use,2025,7223168
+Luzon,System Loss,2003,5190782
+Luzon,System Loss,2004,5508907
+Luzon,System Loss,2005,5033287
+Luzon,System Loss,2006,5039235
+Luzon,System Loss,2007,5764135
+Luzon,System Loss,2008,5632154
+Luzon,System Loss,2009,5109530
+Luzon,System Loss,2010,5203908
+Luzon,System Loss,2011,5144668
+Luzon,System Loss,2012,5706961
+Luzon,System Loss,2013,5383067
+Luzon,System Loss,2014,5207774
+Luzon,System Loss,2015,4911892
+Luzon,System Loss,2016,5289833
+Luzon,System Loss,2017,5436991
+Luzon,System Loss,2018,6293025
+Luzon,System Loss,2019,6721866
+Luzon,System Loss,2020,6638437
+Luzon,System Loss,2021,6791545
+Luzon,System Loss,2022,6871606
+Luzon,System Loss,2023,6670647
+Luzon,System Loss,2024,8072843
+Luzon,System Loss,2025,6020193
+Luzon,Electricity Consumption,2003,40485013
+Luzon,Electricity Consumption,2004,42389644
+Luzon,Electricity Consumption,2005,42562730
+Luzon,Electricity Consumption,2006,42424421
+Luzon,Electricity Consumption,2007,44339741
+Luzon,Electricity Consumption,2008,45316792
+Luzon,Electricity Consumption,2009,45635225
+Luzon,Electricity Consumption,2010,50322077
+Luzon,Electricity Consumption,2011,50964688
+Luzon,Electricity Consumption,2012,53723136
+Luzon,Electricity Consumption,2013,55735785
+Luzon,Electricity Consumption,2014,57488739
+Luzon,Electricity Consumption,2015,61099345
+Luzon,Electricity Consumption,2016,67220596
+Luzon,Electricity Consumption,2017,69624603
+Luzon,Electricity Consumption,2018,73502911
+Luzon,Electricity Consumption,2019,77686956
+Luzon,Electricity Consumption,2020,73504450
+Luzon,Electricity Consumption,2021,76752994
+Luzon,Electricity Consumption,2022,80868287
+Luzon,Electricity Consumption,2023,84289310
+Luzon,Electricity Consumption,2024,91269813
+Luzon,Electricity Consumption,2025,89948392
+Visayas,Residential,2003,1784959
+Visayas,Residential,2004,1872854
+Visayas,Residential,2005,1999023
+Visayas,Residential,2006,2036357
+Visayas,Residential,2007,2157467
+Visayas,Residential,2008,2208277
+Visayas,Residential,2009,2340752
+Visayas,Residential,2010,2523334
+Visayas,Residential,2011,2526694
+Visayas,Residential,2012,2668062
+Visayas,Residential,2013,2735203
+Visayas,Residential,2014,2770126
+Visayas,Residential,2015,3068120
+Visayas,Residential,2016,3508238
+Visayas,Residential,2017,3614831
+Visayas,Residential,2018,3863595
+Visayas,Residential,2019,4198057
+Visayas,Residential,2020,4629883
+Visayas,Residential,2021,4708070
+Visayas,Residential,2022,4746402
+Visayas,Residential,2023,5044183
+Visayas,Residential,2024,5768094
+Visayas,Residential,2025,6017325
+Visayas,Commercial,2003,665614
+Visayas,Commercial,2004,783096
+Visayas,Commercial,2005,861240
+Visayas,Commercial,2006,910005
+Visayas,Commercial,2007,1002669
+Visayas,Commercial,2008,1043842
+Visayas,Commercial,2009,1094152
+Visayas,Commercial,2010,1311513
+Visayas,Commercial,2011,1324240
+Visayas,Commercial,2012,1425684
+Visayas,Commercial,2013,1446028
+Visayas,Commercial,2014,1301551
+Visayas,Commercial,2015,1418321
+Visayas,Commercial,2016,1554845
+Visayas,Commercial,2017,1642462
+Visayas,Commercial,2018,1704677
+Visayas,Commercial,2019,1887003
+Visayas,Commercial,2020,1459399
+Visayas,Commercial,2021,1375515
+Visayas,Commercial,2022,1701598
+Visayas,Commercial,2023,1950267
+Visayas,Commercial,2024,2174313
+Visayas,Commercial,2025,2350116
+Visayas,Industrial,2003,2022241
+Visayas,Industrial,2004,1999039
+Visayas,Industrial,2005,2104110
+Visayas,Industrial,2006,2340239
+Visayas,Industrial,2007,2402248
+Visayas,Industrial,2008,2416489
+Visayas,Industrial,2009,2561555
+Visayas,Industrial,2010,2770271
+Visayas,Industrial,2011,3037863
+Visayas,Industrial,2012,3031684
+Visayas,Industrial,2013,3136622
+Visayas,Industrial,2014,3214079
+Visayas,Industrial,2015,3268068
+Visayas,Industrial,2016,3470390
+Visayas,Industrial,2017,3589521
+Visayas,Industrial,2018,3978020
+Visayas,Industrial,2019,4382005
+Visayas,Industrial,2020,4335541
+Visayas,Industrial,2021,4197491
+Visayas,Industrial,2022,4710797
+Visayas,Industrial,2023,5054019
+Visayas,Industrial,2024,5387367
+Visayas,Industrial,2025,5096470
+Visayas,Others,2003,245000
+Visayas,Others,2004,376787
+Visayas,Others,2005,319986
+Visayas,Others,2006,264807
+Visayas,Others,2007,454767
+Visayas,Others,2008,292585
+Visayas,Others,2009,312654
+Visayas,Others,2010,430941
+Visayas,Others,2011,335571
+Visayas,Others,2012,521270
+Visayas,Others,2013,549765
+Visayas,Others,2014,753265
+Visayas,Others,2015,1010738
+Visayas,Others,2016,1065378
+Visayas,Others,2017,1201960
+Visayas,Others,2018,1285120
+Visayas,Others,2019,1072095
+Visayas,Others,2020,915274
+Visayas,Others,2021,1273689
+Visayas,Others,2022,706822
+Visayas,Others,2023,742613
+Visayas,Others,2024,802554
+Visayas,Others,2025,861420
+Visayas,Electricity Sales,2003,4717814
+Visayas,Electricity Sales,2004,5031776
+Visayas,Electricity Sales,2005,5284359
+Visayas,Electricity Sales,2006,5551408
+Visayas,Electricity Sales,2007,6017151
+Visayas,Electricity Sales,2008,5961193
+Visayas,Electricity Sales,2009,6309113
+Visayas,Electricity Sales,2010,7036059
+Visayas,Electricity Sales,2011,7224369
+Visayas,Electricity Sales,2012,7646701
+Visayas,Electricity Sales,2013,7867617
+Visayas,Electricity Sales,2014,8039020
+Visayas,Electricity Sales,2015,8765247
+Visayas,Electricity Sales,2016,9598851
+Visayas,Electricity Sales,2017,10048775
+Visayas,Electricity Sales,2018,10831413
+Visayas,Electricity Sales,2019,11539161
+Visayas,Electricity Sales,2020,11340097
+Visayas,Electricity Sales,2021,11554765
+Visayas,Electricity Sales,2022,11865619
+Visayas,Electricity Sales,2023,12791082
+Visayas,Electricity Sales,2024,14132327
+Visayas,Electricity Sales,2025,14325331
+Visayas,Own-Use,2003,484481
+Visayas,Own-Use,2004,661113
+Visayas,Own-Use,2005,679446
+Visayas,Own-Use,2006,606006
+Visayas,Own-Use,2007,574113
+Visayas,Own-Use,2008,588755
+Visayas,Own-Use,2009,564887
+Visayas,Own-Use,2010,665184
+Visayas,Own-Use,2011,996146
+Visayas,Own-Use,2012,1092227
+Visayas,Own-Use,2013,1055265
+Visayas,Own-Use,2014,1049087
+Visayas,Own-Use,2015,1130876
+Visayas,Own-Use,2016,1188570
+Visayas,Own-Use,2017,1515721
+Visayas,Own-Use,2018,1485306
+Visayas,Own-Use,2019,1670124
+Visayas,Own-Use,2020,1703096
+Visayas,Own-Use,2021,1838466
+Visayas,Own-Use,2022,1747706
+Visayas,Own-Use,2023,1848518
+Visayas,Own-Use,2024,1669004
+Visayas,Own-Use,2025,1528035
+Visayas,System Loss,2003,742299
+Visayas,System Loss,2004,787806
+Visayas,System Loss,2005,798547
+Visayas,System Loss,2006,788345
+Visayas,System Loss,2007,790499
+Visayas,System Loss,2008,982489
+Visayas,System Loss,2009,1189930
+Visayas,System Loss,2010,1316670
+Visayas,System Loss,2011,1287799
+Visayas,System Loss,2012,1333075
+Visayas,System Loss,2013,1260444
+Visayas,System Loss,2014,1203559
+Visayas,System Loss,2015,1287879
+Visayas,System Loss,2016,1444418
+Visayas,System Loss,2017,1377205
+Visayas,System Loss,2018,1175228
+Visayas,System Loss,2019,1340056
+Visayas,System Loss,2020,1356008
+Visayas,System Loss,2021,1364138
+Visayas,System Loss,2022,1561390
+Visayas,System Loss,2023,2061858
+Visayas,System Loss,2024,1909780
+Visayas,System Loss,2025,1884957
+Visayas,Electricity Consumption,2003,5944594
+Visayas,Electricity Consumption,2004,6480696
+Visayas,Electricity Consumption,2005,6762352
+Visayas,Electricity Consumption,2006,6945759
+Visayas,Electricity Consumption,2007,7381763
+Visayas,Electricity Consumption,2008,7532437
+Visayas,Electricity Consumption,2009,8063929
+Visayas,Electricity Consumption,2010,9017913
+Visayas,Electricity Consumption,2011,9508314
+Visayas,Electricity Consumption,2012,10072003
+Visayas,Electricity Consumption,2013,10183326
+Visayas,Electricity Consumption,2014,10291667
+Visayas,Electricity Consumption,2015,11184002
+Visayas,Electricity Consumption,2016,12231839
+Visayas,Electricity Consumption,2017,12941701
+Visayas,Electricity Consumption,2018,13491947
+Visayas,Electricity Consumption,2019,14549341
+Visayas,Electricity Consumption,2020,14399201
+Visayas,Electricity Consumption,2021,14757369
+Visayas,Electricity Consumption,2022,15174716
+Visayas,Electricity Consumption,2023,16701458
+Visayas,Electricity Consumption,2024,17711112
+Visayas,Electricity Consumption,2025,17738322
+Mindanao,Residential,2003,1775703
+Mindanao,Residential,2004,1932626
+Mindanao,Residential,2005,1994831
+Mindanao,Residential,2006,1992135
+Mindanao,Residential,2007,2088878
+Mindanao,Residential,2008,2200150
+Mindanao,Residential,2009,2361655
+Mindanao,Residential,2010,2444569
+Mindanao,Residential,2011,2608658
+Mindanao,Residential,2012,2764576
+Mindanao,Residential,2013,2822954
+Mindanao,Residential,2014,2894679
+Mindanao,Residential,2015,3151182
+Mindanao,Residential,2016,3472984
+Mindanao,Residential,2017,3540745
+Mindanao,Residential,2018,3839904
+Mindanao,Residential,2019,4146319
+Mindanao,Residential,2020,4669182
+Mindanao,Residential,2021,4913786
+Mindanao,Residential,2022,4886127
+Mindanao,Residential,2023,5141129
+Mindanao,Residential,2024,5780449
+Mindanao,Residential,2025,6138136
+Mindanao,Commercial,2003,791411
+Mindanao,Commercial,2004,863948
+Mindanao,Commercial,2005,889147
+Mindanao,Commercial,2006,903959
+Mindanao,Commercial,2007,964494
+Mindanao,Commercial,2008,1026418
+Mindanao,Commercial,2009,1143006
+Mindanao,Commercial,2010,1264818
+Mindanao,Commercial,2011,1324308
+Mindanao,Commercial,2012,1446080
+Mindanao,Commercial,2013,1347851
+Mindanao,Commercial,2014,1356637
+Mindanao,Commercial,2015,1393988
+Mindanao,Commercial,2016,1488432
+Mindanao,Commercial,2017,1524915
+Mindanao,Commercial,2018,1620548
+Mindanao,Commercial,2019,1677181
+Mindanao,Commercial,2020,1480028
+Mindanao,Commercial,2021,1579276
+Mindanao,Commercial,2022,1641095
+Mindanao,Commercial,2023,1783894
+Mindanao,Commercial,2024,1954392
+Mindanao,Commercial,2025,2160173
+Mindanao,Industrial,2003,2689610
+Mindanao,Industrial,2004,2863964
+Mindanao,Industrial,2005,2931133
+Mindanao,Industrial,2006,2985180
+Mindanao,Industrial,2007,3085523
+Mindanao,Industrial,2008,3092211
+Mindanao,Industrial,2009,2777855
+Mindanao,Industrial,2010,2775995
+Mindanao,Industrial,2011,2902455
+Mindanao,Industrial,2012,2953756
+Mindanao,Industrial,2013,3161354
+Mindanao,Industrial,2014,3275468
+Mindanao,Industrial,2015,3369939
+Mindanao,Industrial,2016,3552381
+Mindanao,Industrial,2017,3954752
+Mindanao,Industrial,2018,4256451
+Mindanao,Industrial,2019,4368069
+Mindanao,Industrial,2020,4068863
+Mindanao,Industrial,2021,4423137
+Mindanao,Industrial,2022,4847686
+Mindanao,Industrial,2023,4966850
+Mindanao,Industrial,2024,5380593
+Mindanao,Industrial,2025,5696833
+Mindanao,Others,2003,277000
+Mindanao,Others,2004,358964
+Mindanao,Others,2005,268893
+Mindanao,Others,2006,298094
+Mindanao,Others,2007,418107
+Mindanao,Others,2008,310723
+Mindanao,Others,2009,416779
+Mindanao,Others,2010,355534
+Mindanao,Others,2011,331557
+Mindanao,Others,2012,335829
+Mindanao,Others,2013,562662
+Mindanao,Others,2014,538476
+Mindanao,Others,2015,538067
+Mindanao,Others,2016,626710
+Mindanao,Others,2017,476178
+Mindanao,Others,2018,527474
+Mindanao,Others,2019,595674
+Mindanao,Others,2020,572471
+Mindanao,Others,2021,525983
+Mindanao,Others,2022,556512
+Mindanao,Others,2023,638961
+Mindanao,Others,2024,715072
+Mindanao,Others,2025,715883
+Mindanao,Electricity Sales,2003,5533723
+Mindanao,Electricity Sales,2004,6019502
+Mindanao,Electricity Sales,2005,6084005
+Mindanao,Electricity Sales,2006,6179367
+Mindanao,Electricity Sales,2007,6557002
+Mindanao,Electricity Sales,2008,6629502
+Mindanao,Electricity Sales,2009,6699295
+Mindanao,Electricity Sales,2010,6840916
+Mindanao,Electricity Sales,2011,7166977
+Mindanao,Electricity Sales,2012,7500241
+Mindanao,Electricity Sales,2013,7894820
+Mindanao,Electricity Sales,2014,8065259
+Mindanao,Electricity Sales,2015,8453177
+Mindanao,Electricity Sales,2016,9140508
+Mindanao,Electricity Sales,2017,9496590
+Mindanao,Electricity Sales,2018,10244377
+Mindanao,Electricity Sales,2019,10787244
+Mindanao,Electricity Sales,2020,10790544
+Mindanao,Electricity Sales,2021,11442181
+Mindanao,Electricity Sales,2022,11931420
+Mindanao,Electricity Sales,2023,12530835
+Mindanao,Electricity Sales,2024,13830505
+Mindanao,Electricity Sales,2025,14711025
+Mindanao,Own-Use,2003,100208
+Mindanao,Own-Use,2004,136743
+Mindanao,Own-Use,2005,173315
+Mindanao,Own-Use,2006,177649
+Mindanao,Own-Use,2007,279436
+Mindanao,Own-Use,2008,276772
+Mindanao,Own-Use,2009,293218
+Mindanao,Own-Use,2010,282261
+Mindanao,Own-Use,2011,288559
+Mindanao,Own-Use,2012,306426
+Mindanao,Own-Use,2013,354597
+Mindanao,Own-Use,2014,371725
+Mindanao,Own-Use,2015,395268
+Mindanao,Own-Use,2016,651156
+Mindanao,Own-Use,2017,859896
+Mindanao,Own-Use,2018,987157
+Mindanao,Own-Use,2019,1085523
+Mindanao,Own-Use,2020,1314249
+Mindanao,Own-Use,2021,1349362
+Mindanao,Own-Use,2022,1280867
+Mindanao,Own-Use,2023,1421959
+Mindanao,Own-Use,2024,1637283
+Mindanao,Own-Use,2025,1656190
+Mindanao,System Loss,2003,876998
+Mindanao,System Loss,2004,930846
+Mindanao,System Loss,2005,985339
+Mindanao,System Loss,2006,1056934
+Mindanao,System Loss,2007,1053846
+Mindanao,System Loss,2008,1065482
+Mindanao,System Loss,2009,1242765
+Mindanao,System Loss,2010,1279592
+Mindanao,System Loss,2011,1247112
+Mindanao,System Loss,2012,1320204
+Mindanao,System Loss,2013,1097314
+Mindanao,System Loss,2014,1043608
+Mindanao,System Loss,2015,1281422
+Mindanao,System Loss,2016,1553794
+Mindanao,System Loss,2017,1447551
+Mindanao,System Loss,2018,1538327
+Mindanao,System Loss,2019,1932425
+Mindanao,System Loss,2020,1747276
+Mindanao,System Loss,2021,1812806
+Mindanao,System Loss,2022,2260379
+Mindanao,System Loss,2023,3060348
+Mindanao,System Loss,2024,2492113
+Mindanao,System Loss,2025,2323637
+Mindanao,Electricity Consumption,2003,6510930
+Mindanao,Electricity Consumption,2004,7087090
+Mindanao,Electricity Consumption,2005,7242659
+Mindanao,Electricity Consumption,2006,7413949
+Mindanao,Electricity Consumption,2007,7890283
+Mindanao,Electricity Consumption,2008,7971756
+Mindanao,Electricity Consumption,2009,8235278
+Mindanao,Electricity Consumption,2010,8402769
+Mindanao,Electricity Consumption,2011,8702648
+Mindanao,Electricity Consumption,2012,9126871
+Mindanao,Electricity Consumption,2013,9346731
+Mindanao,Electricity Consumption,2014,9480592
+Mindanao,Electricity Consumption,2015,10129866
+Mindanao,Electricity Consumption,2016,11345457
+Mindanao,Electricity Consumption,2017,11804037
+Mindanao,Electricity Consumption,2018,12769861
+Mindanao,Electricity Consumption,2019,13805192
+Mindanao,Electricity Consumption,2020,13852069
+Mindanao,Electricity Consumption,2021,14604350
+Mindanao,Electricity Consumption,2022,15472666
+Mindanao,Electricity Consumption,2023,17013142
+Mindanao,Electricity Consumption,2024,17959902
+Mindanao,Electricity Consumption,2025,18690851
+Philippines,Residential,2003,15356582
+Philippines,Residential,2004,15920237
+Philippines,Residential,2005,16031358
+Philippines,Residential,2006,15830201
+Philippines,Residential,2007,16375589
+Philippines,Residential,2008,16644230
+Philippines,Residential,2009,17503744
+Philippines,Residential,2010,18833007
+Philippines,Residential,2011,18693546
+Philippines,Residential,2012,19694896
+Philippines,Residential,2013,20613717
+Philippines,Residential,2014,20968872
+Philippines,Residential,2015,22747049
+Philippines,Residential,2016,25631254
+Philippines,Residential,2017,26782033
+Philippines,Residential,2018,28260764
+Philippines,Residential,2019,30551604
+Philippines,Residential,2020,34291585
+Philippines,Residential,2021,34980664
+Philippines,Residential,2022,35324454
+Philippines,Residential,2023,36967945
+Philippines,Residential,2024,41205378
+Philippines,Residential,2025,41919528
+Philippines,Commercial,2003,11106046
+Philippines,Commercial,2004,11785181
+Philippines,Commercial,2005,12245447
+Philippines,Commercial,2006,12679048
+Philippines,Commercial,2007,13470414
+Philippines,Commercial,2008,14136004
+Philippines,Commercial,2009,14756204
+Philippines,Commercial,2010,16260562
+Philippines,Commercial,2011,16623834
+Philippines,Commercial,2012,17777222
+Philippines,Commercial,2013,18303747
+Philippines,Commercial,2014,18760787
+Philippines,Commercial,2015,20084785
+Philippines,Commercial,2016,21770167
+Philippines,Commercial,2017,22767981
+Philippines,Commercial,2018,24016270
+Philippines,Commercial,2019,25475850
+Philippines,Commercial,2020,20727103
+Philippines,Commercial,2021,21118783
+Philippines,Commercial,2022,24293918
+Philippines,Commercial,2023,26235632
+Philippines,Commercial,2024,28032923
+Philippines,Commercial,2025,28749814
+Philippines,Industrial,2003,15188293
+Philippines,Industrial,2004,15011992
+Philippines,Industrial,2005,15705160
+Philippines,Industrial,2006,15888141
+Philippines,Industrial,2007,16521717
+Philippines,Industrial,2008,17030903
+Philippines,Industrial,2009,17084427
+Philippines,Industrial,2010,18576307
+Philippines,Industrial,2011,19333954
+Philippines,Industrial,2012,20070972
+Philippines,Industrial,2013,20676799
+Philippines,Industrial,2014,21428667
+Philippines,Industrial,2015,22513882
+Philippines,Industrial,2016,24116820
+Philippines,Industrial,2017,25573267
+Philippines,Industrial,2018,27587348
+Philippines,Industrial,2019,28193978
+Philippines,Industrial,2020,25566327
+Philippines,Industrial,2021,27623284
+Philippines,Industrial,2022,28843671
+Philippines,Industrial,2023,29492598
+Philippines,Industrial,2024,31073893
+Philippines,Industrial,2025,31375484
+Philippines,Others,2003,1069072
+Philippines,Others,2004,1358549
+Philippines,Others,2005,1177437
+Philippines,Others,2006,1274783
+Philippines,Others,2007,1641317
+Philippines,Others,2008,1394977
+Philippines,Others,2009,1523466
+Philippines,Others,2010,1595892
+Philippines,Others,2011,1446257
+Philippines,Others,2012,1667527
+Philippines,Others,2013,1971349
+Philippines,Others,2014,2186459
+Philippines,Others,2015,2462031
+Philippines,Others,2016,2634266
+Philippines,Others,2017,2669529
+Philippines,Others,2018,2752719
+Philippines,Others,2019,2896602
+Philippines,Others,2020,2657768
+Philippines,Others,2021,3694676
+Philippines,Others,2022,2870549
+Philippines,Others,2023,3111679
+Philippines,Others,2024,3595941
+Philippines,Others,2025,3696561
+Philippines,Electricity Sales,2003,42719994
+Philippines,Electricity Sales,2004,44075959
+Philippines,Electricity Sales,2005,45159402
+Philippines,Electricity Sales,2006,45672173
+Philippines,Electricity Sales,2007,48009038
+Philippines,Electricity Sales,2008,49206114
+Philippines,Electricity Sales,2009,50867841
+Philippines,Electricity Sales,2010,55265769
+Philippines,Electricity Sales,2011,56097591
+Philippines,Electricity Sales,2012,59210618
+Philippines,Electricity Sales,2013,61565612
+Philippines,Electricity Sales,2014,63344785
+Philippines,Electricity Sales,2015,67807747
+Philippines,Electricity Sales,2016,74152507
+Philippines,Electricity Sales,2017,77792810
+Philippines,Electricity Sales,2018,82617102
+Philippines,Electricity Sales,2019,87118035
+Philippines,Electricity Sales,2020,83242783
+Philippines,Electricity Sales,2021,87417408
+Philippines,Electricity Sales,2022,91332592
+Philippines,Electricity Sales,2023,95807853
+Philippines,Electricity Sales,2024,103908135
+Philippines,Electricity Sales,2025,105741386
+Philippines,Own-Use,2003,3410464
+Philippines,Own-Use,2004,4653913
+Philippines,Own-Use,2005,4591167
+Philippines,Own-Use,2006,4227443
+Philippines,Own-Use,2007,3994270
+Philippines,Own-Use,2008,3934746
+Philippines,Own-Use,2009,3524366
+Philippines,Own-Use,2010,4676820
+Philippines,Own-Use,2011,5398480
+Philippines,Own-Use,2012,5351152
+Philippines,Own-Use,2013,5959405
+Philippines,Own-Use,2014,6461272
+Philippines,Own-Use,2015,7124274
+Philippines,Own-Use,2016,8357339
+Philippines,Own-Use,2017,8315784
+Philippines,Own-Use,2018,8141036
+Philippines,Own-Use,2019,8929107
+Philippines,Own-Use,2020,8771216
+Philippines,Own-Use,2021,8728816
+Philippines,Own-Use,2022,9489702
+Philippines,Own-Use,2023,10403203
+Philippines,Own-Use,2024,10557956
+Philippines,Own-Use,2025,10407393
+Philippines,System Loss,2003,6810079
+Philippines,System Loss,2004,7227558
+Philippines,System Loss,2005,6817172
+Philippines,System Loss,2006,6884514
+Philippines,System Loss,2007,7608480
+Philippines,System Loss,2008,7680125
+Philippines,System Loss,2009,7542224
+Philippines,System Loss,2010,7800170
+Philippines,System Loss,2011,7679579
+Philippines,System Loss,2012,8360241
+Philippines,System Loss,2013,7740825
+Philippines,System Loss,2014,7454941
+Philippines,System Loss,2015,7481192
+Philippines,System Loss,2016,8288045
+Philippines,System Loss,2017,8261747
+Philippines,System Loss,2018,9006580
+Philippines,System Loss,2019,9994347
+Philippines,System Loss,2020,9741721
+Philippines,System Loss,2021,9968489
+Philippines,System Loss,2022,10693374
+Philippines,System Loss,2023,11792853
+Philippines,System Loss,2024,12474736
+Philippines,System Loss,2025,10228786
+Philippines,Electricity Consumption,2003,52940537
+Philippines,Electricity Consumption,2004,55957430
+Philippines,Electricity Consumption,2005,56567741
+Philippines,Electricity Consumption,2006,56784130
+Philippines,Electricity Consumption,2007,59611788
+Philippines,Electricity Consumption,2008,60820985
+Philippines,Electricity Consumption,2009,61934432
+Philippines,Electricity Consumption,2010,67742759
+Philippines,Electricity Consumption,2011,69175650
+Philippines,Electricity Consumption,2012,72922011
+Philippines,Electricity Consumption,2013,75265842
+Philippines,Electricity Consumption,2014,77260997
+Philippines,Electricity Consumption,2015,82413213
+Philippines,Electricity Consumption,2016,90797891
+Philippines,Electricity Consumption,2017,94370341
+Philippines,Electricity Consumption,2018,99764718
+Philippines,Electricity Consumption,2019,106041488
+Philippines,Electricity Consumption,2020,101755720
+Philippines,Electricity Consumption,2021,106114713
+Philippines,Electricity Consumption,2022,111515669
+Philippines,Electricity Consumption,2023,118003909
+Philippines,Electricity Consumption,2024,126940827
+Philippines,Electricity Consumption,2025,126377566

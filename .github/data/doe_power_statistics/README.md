@@ -118,6 +118,15 @@ rebuilds the compendium CSV from section 5 of the Compendium (pages 66-81). The 
 
 Both were read from the source PDFs with a web reading tool, because the hosts refuse downloads from this environment. Sectors add to the printed totals (within 1 MWh for DOE). DOE monthly sectoral sales for 2015-2020 were not found: the eFOI portal holding a published DOE reply (monthly by sector and grid, January 2015 to June 2020, tracking no. DOE-102899750463) has been under maintenance since October 2026, and no archived copy was found.
 
+## DOE annual electricity sales and consumption per grid and sector, 2003-2025 (added 1 January 2027)
+
+| File | What it holds | Source |
+|---|---|---|
+| `doe_annex5_sales_consumption_grid_sector_2003_2025_as_printed.csv` | The DOE table as printed: Luzon, Visayas, Mindanao, Philippines; residential, commercial, industrial, others, electricity sales, own-use, system loss, electricity consumption; 2003-2025, MWh, with 2025 shares | DOE 2025 Power Statistics, "Electricity Sales and Consumption per Grid and per sector, 2003-2025", linked from doe.gov.ph/data-and-prices/energy-statistics/electric-power-industry/2025-power-statistics (file on d24qbtp4vooyzi.cloudfront.net) |
+| `doe_annual_sales_consumption_by_grid_sector_2003_2025.csv` | Same table in long form (grid, item, year, mwh) | made by `tidy_annex5.py` |
+
+Read from the PDF with a web reading tool (the file host refuses downloads from this environment). Checks, all passed: sectors add to electricity sales, sales + own-use + system loss add to consumption, and the three grids add to the Philippines, within 2 MWh in every year; 2021-2025 values equal the annual sums of the DOE monthly series (`doe_monthly_electricity_sales_consumption_2021_2025.csv`) within 2 MWh. DOE notes that off-grid consumption is excluded from 2021.
+
 ## What is not available
 
 DOE published monthly generation by grid and plant type only from 2020 (the 2019 and earlier power statistics pages
