@@ -55,3 +55,32 @@ Two Augusts after an El Niño (RWL, m, 4 Aug 2016 against 24 Aug 2024):
 
 In August 2016 Angat was 4.8 m below its 180 m minimum operating level, and Pantabangan and Magat were about 20 m
 below their rule curves: the 2015-16 drawdown was deeper and lasted longer into the wet season than the 2023-24 one.
+
+## Dam levels reported in the press, 1998-2026
+
+`dam_levels_news_1998_2026.csv`: 119 readings (101 for Angat; a few for La Mesa, San Roque, Magat, Pantabangan,
+Ambuklao, Binga and Ipo) taken from Philippine newspapers, PNA, a journal article and a 2010 PAGASA presentation,
+which quote PAGASA, NWRB, MWSS or the Bulacan PDRRMO. Columns: `dam`, `date`, `date_precision` (day, month or year),
+`rwl_m`, `kind` (observed, episode_low, record_low), `episode`, `source`, `source_url`, `note`. Episodes: 1997-98,
+2002-03, 2004-05, 2006-07, 2009-10, 2014 (El Niño watch, no event), 2015-16, 2018-19, 2023-24, 2026-27, plus one
+2017 comparison point. Rebuilt by `build_news_dams.py`, which holds every value and its source.
+
+`angat_monthly_last_reading_1998_2026.csv`: Angat only, one row per month with any reading, the last reading of the
+month, from the news table, the Wayback PAGASA table and the August 2016 image (`build_angat_monthly.py` rebuilds it).
+Columns add flags for readings below 180 m (minimum operating level) and 160 m (critical level for domestic supply).
+
+Checks and caveats:
+- Where news and PAGASA tables overlap (Angat, 16 and 22 May 2024) the values agree exactly.
+- Dates are the observation day (usually 6 or 8 a.m.). Where an article gave only a weekday or "yesterday", the date
+  was worked out from the publication date; such rows say so in `note`. 2016-03-10 has its year inferred from context.
+- Sources disagree slightly on some values (2010 low: 157.55-157.76 m, 13 or 18 July; 2026 low: 150.55 or 150.60 m);
+  the PAGASA figure is used and the others are noted.
+- The series is uneven: many readings in dry or crisis months, few in normal months. 1997-98 has only the episode low
+  (158.15 m on 15 September 1998); no 1998 monthly values were found. May-July 2016 are missing.
+- In 2026 the January-May drawdown came before PAGASA declared El Niño conditions (9 June 2026); Angat then fell to
+  an all-time low of 150.60 m on 25 July 2026 and recovered to about 209 m by October.
+- The full daily record is held by NPC (Angat operator) and PAGASA; both provide it on request.
+
+Angat lowest levels by episode (m): 1998 158.15 (15 Sep); 2010 157.57 (18 Jul); 2015 172.66 (22 Jun, lowest found);
+2019 158.40 (26 Jun); 2024 178.8 (26 May, lowest found); 2026 150.60 (25 Jul). Minimum operating level 180 m,
+critical level 160 m.

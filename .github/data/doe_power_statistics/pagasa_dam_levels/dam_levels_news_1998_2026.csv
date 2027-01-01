@@ -1,0 +1,120 @@
+dam,date,date_precision,rwl_m,kind,episode,source,source_url,note
+La Mesa,1998,year,68.75,record_low,1997-98 El Nino,"Manila Bulletin, 14 Mar 2019 (PAGASA)",https://mb.com.ph/2019/3/14/la-mesa-dam-water-at-its-lowest,La Mesa record low until 2019; date in 1998 not given
+Angat,1998-09-15,day,158.15,episode_low,1997-98 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,lowest level of the 1997-98 El Nino
+Angat,2002-06-27,day,179.09,observed,2002-03 El Nino,"Philippine Star, 1 Jul 2002 (MWSS)",https://www.philstar.com/nation/2002/07/01/166612/145angat-water-receding-alarming-level146,'last Thursday' before 1 Jul 2002
+Angat,2004-01,month,175.23,observed,2004-05 El Nino,"Philippine Star, 20 Jan 2004 (Bulacan PDMO)",https://philstar.com/nation/2004/01/20/235721/angat-dam146s-water-level-continues-recede,day not given
+Angat,2006-10-25,day,192.8,observed,2006-07 El Nino,"Philippine Star, 26 Oct 2006 (MWSS)",https://philstar.com/nation/2006/10/26/365180/water-crisis-looms-angat-dam-water-level-drops,'lowest recorded level this year'; announced 25 Oct
+Angat,2010-01-13,day,201.6,observed,2009-10 El Nino,"SunStar, 14 Jan 2010 (PAGASA)",https://www.sunstar.com.ph/article/173269/angat-dams-water-level-drops-further,
+Angat,2010-01-14,day,201.2,observed,2009-10 El Nino,"SunStar, 14 Jan 2010 (PAGASA)",https://www.sunstar.com.ph/article/173269/angat-dams-water-level-drops-further,
+Ambuklao,2010-03-05,day,740.28,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 752.0 m
+Angat,2010-03-05,day,190.21,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 196.44 m
+Binga,2010-03-05,day,560.4,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 574.0 m
+Magat,2010-03-05,day,155.39,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 182.78 m
+Pantabangan,2010-03-05,day,201.58,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 207.45 m
+San Roque,2010-03-05,day,246.32,observed,2009-10 El Nino,"PAGASA (E. Juanillo, AWCI meeting, Oct 2010)",https://coms.u-tokyo.ac.jp/project/AWCI/meetings/Tokyo_Oct2010/pdf/5-4.pdf,06:00; PAGASA rule curve 249.06 m
+Angat,2010-05-09,day,174.0,observed,2009-10 El Nino,"Inquirer, 9 May 2014 (PAGASA, R. Orendain)",https://newsinfo.inquirer.net/?p=600949,rounded to the metre in the source
+Angat,2010-07-06,day,159.37,observed,2009-10 El Nino,"Philippine Star, 7 Jul 2010 (Angat dam official)",https://philstar.com/metro/2010/07/07/590645/angat-dam-level-nears-lowest-record,'yesterday'
+Angat,2010-07-18,day,157.57,episode_low,2009-10 El Nino,"Philippine Star, 27 Jun 2019 (PAGASA, S. Serrano: 157.56)",https://www.philstar.com/headlines/2019/06/27/1929974/netflix,record low until 2026; sources give 157.55-157.76 and 13 or 18 July; PAGASA's hydrologist gives 18 July
+Angat,2014-05-01,day,183.62,observed,2014 (El Nino watch),"Manila Times, May 2014",https://manilatimes.net/water-shortage-looms/93817,
+Angat,2014-05-09,day,180.85,observed,2014 (El Nino watch),"Inquirer, 10 May 2014 (PAGASA)",https://newsinfo.inquirer.net/601054/angat-water-level-drops,'Friday morning'
+Angat,2015-06-21,day,172.85,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,
+Binga,2015-06-21,day,570.84,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,'on Sunday'
+Ipo,2015-06-21,day,100.37,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,'on Sunday'
+Magat,2015-06-21,day,181.9,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,'on Sunday'
+San Roque,2015-06-21,day,236.0,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,'on Sunday'
+Angat,2015-06-22,day,172.66,observed,2015-16 El Nino,"Inquirer, 22 Jun 2015 (PAGASA)",https://newsinfo.inquirer.net/700038/angat-dams-water-level-nears-critical-level,
+Angat,2015-07-17,day,176.2,observed,2015-16 El Nino,"PNA, 18 Jul 2015 (PAGASA)",https://philippinestoday.net/archives/22526,
+Angat,2015-07-18,day,178.4,observed,2015-16 El Nino,"PNA, 18 Jul 2015 (PAGASA)",https://philippinestoday.net/archives/22526,
+Angat,2016-03-03,day,205.86,observed,2015-16 El Nino,"Manila Bulletin via SEARCA, 3 Mar 2017 (PAGASA)",https://climatechange.searca.org/news/harvested/philippines/el-nino-haunts-angat-dam-anew,'exactly a year ago' from 3 Mar 2017
+Angat,2016-03-10,day,204.41,observed,2015-16 El Nino,SunStar (PAGASA),https://www.sunstar.com.ph/article/63559/angat-dam-water-supply-to-survive-el-nino-,year inferred from the article's El Nino context (strong El Nino weakening)
+Angat,2016-04-02,day,198.57,observed,2015-16 El Nino,"Inquirer, 3 Apr 2016",https://newsinfo.inquirer.net/777538/farmers-warned-of-water-cutoff/amp,
+Angat,2017-03-03,day,209.89,observed,2017 (neutral),"Manila Bulletin via SEARCA, 3 Mar 2017 (PAGASA)",https://climatechange.searca.org/news/harvested/philippines/el-nino-haunts-angat-dam-anew,comparison year
+La Mesa,2019-03-05,day,69.47,observed,2018-19 El Nino,"BusinessMirror, 11 Mar 2019 (MWSS)",https://www.pressreader.com/philippines/businessmirror/20190311/281599536813733,
+La Mesa,2019-03-07,day,69.25,observed,2018-19 El Nino,"Manila Bulletin, 9 Mar 2019 (PAGASA)",https://www.pressreader.com/philippines/manila-bulletin/20190309/281479277726665,'Thursday'
+Angat,2019-03-14,day,199.63,observed,2018-19 El Nino,"Manila Bulletin, 14 Mar 2019 (PAGASA)",https://mb.com.ph/2019/3/14/la-mesa-dam-water-at-its-lowest,
+La Mesa,2019-03-14,day,68.74,observed,2018-19 El Nino,"Manila Bulletin, 14 Mar 2019 (PAGASA)",https://mb.com.ph/2019/3/14/la-mesa-dam-water-at-its-lowest,new record low
+Angat,2019-03-24,day,195.91,observed,2018-19 El Nino,"Philippine Star, 25 Mar 2019 (PAGASA)",https://www.philstar.com/headlines/2019/03/25/1904262/headlines,
+Angat,2019-04-26,day,180.73,observed,2018-19 El Nino,"BusinessWorld, 26 Apr 2019 (NWRB)",https://www.bworldonline.com/?p=227707,
+Angat,2019-04-27,day,180.32,observed,2018-19 El Nino,"Philippine Star, 28 Apr 2019 (PAGASA)",https://www.philstar.com/headlines/2019/04/28/1913220/netflix,
+Angat,2019-04-28,day,179.97,observed,2018-19 El Nino,"Philippine Star, 28 Apr 2019 (PAGASA)",https://www.philstar.com/headlines/2019/04/28/1913220/netflix,dam operator gave 179.83
+Angat,2019-06-12,day,164.48,observed,2018-19 El Nino,"Tempo, 14 Jun 2019 (PAGASA)",https://www.pressreader.com/philippines/tempo-9gc1/20190614/281505047730776,
+Angat,2019-06-13,day,164.02,observed,2018-19 El Nino,"Tempo, 14 Jun 2019 (PAGASA)",https://www.pressreader.com/philippines/tempo-9gc1/20190614/281505047730776,
+Angat,2019-06-17,day,161.2,observed,2018-19 El Nino,"Inquirer, 21 Jun 2019 (PAGASA)",https://newsinfo.inquirer.net/1132629/water-rationing-looms-as-angat-nears-critical-low,'Monday'
+Angat,2019-06-20,day,160.5,observed,2018-19 El Nino,"Inquirer, 21 Jun 2019 (PAGASA)",https://newsinfo.inquirer.net/1132629/water-rationing-looms-as-angat-nears-critical-low,'Thursday'
+Angat,2019-06-21,day,160.28,observed,2018-19 El Nino,"Inquirer, 22 Jun 2019 (PAGASA)",https://newsinfo.inquirer.net/1132952/angat-water-for-metro-manila-cut-further-reduction-till-june-30/amp,'Friday'
+Angat,2019-06-22,day,159.78,observed,2018-19 El Nino,"Manila Bulletin, 22 Jun 2019 (PAGASA)",https://mb.com.ph/2019/06/22/nwrb-to-cut-water-allocation-as-angat-dam-breaches-critical-level,
+Angat,2019-06-23,day,159.43,observed,2018-19 El Nino,"Inquirer, 23 Jun 2019 (PAGASA)",https://newsinfo.inquirer.net/?p=1133181,
+Angat,2019-06-24,day,159.09,observed,2018-19 El Nino,"Inquirer, 24 Jun 2019 (PAGASA)",https://newsinfo.inquirer.net/?p=1133412,
+Angat,2019-06-25,day,158.77,observed,2018-19 El Nino,"SunStar, 25 Jun 2019",https://www.sunstar.com.ph/pampanga/local-news/consumers-urged-to-conserve-water,
+Angat,2019-06-26,day,158.4,observed,2018-19 El Nino,"Philippine Star, 27 Jun 2019 (PAGASA)",https://www.philstar.com/headlines/2019/06/27/1929974/netflix,'yesterday'; lowest figure found for 2019
+Angat,2019-06-30,day,159.54,observed,2018-19 El Nino,"JESAM (UPLB journal), citing Sabillo 2019",https://journals.uplb.edu.ph/index.php/JESAM/article/download/1038/861,
+Angat,2019-07-05,day,161.69,observed,2018-19 El Nino,"Manila Bulletin, 6 Jul 2019 (PAGASA)",https://mb.com.ph/2019/7/6/water-level-at-angat-dam-goes-down-anew,
+Angat,2019-07-06,day,161.45,observed,2018-19 El Nino,"Manila Bulletin, 6 Jul 2019 (PAGASA)",https://mb.com.ph/2019/7/6/water-level-at-angat-dam-goes-down-anew,
+Angat,2019-07-07,day,161.22,observed,2018-19 El Nino,"SunStar, 7 Jul 2019 (PAGASA)",https://www.sunstar.com.ph/pampanga/local-news/water-woes-return-as-angat-dam-level-dips-anew,
+Angat,2019-07-08,day,161.01,observed,2018-19 El Nino,"Inquirer, 9 Jul 2019 (PAGASA)",https://newsinfo.inquirer.net/1139509/angat-dam-water-level-dips-further-nears-critical-level-again,
+Angat,2019-07-09,day,160.58,observed,2018-19 El Nino,"Inquirer, 9 Jul 2019 (PAGASA)",https://newsinfo.inquirer.net/1139509/angat-dam-water-level-dips-further-nears-critical-level-again,
+Angat,2019-07-10,day,160.3,observed,2018-19 El Nino,"Philippine Star, 11 Jul 2019 (PAGASA)",https://philstar.com/headlines/2019/07/11/1933867/angat-water-level-dips-critical-anew,
+Angat,2019-07-11,day,159.93,observed,2018-19 El Nino,"Philippine Star, 11 Jul 2019 (PAGASA)",https://philstar.com/headlines/2019/07/11/1933867/angat-water-level-dips-critical-anew,
+Angat,2019-07-12,day,159.69,observed,2018-19 El Nino,"Inquirer, 12 Jul 2019 (PAGASA)",https://newsinfo.inquirer.net/1140898/angat-dam-water-level-continues-to-drop-friday-july-12,
+Angat,2019-07-14,day,159.15,observed,2018-19 El Nino,"Inquirer, 14 Jul 2019 (PAGASA)",https://newsinfo.inquirer.net/?p=1141474,given as 0.85 m below 160 m
+Angat,2023-07-07,day,180.45,observed,2023-24 El Nino,"Inquirer, Jul 2023 (PAGASA)",https://newsinfo.inquirer.net/1799142/angat-dam-now-below-minimum-operating-level/amp,'Friday'
+Angat,2023-07-08,day,179.99,observed,2023-24 El Nino,"Inquirer, Jul 2023 (PAGASA)",https://newsinfo.inquirer.net/1799142/angat-dam-now-below-minimum-operating-level/amp,'Saturday'
+Angat,2023-07-10,day,179.23,observed,2023-24 El Nino,"Inquirer, 8 Feb 2024 (photo caption)",https://newsinfo.inquirer.net/1901096/angat-dam-level-dips-farms-still-to-get-supply,
+Angat,2023-08-03,day,198.0,observed,2023-24 El Nino,"ABS-CBN, 3 Aug 2023 (NWRB)",https://abs-cbn.com/news/08/03/23/angat-dam-level-rises-to-198-meters-after-monsoon-rains,rounded to the metre; NWRB said about 178 m on 14 Jul
+Angat,2024-01-24,day,212.11,observed,2023-24 El Nino,"Inquirer, 8 Feb 2024",https://newsinfo.inquirer.net/1901096/angat-dam-level-dips-farms-still-to-get-supply,year's high
+Angat,2024-02-11,day,209.1,observed,2023-24 El Nino,"Philippine Star, 13 Feb 2024 (PAGASA)",https://philstar.com/nation/2024/02/13/2332900/angat-dams-water-level-continues-decline,
+Angat,2024-02-12,day,208.92,observed,2023-24 El Nino,"Philippine Star, 13 Feb 2024 (PAGASA)",https://philstar.com/nation/2024/02/13/2332900/angat-dams-water-level-continues-decline,
+Angat,2024-03-04,day,204.96,observed,2023-24 El Nino,"Philippine Star, 5 Mar 2024 (PAGASA)",https://www.pressreader.com/philippines/the-philippine-star/20240305/281715504571262,date taken as the day before publication
+Angat,2024-03-07,day,204.06,observed,2023-24 El Nino,"Philippine Star, 8 Mar 2024 (PAGASA)",https://www.pressreader.com/philippines/the-philippine-star/20240308/281736979414616,
+Angat,2024-03-12,day,202.78,observed,2023-24 El Nino,"Philippine Star, 13 Mar 2024 (PAGASA)",https://www.pressreader.com/philippines/the-philippine-star/20240313/281706914653706,
+Angat,2024-03-20,day,200.99,observed,2023-24 El Nino,"Manila Bulletin, 20 Mar 2024 (PAGASA)",https://mb.com.ph/2024/3/20/san-roque-pantabangan-dams-hit-lowest-water-levels-since-2018-pagasa,
+Pantabangan,2024-03-20,day,179.59,observed,2023-24 El Nino,"Manila Bulletin, 20 Mar 2024 (PAGASA)",https://mb.com.ph/2024/3/20/san-roque-pantabangan-dams-hit-lowest-water-levels-since-2018-pagasa,lowest since 2018 per article
+San Roque,2024-03-20,day,236.38,observed,2023-24 El Nino,"Manila Bulletin, 20 Mar 2024 (PAGASA)",https://mb.com.ph/2024/3/20/san-roque-pantabangan-dams-hit-lowest-water-levels-since-2018-pagasa,lowest since 2018 per article
+Angat,2024-03-25,day,200.05,observed,2023-24 El Nino,"Philippine Star, 26 Mar 2024 (PAGASA)",https://www.pressreader.com/philippines/the-philippine-star/20240326/281749864353782,
+Angat,2024-04-19,day,192.52,observed,2023-24 El Nino,"Manila Bulletin, 20 Apr 2024 (PAGASA)",https://mb.com.ph/2024/4/20/angat-dam-water-level-continues-to-drop-pagasa,
+Angat,2024-04-20,day,192.11,observed,2023-24 El Nino,"Manila Bulletin, 20 Apr 2024 (PAGASA)",https://mb.com.ph/2024/4/20/angat-dam-water-level-continues-to-drop-pagasa,
+Angat,2024-05-16,day,181.85,observed,2023-24 El Nino,"Manila Bulletin, 17 May 2024 (PAGASA)",https://mb.com.ph/2024/5/17/pagasa-continues-to-call-for-water-conservation-amid-angat-dam-s-declining-levels,
+Angat,2024-05-17,day,181.59,observed,2023-24 El Nino,"Manila Bulletin, 17 May 2024 (PAGASA)",https://mb.com.ph/2024/5/17/pagasa-continues-to-call-for-water-conservation-amid-angat-dam-s-declining-levels,
+Angat,2024-05-20,day,180.73,observed,2023-24 El Nino,"Inquirer, 20 May 2024 (PAGASA, 08:00)",https://newsinfo.inquirer.net/?p=1942361,
+Angat,2024-05-22,day,180.07,observed,2023-24 El Nino,"Rappler, 23 May 2024 (PAGASA)",https://rappler.com/?p=2680634,
+Angat,2024-05-23,day,179.68,observed,2023-24 El Nino,"Rappler, 23 May 2024 (PAGASA)",https://rappler.com/?p=2680634,
+Ambuklao,2024-05-26,day,743.3,observed,2023-24 El Nino,"Inquirer, 26 May 2024 (PAGASA)",https://newsinfo.inquirer.net/1944975/angat-dam-water-level-at-178-meters-still-below-operating-level-of-180,
+Angat,2024-05-26,day,178.8,observed,2023-24 El Nino,"Inquirer, 26 May 2024 (PAGASA)",https://newsinfo.inquirer.net/1944975/angat-dam-water-level-at-178-meters-still-below-operating-level-of-180,
+Magat,2024-05-26,day,177.1,observed,2023-24 El Nino,"Inquirer, 26 May 2024 (PAGASA)",https://newsinfo.inquirer.net/1944975/angat-dam-water-level-at-178-meters-still-below-operating-level-of-180,
+San Roque,2024-05-26,day,225.8,observed,2023-24 El Nino,"Inquirer, 26 May 2024 (PAGASA)",https://newsinfo.inquirer.net/1944975/angat-dam-water-level-at-178-meters-still-below-operating-level-of-180,
+Angat,2024-06-03,day,179.04,observed,2023-24 El Nino,"Inquirer, Jun 2024 (Bulacan PDRRMO)",https://newsinfo.inquirer.net/?p=1950609,
+Angat,2025-12-17,day,213.62,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-01-18,day,210.39,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-02-19,day,206.47,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-03-18,day,201.18,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-04-15,day,191.35,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-05-11,day,179.78,observed,2026-27 El Nino,"Manila Bulletin, 11 May 2026 (PAGASA)",https://mb.com.ph/2026/05/11/angat-dam-drops-below-180-meter-minimum-operating-level-pagasa,
+Angat,2026-05-12,day,179.12,observed,2026-27 El Nino,"Inquirer Dam Watch, May 2026 (PAGASA)",https://newsinfo.inquirer.net/2229360/dam-watch-water-levels-dip-in-key-dams-as-el-nino-threat-looms,day inferred from the next two readings
+Angat,2026-05-13,day,178.85,observed,2026-27 El Nino,"Inquirer, May 2026 (PAGASA)",https://newsinfo.inquirer.net/2229766/pagasa-dam-water-levels-start-to-decrease,day inferred: 'a day earlier' than Thursday 14 May
+Angat,2026-05-14,day,178.52,observed,2026-27 El Nino,"Inquirer, May 2026 (PAGASA)",https://newsinfo.inquirer.net/2229766/pagasa-dam-water-levels-start-to-decrease,'Thursday'
+Angat,2026-05-19,day,177.43,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-05-26,day,174.83,observed,2026-27 El Nino,"Manila Bulletin, 26 May 2026 (PAGASA)",https://mb.com.ph/2026/05/26/pagasa-says-angat-dam-unlikely-to-hit-critical-level-this-year-despite-continued-decline,
+Angat,2026-06-06,day,171.14,observed,2026-27 El Nino,"Manila Bulletin, 17 Jun 2026 (Bulacan PDRRMO)",https://mb.com.ph/2026/06/17/angat-dam-water-level-continues-to-drop-despite-rains,
+Angat,2026-06-07,day,170.58,observed,2026-27 El Nino,"Manila Bulletin, 17 Jun 2026 (Bulacan PDRRMO)",https://mb.com.ph/2026/06/17/angat-dam-water-level-continues-to-drop-despite-rains,
+Angat,2026-06-09,day,169.86,observed,2026-27 El Nino,"Manila Bulletin, 17 Jun 2026 (Bulacan PDRRMO)",https://mb.com.ph/2026/06/17/angat-dam-water-level-continues-to-drop-despite-rains,
+Angat,2026-06-15,day,167.48,observed,2026-27 El Nino,"Manila Bulletin, 17 Jun 2026 (Bulacan PDRRMO)",https://mb.com.ph/2026/06/17/angat-dam-water-level-continues-to-drop-despite-rains,
+Angat,2026-06-20,day,165.51,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-06-24,day,163.51,observed,2026-27 El Nino,"Manila Bulletin, 24 Jun 2026 (PAGASA)",https://mb.com.ph/2026/06/24/angat-dam-may-hit-critical-level-as-water-level-continues-to-decline-pagasa,also given as 163.5
+Angat,2026-06-25,day,162.94,observed,2026-27 El Nino,"GMA, Jun 2026 (PAGASA)",https://www.gmanetwork.com/news/weather/content/993051/explainer-what-happens-when-angat-dam-hits-critical-level/story/,
+Angat,2026-06-28,day,161.33,observed,2026-27 El Nino,"BusinessWorld, 29 Jun 2026 (PAGASA)",https://bworldonline.com/the-nation/2026/06/29/759759/angat-dam-less-than-a-meter-from-critical-level-lpa-may-slow-depletion-pagasa/,another site gave 161.23
+Angat,2026-06-29,day,160.71,observed,2026-27 El Nino,"BusinessWorld, 29 Jun 2026 (PAGASA)",https://bworldonline.com/the-nation/2026/06/29/759759/angat-dam-less-than-a-meter-from-critical-level-lpa-may-slow-depletion-pagasa/,
+Angat,2026-06-30,day,159.95,observed,2026-27 El Nino,"Manila Bulletin, 30 Jun 2026 (PAGASA)",https://mb.com.ph/2026/06/30/angat-dam-breaches-critical-160-meter-level,Inquirer (PDRRMO) gave 159.97
+Angat,2026-07-01,day,159.9,observed,2026-27 El Nino,"Inquirer, Jul 2026 (PAGASA)",https://newsinfo.inquirer.net/2256301/maynilads-buffers-to-ensure-adequate-water-supply-despite-el-nino,'Wednesday'
+Angat,2026-07-02,day,160.34,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-07-03,day,160.0,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-07-04,day,159.57,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,
+Angat,2026-07-07,day,157.68,observed,2026-27 El Nino,"Inquirer, 8 Jul 2026 (Bulacan PDRRMO / PAGASA)",https://newsinfo.inquirer.net/2259455/nia-banks-on-rains-as-angat-dam-level-dips-further,'Tuesday' = 7 Jul
+Angat,2026-07-22,day,152.12,observed,2026-27 El Nino,"Manila Bulletin, 22 Jul 2026 (PAGASA)",https://mb.com.ph/2026/07/22/angat-dam-water-level-falls-to-record-low-15212-meters,
+Angat,2026-07-25,day,150.6,episode_low,2026-27 El Nino,"Manila Bulletin, 3 Aug 2026 (PAGASA)",https://mb.com.ph/2026/08/03/angat-dam-slowly-recovering-from-record-low-water-level-pagasa-says,new all-time record low; another outlet gave 150.55
+Angat,2026-08-03,day,155.41,observed,2026-27 El Nino,"Manila Bulletin, 3 Aug 2026 (PAGASA)",https://mb.com.ph/2026/08/03/angat-dam-slowly-recovering-from-record-low-water-level-pagasa-says,
+Angat,2026-08-10,day,170.47,observed,2026-27 El Nino,"Daily Tribune, 10 Aug 2026 (PAGASA)",https://tribune.net.ph/2026/08/10/angat-dam-records-nearly-9-meter-increase-over-past-24-hours-other-dams-monitored-pagasa,rise of nearly 9 m in 24 h
+Angat,2026-08-22,day,190.47,observed,2026-27 El Nino,"Daily Tribune, 23 Aug 2026 (PAGASA)",https://tribune.net.ph/2026/08/23/five-ph-dams-post-water-level-rise-others-record-slight-decrease-pagasa,
+Angat,2026-08-23,day,191.1,observed,2026-27 El Nino,"Daily Tribune, 23 Aug 2026 (PAGASA)",https://tribune.net.ph/2026/08/23/five-ph-dams-post-water-level-rise-others-record-slight-decrease-pagasa,
+Angat,2026-10-17,day,209.47,observed,2026-27 El Nino,"Philippine Star, 18 Oct 2026 (PAGASA)",https://www.philstar.com/nation/2026/10/18/2564072/angat-dam-water-level-inches-amid-strong-el-nio,
+Angat,2026-10-18,day,209.51,observed,2026-27 El Nino,"Philippine Star, 18 Oct 2026 (PAGASA)",https://www.philstar.com/nation/2026/10/18/2564072/angat-dam-water-level-inches-amid-strong-el-nio,
+Angat,2026-11-03,day,208.7,observed,2026-27 El Nino,"Inquirer, Nov 2026 (PAGASA)",https://newsinfo.inquirer.net/2335533/el-nino-alert-how-a-strong-event-could-threaten-metro-manilas-water-supply,
